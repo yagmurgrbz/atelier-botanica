@@ -27,16 +27,16 @@ cp .env.example .env
 *(Faz 1 aşamasında `.env` olmadan da varsayılan `localhost:3001/api` ayarı ile açılır.)*
 
 ### 3. Express Katalog API ve Geliştirme Sunucusunu Başlatma
-İki ayrı terminalde (veya iki komutla) API ve Nuxt ön yüzünü çalıştırabilirsiniz:
+İki ayrı terminalde API ve Nuxt ön yüzünü çalıştırabilirsiniz. Port çakışmasını önlemek için **Nuxt frontend yalnızca `3000`**, **Express API yalnızca `3001`** portuna sabitlenmiştir (`scripts/ensure-port.mjs` port doluysa otomatik port değiştirmeyi engeller):
 
 ```bash
-# Terminal 1 — Yerel Express Katalog API (http://localhost:3001/api)
+# Terminal 1 — Yerel Express Katalog API (Sabit Port: 3001)
 npm run api
 
-# Terminal 2 — Nuxt 3 Ön Yüz (http://localhost:3000)
+# Terminal 2 — Nuxt 3 Ön Yüz (Sabit Port: 3000)
 npm run dev
 ```
-*(PowerShell'de script engeli alırsanız `npm.cmd run api` ve `npm.cmd run dev` kullanın.)*
+*(PowerShell'de script engeli alırsanız `npm.cmd run api` ve `npm.cmd run dev` kullanın. Eğer `[PORT HATASI] 3000 portu ... kullanılıyor` uyarısı alırsanız `netstat -ano | findstr ":3000"` ile portu kullanan süreci kontrol edin.)*
 
 Tarayıcıda görüntüleme ve test adresleri:
 - **Nuxt Uygulaması:** `http://localhost:3000`

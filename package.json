@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "api": "tsx server-api/src/index.ts",
-    "api:dev": "tsx watch server-api/src/index.ts",
+    "api": "node scripts/ensure-port.mjs 3001 && tsx server-api/src/index.ts",
+    "api:dev": "node scripts/ensure-port.mjs 3001 && tsx watch server-api/src/index.ts",
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "node scripts/ensure-port.mjs 3000 && nuxt dev --port 3000 --host localhost",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
