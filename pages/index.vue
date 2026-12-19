@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { ApiResponse, Banner, CartItem, Product } from '~/types'
-import AppButton from '~/components/atoms/AppButton.vue'
-import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
-import PaginationControls from '~/components/molecules/PaginationControls.vue'
 import AppHeader from '~/components/organisms/AppHeader.vue'
 import AppFooter from '~/components/organisms/AppFooter.vue'
 import HeroCarousel from '~/components/organisms/HeroCarousel.vue'
+import EditorialBannerSlider from '~/components/organisms/EditorialBannerSlider.vue'
+import EditorialSplitSection from '~/components/organisms/EditorialSplitSection.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import ArtisanalShowcase from '~/components/organisms/ArtisanalShowcase.vue'
+import SeoTextBlock from '~/components/organisms/SeoTextBlock.vue'
 import MiniCartDrawer from '~/components/organisms/MiniCartDrawer.vue'
 import MobileMenuDrawer from '~/components/organisms/MobileMenuDrawer.vue'
 import QuickViewModal from '~/components/organisms/QuickViewModal.vue'
-import FilterDrawer from '~/components/organisms/FilterDrawer.vue'
-import FilterSidebar from '~/components/organisms/FilterSidebar.vue'
 import AuthModal from '~/components/organisms/AuthModal.vue'
-import AddressModal from '~/components/organisms/AddressModal.vue'
 import ToastContainer, { type ToastMessage } from '~/components/organisms/ToastContainer.vue'
 
 definePageMeta({
@@ -22,8 +20,8 @@ definePageMeta({
 })
 
 useSeoMeta({
-  title: 'Atelier Botanica | Koku Sanatı ve Eczacılık Mirası',
-  description: 'Atelier Rebul konseptli Nuxt 3 + Atomic Design ön yüz klonu (Faz 3 UI Önizleme).'
+  title: 'Atelier Botanica | Parfüm, Kolonya, Ev Kokuları ve Kişisel Bakım',
+  description: '1895 eczacılık mirası ile imza parfümler, kolonyalar, mumlar ve ev kokuları.'
 })
 
 const config = useRuntimeConfig()
@@ -41,30 +39,47 @@ const { data: productsRes, pending: productsLoading } = await useAsyncData('home
 )
 
 const banners = computed(() => bannersRes.value?.data ?? [])
-const products = computed(() => productsRes.value?.data ?? [])
+const allFeatured = computed(() => productsRes.value?.data ?? [])
 
-// Faz 3 UI Önizleme için yerel etkileşimli durum (Pinia & Firebase Faz 4-5'te bağlanacaktır)
+type RecoTab = 'bestsellers' | 'newest' | 'gifts'
+const activeTab = ref<RecoTab>('bestsellers')
+
+const tabProducts = computed(() => {
+  if (activeTab.value === 'newest') {
+    return allFeatured.value.slice(2, 6)
+  }
+  if (activeTab.value === 'gifts') {
+    return allFeatured.value.slice(4, 8)
+  }
+  return allFeatured.value.slice(0, 4)
+})
+
+const editorialSlides = [
+  {
+    id: 'ed-1',
+    title: 'Baharatlı Amber Koleksiyonu',
+    description: 'Tarçın, safran ve sıcak amber notalarıyla yaşam alanlarınıza sofistike bir kış atmosferi taşıyın.',
+    lifestyleImage: '/images/banners/hero-2.jpg',
+    productImage: '/images/products/candle-1.jpg',
+    to: '/category/mumlar'
+  },
+  {
+    id: 'ed-2',
+    title: '1895 İmza Özleri',
+    description: 'Asırlık eczacılık formüllerinden ilham alan yüksek konsantrasyonlu parfüm seçkisi.',
+    lifestyleImage: '/images/banners/hero-1.jpg',
+    productImage: '/images/products/perfume-1.jpg',
+    to: '/collections/1895'
+  }
+]
+
 const cartItems = ref<CartItem[]>([])
 const favoriteIds = ref<string[]>([])
 const isCartOpen = ref(false)
 const isMobileMenuOpen = ref(false)
-const isFilterOpen = ref(false)
 const isAuthOpen = ref(false)
-const isAddressOpen = ref(false)
 const quickViewProduct = ref<Product | null>(null)
 const toasts = ref<ToastMessage[]>([])
-
-const selectedCategory = ref('')
-const selectedScentFamily = ref('')
-const demoPage = ref(1)
-
-const filteredProducts = computed(() =>
-  products.value.filter((p) => {
-    if (selectedCategory.value && p.categorySlug !== selectedCategory.value) return false
-    if (selectedScentFamily.value && p.scentFamily !== selectedScentFamily.value) return false
-    return true
-  })
-)
 
 const cartCount = computed(() => cartItems.value.reduce((sum, i) => sum + i.quantity, 0))
 
@@ -95,7 +110,7 @@ function addToCart(product: Product, variantId?: string): void {
       variantLabel: variant.label,
       price: variant.price,
       quantity: 1,
-      image: product.images[0] ?? '/images/placeholders/product-1.svg',
+      image: product.images[0] ?? '/images/products/perfume-1.jpg',
       slug: product.slug
     })
   }
@@ -107,9 +122,7 @@ function updateCartQuantity(payload: { productId: string; variantId: string; qua
   const target = cartItems.value.find(
     (item) => item.productId === payload.productId && item.variantId === payload.variantId
   )
-  if (target) {
-    target.quantity = payload.quantity
-  }
+  if (target) target.quantity = payload.quantity
 }
 
 function removeFromCart(payload: { productId: string; variantId: string }): void {
@@ -138,29 +151,70 @@ function toggleFavorite(product: Product): void {
         @open-cart="isCartOpen = true"
         @open-mobile-menu="isMobileMenuOpen = true"
         @open-auth="isAuthOpen = true"
-        @search="pushToast(`Arama sorgusu: '${$event}' (Arama sayfası Faz 4'te eklenecek)`, 'info')"
+        @search="pushToast(`Arama: '${$event}'`, 'info')"
       />
     </template>
 
     <HeroCarousel :banners="banners" />
 
-    <section class="container home-section">
-      <div class="home-section__top">
-        <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Öne Çıkan Koleksiyonlar' }]" />
-        <AppButton variant="outline" size="sm" @click="isFilterOpen = true">
-          Filtre Paneli (Drawer)
-        </AppButton>
-      </div>
+    <EditorialBannerSlider :slides="editorialSlides" />
 
-      <div class="home-section__header">
-        <h2 class="home-section__title">Öne Çıkan Seçki</h2>
-        <p class="home-section__subtitle">
-          Express Katalog API üzerinden gelen ürünlerle Atomic Design bileşen önizlemesi.
-        </p>
+    <EditorialSplitSection
+      title="Hediye Sanatı"
+      description="Sevdikleriniz için özenle hazırlanmış, imza kokularla dolu özel tasarım hediye kutularını keşfedin."
+      image="/images/banners/hero-1.jpg"
+      cta-label="Keşfet"
+      cta-link="/category/hediye-setleri"
+    />
+
+    <EditorialSplitSection
+      title="Aynı Gün Teslimat"
+      description="İstanbul içi seçili siparişlerinizde aynı gün kurye teslimatı ile kokularınız aynı gün kapınızda."
+      image="/images/banners/hero-2.jpg"
+      cta-label="Keşfet"
+      cta-link="/collections/istanbul"
+      reverse
+    />
+
+    <section class="container home-reco" aria-label="Öne Çıkan Ürünler">
+      <div class="home-reco__head">
+        <h2 class="home-reco__title">Sezon Seçkisi</h2>
+        <div class="home-reco__tabs" role="tablist" aria-label="Ürün Kategorileri">
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === 'bestsellers'"
+            class="home-reco__tab"
+            :class="{ 'is-active': activeTab === 'bestsellers' }"
+            @click="activeTab = 'bestsellers'"
+          >
+            Çok satanlar
+          </button>
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === 'newest'"
+            class="home-reco__tab"
+            :class="{ 'is-active': activeTab === 'newest' }"
+            @click="activeTab = 'newest'"
+          >
+            Yeni gelenler
+          </button>
+          <button
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === 'gifts'"
+            class="home-reco__tab"
+            :class="{ 'is-active': activeTab === 'gifts' }"
+            @click="activeTab = 'gifts'"
+          >
+            Hediye setleri
+          </button>
+        </div>
       </div>
 
       <ProductGrid
-        :products="filteredProducts"
+        :products="tabProducts"
         :loading="productsLoading"
         :columns="4"
         :favorite-ids="favoriteIds"
@@ -169,37 +223,17 @@ function toggleFavorite(product: Product): void {
         @toggle-favorite="toggleFavorite($event)"
       />
 
-      <div class="home-section__pagination">
-        <PaginationControls :page="demoPage" :total-pages="3" @change="demoPage = $event" />
+      <div class="home-reco__more">
+        <NuxtLink to="/category/parfum" class="home-reco__more-link">Tümünü Gör</NuxtLink>
       </div>
     </section>
 
-    <section class="preview-bar">
-      <div class="container preview-bar__inner">
-        <div>
-          <h2 class="preview-bar__title">Faz 3 — Modal & Drawer Bileşen Test Alanı</h2>
-          <p class="preview-bar__desc">
-            Aşağıdaki butonlarla çekmece ve modal pencereleri, Escape kapatma ve form doğrulamayı test edebilirsiniz.
-          </p>
-        </div>
-        <div class="preview-bar__actions">
-          <AppButton variant="outline" size="sm" @click="isCartOpen = true">Mini Sepet Drawer</AppButton>
-          <AppButton variant="outline" size="sm" @click="isFilterOpen = true">Filtre Drawer</AppButton>
-          <AppButton variant="outline" size="sm" @click="isAuthOpen = true">Giriş Modalı</AppButton>
-          <AppButton variant="outline" size="sm" @click="isAddressOpen = true">Adres Modalı</AppButton>
-          <AppButton
-            variant="dark"
-            size="sm"
-            @click="pushToast('Örnek bildirim (Toast) test edildi.', 'success')"
-          >
-            Toast Göster
-          </AppButton>
-        </div>
-      </div>
-    </section>
+    <ArtisanalShowcase />
+
+    <SeoTextBlock />
 
     <template #footer>
-      <AppFooter @subscribe="pushToast(`${$event} bültene kaydedildi (örnek).`)" />
+      <AppFooter @subscribe="pushToast(`${$event} bültene kaydedildi.`)" />
     </template>
 
     <MiniCartDrawer
@@ -224,36 +258,10 @@ function toggleFavorite(product: Product): void {
       @add-to-cart="addToCart($event.product, $event.variantId); quickViewProduct = null"
     />
 
-    <FilterDrawer :is-open="isFilterOpen" @close="isFilterOpen = false">
-      <FilterSidebar
-        v-model:selected-category="selectedCategory"
-        v-model:selected-scent-family="selectedScentFamily"
-        :categories="[
-          { label: 'Parfüm', value: 'parfum' },
-          { label: 'Kolonya', value: 'kolonya' },
-          { label: 'Ev Kokuları', value: 'ev-kokulari' },
-          { label: 'Mumlar', value: 'mumlar' }
-        ]"
-        :scent-families="[
-          { label: 'Oryantal', value: 'Oryantal' },
-          { label: 'Çiçeksi', value: 'Çiçeksi' },
-          { label: 'Turunçgil', value: 'Turunçgil' },
-          { label: 'Odunsu', value: 'Odunsu' }
-        ]"
-        @reset="selectedCategory = ''; selectedScentFamily = ''"
-      />
-    </FilterDrawer>
-
     <AuthModal
       :is-open="isAuthOpen"
       @close="isAuthOpen = false"
-      @submit="pushToast(`${$event.email} için form doğrulandı (Firebase Faz 5’te bağlanacak).`, 'info'); isAuthOpen = false"
-    />
-
-    <AddressModal
-      :is-open="isAddressOpen"
-      @close="isAddressOpen = false"
-      @save="pushToast(`'${$event.title}' adresi doğrulandı (Firestore Faz 5’te bağlanacak).`); isAddressOpen = false"
+      @submit="pushToast(`${$event.email} için form doğrulandı.`, 'info'); isAuthOpen = false"
     />
 
     <ToastContainer
@@ -264,74 +272,66 @@ function toggleFavorite(product: Product): void {
 </template>
 
 <style scoped>
-.home-section {
-  padding-top: var(--space-10);
-  padding-bottom: var(--space-12);
+.home-reco {
+  margin-top: 48px;
+  margin-bottom: 48px;
 }
 
-.home-section__top {
+.home-reco__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  gap: var(--space-4);
+  border-bottom: 1px solid #e9e6e2;
+  padding-bottom: 12px;
+  margin-bottom: 28px;
 }
 
-.home-section__header {
-  text-align: center;
-  margin-bottom: var(--space-8);
-}
-
-.home-section__title {
-  font-size: var(--text-2xl);
-  margin-bottom: var(--space-2);
+.home-reco__title {
+  font-size: 28px;
+  color: var(--color-text-primary);
 }
 
 @media (min-width: 1024px) {
-  .home-section__title {
-    font-size: var(--text-3xl);
+  .home-reco__title {
+    font-size: 40px;
   }
 }
 
-.home-section__subtitle {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
-.home-section__pagination {
-  margin-top: var(--space-8);
+.home-reco__tabs {
   display: flex;
-  justify-content: center;
+  gap: var(--space-6);
 }
 
-.preview-bar {
-  background-color: var(--color-bg-subtle);
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-8) 0;
+.home-reco__tab {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.preview-bar__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.home-reco__tab.is-active {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  border-bottom-color: var(--color-text-primary);
 }
 
-.preview-bar__title {
-  font-size: var(--text-xl);
-  margin-bottom: 4px;
+.home-reco__more {
+  margin-top: 28px;
+  text-align: center;
 }
 
-.preview-bar__desc {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
-.preview-bar__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.home-reco__more-link {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: underline;
+  color: var(--color-text-primary);
 }
 </style>
