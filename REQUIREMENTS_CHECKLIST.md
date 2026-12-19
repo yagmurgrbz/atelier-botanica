@@ -16,7 +16,7 @@
 | 2 | Template / Layout (`layouts/`) | 4 | 4 | 4 | ✅ Tamamlandı | `layouts/{default,auth,checkout,account}.vue` | 4 layout geliştirildi; veri çekme yok |
 | 3 | Atom bileşeni | 15 | 16 | 16 | ✅ Tamamlandı | `components/atoms/*.vue` | 16 atom geliştirildi ve test edildi |
 | 4 | Molecule bileşeni | 12 | 13 | 13 | ✅ Tamamlandı | `components/molecules/*.vue` | 13 molecule geliştirildi ve test edildi |
-| 5 | Organism bileşeni | 8 | 33 | 14 | ✅ Asgari Sağlandı (Devam Ediyor) | `components/organisms/*.vue` | 14 temel organism geliştirildi (asgari 8 karşılandı) |
+| 5 | Organism bileşeni | 8 | 33 | 18 | ✅ Asgari Sağlandı (Devam Ediyor) | `components/organisms/*.vue` | 18 organism geliştirildi (`Editorial*`, `ArtisanalShowcase`, `SeoTextBlock` dahil) |
 | 6 | Pinia Store | 5 | 5 | 0 | ⬜ Bekliyor | `stores/{auth,cart,favorites,catalog,ui}.ts` | Faz 0 planlandı |
 | 7 | Composable | 6 | 7 | 0 | ⬜ Bekliyor | `composables/*.ts` | Faz 0 planlandı |
 | 8 | Route Middleware | 3 | 3 | 0 | ⬜ Bekliyor | `middleware/{auth,guest,cart-not-empty}.ts` | Faz 0 planlandı |
@@ -27,7 +27,7 @@
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 0 | ⬜ Bekliyor | `pages/login.vue`, `pages/register.vue`, `pages/checkout.vue`, `components/organisms/AddressModal.vue`, `pages/contact.vue` | Faz 0 planlandı |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 15 | 🟡 Devam Ediyor | `.git/` | Faz 1–3 gerçek commitler |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 20 | 🟡 Devam Ediyor | `.git/` | Faz 1–3 revizyonu gerçek commitler |
 
 ---
 
@@ -57,7 +57,7 @@
 | # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
 | 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 5 gerçek kayıt eklendi |
+| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 6 gerçek kayıt eklendi |
 | 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | 🟡 Devam Ediyor | `README.md` | Faz 1 kurulum ve çalıştırma adımları eklendi |
 | 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
