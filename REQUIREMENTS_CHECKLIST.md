@@ -13,10 +13,10 @@
 | # | Gereksinim | Asgari | Planlanan | Mevcut | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | 1 | Sayfa (`pages/`) | 15 | 26 | 1 | 🟡 Devam Ediyor | `pages/index.vue` | `pages/index.vue` SSR olarak doğrulandı |
-| 2 | Template / Layout (`layouts/`) | 4 | 4 | 1 | 🟡 Devam Ediyor | `layouts/default.vue` | `default.vue` çalışıyor |
-| 3 | Atom bileşeni | 15 | 16 | 0 | ⬜ Bekliyor | `components/atoms/*.vue` | Faz 0 planlandı |
-| 4 | Molecule bileşeni | 12 | 13 | 0 | ⬜ Bekliyor | `components/molecules/*.vue` | Faz 0 planlandı |
-| 5 | Organism bileşeni | 8 | 33 | 0 | ⬜ Bekliyor | `components/organisms/*.vue` | Faz 0/2 envanteri güncellendi |
+| 2 | Template / Layout (`layouts/`) | 4 | 4 | 4 | ✅ Tamamlandı | `layouts/{default,auth,checkout,account}.vue` | 4 layout geliştirildi; veri çekme yok |
+| 3 | Atom bileşeni | 15 | 16 | 16 | ✅ Tamamlandı | `components/atoms/*.vue` | 16 atom geliştirildi ve test edildi |
+| 4 | Molecule bileşeni | 12 | 13 | 13 | ✅ Tamamlandı | `components/molecules/*.vue` | 13 molecule geliştirildi ve test edildi |
+| 5 | Organism bileşeni | 8 | 33 | 14 | ✅ Asgari Sağlandı (Devam Ediyor) | `components/organisms/*.vue` | 14 temel organism geliştirildi (asgari 8 karşılandı) |
 | 6 | Pinia Store | 5 | 5 | 0 | ⬜ Bekliyor | `stores/{auth,cart,favorites,catalog,ui}.ts` | Faz 0 planlandı |
 | 7 | Composable | 6 | 7 | 0 | ⬜ Bekliyor | `composables/*.ts` | Faz 0 planlandı |
 | 8 | Route Middleware | 3 | 3 | 0 | ⬜ Bekliyor | `middleware/{auth,guest,cart-not-empty}.ts` | Faz 0 planlandı |
@@ -25,9 +25,9 @@
 | 11 | Firebase Koleksiyonu | 4 | 6 | 0 | ⬜ Bekliyor | `firestore.rules`, `plugins/firebase.client.ts` | Faz 0 planlandı |
 | 12 | Render Modu Dağılımı (SSR / SSG / CSR) | 6 / 4 / 2 | 8 / 6 / 12 | 1 / 0 / 0 | 🟡 Devam Ediyor | `nuxt.config.ts` (`routeRules`) | `index.vue` SSR aktif |
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
-| 14 | Responsive Kırılım | 3 | 3 | 0 | ⬜ Bekliyor | `assets/css/tokens.css` | Faz 0 planlandı |
+| 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 0 | ⬜ Bekliyor | `pages/login.vue`, `pages/register.vue`, `pages/checkout.vue`, `components/organisms/AddressModal.vue`, `pages/contact.vue` | Faz 0 planlandı |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 10 | 🟡 Devam Ediyor | `.git/` | Faz 1 (6) + Faz 2 (4) gerçek commit |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 15 | 🟡 Devam Ediyor | `.git/` | Faz 1–3 gerçek commitler |
 
 ---
 
@@ -39,7 +39,7 @@
 | 18 | 8 Marka vs Koleksiyon ayrımı (`Brand` / `Collection` ayrı modeller; hocayla netleştirme) | ⚠️ Netleştirilecek | `PROJE_YOL_HARITASI.md`, `types/brand.ts`, `types/collection.ts` | Ayrım planlandı, hoca onayı bekleniyor |
 | 19 | Vue 3 `<script setup lang="ts">` zorunluluğu (Options API yok) | ⬜ Bekliyor | `components/`, `pages/`, `layouts/` | - |
 | 20 | TypeScript `strict: true` ve sıfır açık `any` | ✅ Tamamlandı | `tsconfig.json`, `types/*.ts` | `nuxi typecheck` 0 hata |
-| 21 | Atomic Design yukarı yönlü bağımlılık kuralı | 🟡 Devam Ediyor | `AGENTS.md`, `components/` | Kurallar `AGENTS.md` içinde tanımlandı; klasörler hazır |
+| 21 | Atomic Design yukarı yönlü bağımlılık kuralı | ✅ Tamamlandı | `AGENTS.md`, `components/`, `tests/atoms-molecules.spec.ts` | Atom/Molecule katman uyumu Vitest ile doğrulandı |
 | 22 | Express sunucusu (`json-server` yok, ≥100 ürün, ≥10 kategori, ≥8 marka/seri, ≥2 uçta filtre/sıralama/sayfalama) | ✅ Tamamlandı | `server-api/` | 108 ürün, 12 kategori, 8 marka, 8 koleksiyon; Supertest ile doğrulandı |
 | 23 | Standart tipli Express response ve tutarlı HTTP hata kodları + CORS + query doğrulama | ✅ Tamamlandı | `server-api/src/` | `ApiResponse<T>` / `PaginatedResponse<T>`, `400/404/500`, CORS doğrulandı |
 | 24 | Misafir sepeti (`localStorage`) + giriş sonrası Firestore sepet birleştirme | ⬜ Bekliyor | `stores/cart.ts` | Strateji Faz 0'da planlandı |
@@ -57,7 +57,7 @@
 | # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
 | 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 3 gerçek kayıt eklendi |
+| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 5 gerçek kayıt eklendi |
 | 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | 🟡 Devam Ediyor | `README.md` | Faz 1 kurulum ve çalıştırma adımları eklendi |
 | 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
@@ -69,9 +69,9 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 3 dosya, 12 test geçti (`smoke`, `catalog-data`, `api`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 4 dosya, 22 test geçti (`smoke`, `catalog-data`, `api`, `atoms-molecules`) |
 | B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
-| B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ⬜ Bekliyor | `components/`, `assets/css/` | Faz 3'ten itibaren uygulanacak |
+| B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
 | B5 | Karanlık tema *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
 | B6 | Canlı yayın (Deploy) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

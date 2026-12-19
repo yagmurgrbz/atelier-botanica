@@ -215,11 +215,11 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **2.3** `npm run api` ve `npm run dev` scriptlerinin ayarlanması.
 - [x] **2.4 Faz 2 Doğrulama:** Supertest entegrasyon testleri + veri bütünlüğü testleri (12/12), `typecheck` (Nuxt + Express), açık `any` taraması, `npm run api`, `npm run dev`, `nuxi build` ve `nuxi generate` doğrulandı.
 
-### Faz 3: Atomic Design UI Kütüphanesi & Design Token'lar
-- [ ] **3.1** `assets/css/tokens.css` ve temel stil sisteminin yazılması.
-- [ ] **3.2** 4 Layout (`default`, `auth`, `checkout`, `account`).
-- [ ] **3.3** 16 Atom + 13 Molecule + 14 Organism bileşenin bağımlılık yönüne sadık kalarak geliştirilmesi.
-- [ ] **3.4 Faz 3 Doğrulama:** Atom/Molecule birim testleri (Vitest), erişilebilirlik (ARIA/semantic) kontrolü ve `nuxi typecheck`.
+### Faz 3: Atomic Design UI Kütüphanesi & Design Token'lar *(TAMAMLANDI — Faz 4 için Onay Bekleniyor)*
+- [x] **3.1** `atelierrebul.com.tr` tarayıcı üzerinden incelenerek `assets/css/tokens.css` ve `assets/css/main.css` oluşturuldu (`#ffffff`, `#f4f2ef`, `#1f1b1f`, `#253830`, `#c9992b`, `EB Garamond` + `Work Sans`, `1350px` container, `1:1` kare kart oranı, `border-radius: 0`).
+- [x] **3.2** 4 Layout (`default`, `auth`, `checkout`, `account` — veri çekme yok).
+- [x] **3.3** 16 Atom + 13 Molecule + 14 temel Organism bileşeninin bağımlılık yönüne sadık kalarak geliştirilmesi ve `pages/index.vue` üzerinde canlı önizleme.
+- [x] **3.4 Faz 3 Doğrulama:** Atom/Molecule Vitest testleri + katman bağımlılık testi (22/22), `localhost:3000` (1440/768/375px) görsel & konsol kontrolü, `typecheck`, `nuxt build` ve `nuxt generate` doğrulandı.
 
 ### Faz 4: Alışveriş & Statik Sayfalar, Store'lar ve Render Modları
 - [ ] **4.1** 5 Pinia Store ve 7 Composable'ın yazılması.
@@ -256,3 +256,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-19 22:51 | Faz 0 tamamlandı: Atelier Rebul sayfa/menü/modal/drawer envanteri, 26 satırlık rota tablosu, CSS design token planı, tüm bileşen/store/endpoint/koleksiyon isim listeleri, Brand-Collection ayrımı notu, misafir sepeti + Firebase `authReady` stratejisi eklendi; gereksinim takip dosyası oluşturuldu. | `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
 | 2026-12-19 23:12 | Faz 1 tamamlandı: Nuxt 3 (`3.21.11`), Vue 3 (`3.5.48`), Pinia (`3.0.1`), TypeScript (`strict: true`) ve Vitest (`3.2.7`) kuruldu. Atomic Design klasör yapısı, `AGENTS.md`, `AI-LOG.md`, `README.md`, `.env.example`, `types/` (19 tip/arayüz) ve `tests/smoke.spec.ts` oluşturuldu. `npm install`, `npm run dev` (HTTP 200), `nuxi typecheck`, Vitest (2/2), `nuxi build` ve `nuxi generate` doğrulandı. | `package.json`, `package-lock.json`, `nuxt.config.ts`, `tsconfig.json`, `vitest.config.ts`, `app.vue`, `layouts/default.vue`, `pages/index.vue`, `AGENTS.md`, `AI-LOG.md`, `README.md`, `.env.example`, `types/*.ts`, `tests/smoke.spec.ts`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
 | 2026-12-19 23:36 | Faz 2 tamamlandı: Dokümantasyon tutarsızlıkları (26 sayfa, 33 organism, `/stores` -> `/api/stores`) giderildi. `server-api/` altında TypeScript strict Express API (15 katalog ucu + `/api/health`), 108 ürün / 12 kategori / 8 marka / 8 koleksiyon / 4 kampanya / 4 banner / 6 mağaza JSON verisi, Türkçe arama, Supertest & veri bütünlüğü testleri (12/12) eklendi ve doğrulandı. | `types/catalog.ts`, `server-api/**`, `tests/catalog-data.spec.ts`, `tests/api.spec.ts`, `package.json`, `package-lock.json`, `README.md`, `AI-LOG.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
+| 2026-12-20 00:35 | Faz 3 tamamlandı: `atelierrebul.com.tr` tarayıcıda incelenerek gerçek tasarım tokenları (`tokens.css`, `main.css`) çıkarıldı; 4 Layout, 16 Atom, 13 Molecule, 14 temel Organism ve `pages/index.vue` canlı önizleme sayfası geliştirildi; Vitest (22/22), `typecheck`, `nuxt build` ve `nuxt generate` doğrulandı. | `assets/css/**`, `public/images/placeholders/**`, `layouts/**`, `components/**`, `pages/index.vue`, `tests/atoms-molecules.spec.ts`, `nuxt.config.ts`, `package.json`, `package-lock.json`, `AI-LOG.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
