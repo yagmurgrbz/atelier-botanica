@@ -1,0 +1,74 @@
+[
+  {
+    "id": "col-1",
+    "slug": "istanbul",
+    "name": "İstanbul Koleksiyonu",
+    "tagline": "Baharat ve Boğazın Büyüsü",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu.",
+    "heroImage": "/images/placeholders/col-istanbul.svg",
+    "scentProfile": "Oryantal Baharatlı"
+  },
+  {
+    "id": "col-2",
+    "slug": "pera",
+    "name": "Pera Koleksiyonu",
+    "tagline": "Nostaljik ve Sofistike",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza.",
+    "heroImage": "/images/placeholders/col-pera.svg",
+    "scentProfile": "Çiçeksi Odunsu"
+  },
+  {
+    "id": "col-3",
+    "slug": "1895",
+    "name": "1895 Koleksiyonu",
+    "tagline": "Asırlık Eczacılık Mirası",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık.",
+    "heroImage": "/images/placeholders/col-1895.svg",
+    "scentProfile": "Turunçgil Aromatik"
+  },
+  {
+    "id": "col-4",
+    "slug": "ciragan",
+    "name": "Çırağan Koleksiyonu",
+    "tagline": "Saray Bahçelerinden Esinti",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları.",
+    "heroImage": "/images/placeholders/col-ciragan.svg",
+    "scentProfile": "Çiçeksi Misk"
+  },
+  {
+    "id": "col-5",
+    "slug": "original-formula",
+    "name": "Original Formula",
+    "tagline": "Saf ve Yalın Klasikler",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi.",
+    "heroImage": "/images/placeholders/col-original.svg",
+    "scentProfile": "Aromatik Ferah"
+  },
+  {
+    "id": "col-6",
+    "slug": "botanical",
+    "name": "Botanical Koleksiyonu",
+    "tagline": "Doğadan Gelen Denge",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri.",
+    "heroImage": "/images/placeholders/col-botanical.svg",
+    "scentProfile": "Yeşil Bitkisel"
+  },
+  {
+    "id": "col-7",
+    "slug": "green-tea",
+    "name": "Green Tea Koleksiyonu",
+    "tagline": "Arındırıcı Tazelik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi.",
+    "heroImage": "/images/placeholders/col-greentea.svg",
+    "scentProfile": "Ferah Yeşil"
+  },
+  {
+    "id": "col-8",
+    "slug": "mandarin",
+    "name": "Mandarin Koleksiyonu",
+    "tagline": "Akdeniz Güneşi",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk.",
+    "heroImage": "/images/placeholders/col-mandarin.svg",
+    "scentProfile": "Turunçgil Meyveli"
+  }
+]

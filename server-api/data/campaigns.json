@@ -1,0 +1,42 @@
+[
+  {
+    "id": "camp-1",
+    "slug": "kis-koku-seckisi",
+    "title": "Kış Koku Seçkisi",
+    "description": "Sıcak baharatlı ve odunsu ev kokularında özel fırsatlar.",
+    "discountLabel": "%20 İndirim",
+    "bannerImage": "/images/placeholders/camp-1.svg",
+    "validUntil": "2027-02-28",
+    "isActive": true
+  },
+  {
+    "id": "camp-2",
+    "slug": "hediye-seti-avantaji",
+    "title": "Hediye Setlerinde İkili Avantaj",
+    "description": "Seçili parfüm ve el kremi setlerinde özel kutu hediyesi.",
+    "discountLabel": "Özel Kutu",
+    "bannerImage": "/images/placeholders/camp-2.svg",
+    "validUntil": "2027-03-15",
+    "isActive": true
+  },
+  {
+    "id": "camp-3",
+    "slug": "refill-surdurulebilirlik",
+    "title": "Refill ile Doğayı Koru",
+    "description": "Yedek şişe alımlarında avantajlı fiyatlar.",
+    "discountLabel": "%15 Avantaj",
+    "bannerImage": "/images/placeholders/camp-3.svg",
+    "validUntil": "2027-06-30",
+    "isActive": true
+  },
+  {
+    "id": "camp-4",
+    "slug": "yeni-uye-hosgeldin",
+    "title": "İlk Siparişe Özel Hoş Geldin",
+    "description": "Yeni üyelere özel ilk alışveriş indirimi.",
+    "discountLabel": "%10 Hoş Geldin",
+    "bannerImage": "/images/placeholders/camp-4.svg",
+    "validUntil": "2027-12-31",
+    "isActive": true
+  }
+]

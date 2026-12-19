@@ -1,0 +1,68 @@
+[
+  {
+    "id": "store-1",
+    "slug": "nisantasi-butik",
+    "name": "Nişantaşı Flagship Butik",
+    "city": "İstanbul",
+    "district": "Şişli",
+    "address": "Abdi İpekçi Cad. No: 42, Nişantaşı",
+    "phone": "+90 212 555 0101",
+    "workingHours": "10:00 - 21:00",
+    "isFlagship": true
+  },
+  {
+    "id": "store-2",
+    "slug": "bagdat-caddesi",
+    "name": "Bağdat Caddesi Butik",
+    "city": "İstanbul",
+    "district": "Kadıköy",
+    "address": "Bağdat Cad. No: 318, Erenköy",
+    "phone": "+90 216 555 0102",
+    "workingHours": "10:00 - 22:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-3",
+    "slug": "beyoglu-tarihi-eczane",
+    "name": "Beyoğlu Tarihi Konsept Mağaza",
+    "city": "İstanbul",
+    "district": "Beyoğlu",
+    "address": "İstiklal Cad. No: 110, Beyoğlu",
+    "phone": "+90 212 555 0103",
+    "workingHours": "10:00 - 21:30",
+    "isFlagship": true
+  },
+  {
+    "id": "store-4",
+    "slug": "ankara-tunali",
+    "name": "Tunalı Hilmi Butik",
+    "city": "Ankara",
+    "district": "Çankaya",
+    "address": "Tunalı Hilmi Cad. No: 85, Kavaklıdere",
+    "phone": "+90 312 555 0104",
+    "workingHours": "10:00 - 21:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-5",
+    "slug": "izmir-alsancak",
+    "name": "Alsancak Kordon Butik",
+    "city": "İzmir",
+    "district": "Konak",
+    "address": "Atatürk Cad. No: 204, Alsancak",
+    "phone": "+90 232 555 0105",
+    "workingHours": "10:00 - 21:30",
+    "isFlagship": false
+  },
+  {
+    "id": "store-6",
+    "slug": "bodrum-marina",
+    "name": "Bodrum Yalıkavak Butik",
+    "city": "Muğla",
+    "district": "Bodrum",
+    "address": "Yalıkavak Marina No: 14",
+    "phone": "+90 252 555 0106",
+    "workingHours": "10:30 - 23:00",
+    "isFlagship": false
+  }
+]

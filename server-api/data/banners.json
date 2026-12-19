@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ban-1",
+    "title": "1895’ten Bugüne Koku Sanatı",
+    "subtitle": "Asırlık eczacılık mirası modern imza kokularla buluşuyor.",
+    "ctaLabel": "Koleksiyonu Keşfet",
+    "ctaLink": "/collections/1895",
+    "imageDesktop": "/images/placeholders/banner-1-desktop.svg",
+    "imageMobile": "/images/placeholders/banner-1-mobile.svg",
+    "order": 1
+  },
+  {
+    "id": "ban-2",
+    "title": "İstanbul’un Sıcak Notaları",
+    "subtitle": "Tarçın, safran ve amber ile evinize ve teninize zarafet katın.",
+    "ctaLabel": "İncele",
+    "ctaLink": "/collections/istanbul",
+    "imageDesktop": "/images/placeholders/banner-2-desktop.svg",
+    "imageMobile": "/images/placeholders/banner-2-mobile.svg",
+    "order": 2
+  },
+  {
+    "id": "ban-3",
+    "title": "Ev İçin Lüks Atmosfer",
+    "subtitle": "Doğal balmumu mumlar ve çubuklu oda kokuları.",
+    "ctaLabel": "Ev Kokuları",
+    "ctaLink": "/category/ev-kokulari",
+    "imageDesktop": "/images/placeholders/banner-3-desktop.svg",
+    "imageMobile": "/images/placeholders/banner-3-mobile.svg",
+    "order": 3
+  },
+  {
+    "id": "ban-4",
+    "title": "Özel Hediye Setleri",
+    "subtitle": "Sevdikleriniz için özenle hazırlanan koku ritüelleri.",
+    "ctaLabel": "Hediye Setleri",
+    "ctaLink": "/category/hediye-setleri",
+    "imageDesktop": "/images/placeholders/banner-4-desktop.svg",
+    "imageMobile": "/images/placeholders/banner-4-mobile.svg",
+    "order": 4
+  }
+]

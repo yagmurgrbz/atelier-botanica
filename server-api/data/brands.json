@@ -1,0 +1,66 @@
+[
+  {
+    "id": "brand-1",
+    "slug": "maison-rebul",
+    "name": "Maison Rebul (Örnek)",
+    "description": "Klasik eczacılık mirası imza formüller.",
+    "originCountry": "Türkiye",
+    "logoText": "MAISON REBUL"
+  },
+  {
+    "id": "brand-2",
+    "slug": "botanica-lab",
+    "name": "Botanica Lab (Örnek)",
+    "description": "Saf bitkisel özler ve doğal distilasyon serisi.",
+    "originCountry": "Türkiye",
+    "logoText": "BOTANICA LAB"
+  },
+  {
+    "id": "brand-3",
+    "slug": "bosphorus-atelier",
+    "name": "Bosphorus Atelier (Örnek)",
+    "description": "Boğaz esintisi ve baharat notalarından esinlenen seri.",
+    "originCountry": "Türkiye",
+    "logoText": "BOSPHORUS ATELIER"
+  },
+  {
+    "id": "brand-4",
+    "slug": "pera-essence",
+    "name": "Pera Essence (Örnek)",
+    "description": "Tarihi Pera ruhunu taşıyan niş parfüm evi.",
+    "originCountry": "Türkiye",
+    "logoText": "PERA ESSENCE"
+  },
+  {
+    "id": "brand-5",
+    "slug": "nordic-mist",
+    "name": "Nordic Mist (Örnek)",
+    "description": "Ferah, sucul ve minimalist günlük kokular.",
+    "originCountry": "Fransa",
+    "logoText": "NORDIC MIST"
+  },
+  {
+    "id": "brand-6",
+    "slug": "orient-reserve",
+    "name": "Orient Reserve (Örnek)",
+    "description": "Amber, ud ve reçineli yoğun akşam kokuları.",
+    "originCountry": "Türkiye",
+    "logoText": "ORIENT RESERVE"
+  },
+  {
+    "id": "brand-7",
+    "slug": "citrus-grove",
+    "name": "Citrus Grove (Örnek)",
+    "description": "Akdeniz turunçgilleri ve taze bergamot seçkisi.",
+    "originCountry": "İtalya",
+    "logoText": "CITRUS GROVE"
+  },
+  {
+    "id": "brand-8",
+    "slug": "velvet-hearth",
+    "name": "Velvet Hearth (Örnek)",
+    "description": "Ev atmosferi ve el yapımı mum atölyesi.",
+    "originCountry": "Türkiye",
+    "logoText": "VELVET HEARTH"
+  }
+]

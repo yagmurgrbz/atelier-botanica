@@ -1,0 +1,5789 @@
+[
+  {
+    "id": "prod-001",
+    "slug": "istanbul-parfum-1",
+    "title": "İstanbul İmza Özü Eau de Parfum",
+    "subtitle": "İstanbul Koleksiyonu · Oryantal",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-001-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1650,
+        "sku": "AR-001-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-001-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2558,
+        "sku": "AR-001-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 7,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-002",
+    "slug": "pera-parfum-2",
+    "title": "Pera Gece İksiri Eau de Parfum",
+    "subtitle": "Pera Koleksiyonu · Çiçeksi",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "pera",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-002-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1695,
+        "sku": "AR-002-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-002-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2627,
+        "sku": "AR-002-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 10,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-003",
+    "slug": "1895-parfum-3",
+    "title": "1895 Botanik Seçki Eau de Parfum",
+    "subtitle": "1895 Koleksiyonu · Turunçgil",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "1895",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-003-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1740,
+        "sku": "AR-003-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-003-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2697,
+        "sku": "AR-003-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.4,
+    "reviewCount": 13,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-004",
+    "slug": "ciragan-parfum-4",
+    "title": "Çırağan Altın Seri Eau de Parfum",
+    "subtitle": "Çırağan Koleksiyonu · Odunsu",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-004-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1785,
+        "compareAtPrice": 2053,
+        "sku": "AR-004-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-004-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2767,
+        "sku": "AR-004-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 16,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-005",
+    "slug": "original-formula-parfum-5",
+    "title": "Original Formula Klasik Formül Eau de Parfum",
+    "subtitle": "Original Formula · Aromatik",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-005-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1830,
+        "sku": "AR-005-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-005-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2837,
+        "sku": "AR-005-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.6,
+    "reviewCount": 19,
+    "isFeatured": true,
+    "isNew": true,
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-006",
+    "slug": "botanical-parfum-6",
+    "title": "Botanical Rezerv Karışım Eau de Parfum",
+    "subtitle": "Botanical Koleksiyonu · Oryantal",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "botanical",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-006-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1875,
+        "sku": "AR-006-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-006-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2906,
+        "sku": "AR-006-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.7,
+    "reviewCount": 22,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-007",
+    "slug": "green-tea-parfum-7",
+    "title": "Green Tea Zarif Esinti Eau de Parfum",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-007-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1920,
+        "sku": "AR-007-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-007-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2976,
+        "sku": "AR-007-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 25,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-008",
+    "slug": "mandarin-parfum-8",
+    "title": "Mandarin Kadife Doku Eau de Parfum",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-008-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1965,
+        "compareAtPrice": 2260,
+        "sku": "AR-008-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-008-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3046,
+        "sku": "AR-008-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 28,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-009",
+    "slug": "istanbul-parfum-9",
+    "title": "İstanbul Saf Özüt Eau de Parfum",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-009-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2010,
+        "sku": "AR-009-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-009-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3116,
+        "sku": "AR-009-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.1,
+    "reviewCount": 31,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-010",
+    "slug": "pera-kadin-parfum-10",
+    "title": "Pera İmza Özü Kadın Eau de Parfum",
+    "subtitle": "Pera Koleksiyonu · Çiçeksi",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "pera",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-010-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1750,
+        "sku": "AR-010-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-010-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2713,
+        "sku": "AR-010-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.2,
+    "reviewCount": 34,
+    "isFeatured": true,
+    "isNew": true,
+    "createdAt": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-011",
+    "slug": "1895-kadin-parfum-11",
+    "title": "1895 Gece İksiri Kadın Eau de Parfum",
+    "subtitle": "1895 Koleksiyonu · Turunçgil",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "1895",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-011-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1795,
+        "sku": "AR-011-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-011-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2782,
+        "sku": "AR-011-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 37,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-012",
+    "slug": "ciragan-kadin-parfum-12",
+    "title": "Çırağan Botanik Seçki Kadın Eau de Parfum",
+    "subtitle": "Çırağan Koleksiyonu · Odunsu",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-012-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1840,
+        "compareAtPrice": 2116,
+        "sku": "AR-012-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-012-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2852,
+        "sku": "AR-012-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.4,
+    "reviewCount": 40,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "prod-013",
+    "slug": "original-formula-kadin-parfum-13",
+    "title": "Original Formula Altın Seri Kadın Eau de Parfum",
+    "subtitle": "Original Formula · Aromatik",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-013-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1885,
+        "sku": "AR-013-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-013-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2922,
+        "sku": "AR-013-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 43,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-14T00:00:00.000Z"
+  },
+  {
+    "id": "prod-014",
+    "slug": "botanical-kadin-parfum-14",
+    "title": "Botanical Klasik Formül Kadın Eau de Parfum",
+    "subtitle": "Botanical Koleksiyonu · Oryantal",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "botanical",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-014-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1930,
+        "sku": "AR-014-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-014-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2992,
+        "sku": "AR-014-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 46,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "id": "prod-015",
+    "slug": "green-tea-kadin-parfum-15",
+    "title": "Green Tea Rezerv Karışım Kadın Eau de Parfum",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-015-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1975,
+        "sku": "AR-015-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-015-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3061,
+        "sku": "AR-015-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.7,
+    "reviewCount": 4,
+    "isFeatured": true,
+    "isNew": true,
+    "createdAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "id": "prod-016",
+    "slug": "mandarin-kadin-parfum-16",
+    "title": "Mandarin Zarif Esinti Kadın Eau de Parfum",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-016-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2020,
+        "compareAtPrice": 2323,
+        "sku": "AR-016-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-016-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3131,
+        "sku": "AR-016-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 7,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-17T00:00:00.000Z"
+  },
+  {
+    "id": "prod-017",
+    "slug": "istanbul-kadin-parfum-17",
+    "title": "İstanbul Kadife Doku Kadın Eau de Parfum",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-017-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2065,
+        "sku": "AR-017-A",
+        "inStock": false
+      },
+      {
+        "id": "prod-017-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3201,
+        "sku": "AR-017-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "id": "prod-018",
+    "slug": "pera-kadin-parfum-18",
+    "title": "Pera Saf Özüt Kadın Eau de Parfum",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Kadın Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kadin-parfum",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-018-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2110,
+        "sku": "AR-018-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-018-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3271,
+        "sku": "AR-018-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.1,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "id": "prod-019",
+    "slug": "1895-erkek-parfum-19",
+    "title": "1895 İmza Özü Erkek Eau de Parfum",
+    "subtitle": "1895 Koleksiyonu · Turunçgil",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "1895",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-019-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1790,
+        "sku": "AR-019-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-019-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2775,
+        "sku": "AR-019-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+    "id": "prod-020",
+    "slug": "ciragan-erkek-parfum-20",
+    "title": "Çırağan Gece İksiri Erkek Eau de Parfum",
+    "subtitle": "Çırağan Koleksiyonu · Odunsu",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-020-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1835,
+        "compareAtPrice": 2110,
+        "sku": "AR-020-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-020-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2844,
+        "sku": "AR-020-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.3,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-21T00:00:00.000Z"
+  },
+  {
+    "id": "prod-021",
+    "slug": "original-formula-erkek-parfum-21",
+    "title": "Original Formula Botanik Seçki Erkek Eau de Parfum",
+    "subtitle": "Original Formula · Aromatik",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-021-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1880,
+        "sku": "AR-021-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-021-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2914,
+        "sku": "AR-021-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.4,
+    "reviewCount": 22,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "id": "prod-022",
+    "slug": "botanical-erkek-parfum-22",
+    "title": "Botanical Altın Seri Erkek Eau de Parfum",
+    "subtitle": "Botanical Koleksiyonu · Oryantal",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "botanical",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-022-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1925,
+        "sku": "AR-022-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-022-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 2984,
+        "sku": "AR-022-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-23T00:00:00.000Z"
+  },
+  {
+    "id": "prod-023",
+    "slug": "green-tea-erkek-parfum-23",
+    "title": "Green Tea Klasik Formül Erkek Eau de Parfum",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-023-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 1970,
+        "sku": "AR-023-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-023-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3054,
+        "sku": "AR-023-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 28,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "id": "prod-024",
+    "slug": "mandarin-erkek-parfum-24",
+    "title": "Mandarin Rezerv Karışım Erkek Eau de Parfum",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-024-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2015,
+        "compareAtPrice": 2317,
+        "sku": "AR-024-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-024-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3123,
+        "sku": "AR-024-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.7,
+    "reviewCount": 31,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "id": "prod-025",
+    "slug": "istanbul-erkek-parfum-25",
+    "title": "İstanbul Zarif Esinti Erkek Eau de Parfum",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-025-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2060,
+        "sku": "AR-025-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-025-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3193,
+        "sku": "AR-025-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.8,
+    "reviewCount": 34,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-26T00:00:00.000Z"
+  },
+  {
+    "id": "prod-026",
+    "slug": "pera-erkek-parfum-26",
+    "title": "Pera Kadife Doku Erkek Eau de Parfum",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-026-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2105,
+        "sku": "AR-026-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-026-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3263,
+        "sku": "AR-026-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 37,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "id": "prod-027",
+    "slug": "1895-erkek-parfum-27",
+    "title": "1895 Saf Özüt Erkek Eau de Parfum",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Erkek Eau de Parfum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "erkek-parfum",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-027-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 2150,
+        "sku": "AR-027-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-027-v2",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 3333,
+        "sku": "AR-027-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.1,
+    "reviewCount": 40,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "prod-028",
+    "slug": "ciragan-kolonya-28",
+    "title": "Çırağan İmza Özü Eau de Cologne",
+    "subtitle": "Çırağan Koleksiyonu · Odunsu",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-028-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 420,
+        "compareAtPrice": 483,
+        "sku": "AR-028-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-028-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 651,
+        "sku": "AR-028-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 43,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-029",
+    "slug": "original-formula-kolonya-29",
+    "title": "Original Formula Gece İksiri Eau de Cologne",
+    "subtitle": "Original Formula · Aromatik",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-029-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 465,
+        "sku": "AR-029-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-029-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 721,
+        "sku": "AR-029-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 46,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-030",
+    "slug": "botanical-kolonya-30",
+    "title": "Botanical Botanik Seçki Eau de Cologne",
+    "subtitle": "Botanical Koleksiyonu · Oryantal",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "botanical",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-030-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 510,
+        "sku": "AR-030-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-030-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 791,
+        "sku": "AR-030-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.4,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-031",
+    "slug": "green-tea-kolonya-31",
+    "title": "Green Tea Altın Seri Eau de Cologne",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-031-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 555,
+        "sku": "AR-031-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-031-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 860,
+        "sku": "AR-031-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-032",
+    "slug": "mandarin-kolonya-32",
+    "title": "Mandarin Klasik Formül Eau de Cologne",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-032-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 600,
+        "compareAtPrice": 690,
+        "sku": "AR-032-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-032-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 930,
+        "sku": "AR-032-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-033",
+    "slug": "istanbul-kolonya-33",
+    "title": "İstanbul Rezerv Karışım Eau de Cologne",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-033-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 645,
+        "sku": "AR-033-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-033-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1000,
+        "sku": "AR-033-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.7,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-034",
+    "slug": "pera-kolonya-34",
+    "title": "Pera Zarif Esinti Eau de Cologne",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-034-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 690,
+        "sku": "AR-034-A",
+        "inStock": false
+      },
+      {
+        "id": "prod-034-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1070,
+        "sku": "AR-034-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-035",
+    "slug": "1895-kolonya-35",
+    "title": "1895 Kadife Doku Eau de Cologne",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-035-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 735,
+        "sku": "AR-035-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-035-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1139,
+        "sku": "AR-035-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.9,
+    "reviewCount": 19,
+    "isFeatured": true,
+    "isNew": true,
+    "createdAt": "2026-11-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-036",
+    "slug": "ciragan-kolonya-36",
+    "title": "Çırağan Saf Özüt Eau de Cologne",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Eau de Cologne formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "kolonya",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-036-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 780,
+        "compareAtPrice": 897,
+        "sku": "AR-036-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-036-v2",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1209,
+        "sku": "AR-036-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.1,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-037",
+    "slug": "original-formula-ev-kokulari-37",
+    "title": "Original Formula İmza Özü Çubuklu Oda Kokusu",
+    "subtitle": "Original Formula · Aromatik",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-037-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 890,
+        "sku": "AR-037-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-037-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1380,
+        "sku": "AR-037-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-038",
+    "slug": "botanical-ev-kokulari-38",
+    "title": "Botanical Gece İksiri Çubuklu Oda Kokusu",
+    "subtitle": "Botanical Koleksiyonu · Oryantal",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "botanical",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-038-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 935,
+        "sku": "AR-038-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-038-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1449,
+        "sku": "AR-038-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 28,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-039",
+    "slug": "green-tea-ev-kokulari-39",
+    "title": "Green Tea Botanik Seçki Çubuklu Oda Kokusu",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-039-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 980,
+        "sku": "AR-039-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-039-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1519,
+        "sku": "AR-039-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.4,
+    "reviewCount": 31,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-040",
+    "slug": "mandarin-ev-kokulari-40",
+    "title": "Mandarin Altın Seri Çubuklu Oda Kokusu",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-040-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 1025,
+        "compareAtPrice": 1179,
+        "sku": "AR-040-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-040-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1589,
+        "sku": "AR-040-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.5,
+    "reviewCount": 34,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "prod-041",
+    "slug": "istanbul-ev-kokulari-41",
+    "title": "İstanbul Klasik Formül Çubuklu Oda Kokusu",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-041-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 1070,
+        "sku": "AR-041-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-041-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1659,
+        "sku": "AR-041-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 37,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-14T00:00:00.000Z"
+  },
+  {
+    "id": "prod-042",
+    "slug": "pera-ev-kokulari-42",
+    "title": "Pera Rezerv Karışım Çubuklu Oda Kokusu",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-042-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 1115,
+        "sku": "AR-042-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-042-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1728,
+        "sku": "AR-042-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.7,
+    "reviewCount": 40,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "id": "prod-043",
+    "slug": "1895-ev-kokulari-43",
+    "title": "1895 Zarif Esinti Çubuklu Oda Kokusu",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-043-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 1160,
+        "sku": "AR-043-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-043-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1798,
+        "sku": "AR-043-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 43,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "id": "prod-044",
+    "slug": "ciragan-ev-kokulari-44",
+    "title": "Çırağan Kadife Doku Çubuklu Oda Kokusu",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-044-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 1205,
+        "compareAtPrice": 1386,
+        "sku": "AR-044-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-044-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1868,
+        "sku": "AR-044-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 46,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-17T00:00:00.000Z"
+  },
+  {
+    "id": "prod-045",
+    "slug": "original-formula-ev-kokulari-45",
+    "title": "Original Formula Saf Özüt Çubuklu Oda Kokusu",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Çubuklu Oda Kokusu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "ev-kokulari",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-045-v1",
+        "label": "120 ml",
+        "volumeMl": 120,
+        "price": 1250,
+        "sku": "AR-045-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-045-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1938,
+        "sku": "AR-045-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.1,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "id": "prod-046",
+    "slug": "botanical-mumlar-46",
+    "title": "Botanical İmza Özü Kokulu Mum",
+    "subtitle": "Botanical Koleksiyonu · Oryantal",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "botanical",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-046-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 780,
+        "sku": "AR-046-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-046-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1209,
+        "sku": "AR-046-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "id": "prod-047",
+    "slug": "green-tea-mumlar-47",
+    "title": "Green Tea Gece İksiri Kokulu Mum",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-047-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 825,
+        "sku": "AR-047-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-047-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1279,
+        "sku": "AR-047-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+    "id": "prod-048",
+    "slug": "mandarin-mumlar-48",
+    "title": "Mandarin Botanik Seçki Kokulu Mum",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-048-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 870,
+        "compareAtPrice": 1000,
+        "sku": "AR-048-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-048-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1349,
+        "sku": "AR-048-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.4,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-21T00:00:00.000Z"
+  },
+  {
+    "id": "prod-049",
+    "slug": "istanbul-mumlar-49",
+    "title": "İstanbul Altın Seri Kokulu Mum",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-049-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 915,
+        "sku": "AR-049-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-049-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1418,
+        "sku": "AR-049-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 16,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "id": "prod-050",
+    "slug": "pera-mumlar-50",
+    "title": "Pera Klasik Formül Kokulu Mum",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-050-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 960,
+        "sku": "AR-050-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-050-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1488,
+        "sku": "AR-050-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.6,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-23T00:00:00.000Z"
+  },
+  {
+    "id": "prod-051",
+    "slug": "1895-mumlar-51",
+    "title": "1895 Rezerv Karışım Kokulu Mum",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-051-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 1005,
+        "sku": "AR-051-A",
+        "inStock": false
+      },
+      {
+        "id": "prod-051-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1558,
+        "sku": "AR-051-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.7,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "id": "prod-052",
+    "slug": "ciragan-mumlar-52",
+    "title": "Çırağan Zarif Esinti Kokulu Mum",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-052-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 1050,
+        "compareAtPrice": 1208,
+        "sku": "AR-052-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-052-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1628,
+        "sku": "AR-052-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "id": "prod-053",
+    "slug": "original-formula-mumlar-53",
+    "title": "Original Formula Kadife Doku Kokulu Mum",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-053-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 1095,
+        "sku": "AR-053-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-053-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1697,
+        "sku": "AR-053-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 28,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-26T00:00:00.000Z"
+  },
+  {
+    "id": "prod-054",
+    "slug": "botanical-mumlar-54",
+    "title": "Botanical Saf Özüt Kokulu Mum",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Kokulu Mum formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "mumlar",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-054-v1",
+        "label": "210 ml",
+        "volumeMl": 210,
+        "price": 1140,
+        "sku": "AR-054-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-054-v2",
+        "label": "420 ml",
+        "volumeMl": 420,
+        "price": 1767,
+        "sku": "AR-054-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.1,
+    "reviewCount": 31,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "id": "prod-055",
+    "slug": "green-tea-banyo-vucut-55",
+    "title": "Green Tea İmza Özü Duş Jeli",
+    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-055-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 360,
+        "sku": "AR-055-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-055-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 558,
+        "sku": "AR-055-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.2,
+    "reviewCount": 34,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "prod-056",
+    "slug": "mandarin-banyo-vucut-56",
+    "title": "Mandarin Gece İksiri Duş Jeli",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-056-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 405,
+        "compareAtPrice": 466,
+        "sku": "AR-056-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-056-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 628,
+        "sku": "AR-056-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 37,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-057",
+    "slug": "istanbul-banyo-vucut-57",
+    "title": "İstanbul Botanik Seçki Duş Jeli",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-057-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 450,
+        "sku": "AR-057-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-057-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 698,
+        "sku": "AR-057-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.4,
+    "reviewCount": 40,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-058",
+    "slug": "pera-banyo-vucut-58",
+    "title": "Pera Altın Seri Duş Jeli",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-058-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 495,
+        "sku": "AR-058-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-058-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 767,
+        "sku": "AR-058-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 43,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-059",
+    "slug": "1895-banyo-vucut-59",
+    "title": "1895 Klasik Formül Duş Jeli",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-059-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 540,
+        "sku": "AR-059-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-059-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 837,
+        "sku": "AR-059-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 46,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-060",
+    "slug": "ciragan-banyo-vucut-60",
+    "title": "Çırağan Rezerv Karışım Duş Jeli",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-060-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 585,
+        "compareAtPrice": 673,
+        "sku": "AR-060-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-060-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 907,
+        "sku": "AR-060-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.7,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-061",
+    "slug": "original-formula-banyo-vucut-61",
+    "title": "Original Formula Zarif Esinti Duş Jeli",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-061-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 630,
+        "sku": "AR-061-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-061-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 977,
+        "sku": "AR-061-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-062",
+    "slug": "botanical-banyo-vucut-62",
+    "title": "Botanical Kadife Doku Duş Jeli",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-062-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 675,
+        "sku": "AR-062-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-062-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1046,
+        "sku": "AR-062-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-063",
+    "slug": "green-tea-banyo-vucut-63",
+    "title": "Green Tea Saf Özüt Duş Jeli",
+    "subtitle": "Green Tea Koleksiyonu · Aromatik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Duş Jeli formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "banyo-vucut",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-063-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 720,
+        "sku": "AR-063-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-063-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1116,
+        "sku": "AR-063-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.1,
+    "reviewCount": 13,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-064",
+    "slug": "mandarin-sivi-sabun-64",
+    "title": "Mandarin İmza Özü Sıvı El Sabunu",
+    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-064-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 340,
+        "compareAtPrice": 391,
+        "sku": "AR-064-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-064-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 527,
+        "sku": "AR-064-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-065",
+    "slug": "istanbul-sivi-sabun-65",
+    "title": "İstanbul Gece İksiri Sıvı El Sabunu",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-065-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 385,
+        "sku": "AR-065-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-065-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 597,
+        "sku": "AR-065-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.3,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-066",
+    "slug": "pera-sivi-sabun-66",
+    "title": "Pera Botanik Seçki Sıvı El Sabunu",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-066-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 430,
+        "sku": "AR-066-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-066-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 667,
+        "sku": "AR-066-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.4,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-067",
+    "slug": "1895-sivi-sabun-67",
+    "title": "1895 Altın Seri Sıvı El Sabunu",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-067-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 475,
+        "sku": "AR-067-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-067-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 736,
+        "sku": "AR-067-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-068",
+    "slug": "ciragan-sivi-sabun-68",
+    "title": "Çırağan Klasik Formül Sıvı El Sabunu",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-068-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 520,
+        "compareAtPrice": 598,
+        "sku": "AR-068-A",
+        "inStock": false
+      },
+      {
+        "id": "prod-068-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 806,
+        "sku": "AR-068-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 28,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "prod-069",
+    "slug": "original-formula-sivi-sabun-69",
+    "title": "Original Formula Rezerv Karışım Sıvı El Sabunu",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-069-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 565,
+        "sku": "AR-069-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-069-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 876,
+        "sku": "AR-069-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.7,
+    "reviewCount": 31,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-14T00:00:00.000Z"
+  },
+  {
+    "id": "prod-070",
+    "slug": "botanical-sivi-sabun-70",
+    "title": "Botanical Zarif Esinti Sıvı El Sabunu",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-070-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 610,
+        "sku": "AR-070-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-070-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 946,
+        "sku": "AR-070-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.8,
+    "reviewCount": 34,
+    "isFeatured": true,
+    "isNew": true,
+    "createdAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "id": "prod-071",
+    "slug": "green-tea-sivi-sabun-71",
+    "title": "Green Tea Kadife Doku Sıvı El Sabunu",
+    "subtitle": "Green Tea Koleksiyonu · Aromatik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-071-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 655,
+        "sku": "AR-071-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-071-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1015,
+        "sku": "AR-071-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 37,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "id": "prod-072",
+    "slug": "mandarin-sivi-sabun-72",
+    "title": "Mandarin Saf Özüt Sıvı El Sabunu",
+    "subtitle": "Mandarin Koleksiyonu · Oryantal",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Sıvı El Sabunu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-072-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 700,
+        "compareAtPrice": 805,
+        "sku": "AR-072-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-072-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1085,
+        "sku": "AR-072-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.1,
+    "reviewCount": 40,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-17T00:00:00.000Z"
+  },
+  {
+    "id": "prod-073",
+    "slug": "istanbul-el-vucut-bakimi-73",
+    "title": "İstanbul İmza Özü El ve Vücut Losyonu",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-073-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 440,
+        "sku": "AR-073-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-073-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 682,
+        "sku": "AR-073-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 43,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "id": "prod-074",
+    "slug": "pera-el-vucut-bakimi-74",
+    "title": "Pera Gece İksiri El ve Vücut Losyonu",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-074-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 485,
+        "sku": "AR-074-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-074-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 752,
+        "sku": "AR-074-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 46,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "id": "prod-075",
+    "slug": "1895-el-vucut-bakimi-75",
+    "title": "1895 Botanik Seçki El ve Vücut Losyonu",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-075-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 530,
+        "sku": "AR-075-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-075-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 822,
+        "sku": "AR-075-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.4,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+    "id": "prod-076",
+    "slug": "ciragan-el-vucut-bakimi-76",
+    "title": "Çırağan Altın Seri El ve Vücut Losyonu",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-076-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 575,
+        "compareAtPrice": 661,
+        "sku": "AR-076-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-076-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 891,
+        "sku": "AR-076-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-21T00:00:00.000Z"
+  },
+  {
+    "id": "prod-077",
+    "slug": "original-formula-el-vucut-bakimi-77",
+    "title": "Original Formula Klasik Formül El ve Vücut Losyonu",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-077-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 620,
+        "sku": "AR-077-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-077-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 961,
+        "sku": "AR-077-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 10,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "id": "prod-078",
+    "slug": "botanical-el-vucut-bakimi-78",
+    "title": "Botanical Rezerv Karışım El ve Vücut Losyonu",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-078-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 665,
+        "sku": "AR-078-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-078-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1031,
+        "sku": "AR-078-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.7,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-23T00:00:00.000Z"
+  },
+  {
+    "id": "prod-079",
+    "slug": "green-tea-el-vucut-bakimi-79",
+    "title": "Green Tea Zarif Esinti El ve Vücut Losyonu",
+    "subtitle": "Green Tea Koleksiyonu · Aromatik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-079-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 710,
+        "sku": "AR-079-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-079-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1101,
+        "sku": "AR-079-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "id": "prod-080",
+    "slug": "mandarin-el-vucut-bakimi-80",
+    "title": "Mandarin Kadife Doku El ve Vücut Losyonu",
+    "subtitle": "Mandarin Koleksiyonu · Oryantal",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-080-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 755,
+        "compareAtPrice": 868,
+        "sku": "AR-080-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-080-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1170,
+        "sku": "AR-080-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.9,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "id": "prod-081",
+    "slug": "istanbul-el-vucut-bakimi-81",
+    "title": "İstanbul Saf Özüt El ve Vücut Losyonu",
+    "subtitle": "İstanbul Koleksiyonu · Çiçeksi",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. El ve Vücut Losyonu formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-081-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 800,
+        "sku": "AR-081-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-081-v2",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 1240,
+        "sku": "AR-081-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.1,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-26T00:00:00.000Z"
+  },
+  {
+    "id": "prod-082",
+    "slug": "pera-sac-bakim-82",
+    "title": "Pera İmza Özü Saç & Vücut Misti",
+    "subtitle": "Pera Koleksiyonu · Aromatik",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "pera",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-082-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 520,
+        "sku": "AR-082-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-082-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 806,
+        "sku": "AR-082-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-27T00:00:00.000Z"
+  },
+  {
+    "id": "prod-083",
+    "slug": "1895-sac-bakim-83",
+    "title": "1895 Gece İksiri Saç & Vücut Misti",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-083-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 565,
+        "sku": "AR-083-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-083-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 876,
+        "sku": "AR-083-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 28,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "prod-084",
+    "slug": "ciragan-sac-bakim-84",
+    "title": "Çırağan Botanik Seçki Saç & Vücut Misti",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-084-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 610,
+        "compareAtPrice": 702,
+        "sku": "AR-084-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-084-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 946,
+        "sku": "AR-084-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.4,
+    "reviewCount": 31,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-085",
+    "slug": "original-formula-sac-bakim-85",
+    "title": "Original Formula Altın Seri Saç & Vücut Misti",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-085-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 655,
+        "sku": "AR-085-A",
+        "inStock": false
+      },
+      {
+        "id": "prod-085-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1015,
+        "sku": "AR-085-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.5,
+    "reviewCount": 34,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-02T00:00:00.000Z"
+  },
+  {
+    "id": "prod-086",
+    "slug": "botanical-sac-bakim-86",
+    "title": "Botanical Klasik Formül Saç & Vücut Misti",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-086-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 700,
+        "sku": "AR-086-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-086-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1085,
+        "sku": "AR-086-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 37,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-03T00:00:00.000Z"
+  },
+  {
+    "id": "prod-087",
+    "slug": "green-tea-sac-bakim-87",
+    "title": "Green Tea Rezerv Karışım Saç & Vücut Misti",
+    "subtitle": "Green Tea Koleksiyonu · Aromatik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-087-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 745,
+        "sku": "AR-087-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-087-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1155,
+        "sku": "AR-087-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.7,
+    "reviewCount": 40,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-04T00:00:00.000Z"
+  },
+  {
+    "id": "prod-088",
+    "slug": "mandarin-sac-bakim-88",
+    "title": "Mandarin Zarif Esinti Saç & Vücut Misti",
+    "subtitle": "Mandarin Koleksiyonu · Oryantal",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-088-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 790,
+        "compareAtPrice": 908,
+        "sku": "AR-088-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-088-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1225,
+        "sku": "AR-088-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 43,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-05T00:00:00.000Z"
+  },
+  {
+    "id": "prod-089",
+    "slug": "istanbul-sac-bakim-89",
+    "title": "İstanbul Kadife Doku Saç & Vücut Misti",
+    "subtitle": "İstanbul Koleksiyonu · Çiçeksi",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-089-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 835,
+        "sku": "AR-089-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-089-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1294,
+        "sku": "AR-089-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 46,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  {
+    "id": "prod-090",
+    "slug": "pera-sac-bakim-90",
+    "title": "Pera Saf Özüt Saç & Vücut Misti",
+    "subtitle": "Pera Koleksiyonu · Turunçgil",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Saç & Vücut Misti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "sac-bakim",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "pera",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-090-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 880,
+        "sku": "AR-090-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-090-v2",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1364,
+        "sku": "AR-090-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.1,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-07T00:00:00.000Z"
+  },
+  {
+    "id": "prod-091",
+    "slug": "1895-hediye-setleri-91",
+    "title": "1895 İmza Özü Özel Hediye Seti",
+    "subtitle": "1895 Koleksiyonu · Oryantal",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "1895",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-091-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1450,
+        "sku": "AR-091-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-091-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2248,
+        "sku": "AR-091-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.2,
+    "reviewCount": 7,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-08T00:00:00.000Z"
+  },
+  {
+    "id": "prod-092",
+    "slug": "ciragan-hediye-setleri-92",
+    "title": "Çırağan Gece İksiri Özel Hediye Seti",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-092-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1495,
+        "compareAtPrice": 1719,
+        "sku": "AR-092-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-092-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2317,
+        "sku": "AR-092-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-09T00:00:00.000Z"
+  },
+  {
+    "id": "prod-093",
+    "slug": "original-formula-hediye-setleri-93",
+    "title": "Original Formula Botanik Seçki Özel Hediye Seti",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-093-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1540,
+        "sku": "AR-093-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-093-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2387,
+        "sku": "AR-093-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.4,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-10T00:00:00.000Z"
+  },
+  {
+    "id": "prod-094",
+    "slug": "botanical-hediye-setleri-94",
+    "title": "Botanical Altın Seri Özel Hediye Seti",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-094-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1585,
+        "sku": "AR-094-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-094-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2457,
+        "sku": "AR-094-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-11T00:00:00.000Z"
+  },
+  {
+    "id": "prod-095",
+    "slug": "green-tea-hediye-setleri-95",
+    "title": "Green Tea Klasik Formül Özel Hediye Seti",
+    "subtitle": "Green Tea Koleksiyonu · Aromatik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-095-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1630,
+        "sku": "AR-095-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-095-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2527,
+        "sku": "AR-095-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.6,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-12T00:00:00.000Z"
+  },
+  {
+    "id": "prod-096",
+    "slug": "mandarin-hediye-setleri-96",
+    "title": "Mandarin Rezerv Karışım Özel Hediye Seti",
+    "subtitle": "Mandarin Koleksiyonu · Oryantal",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-096-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1675,
+        "compareAtPrice": 1926,
+        "sku": "AR-096-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-096-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2596,
+        "sku": "AR-096-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.7,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-13T00:00:00.000Z"
+  },
+  {
+    "id": "prod-097",
+    "slug": "istanbul-hediye-setleri-97",
+    "title": "İstanbul Zarif Esinti Özel Hediye Seti",
+    "subtitle": "İstanbul Koleksiyonu · Çiçeksi",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-097-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1720,
+        "sku": "AR-097-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-097-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2666,
+        "sku": "AR-097-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-14T00:00:00.000Z"
+  },
+  {
+    "id": "prod-098",
+    "slug": "pera-hediye-setleri-98",
+    "title": "Pera Kadife Doku Özel Hediye Seti",
+    "subtitle": "Pera Koleksiyonu · Turunçgil",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "pera",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-098-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1765,
+        "sku": "AR-098-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-098-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2736,
+        "sku": "AR-098-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 28,
+    "isFeatured": true,
+    "isNew": false,
+    "createdAt": "2026-11-15T00:00:00.000Z"
+  },
+  {
+    "id": "prod-099",
+    "slug": "1895-hediye-setleri-99",
+    "title": "1895 Saf Özüt Özel Hediye Seti",
+    "subtitle": "1895 Koleksiyonu · Odunsu",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Özel Hediye Seti formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "hediye-setleri",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "1895",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-099-v1",
+        "label": "150 ml",
+        "volumeMl": 150,
+        "price": 1810,
+        "sku": "AR-099-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-099-v2",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 2806,
+        "sku": "AR-099-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.1,
+    "reviewCount": 31,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "id": "prod-100",
+    "slug": "ciragan-seyahat-boylari-100",
+    "title": "Çırağan İmza Özü Seyahat Boyu Sprey",
+    "subtitle": "Çırağan Koleksiyonu · Çiçeksi",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-100-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 390,
+        "compareAtPrice": 448,
+        "sku": "AR-100-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-100-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 605,
+        "sku": "AR-100-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.2,
+    "reviewCount": 34,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-11-17T00:00:00.000Z"
+  },
+  {
+    "id": "prod-101",
+    "slug": "original-formula-seyahat-boylari-101",
+    "title": "Original Formula Gece İksiri Seyahat Boyu Sprey",
+    "subtitle": "Original Formula · Turunçgil",
+    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "bosphorus-atelier",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-101-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 435,
+        "sku": "AR-101-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-101-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 674,
+        "sku": "AR-101-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-5.svg",
+      "/images/placeholders/product-6.svg"
+    ],
+    "rating": 4.3,
+    "reviewCount": 37,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-18T00:00:00.000Z"
+  },
+  {
+    "id": "prod-102",
+    "slug": "botanical-seyahat-boylari-102",
+    "title": "Botanical Botanik Seçki Seyahat Boyu Sprey",
+    "subtitle": "Botanical Koleksiyonu · Odunsu",
+    "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "pera-essence",
+    "collectionSlug": "botanical",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-102-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 480,
+        "sku": "AR-102-A",
+        "inStock": false
+      },
+      {
+        "id": "prod-102-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 744,
+        "sku": "AR-102-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-6.svg",
+      "/images/placeholders/product-7.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.4,
+    "reviewCount": 40,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-19T00:00:00.000Z"
+  },
+  {
+    "id": "prod-103",
+    "slug": "green-tea-seyahat-boylari-103",
+    "title": "Green Tea Altın Seri Seyahat Boyu Sprey",
+    "subtitle": "Green Tea Koleksiyonu · Aromatik",
+    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-103-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 525,
+        "sku": "AR-103-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-103-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 814,
+        "sku": "AR-103-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-7.svg",
+      "/images/placeholders/product-8.svg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 43,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-20T00:00:00.000Z"
+  },
+  {
+    "id": "prod-104",
+    "slug": "mandarin-seyahat-boylari-104",
+    "title": "Mandarin Klasik Formül Seyahat Boyu Sprey",
+    "subtitle": "Mandarin Koleksiyonu · Oryantal",
+    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "orient-reserve",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Tarçın",
+        "Safran",
+        "Karanfil"
+      ],
+      "base": [
+        "Amber",
+        "Sedir Ağacı",
+        "Vanilya"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-104-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 570,
+        "compareAtPrice": 656,
+        "sku": "AR-104-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-104-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 884,
+        "sku": "AR-104-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-8.svg",
+      "/images/placeholders/product-1.svg"
+    ],
+    "rating": 4.6,
+    "reviewCount": 46,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-21T00:00:00.000Z"
+  },
+  {
+    "id": "prod-105",
+    "slug": "istanbul-seyahat-boylari-105",
+    "title": "İstanbul Rezerv Karışım Seyahat Boyu Sprey",
+    "subtitle": "İstanbul Koleksiyonu · Çiçeksi",
+    "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "citrus-grove",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Mandalina"
+      ],
+      "heart": [
+        "Türk Gülü",
+        "Yasemin",
+        "Şakayık"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-105-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 615,
+        "sku": "AR-105-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-105-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 953,
+        "sku": "AR-105-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-1.svg",
+      "/images/placeholders/product-2.svg"
+    ],
+    "badge": "Yeni",
+    "rating": 4.7,
+    "reviewCount": 4,
+    "isFeatured": true,
+    "isNew": true,
+    "createdAt": "2026-11-22T00:00:00.000Z"
+  },
+  {
+    "id": "prod-106",
+    "slug": "pera-seyahat-boylari-106",
+    "title": "Pera Zarif Esinti Seyahat Boyu Sprey",
+    "subtitle": "Pera Koleksiyonu · Turunçgil",
+    "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "pera",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Limon Çiçeği",
+        "Bodrum Mandalinası",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Neroli",
+        "Yeşil Çay"
+      ],
+      "base": [
+        "Vetiver",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-106-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 660,
+        "sku": "AR-106-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-106-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 1023,
+        "sku": "AR-106-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-2.svg",
+      "/images/placeholders/product-3.svg"
+    ],
+    "rating": 4.8,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-23T00:00:00.000Z"
+  },
+  {
+    "id": "prod-107",
+    "slug": "1895-seyahat-boylari-107",
+    "title": "1895 Kadife Doku Seyahat Boyu Sprey",
+    "subtitle": "1895 Koleksiyonu · Odunsu",
+    "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "1895",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-107-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 705,
+        "sku": "AR-107-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-107-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 1093,
+        "sku": "AR-107-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-3.svg",
+      "/images/placeholders/product-4.svg"
+    ],
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "id": "prod-108",
+    "slug": "ciragan-seyahat-boylari-108",
+    "title": "Çırağan Saf Özüt Seyahat Boyu Sprey",
+    "subtitle": "Çırağan Koleksiyonu · Aromatik",
+    "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Seyahat Boyu Sprey formunda günlük ritüeller için özenle geliştirilmiş özgün örnek ürün.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "botanica-lab",
+    "collectionSlug": "ciragan",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Nane"
+      ],
+      "base": [
+        "Misk",
+        "Tonka Fasulyesi"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-108-v1",
+        "label": "15 ml",
+        "volumeMl": 15,
+        "price": 750,
+        "compareAtPrice": 862,
+        "sku": "AR-108-A",
+        "inStock": true
+      },
+      {
+        "id": "prod-108-v2",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 1163,
+        "sku": "AR-108-B",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/placeholders/product-4.svg",
+      "/images/placeholders/product-5.svg"
+    ],
+    "badge": "Çok Satan",
+    "rating": 4.1,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-11-25T00:00:00.000Z"
+  }
+]
