@@ -1,0 +1,50 @@
+export interface Category {
+  id: string
+  slug: string
+  name: string
+  description: string
+  image: string
+  parentSlug?: string
+  productCount: number
+}
+
+export interface Brand {
+  id: string
+  slug: string
+  name: string
+  description: string
+  originCountry: string
+  logoText: string
+}
+
+export interface Collection {
+  id: string
+  slug: string
+  name: string
+  tagline: string
+  description: string
+  heroImage: string
+  scentProfile: string
+}
+
+export interface Campaign {
+  id: string
+  slug: string
+  title: string
+  description: string
+  discountLabel: string
+  bannerImage: string
+  validUntil: string
+  isActive: boolean
+}
+
+export interface Banner {
+  id: string
+  title: string
+  subtitle: string
+  ctaLabel: string
+  ctaLink: string
+  imageDesktop: string
+  imageMobile: string
+  order: number
+}
