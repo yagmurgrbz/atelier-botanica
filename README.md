@@ -26,14 +26,24 @@ cp .env.example .env
 ```
 *(Faz 1 aşamasında `.env` olmadan da varsayılan `localhost:3001/api` ayarı ile açılır.)*
 
-### 3. Geliştirme Sunucusunu Başlatma
+### 3. Express Katalog API ve Geliştirme Sunucusunu Başlatma
+İki ayrı terminalde (veya iki komutla) API ve Nuxt ön yüzünü çalıştırabilirsiniz:
+
 ```bash
+# Terminal 1 — Yerel Express Katalog API (http://localhost:3001/api)
+npm run api
+
+# Terminal 2 — Nuxt 3 Ön Yüz (http://localhost:3000)
 npm run dev
 ```
-*(PowerShell'de gerekirse `npm.cmd run dev`)*
+*(PowerShell'de script engeli alırsanız `npm.cmd run api` ve `npm.cmd run dev` kullanın.)*
 
-Tarayıcıda görüntüleme adresi:
+Tarayıcıda görüntüleme ve test adresleri:
 - **Nuxt Uygulaması:** `http://localhost:3000`
+- **API Sağlık Kontrolü:** `http://localhost:3001/api/health`
+- **Ürünler (Filtre/Sıralama/Sayfalama):** `http://localhost:3001/api/products?category=parfum&sort=price_asc&page=1&limit=10`
+- **Türkçe Arama:** `http://localhost:3001/api/search?q=istanbul`
+- **Kategoriler / Markalar / Koleksiyonlar / Mağazalar:** `/api/categories`, `/api/brands`, `/api/collections`, `/api/campaigns`, `/api/banners`, `/api/stores`
 
 ### 4. Doğrulama ve Build Komutları
 ```bash

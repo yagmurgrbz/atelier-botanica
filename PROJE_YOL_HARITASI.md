@@ -81,9 +81,9 @@
 
 ---
 
-### 2.2 Sayfa ve Rota Envanter Tablosu (22 Sayfa — Asgari 15 Şartı Doğrulandı)
+### 2.2 Sayfa ve Rota Envanter Tablosu (26 Sayfa — Asgari 15 Şartı Doğrulandı)
 
-> **Doğrulama:** Toplam **22 ayrı `.vue` sayfa dosyası** (`error.vue` dahil 23) planlanmıştır. Dinamik ve iç içe rotalar: **6 adet** (`category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]` + `account/` nested yapısı) — asgari 4 şartını karşılar.
+> **Doğrulama:** Toplam **26 ayrı `.vue` sayfa dosyası** (`error.vue` dahil 27) planlanmıştır. Dinamik ve iç içe rotalar: **6 adet** (`category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]` + `account/` nested yapısı) — asgari 4 şartını karşılar.
 
 | # | Route Path | Vue Dosya Yolu (`pages/`) | Layout | Render Modu | Veri Kaynağı | Temel Organism Bileşenleri |
 | :-: | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -94,7 +94,7 @@
 | 5 | `/collections/:slug` | `pages/collections/[slug].vue` | `default` | **SSR** | Express (`/collections/:slug`, `/products?collection=`) | `CollectionHero`, `FilterSidebar`, `ProductGrid` |
 | 6 | `/brands/:slug` | `pages/brands/[slug].vue` | `default` | **SSR** | Express (`/brands/:slug`, `/products?brand=`) | `CollectionHero`, `ProductGrid` |
 | 7 | `/campaigns` | `pages/campaigns.vue` | `default` | **SSR** | Express (`/campaigns`) | `CampaignGrid`, `ProductGrid` |
-| 8 | `/stores` | `pages/stores.vue` | `default` | **SSG** | Express / Statik JSON (`/stores`) | `StoreLocatorList` |
+| 8 | `/stores` | `pages/stores.vue` | `default` | **SSR** | Express (`/api/stores`) | `StoreLocatorList` |
 | 9 | `/about` | `pages/about.vue` | `default` | **SSG** | Statik içerik | `StoryTimeline`, `EditorialSection` |
 | 10 | `/faq` | `pages/faq.vue` | `default` | **SSG** | Statik içerik | `FaqAccordion` |
 | 11 | `/contact` | `pages/contact.vue` | `default` | **SSG** | Statik içerik | `ContactFormSection` |
@@ -115,7 +115,7 @@
 | 26 | `/account/reviews` | `pages/account/reviews.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`reviews`) | `UserReviewsList` |
 | - | Hata / 404 | `error.vue` (kök) | `default` | Dinamik | Nuxt Error | `ErrorStateSection` |
 
-**Render Modu Dağılımı Özeti:** SSR = **7** (asgari 6) · SSG = **7** (asgari 4) · CSR = **12** (asgari 2).
+**Render Modu Dağılımı Özeti:** SSR = **8** (asgari 6; şu an mevcut: 1 `index.vue`) · SSG = **6** (asgari 4; şu an mevcut: 0) · CSR = **12** (asgari 2; şu an mevcut: 0). Toplam = **26 sayfa**.
 
 ---
 
@@ -159,25 +159,32 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - **Layouts (`layouts/`, 4 adet):** `default.vue`, `auth.vue`, `checkout.vue`, `account.vue`
 - **Atoms (`components/atoms/`, 16 adet):** `AppButton`, `AppInput`, `AppLabel`, `AppBadge`, `AppIcon`, `AppPrice`, `AppRating`, `AppCheckbox`, `AppRadio`, `AppTag`, `AppSpinner`, `AppSkeleton`, `AppDivider`, `AppAvatar`, `AppImage`, `AppTextarea`
 - **Molecules (`components/molecules/`, 13 adet):** `SearchBar`, `ProductPrice`, `QuantitySelector`, `FormField`, `Breadcrumb`, `CartItemRow`, `VariantSelector`, `RatingSummary`, `FilterChip`, `PaginationControls`, `NewsletterForm`, `EmptyState`, `ScentNotesList`
-- **Organisms (`components/organisms/`, 14 adet):** `AppHeader`, `AppFooter`, `HeroCarousel`, `ProductCard`, `ProductGrid`, `FilterSidebar`, `MiniCartDrawer`, `MobileMenuDrawer`, `FilterDrawer`, `QuickViewModal`, `AuthModal`, `AddressModal`, `CheckoutSummary`, `ToastContainer`
+- **Organisms (`components/organisms/`, 33 adet):**
+  - *Genel & Alışveriş:* `AppHeader`, `AppFooter`, `HeroCarousel`, `CategoryShowcase`, `CampaignBanner`, `CampaignGrid`, `ProductCard`, `ProductGrid`, `FilterSidebar`, `CollectionHero`, `ProductDetailGallery`, `ProductDetailInfo`, `ProductReviews`, `StoreLocatorList`
+  - *Bilgilendirme & Sistem:* `StoryTimeline`, `EditorialSection`, `FaqAccordion`, `ContactFormSection`, `LegalContentSection`, `ErrorStateSection`
+  - *Sepet, Ödeme, Hesap & Kimlik:* `CartList`, `CheckoutStepper`, `AddressSelector`, `PaymentSimulationForm`, `CheckoutSummary`, `OrderConfirmationCard`, `AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `OrderHistoryList`, `OrderDetailCard`, `AddressBook`, `UserReviewsList`
+  - *Modal & Çekmece:* `MiniCartDrawer`, `MobileMenuDrawer`, `FilterDrawer`, `QuickViewModal`, `AuthModal`, `AddressModal`, `ToastContainer`
 - **Pinia Stores (`stores/`, 5 adet):** `auth.ts`, `cart.ts`, `favorites.ts`, `catalog.ts`, `ui.ts`
 - **Composables (`composables/`, 7 adet):** `useProducts.ts`, `useCart.ts`, `useAuth.ts`, `useFavorites.ts`, `useDebounce.ts`, `useFormValidation.ts`, `useToast.ts`
 - **Middleware (`middleware/`, 3 adet):** `auth.ts`, `guest.ts`, `cart-not-empty.ts`
 - **TypeScript Interfaces (`types/`, 14 adet):** `Product`, `ProductVariant`, `ScentNotes`, `Category`, `Brand`, `Collection`, `Campaign`, `Banner`, `CartItem`, `Order`, `UserProfile`, `Address`, `Review`, `ApiResponse<T>` / `PaginatedResponse<T>`
-- **Express Endpoints (`server-api/`, 13 GET ucu):**
-  1. `GET /api/health`
-  2. `GET /api/products` *(filtreleme, sıralama, sayfalama)*
-  3. `GET /api/products/:id`
-  4. `GET /api/products/:id/related`
+- **Express Endpoints (`server-api/`, 15 işlevsel katalog ucu + `health`):**
+  - `GET /api/health` *(servis sağlık kontrolü; katalog endpoint sayısına dahil edilmez)*
+  1. `GET /api/products` *(filtreleme, sıralama, sayfalama)*
+  2. `GET /api/products/featured` *(öne çıkan / yeni ürünler)*
+  3. `GET /api/products/:id` *(id veya slug ile detay)*
+  4. `GET /api/products/:id/related` *(benzer ürünler)*
   5. `GET /api/categories`
-  6. `GET /api/categories/:slug`
+  6. `GET /api/categories/:slug` *(kategori detay + ürünleri)*
   7. `GET /api/brands`
-  8. `GET /api/brands/:slug`
+  8. `GET /api/brands/:slug` *(marka detay + ürünleri)*
   9. `GET /api/collections`
-  10. `GET /api/collections/:slug`
+  10. `GET /api/collections/:slug` *(koleksiyon detay + ürünleri)*
   11. `GET /api/campaigns`
   12. `GET /api/banners`
-  13. `GET /api/search` *(filtreleme, sıralama, sayfalama)* + `GET /api/search/suggestions`
+  13. `GET /api/stores`
+  14. `GET /api/search` *(Türkçe karakter duyarlı arama + filtreleme, sıralama, sayfalama)*
+  15. `GET /api/search/suggestions` *(arama önerileri)*
 - **Firebase Koleksiyonları (6 adet):** `users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`
 
 ---
@@ -202,11 +209,11 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **1.5** `types/` altında 19 TypeScript tip/arayüzünün yazılması.
 - [x] **1.6 Faz 1 Doğrulama:** `npm install`, `npm run dev` (HTTP 200), `nuxi typecheck`, Vitest smoke testi (2/2), `nuxi build` ve `nuxi generate` çalıştırılıp doğrulandı.
 
-### Faz 2: Express Yerel API + Örnek JSON Verisi
-- [ ] **2.1** `server-api/data/*.json` içinde en az 100 ürün, 10 kategori, 8 marka/koleksiyon, kampanya ve banner verilerinin özgün olarak üretilmesi.
-- [ ] **2.2** Express sunucusu (`port 3001`), CORS, query doğrulama, tutarlı HTTP hata kodları (`400/404/422/500`), tipli `ApiResponse` / `PaginatedResponse` ve en az 2 uçta filtre/sıralama/sayfalama.
-- [ ] **2.3** `npm run api` ve `npm run dev` scriptlerinin ayarlanması.
-- [ ] **2.4 Faz 2 Doğrulama:** Express endpoint birim/entegrasyon testleri (Vitest) ve TypeScript kontrolü.
+### Faz 2: Express Yerel API + Örnek JSON Verisi *(TAMAMLANDI — Faz 3 için Onay Bekleniyor)*
+- [x] **2.1** `server-api/data/*.json` içinde **108 ürün, 12 kategori, 8 kurgusal marka, 8 koleksiyon, 4 kampanya, 4 banner, 6 mağaza** verisinin özgün olarak üretilmesi.
+- [x] **2.2** Express sunucusu (`port 3001`), CORS, query doğrulama, tutarlı HTTP hata kodları (`400/404/500`), tipli `ApiResponse` / `PaginatedResponse`, Türkçe karakter duyarsız arama ve **15 işlevsel katalog endpoint'i** (+ `/api/health`).
+- [x] **2.3** `npm run api` ve `npm run dev` scriptlerinin ayarlanması.
+- [x] **2.4 Faz 2 Doğrulama:** Supertest entegrasyon testleri + veri bütünlüğü testleri (12/12), `typecheck` (Nuxt + Express), açık `any` taraması, `npm run api`, `npm run dev`, `nuxi build` ve `nuxi generate` doğrulandı.
 
 ### Faz 3: Atomic Design UI Kütüphanesi & Design Token'lar
 - [ ] **3.1** `assets/css/tokens.css` ve temel stil sisteminin yazılması.
@@ -216,7 +223,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 
 ### Faz 4: Alışveriş & Statik Sayfalar, Store'lar ve Render Modları
 - [ ] **4.1** 5 Pinia Store ve 7 Composable'ın yazılması.
-- [ ] **4.2** SSR (7 sayfa) ve SSG (7 sayfa) sayfalarının geliştirilmesi, `useSeoMeta` / `useHead` ve loading/error/empty state'lerin eklenmesi.
+- [ ] **4.2** SSR (8 sayfa) ve SSG (6 sayfa) sayfalarının geliştirilmesi, `useSeoMeta` / `useHead` ve loading/error/empty state'lerin eklenmesi.
 - [ ] **4.3** `nuxt.config.ts` `routeRules` yapılandırması.
 - [ ] **4.4 Faz 4 Doğrulama:** Store/Composable Vitest testleri, `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** erken uyumluluk testi + sıfır hidrasyon hatası kontrolü.
 
@@ -248,3 +255,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-19 22:38 | `proje_gereksinimleri.pdf` incelendi, ilk yol haritası oluşturuldu. | `PROJE_YOL_HARITASI.md` |
 | 2026-12-19 22:51 | Faz 0 tamamlandı: Atelier Rebul sayfa/menü/modal/drawer envanteri, 26 satırlık rota tablosu, CSS design token planı, tüm bileşen/store/endpoint/koleksiyon isim listeleri, Brand-Collection ayrımı notu, misafir sepeti + Firebase `authReady` stratejisi eklendi; gereksinim takip dosyası oluşturuldu. | `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
 | 2026-12-19 23:12 | Faz 1 tamamlandı: Nuxt 3 (`3.21.11`), Vue 3 (`3.5.48`), Pinia (`3.0.1`), TypeScript (`strict: true`) ve Vitest (`3.2.7`) kuruldu. Atomic Design klasör yapısı, `AGENTS.md`, `AI-LOG.md`, `README.md`, `.env.example`, `types/` (19 tip/arayüz) ve `tests/smoke.spec.ts` oluşturuldu. `npm install`, `npm run dev` (HTTP 200), `nuxi typecheck`, Vitest (2/2), `nuxi build` ve `nuxi generate` doğrulandı. | `package.json`, `package-lock.json`, `nuxt.config.ts`, `tsconfig.json`, `vitest.config.ts`, `app.vue`, `layouts/default.vue`, `pages/index.vue`, `AGENTS.md`, `AI-LOG.md`, `README.md`, `.env.example`, `types/*.ts`, `tests/smoke.spec.ts`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
+| 2026-12-19 23:36 | Faz 2 tamamlandı: Dokümantasyon tutarsızlıkları (26 sayfa, 33 organism, `/stores` -> `/api/stores`) giderildi. `server-api/` altında TypeScript strict Express API (15 katalog ucu + `/api/health`), 108 ürün / 12 kategori / 8 marka / 8 koleksiyon / 4 kampanya / 4 banner / 6 mağaza JSON verisi, Türkçe arama, Supertest & veri bütünlüğü testleri (12/12) eklendi ve doğrulandı. | `types/catalog.ts`, `server-api/**`, `tests/catalog-data.spec.ts`, `tests/api.spec.ts`, `package.json`, `package-lock.json`, `README.md`, `AI-LOG.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
