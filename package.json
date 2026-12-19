@@ -4,26 +4,36 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "api": "tsx server-api/src/index.ts",
+    "api:dev": "tsx watch server-api/src/index.ts",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck",
+    "typecheck": "nuxt typecheck && tsc --noEmit -p server-api/tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.10.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "nuxt": "^3.16.2",
     "pinia": "^3.0.1",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
     "@vitejs/plugin-vue": "^5.2.3",
     "happy-dom": "^17.4.4",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.8.2",
     "vitest": "^3.1.1",
     "vue-tsc": "^2.2.8"

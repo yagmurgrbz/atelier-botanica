@@ -48,3 +48,15 @@ export interface Banner {
   imageMobile: string
   order: number
 }
+
+export interface StoreLocation {
+  id: string
+  slug: string
+  name: string
+  city: string
+  district: string
+  address: string
+  phone: string
+  workingHours: string
+  isFlagship: boolean
+}
