@@ -69,10 +69,10 @@ const emit = defineEmits<{
 }
 
 @media (min-width: 1024px) {
-  .product-grid--4 {
+  .product-grid.product-grid--4 {
     grid-template-columns: repeat(4, 1fr);
   }
-  .product-grid--3 {
+  .product-grid.product-grid--3 {
     grid-template-columns: repeat(3, 1fr);
   }
 }

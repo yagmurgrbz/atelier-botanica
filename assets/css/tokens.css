@@ -7,10 +7,14 @@
   --color-bg-primary: #ffffff;
   --color-bg-surface: #ffffff;
   --color-bg-product: #f4f2ef;
-  --color-bg-subtle: #f8f7f5;
-  --color-bg-header: #1f1b1f;
+  --color-bg-subtle: #faf8f7;
+  --color-bg-header: #333333;
   --color-bg-announcement: #000000;
-  --color-bg-footer-top: #f4f2ef;
+  --color-bg-footer-top: #ffffff;
+  --color-bg-artisanal: #522c13;
+  --color-text-artisanal: #efe6db;
+  --color-border-artisanal: #5f3814;
+  --color-border-footer: #707070;
 
   --color-text-primary: #1f1b1f;
   --color-text-secondary: #6f6f6f;

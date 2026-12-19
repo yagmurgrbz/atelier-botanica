@@ -10,7 +10,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  fallbackSrc: '/images/placeholders/product-1.svg',
+  fallbackSrc: '/images/products/perfume-1.jpg',
   aspectRatio: '1 / 1',
   loading: 'lazy'
 })

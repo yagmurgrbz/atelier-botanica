@@ -92,7 +92,7 @@ describe('Atom Components', () => {
       props: { src: '/broken-image.png', alt: 'Test' }
     })
     await wrapper.find('img').trigger('error')
-    expect(wrapper.find('img').attributes('src')).toBe('/images/placeholders/product-1.svg')
+    expect(wrapper.find('img').attributes('src')).toBe('/images/products/perfume-1.jpg')
   })
 })
 

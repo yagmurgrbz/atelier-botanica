@@ -28,7 +28,7 @@ const activeImage = computed(() => {
   if (isHovered.value && props.product.images[1]) {
     return props.product.images[1]
   }
-  return props.product.images[0] ?? '/images/placeholders/product-1.svg'
+  return props.product.images[0] ?? '/images/products/perfume-1.jpg'
 })
 </script>
 
@@ -43,9 +43,8 @@ const activeImage = computed(() => {
         <AppImage :src="activeImage" :alt="product.title" aspect-ratio="1 / 1" />
       </NuxtLink>
 
-      <div class="product-card__badges">
-        <AppBadge v-if="product.badge" variant="default">{{ product.badge }}</AppBadge>
-        <AppBadge v-if="product.isFeatured" variant="delivery">Aynı Gün Kargo</AppBadge>
+      <div v-if="product.badge" class="product-card__badges">
+        <AppBadge variant="default">{{ product.badge }}</AppBadge>
       </div>
 
       <div class="product-card__actions">
@@ -55,7 +54,7 @@ const activeImage = computed(() => {
           :aria-label="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
           @click="emit('toggleFavorite', product)"
         >
-          <AppIcon :name="isFavorite ? 'heart-filled' : 'heart'" :size="16" />
+          <AppIcon :name="isFavorite ? 'heart-filled' : 'heart'" :size="15" />
         </button>
         <button
           type="button"
@@ -63,13 +62,12 @@ const activeImage = computed(() => {
           aria-label="Hızlı önizleme"
           @click="emit('quickView', product)"
         >
-          <AppIcon name="search" :size="16" />
+          <AppIcon name="search" :size="15" />
         </button>
       </div>
     </div>
 
     <div class="product-card__body">
-      <p class="product-card__subtitle">{{ product.subtitle }}</p>
       <NuxtLink :to="`/product/${product.id}`" class="product-card__title">
         {{ product.title }}
       </NuxtLink>
@@ -100,12 +98,7 @@ const activeImage = computed(() => {
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg-surface);
-  border: 1px solid transparent;
   transition: border-color var(--transition-fast);
-}
-
-.product-card:hover {
-  border-color: var(--color-border-strong);
 }
 
 .product-card__media {
@@ -117,10 +110,6 @@ const activeImage = computed(() => {
   position: absolute;
   top: 10px;
   left: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
 }
 
 .product-card__actions {
@@ -133,8 +122,8 @@ const activeImage = computed(() => {
 }
 
 .product-card__icon-action {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--color-border);
   background-color: rgba(255, 255, 255, 0.92);
   color: var(--color-text-primary);
@@ -144,21 +133,9 @@ const activeImage = computed(() => {
   cursor: pointer;
 }
 
-.product-card__icon-action:hover {
-  border-color: var(--color-text-primary);
-}
-
 .product-card__body {
-  padding: 12px 10px;
+  padding: 12px 4px;
   flex: 1;
-}
-
-.product-card__subtitle {
-  margin: 0 0 4px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-text-secondary);
 }
 
 .product-card__title {
@@ -168,35 +145,52 @@ const activeImage = computed(() => {
   overflow: hidden;
   font-family: var(--font-heading);
   font-size: 18px;
-  line-height: 1.25;
+  line-height: 1.3;
   color: var(--color-text-primary);
 }
 
 .product-card__footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: 46px;
-  border-top: 1px solid var(--color-border-strong);
+  height: 42px;
+  border: 1px solid var(--color-border-strong);
+}
+
+@media (min-width: 768px) {
+  .product-card__footer {
+    height: 46px;
+  }
 }
 
 .product-card__price-box {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 8px;
+  padding: 0 4px;
   border-right: 1px solid var(--color-border-strong);
+  min-width: 0;
 }
 
 .product-card__add-btn {
   border: 0;
   background-color: var(--color-bg-surface);
   color: var(--color-text-primary);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
+  padding: 0 4px;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+@media (min-width: 768px) {
+  .product-card__add-btn {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    padding: 0 8px;
+  }
 }
 
 .product-card__add-btn:hover:not(:disabled) {

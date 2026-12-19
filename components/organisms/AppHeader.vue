@@ -38,6 +38,10 @@ const emit = defineEmits<{
 }>()
 
 const navItems: NavItem[] = [
+  { label: 'İndirimli Hediye Setleri', to: '/category/hediye-setleri' },
+  { label: 'Sezon Özel', to: '/campaigns' },
+  { label: 'Hediyeler', to: '/category/hediye-setleri' },
+  { label: 'Parfum Artisanal', to: '/collections/1895' },
   {
     label: 'Parfüm',
     to: '/category/parfum',
@@ -71,8 +75,9 @@ const navItems: NavItem[] = [
       }
     ]
   },
+  { label: 'Koleksiyonlar', to: '/collections/istanbul' },
   {
-    label: 'Kolonya',
+    label: 'Kolonya 80°',
     to: '/category/kolonya',
     promoTitle: 'Asırlık Eczacılık Formülleri',
     promoLink: '/collections/original-formula',
@@ -86,7 +91,7 @@ const navItems: NavItem[] = [
         ]
       },
       {
-        title: 'Popüler Notalar',
+        title: 'Botanik Seriler',
         links: [
           { label: 'Green Tea', to: '/collections/green-tea' },
           { label: 'Botanical', to: '/collections/botanical' }
@@ -94,16 +99,17 @@ const navItems: NavItem[] = [
       }
     ]
   },
-  { label: 'Ev İçin', to: '/category/ev-kokulari' },
-  { label: 'Banyo & Vücut', to: '/category/banyo-vucut' },
-  { label: 'Hediye Setleri', to: '/category/hediye-setleri' },
-  { label: 'Koleksiyonlar', to: '/collections/istanbul' },
-  { label: 'Kampanyalar', to: '/campaigns' }
+  { label: 'Ev Dekorasyonu', to: '/category/ev-kokulari' },
+  { label: 'Banyo ve Vücut', to: '/category/banyo-vucut' }
 ]
 
 const activeMegaMenu = ref<string | null>(null)
 const isSearchOpen = ref(false)
 const searchQuery = ref('')
+
+// SSR hidrasyon güvenliği için sabit başlangıç, onMounted sonrası geri sayım
+const countdown = ref({ hours: '11', minutes: '02', seconds: '30' })
+let timer: ReturnType<typeof setInterval> | null = null
 
 function openMega(label: string): void {
   const item = navItems.find((n) => n.label === label)
@@ -128,10 +134,23 @@ function onKeyDown(event: KeyboardEvent): void {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown)
+  let totalSeconds = 11 * 3600 + 2 * 60 + 30
+  timer = setInterval(() => {
+    totalSeconds = totalSeconds > 0 ? totalSeconds - 1 : 12 * 3600
+    const h = Math.floor(totalSeconds / 3600)
+    const m = Math.floor((totalSeconds % 3600) / 60)
+    const s = totalSeconds % 60
+    countdown.value = {
+      hours: String(h).padStart(2, '0'),
+      minutes: String(m).padStart(2, '0'),
+      seconds: String(s).padStart(2, '0')
+    }
+  }, 1000)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeyDown)
+  if (timer) clearInterval(timer)
 })
 </script>
 
@@ -139,8 +158,18 @@ onUnmounted(() => {
   <header class="site-header" @mouseleave="activeMegaMenu = null">
     <div class="site-header__announcement">
       <div class="container site-header__announcement-inner">
-        <span>1.500 TL ve üzeri siparişlerde ücretsiz kargo</span>
-        <span class="site-header__announcement-code">Örnek Kampanya: BOTANICA10</span>
+        <div class="site-header__countdown-wrap">
+          <span class="site-header__countdown-label">Aynı gün teslimat için</span>
+          <span class="site-header__countdown-boxes" aria-label="Kalan süre">
+            <span class="site-header__time-box">{{ countdown.hours }}<sup>sa</sup></span>
+            <span class="site-header__time-box">{{ countdown.minutes }}<sup>dk</sup></span>
+            <span class="site-header__time-box">{{ countdown.seconds }}<sup>sn</sup></span>
+          </span>
+          <span class="site-header__countdown-label">içinde sipariş verin.</span>
+        </div>
+        <span class="site-header__announcement-code">
+          İlk siparişe %10 · Kod: <strong>BOTANICA10</strong>
+        </span>
       </div>
     </div>
 
@@ -162,7 +191,7 @@ onUnmounted(() => {
             aria-label="Arama çubuğunu aç"
             @click="isSearchOpen = !isSearchOpen"
           >
-            <AppIcon name="search" :size="19" />
+            <AppIcon name="search" :size="20" />
           </button>
         </div>
 
@@ -172,27 +201,26 @@ onUnmounted(() => {
         </NuxtLink>
 
         <div class="site-header__right">
-          <NuxtLink to="/stores" class="site-header__text-link">Mağazalar</NuxtLink>
           <NuxtLink to="/account/favorites" class="site-header__icon-btn" aria-label="Favorilerim">
-            <AppIcon name="heart" :size="19" />
+            <AppIcon name="heart" :size="20" />
             <span v-if="favoriteCount > 0" class="site-header__count">{{ favoriteCount }}</span>
           </NuxtLink>
-          <button
-            type="button"
-            class="site-header__icon-btn"
-            :aria-label="isAuthenticated ? `Hesabım (${userName})` : 'Giriş Yap'"
-            @click="emit('openAuth')"
-          >
-            <AppIcon name="user" :size="19" />
-          </button>
           <button
             type="button"
             class="site-header__icon-btn"
             aria-label="Sepetim"
             @click="emit('openCart')"
           >
-            <AppIcon name="bag" :size="19" />
+            <AppIcon name="bag" :size="20" />
             <span class="site-header__count" data-testid="header-cart-count">{{ cartCount }}</span>
+          </button>
+          <button
+            type="button"
+            class="site-header__icon-btn"
+            :aria-label="isAuthenticated ? `Hesabım (${userName})` : 'Giriş Yap'"
+            @click="emit('openAuth')"
+          >
+            <AppIcon name="user" :size="20" />
           </button>
         </div>
       </div>
@@ -267,7 +295,8 @@ onUnmounted(() => {
 
 <style scoped>
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: var(--z-header);
   background-color: var(--color-bg-header);
   color: var(--color-text-inverse);
@@ -287,15 +316,53 @@ onUnmounted(() => {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   padding-top: 6px;
   padding-bottom: 6px;
 }
 
+.site-header__countdown-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.site-header__countdown-boxes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-header__time-box {
+  background-color: #ffffff;
+  color: #000000;
+  height: 26px;
+  min-width: 40px;
+  padding: 0 6px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.site-header__time-box sup {
+  font-size: 9px;
+  font-weight: 400;
+}
+
 .site-header__announcement-code {
-  color: var(--color-accent-gold);
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.site-header__announcement-code strong {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.7);
+  font-weight: 600;
 }
 
 .site-header__top {
@@ -315,7 +382,7 @@ onUnmounted(() => {
 .site-header__right {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 10px;
 }
 
 .site-header__right {
@@ -331,22 +398,22 @@ onUnmounted(() => {
 
 .site-header__logo {
   font-family: var(--font-heading);
-  font-size: 15px;
-  letter-spacing: 0.12em;
+  font-size: 16px;
+  letter-spacing: 0.14em;
   white-space: nowrap;
 }
 
 @media (min-width: 768px) {
   .site-header__logo {
-    font-size: 24px;
-    letter-spacing: 0.16em;
+    font-size: 26px;
+    letter-spacing: 0.18em;
   }
 }
 
 .site-header__sub {
   font-size: 9px;
-  letter-spacing: 0.24em;
-  color: var(--color-accent-gold);
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .site-header__icon-btn {
@@ -369,8 +436,8 @@ onUnmounted(() => {
   height: 16px;
   padding: 0 4px;
   border-radius: 9999px;
-  background-color: var(--color-accent-gold);
-  color: var(--color-bg-announcement);
+  background-color: #ffffff;
+  color: #000000;
   font-size: 10px;
   font-weight: 600;
   display: inline-flex;
@@ -378,29 +445,11 @@ onUnmounted(() => {
   justify-content: center;
 }
 
-.site-header__text-link {
-  display: none;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.site-header__text-link:hover {
-  color: var(--color-text-inverse);
-}
-
-@media (min-width: 1024px) {
-  .site-header__text-link {
-    display: inline-block;
-  }
-}
-
 .site-header__hamburger {
   display: inline-flex;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header__hamburger {
     display: none;
   }
@@ -408,10 +457,10 @@ onUnmounted(() => {
 
 .site-header__nav {
   display: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-header__nav {
     display: block;
   }
@@ -419,16 +468,15 @@ onUnmounted(() => {
 
 .site-header__nav-inner {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-4);
-  min-height: 52px;
+  gap: 18px;
+  height: 52px;
   align-items: center;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .site-header__nav-inner {
-    gap: var(--space-6);
+    gap: 24px;
   }
 }
 
@@ -437,22 +485,17 @@ onUnmounted(() => {
   align-items: center;
   height: 44px;
   font-size: 11px;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
   color: var(--color-text-inverse);
   transition: color var(--transition-fast);
 }
 
-@media (min-width: 1024px) {
-  .site-header__nav-link {
-    font-size: 12px;
-    letter-spacing: 0.12em;
-  }
-}
-
 .site-header__nav-link:hover,
 .site-header__nav-link.is-active {
-  color: var(--color-accent-gold);
+  color: #e06d7a;
 }
 
 .site-header__search-panel {

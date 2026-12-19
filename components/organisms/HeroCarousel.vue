@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Banner } from '~/types'
-import AppButton from '../atoms/AppButton.vue'
 import AppIcon from '../atoms/AppIcon.vue'
 
 interface Props {
@@ -31,12 +30,14 @@ function prev(): void {
       class="hero-carousel__slide"
     >
       <img :src="banner.imageDesktop" :alt="banner.title" class="hero-carousel__bg">
+      <div class="hero-carousel__overlay" aria-hidden="true" />
       <div class="container hero-carousel__content">
         <h1 class="hero-carousel__title">{{ banner.title }}</h1>
         <p class="hero-carousel__subtitle">{{ banner.subtitle }}</p>
-        <NuxtLink :to="banner.ctaLink">
-          <AppButton variant="outline" size="lg">{{ banner.ctaLabel }}</AppButton>
+        <NuxtLink :to="banner.ctaLink" class="hero-carousel__cta">
+          {{ banner.ctaLabel }}
         </NuxtLink>
+        <p class="hero-carousel__note">*Seçili koleksiyonlarda ve stoklarla sınırlıdır.</p>
       </div>
     </div>
 
@@ -67,7 +68,7 @@ function prev(): void {
 .hero-carousel {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 400px;
   background-color: var(--color-bg-header);
   color: var(--color-text-inverse);
   overflow: hidden;
@@ -75,14 +76,17 @@ function prev(): void {
   align-items: center;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-carousel {
-    min-height: 460px;
+    height: 562px;
   }
 }
 
 .hero-carousel__slide {
   width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
   padding: var(--space-12) 0;
 }
 
@@ -95,10 +99,16 @@ function prev(): void {
   z-index: 0;
 }
 
+.hero-carousel__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 15, 16, 0.72) 0%, rgba(18, 15, 16, 0.32) 55%, rgba(18, 15, 16, 0.12) 100%);
+  z-index: 1;
+}
+
 .hero-carousel__content {
   position: relative;
-  z-index: 1;
-  max-width: 640px;
+  z-index: 2;
   padding-left: 52px;
   padding-right: 52px;
 }
@@ -111,32 +121,58 @@ function prev(): void {
 }
 
 .hero-carousel__title {
-  font-size: 36px;
+  font-size: 38px;
+  max-width: 560px;
   margin-bottom: var(--space-3);
 }
 
 @media (min-width: 1024px) {
   .hero-carousel__title {
-    font-size: 56px;
+    font-size: 60px;
   }
 }
 
 .hero-carousel__subtitle {
   font-size: var(--text-base);
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0 0 var(--space-6);
-  max-width: 480px;
+  max-width: 460px;
+}
+
+.hero-carousel__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 32px;
+  background-color: var(--color-text-artisanal);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-carousel__cta:hover {
+  background-color: #ffffff;
+}
+
+.hero-carousel__note {
+  margin: var(--space-4) 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .hero-carousel__arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 2;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background-color: rgba(31, 27, 31, 0.55);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(31, 27, 31, 0.45);
   color: var(--color-text-inverse);
   display: inline-flex;
   align-items: center;
@@ -154,23 +190,25 @@ function prev(): void {
 
 .hero-carousel__dots {
   position: absolute;
-  bottom: 16px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: 3;
   display: flex;
   gap: 8px;
 }
 
 .hero-carousel__dot {
-  width: 24px;
-  height: 3px;
-  border: 0;
-  background-color: rgba(255, 255, 255, 0.4);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  padding: 0;
+  border: 1px solid #ffffff;
+  background-color: transparent;
   cursor: pointer;
 }
 
 .hero-carousel__dot.is-active {
-  background-color: var(--color-accent-gold);
+  background-color: #ffffff;
 }
 </style>

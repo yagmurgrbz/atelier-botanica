@@ -56,7 +56,19 @@ const formattedCompare = computed(() =>
 }
 
 .app-price--md .app-price__current {
-  font-size: 15px;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .app-price--md .app-price__current {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-price__old {
+    display: none;
+  }
 }
 
 .app-price--lg .app-price__current {
