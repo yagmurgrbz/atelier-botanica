@@ -1,0 +1,85 @@
+# Atelier Rebul E-Ticaret Ön Yüz Klonu (Web Programlama Dönem Projesi)
+
+Bu proje, Web Programlama dersi dönem projesi kapsamında **Atelier Rebul Türkiye** (`atelierrebul.com.tr`) e-ticaret sitesinin ön yüzünün **Nuxt 3**, **Vue 3**, **TypeScript (`strict: true`)**, **Pinia**, **Atomic Design**, **Express (yerel JSON API)** ve **Firebase (Auth + Firestore)** teknolojileriyle yeniden geliştirilmesidir.
+
+> **Hedef Site Seçim Gerekçesi:** Atelier Rebul; parfüm, kolonya, ev kokuları ve banyo/vücut bakım kategorileri, hacim/koku notası varyantları, koleksiyon sayfaları, mega menüsü, mini sepet çekmecesi ve çok adımlı ödeme akışıyla 15+ sayfa ve tüm zorunlu e-ticaret bileşenlerini doğal biçimde karşılayan zengin bir yapıya sahiptir.
+>
+> **Etik Notu:** Proje yalnızca eğitim amaçlıdır. Hedef siteden logo, ürün fotoğrafı, metin kopyalama veya API scraping yapılmaz.
+
+---
+
+## Kurulum ve Çalıştırma (Yerel Bilgisayar)
+
+### Ön Koşullar
+- **Node.js** `>= 20` (v24 ile test edilmiştir)
+- **npm** `>= 10`
+
+### 1. Bağımlılıkları Yükleme
+```bash
+npm install
+```
+*(Windows PowerShell'de `npm.ps1` ExecutionPolicy uyarısı alırsanız `npm.cmd install` kullanın veya `cmd` / Git Bash üzerinden çalıştırın.)*
+
+### 2. Ortam Değişkenleri
+```bash
+cp .env.example .env
+```
+*(Faz 1 aşamasında `.env` olmadan da varsayılan `localhost:3001/api` ayarı ile açılır.)*
+
+### 3. Geliştirme Sunucusunu Başlatma
+```bash
+npm run dev
+```
+*(PowerShell'de gerekirse `npm.cmd run dev`)*
+
+Tarayıcıda görüntüleme adresi:
+- **Nuxt Uygulaması:** `http://localhost:3000`
+
+### 4. Doğrulama ve Build Komutları
+```bash
+# TypeScript tip kontrolü
+npm run typecheck
+
+# Vitest birim testleri
+npm test
+
+# SSR üretim derlemesi (.output/server)
+npm run build
+
+# Statik HTML üretimi (.output/public)
+npm run generate
+```
+
+---
+
+## Klasör Yapısı (Faz 1)
+
+```text
+.
+├── components/
+│   ├── atoms/          # En küçük UI parçaları (store/API erişimi yok)
+│   ├── molecules/      # Atom birleşimleri (yalnızca props/emit)
+│   └── organisms/      # Bağımsız arayüz bölümleri
+├── layouts/            # Sayfa iskeletleri (Templates)
+├── pages/              # Dosya tabanlı rotalar
+├── stores/             # Pinia store'ları
+├── composables/        # Yeniden kullanılabilir Composition API mantığı
+├── middleware/         # Route middleware'leri
+├── types/              # Merkezi TypeScript arayüzleri (strict)
+├── utils/              # Yardımcı saf fonksiyonlar
+├── plugins/            # Nuxt eklentileri (ör. firebase.client.ts)
+├── server-api/         # Express + yerel JSON API (Faz 2'de eklenecek)
+├── tests/              # Vitest birim testleri
+├── AGENTS.md           # Ajan ve mimari kuralları
+├── AI-LOG.md           # Yapay zeka kullanım günlüğü
+├── PROJE_YOL_HARITASI.md
+├── REQUIREMENTS_CHECKLIST.md
+├── nuxt.config.ts
+└── tsconfig.json
+```
+
+---
+
+## Sayfa – Render Modu Tablosu
+
+*Faz 1'de `pages/index.vue` (`ssr: true`) aktiftir. Tüm 26 sayfalık SSR / SSG / CSR tablosu için [PROJE_YOL_HARITASI.md](./PROJE_YOL_HARITASI.md) dosyasına bakınız.*

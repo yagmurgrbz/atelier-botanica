@@ -121,6 +121,9 @@
 
 ### 2.3 Görsel Analiz & Merkezi CSS Design Token Sistemi (`assets/css/tokens.css`)
 
+> [!NOTE]
+> **Tahmini Değer Uyarısı:** Aşağıdaki renk, font, spacing ve responsive değerler ön analiz tahminidir; kesinleşmiş hedef site değerleri değildir. Faz 3 tasarım uygulamasına geçilmeden önce Atelier Rebul (`atelierrebul.com.tr`) tarayıcı üzerinden görsel olarak incelenerek bu değerler doğrulanacak ve güncellenecektir.
+
 Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası estetiğine uygun merkezi CSS değişkenleri:
 
 - **Renk Paleti:**
@@ -191,13 +194,13 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **0.7** `PROJE_YOL_HARITASI.md` ve `REQUIREMENTS_CHECKLIST.md` dosyalarının oluşturulması.
 - [ ] **0.8** Öğretim üyesinden `atelierrebul.com.tr` ve 8 marka yorumu için onay alınması (paralel sürdürülebilir).
 
-### Faz 1: Proje İskeleti, Kurallar ve Temel Doğrulama *(Onay Sonrası Başlanacak)*
-- [ ] **1.1** Git deposunun başlatılması (`git init`, `.gitignore`), ilk anlamlı commit'ler.
-- [ ] **1.2** Nuxt 3 + TypeScript (`strict: true`, `any` yasak) + Pinia kurulumu.
-- [ ] **1.3** Klasör yapısının (`components/atoms|molecules|organisms`, `layouts`, `pages`, `stores`, `composables`, `middleware`, `types`, `utils`, `plugins`, `server-api`, `tests`) kurulması.
-- [ ] **1.4** `AGENTS.md` (mimari bağımlılık kuralları, TS strict kuralları, isimlendirme standartları, yasaklar), `AI-LOG.md`, `.env.example`, `README.md` oluşturulması.
-- [ ] **1.5** `types/` altında 14 TypeScript arayüzünün yazılması.
-- [ ] **1.6 Faz 1 Doğrulama:** `npx nuxi typecheck` ve Vitest kurulumu/smoke testi çalıştırılması.
+### Faz 1: Proje İskeleti, Kurallar ve Temel Doğrulama *(TAMAMLANDI — Faz 2 için Onay Bekleniyor)*
+- [x] **1.1** Git deposunun başlatılması (`git init`, `.gitignore`), anlamlı commit'lerin atılması (`package-lock.json` dahil).
+- [x] **1.2** Nuxt 3 (`3.21.11`) + Vue 3 (`3.5.48`) + TypeScript (`strict: true`, `any` yasak) + Pinia (`3.0.1`) kurulumu.
+- [x] **1.3** Klasör yapısının (`components/atoms|molecules|organisms`, `layouts`, `pages`, `stores`, `composables`, `middleware`, `types`, `utils`, `plugins`, `server-api`, `tests`) kurulması.
+- [x] **1.4** `AGENTS.md` (mimari bağımlılık kuralları, TS strict kuralları, isimlendirme standartları, yasaklar), `AI-LOG.md`, `.env.example`, `README.md` oluşturulması.
+- [x] **1.5** `types/` altında 19 TypeScript tip/arayüzünün yazılması.
+- [x] **1.6 Faz 1 Doğrulama:** `npm install`, `npm run dev` (HTTP 200), `nuxi typecheck`, Vitest smoke testi (2/2), `nuxi build` ve `nuxi generate` çalıştırılıp doğrulandı.
 
 ### Faz 2: Express Yerel API + Örnek JSON Verisi
 - [ ] **2.1** `server-api/data/*.json` içinde en az 100 ürün, 10 kategori, 8 marka/koleksiyon, kampanya ve banner verilerinin özgün olarak üretilmesi.
@@ -244,3 +247,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | :--- | :--- | :--- |
 | 2026-12-19 22:38 | `proje_gereksinimleri.pdf` incelendi, ilk yol haritası oluşturuldu. | `PROJE_YOL_HARITASI.md` |
 | 2026-12-19 22:51 | Faz 0 tamamlandı: Atelier Rebul sayfa/menü/modal/drawer envanteri, 26 satırlık rota tablosu, CSS design token planı, tüm bileşen/store/endpoint/koleksiyon isim listeleri, Brand-Collection ayrımı notu, misafir sepeti + Firebase `authReady` stratejisi eklendi; gereksinim takip dosyası oluşturuldu. | `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
+| 2026-12-19 23:12 | Faz 1 tamamlandı: Nuxt 3 (`3.21.11`), Vue 3 (`3.5.48`), Pinia (`3.0.1`), TypeScript (`strict: true`) ve Vitest (`3.2.7`) kuruldu. Atomic Design klasör yapısı, `AGENTS.md`, `AI-LOG.md`, `README.md`, `.env.example`, `types/` (19 tip/arayüz) ve `tests/smoke.spec.ts` oluşturuldu. `npm install`, `npm run dev` (HTTP 200), `nuxi typecheck`, Vitest (2/2), `nuxi build` ve `nuxi generate` doğrulandı. | `package.json`, `package-lock.json`, `nuxt.config.ts`, `tsconfig.json`, `vitest.config.ts`, `app.vue`, `layouts/default.vue`, `pages/index.vue`, `AGENTS.md`, `AI-LOG.md`, `README.md`, `.env.example`, `types/*.ts`, `tests/smoke.spec.ts`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
