@@ -1,0 +1,246 @@
+# Web Programlama Dönem Projesi — Yol Haritası ve İlerleme Takibi
+
+**Hedef Site:** Atelier Rebul Türkiye ([atelierrebul.com.tr](https://www.atelierrebul.com.tr/)) — Parfüm, kolonya, ev kokuları ve banyo/vücut bakım ürünleri e-ticaret ön yüz klonu  
+**Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
+**Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
+**Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
+**Son Güncelleme:** 2026-12-19
+
+> **Not:** Bu dosya canlı takip belgesidir. Her yeni adımda tamamlanan maddeler `[x]` olarak işaretlenir ve en alttaki **Yapılan İşlemler Günlüğü** bölümüne kayıt eklenir. Kodlama Faz 1'den itibaren **kullanıcı onayı alındıktan sonra** başlatılacaktır.
+
+---
+
+## 1. Teknoloji Yığını, Mimari İlkeler ve Kısıtlar
+
+| Alan | Zorunlu Teknoloji / Kural |
+| :--- | :--- |
+| **Framework** | Nuxt 3 (dosya tabanlı rotalar `pages/`, `layouts/`, auto-import, `routeRules`) |
+| **UI & Script** | Vue 3 + Composition API (`<script setup lang="ts">`, Options API yasak) |
+| **Tip Güvenliği** | TypeScript `strict: true` (açık `any` yasak, tipler `types/` altında) |
+| **Durum Yönetimi** | Pinia (`auth`, `cart`, `favorites`, `catalog`, `ui` store'ları) |
+| **Yönlendirme** | Vue Router (Nuxt üzerinden dinamik/iç içe rotalar + route middleware) |
+| **Render Modları** | `routeRules` ile SSR (≥6), SSG/prerender (≥4), CSR `ssr: false` (≥2) |
+| **Katalog API** | Öğrenci tarafından yazılan Express sunucusu (port `3001`) + yerel `data/*.json` (`json-server` yasak) |
+| **Kullanıcı Verisi** | Firebase Authentication + Cloud Firestore (`*.client.ts` plugin + güvenlik kuralları) |
+| **Bileşen Mimarisi** | Atomic Design (`atoms/` → `molecules/` → `organisms/` → `layouts/` → `pages/`) |
+| **Etik / Telif** | Hedef siteden logo/fotoğraf/metin kopyalama ve API scraping **yasak**. Lisanssız veya AI üretimi görseller ve özgün örnek ürün verileri kullanılacak. |
+| **Sadelik & Şablon** | Hazır e-ticaret şablonu kullanılmaz; okunabilir, sürdürülebilir, sözlü savunmada açıklanabilir mimari kurulur. |
+
+### Atomic Design Bağımlılık Kuralları
+- **Atom:** Tek sorumlu, başka bileşene bağımlı değil. Store veya API çağrısı içermez.
+- **Molecule:** Birden fazla atomun birleşimi. Yalnızca `props` / `emit` ile çalışır; store'a doğrudan erişmez.
+- **Organism:** Bağımsız arayüz bölümü. Gerekirse `composable` veya `store` kullanabilir.
+- **Template (`layouts/`):** Sayfa iskeleti. Veri içermez, yalnızca yerleşim ve `<slot />` sağlar.
+- **Page (`pages/`):** Rotaya karşılık gelir; veriyi çeker (`useAsyncData` / `useFetch`) ve organism'leri bir araya getirir.
+- **Yön Kuralı:** Bağımlılık yalnızca yukarı doğrudur (Atom → Molecule → Organism → Template → Page).
+
+### Öğretim Üyesiyle Netleştirilecek Konu (Brand vs Collection)
+> [!IMPORTANT]
+> **8 Marka Gereksinimi Notu:** `proje_gereksinimleri.pdf` Bölüm 6'da Express API için "En az 100 ürün, 10 kategori, 8 marka" şartı yer almaktadır. Ancak **Atelier Rebul tek markalı (mono-brand)** bir e-ticaret sitesidir; sitede alt ürün grupları **"Koleksiyonlar"** (İstanbul, Pera, 1895, Çırağan, Original Formula vb.) olarak ayrılır.
+> - **Mimari Kararımız:** `Brand` (`types/brand.ts`, `/api/brands`, `/brands/[slug]`) ve `Collection` (`types/collection.ts`, `/api/collections`, `/collections/[slug]`) veri modelleri ve rotaları **ayrı** tutulacaktır.
+> - **Hocaya Sorulacak Soru:** "Atelier Rebul tek markalı bir site olduğu için `brands` verisini markanın alt serileri/kapsül markaları olarak mı yoksa örnek 8 alt marka/parfüm evi olarak mı kurgulamamız uygun olur?" Onay sonrası veri buna göre kesinleştirilecektir.
+
+---
+
+## 2. Faz 0 Çıktıları: Hedef Site Envanteri ve Teknik Tasarım
+
+### 2.1 Atelier Rebul Site Envanteri (Sayfalar, Menüler, Modallar, Drawer'lar, Akışlar)
+
+#### A. Üst Menü ve Mega Menü Yapısı
+1. **Duyuru Barı (Announcement Bar):** Ücretsiz kargo eşiği, hoş geldin indirimi veya kampanya duyurusu.
+2. **Ana Navigasyon (Mega Menü Destekli):**
+   - **Parfüm:** Kadın Parfüm, Erkek Parfüm, Unisex / İmza Parfümler, Parfüm Setleri
+   - **Kolonya:** Klasik Kolonyalar, İmza Kolonyalar (İstanbul, Lavanda, Ice vb.), Refill / Yedek Seçenekler
+   - **Ev İçin:** Çubuklu Oda Kokuları, Kokulu Mumlar, Oda & Çamaşır Spreyleri, Araba Kokuları
+   - **Banyo & Vücut:** Sıvı Sabunlar, Katı Sabunlar, Duş Jelleri, El & Vücut Losyonları, Saç & Vücut Mistleri, Saç Bakım
+   - **Hediye Setleri:** Özel Gün Setleri, Kişiselleştirilebilir Hediye Kutuları
+   - **Koleksiyonlar:** İstanbul, Pera, 1895, Çırağan, Original Formula, Botanical, Green Tea, Mandarin
+   - **Markalar / Seriler & Kampanyalar:** Öne çıkan seriler, Çok Satanlar, En Yeniler, Kampanyalar
+3. **Yardımcı Üst Bağlantılar:** Mağaza Bul, Hesabım / Giriş Yap, Favorilerim, Arama İkonu, Sepetim (adet rozetli).
+
+#### B. Modal Pencereler ve Drawer (Çekmece) Paneller
+1. **Mini Sepet Çekmecesi (`MiniCartDrawer`):** Sağdan açılır; sepetteki ürünler, adet artırma/azaltma, silme, ücretsiz kargo ilerleme çubuğu, ara toplam, "Sepete Git" ve "Ödemeye Geç" butonları.
+2. **Mobil Menü Çekmecesi (`MobileMenuDrawer`):** Soldan açılır; akordeon kategori/koleksiyon ağacı, hesap ve mağaza bağlantıları.
+3. **Mobil Filtre Çekmecesi (`FilterDrawer`):** Kategori ve arama sayfalarında mobilde açılan filtreleme/sıralama paneli (koku ailesi, notalar, fiyat aralığı, koleksiyon, hacim).
+4. **Hızlı Ürün Önizleme Modalı (`QuickViewModal`):** Ürün kartından açılır; görsel, başlık, fiyat, hacim/varyant seçimi, kısa koku notaları, sepete ekle.
+5. **Giriş / Kayıt Modalı (`AuthModal`):** Misafir kullanıcı korumalı bir işlem (favori ekleme, hızlı ödeme vb.) tetiklediğinde açılır.
+6. **Adres Ekle / Düzenle Modalı (`AddressModal`):** Hesap > Adreslerim ve Ödeme sayfasında kullanılan doğrulamalı adres formu.
+7. **Arama Öneri Açılır Paneli (`SearchDropdown`):** Arama çubuğuna yazarken canlı (debounced) öneriler ve popüler aramalar.
+8. **Bildirim Sistemi (`ToastContainer`):** Sepete eklendi, favorilere eklendi, form/API hatası gibi anlık bildirimler.
+
+#### C. Temel Kullanıcı Akışları
+1. **Keşif ve Arama Akışı:** Ana Sayfa / Mega Menü → Kategori veya Koleksiyon Listeleme (filtre, sıralama, sayfalama) → Arama (canlı öneri + sonuç sayfası) → Ürün Detay (galeri, hacim varyantı, üst/orta/alt koku notaları, yorumlar, benzer ürünler).
+2. **Misafir Sepet → Giriş → Firestore Birleştirme Akışı:**
+   - Misafir kullanıcı sepete ürün eklediğinde sepet `localStorage` (`ar_guest_cart`) üzerinde saklanır.
+   - Kullanıcı giriş yaptığında veya kayıt olduğunda `cart.ts` store'u, `localStorage`'daki misafir sepetini Firestore `carts/{uid}` koleksiyonundaki sepetle güvenli şekilde birleştirir (aynı ürün+varyant varsa adet toplanır, yoksa eklenir) ve `localStorage` misafir anahtarı temizlenir.
+3. **Firebase Auth Initialization & Middleware Akışı:**
+   - `plugins/firebase.client.ts` başlangıçta `onAuthStateChanged` dinleyicisini tek seferlik bir `authReady` Promise'ine bağlar.
+   - `auth.ts` ve `guest.ts` route middleware'leri yönlendirme kararı vermeden önce `await authStore.waitForAuthReady()` bekler; böylece sayfa yenilemede (F5) oturum varken yanlışlıkla `/login`'e atma problemi önlenir.
+4. **Çok Adımlı Satın Alma Akışı (Simülasyon):** Sepet (`/cart`) → `cart-not-empty` + `auth` middleware kontrolü → Ödeme (`/checkout`: 1. Adres Seçimi/Ekleme → 2. Kargo Yöntemi → 3. Ödeme Bilgileri Simülasyonu) → Sipariş Onayı (`/order-confirmation/[id]`) ve Firestore `orders` kaydı + sepet sıfırlama.
+5. **Hesap Yönetimi Akışı:** Profilim → Siparişlerim (Liste + Detay) → Adreslerim (Ekle/Düzenle/Sil) → Favorilerim → Yorumlarım.
+
+---
+
+### 2.2 Sayfa ve Rota Envanter Tablosu (22 Sayfa — Asgari 15 Şartı Doğrulandı)
+
+> **Doğrulama:** Toplam **22 ayrı `.vue` sayfa dosyası** (`error.vue` dahil 23) planlanmıştır. Dinamik ve iç içe rotalar: **6 adet** (`category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]` + `account/` nested yapısı) — asgari 4 şartını karşılar.
+
+| # | Route Path | Vue Dosya Yolu (`pages/`) | Layout | Render Modu | Veri Kaynağı | Temel Organism Bileşenleri |
+| :-: | :--- | :--- | :--- | :---: | :--- | :--- |
+| 1 | `/` | `pages/index.vue` | `default` | **SSR** | Express (`/banners`, `/products`, `/collections`, `/campaigns`) | `HeroCarousel`, `CategoryShowcase`, `ProductGrid`, `CampaignBanner` |
+| 2 | `/category/:slug` | `pages/category/[slug].vue` | `default` | **SSR** | Express (`/categories/:slug`, `/products?category=`) | `FilterSidebar`, `ProductGrid`, `QuickViewModal` |
+| 3 | `/product/:id` | `pages/product/[id].vue` | `default` | **SSR** | Express (`/products/:id`, `/products/:id/related`) + Firestore (`reviews`) | `ProductDetailGallery`, `ProductDetailInfo`, `ProductReviews`, `ProductGrid` |
+| 4 | `/search` | `pages/search.vue` | `default` | **SSR** | Express (`/search?q=...`) | `FilterSidebar`, `ProductGrid` |
+| 5 | `/collections/:slug` | `pages/collections/[slug].vue` | `default` | **SSR** | Express (`/collections/:slug`, `/products?collection=`) | `CollectionHero`, `FilterSidebar`, `ProductGrid` |
+| 6 | `/brands/:slug` | `pages/brands/[slug].vue` | `default` | **SSR** | Express (`/brands/:slug`, `/products?brand=`) | `CollectionHero`, `ProductGrid` |
+| 7 | `/campaigns` | `pages/campaigns.vue` | `default` | **SSR** | Express (`/campaigns`) | `CampaignGrid`, `ProductGrid` |
+| 8 | `/stores` | `pages/stores.vue` | `default` | **SSG** | Express / Statik JSON (`/stores`) | `StoreLocatorList` |
+| 9 | `/about` | `pages/about.vue` | `default` | **SSG** | Statik içerik | `StoryTimeline`, `EditorialSection` |
+| 10 | `/faq` | `pages/faq.vue` | `default` | **SSG** | Statik içerik | `FaqAccordion` |
+| 11 | `/contact` | `pages/contact.vue` | `default` | **SSG** | Statik içerik | `ContactFormSection` |
+| 12 | `/privacy-policy` | `pages/privacy-policy.vue` | `default` | **SSG** | Statik içerik | `LegalContentSection` |
+| 13 | `/return-policy` | `pages/return-policy.vue` | `default` | **SSG** | Statik içerik | `LegalContentSection` |
+| 14 | `/terms` | `pages/terms.vue` | `default` | **SSG** | Statik içerik | `LegalContentSection` |
+| 15 | `/cart` | `pages/cart.vue` | `default` | **CSR** (`ssr: false`) | Pinia `cart` + `localStorage` / Firestore | `CartList`, `CheckoutSummary` |
+| 16 | `/checkout` | `pages/checkout.vue` | `checkout` | **CSR** (`ssr: false`) | Pinia `cart`, Firestore (`addresses`, `orders`) | `CheckoutStepper`, `AddressSelector`, `PaymentSimulationForm`, `CheckoutSummary` |
+| 17 | `/order-confirmation/:id` | `pages/order-confirmation/[id].vue` | `checkout` | **CSR** (`ssr: false`) | Firestore (`orders/:id`) | `OrderConfirmationCard` |
+| 18 | `/login` | `pages/login.vue` | `auth` | **CSR** (`ssr: false`) | Firebase Auth | `AuthForm` |
+| 19 | `/register` | `pages/register.vue` | `auth` | **CSR** (`ssr: false`) | Firebase Auth + Firestore (`users`) | `AuthForm` |
+| 20 | `/forgot-password` | `pages/forgot-password.vue` | `auth` | **CSR** (`ssr: false`) | Firebase Auth | `ForgotPasswordForm` |
+| 21 | `/account` | `pages/account/index.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`users`) | `ProfileForm` |
+| 22 | `/account/orders` | `pages/account/orders/index.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`orders`) | `OrderHistoryList` |
+| 23 | `/account/orders/:id` | `pages/account/orders/[id].vue` | `account` | **CSR** (`ssr: false`) | Firestore (`orders/:id`) | `OrderDetailCard` |
+| 24 | `/account/addresses` | `pages/account/addresses.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`addresses`) | `AddressBook`, `AddressModal` |
+| 25 | `/account/favorites` | `pages/account/favorites.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`favorites`) + Express | `ProductGrid` |
+| 26 | `/account/reviews` | `pages/account/reviews.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`reviews`) | `UserReviewsList` |
+| - | Hata / 404 | `error.vue` (kök) | `default` | Dinamik | Nuxt Error | `ErrorStateSection` |
+
+**Render Modu Dağılımı Özeti:** SSR = **7** (asgari 6) · SSG = **7** (asgari 4) · CSR = **12** (asgari 2).
+
+---
+
+### 2.3 Görsel Analiz & Merkezi CSS Design Token Sistemi (`assets/css/tokens.css`)
+
+Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası estetiğine uygun merkezi CSS değişkenleri:
+
+- **Renk Paleti:**
+  - `--color-bg-primary: #FAF8F5` (Krem / Fildişi ana zemin)
+  - `--color-bg-surface: #FFFFFF` (Ürün kartı ve modal yüzeyi)
+  - `--color-bg-subtle: #F2EFE9` (Bölüm ayırıcı / hover yüzeyi)
+  - `--color-text-primary: #1F1F1D` (Kömür / Antrasit ana metin)
+  - `--color-text-secondary: #5C5A55` (İkincil açıklama metni)
+  - `--color-text-muted: #8C8881` (Etiket / kategori üst yazısı)
+  - `--color-accent-primary: #2D4233` (Botanik / Koyu Orman Yeşili)
+  - `--color-accent-gold: #B08D57` (Altın / Bronz vurgu)
+  - `--color-border: #E5E0D8` (İnce zarif kenarlık)
+  - `--color-danger: #9E3B33` · `--color-success: #2E6B47` · `--color-warning: #B57C2E`
+- **Tipografi:**
+  - `--font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif` (Zarif tırnaklı başlıklar)
+  - `--font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif` (Temiz UI ve gövde metni)
+  - Tipografi ölçeği: `--text-xs` (12px) → `--text-sm` (14px) → `--text-base` (16px) → `--text-lg` (18px) → `--text-xl` (22px) → `--text-2xl` (28px) → `--text-3xl` (36px)
+- **Spacing & Layout:**
+  - 4px tabanlı skala: `--space-1` (4px), `--space-2` (8px), `--space-3` (12px), `--space-4` (16px), `--space-6` (24px), `--space-8` (32px), `--space-12` (48px), `--space-16` (64px)
+  - `--container-max: 1360px`, `--header-height: 76px`
+- **Responsive Kırılımlar (3 Kırılım):**
+  - Mobil: `< 768px` (2 sütun ürün grid, alt/drawer filtre, hamburger menü)
+  - Tablet: `768px – 1023px` (3 sütun ürün grid)
+  - Masaüstü: `>= 1024px` (4 sütun ürün grid, sabit sol filtre paneli, tam mega menü)
+- **Ürün Kartı, Header/Footer & Animasyonlar:**
+  - Ürün kartı: Üstte 3:4 oranında görsel + hover'da ikinci görsele yumuşak geçiş (`opacity 0.3s ease`) + sağ altta beliren hızlı sepet/önizleme butonları + üst köşede minimal rozet + altta seri adı, başlık, hacim/fiyat.
+  - Drawer & Modal geçişleri: `transform` ve `opacity` ile `250ms cubic-bezier(0.22, 1, 0.36, 1)`.
+
+---
+
+### 2.4 Planlanan Bileşen, Store, Composable, Middleware, Tip, Endpoint ve Koleksiyon İsimleri
+
+- **Layouts (`layouts/`, 4 adet):** `default.vue`, `auth.vue`, `checkout.vue`, `account.vue`
+- **Atoms (`components/atoms/`, 16 adet):** `AppButton`, `AppInput`, `AppLabel`, `AppBadge`, `AppIcon`, `AppPrice`, `AppRating`, `AppCheckbox`, `AppRadio`, `AppTag`, `AppSpinner`, `AppSkeleton`, `AppDivider`, `AppAvatar`, `AppImage`, `AppTextarea`
+- **Molecules (`components/molecules/`, 13 adet):** `SearchBar`, `ProductPrice`, `QuantitySelector`, `FormField`, `Breadcrumb`, `CartItemRow`, `VariantSelector`, `RatingSummary`, `FilterChip`, `PaginationControls`, `NewsletterForm`, `EmptyState`, `ScentNotesList`
+- **Organisms (`components/organisms/`, 14 adet):** `AppHeader`, `AppFooter`, `HeroCarousel`, `ProductCard`, `ProductGrid`, `FilterSidebar`, `MiniCartDrawer`, `MobileMenuDrawer`, `FilterDrawer`, `QuickViewModal`, `AuthModal`, `AddressModal`, `CheckoutSummary`, `ToastContainer`
+- **Pinia Stores (`stores/`, 5 adet):** `auth.ts`, `cart.ts`, `favorites.ts`, `catalog.ts`, `ui.ts`
+- **Composables (`composables/`, 7 adet):** `useProducts.ts`, `useCart.ts`, `useAuth.ts`, `useFavorites.ts`, `useDebounce.ts`, `useFormValidation.ts`, `useToast.ts`
+- **Middleware (`middleware/`, 3 adet):** `auth.ts`, `guest.ts`, `cart-not-empty.ts`
+- **TypeScript Interfaces (`types/`, 14 adet):** `Product`, `ProductVariant`, `ScentNotes`, `Category`, `Brand`, `Collection`, `Campaign`, `Banner`, `CartItem`, `Order`, `UserProfile`, `Address`, `Review`, `ApiResponse<T>` / `PaginatedResponse<T>`
+- **Express Endpoints (`server-api/`, 13 GET ucu):**
+  1. `GET /api/health`
+  2. `GET /api/products` *(filtreleme, sıralama, sayfalama)*
+  3. `GET /api/products/:id`
+  4. `GET /api/products/:id/related`
+  5. `GET /api/categories`
+  6. `GET /api/categories/:slug`
+  7. `GET /api/brands`
+  8. `GET /api/brands/:slug`
+  9. `GET /api/collections`
+  10. `GET /api/collections/:slug`
+  11. `GET /api/campaigns`
+  12. `GET /api/banners`
+  13. `GET /api/search` *(filtreleme, sıralama, sayfalama)* + `GET /api/search/suggestions`
+- **Firebase Koleksiyonları (6 adet):** `users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`
+
+---
+
+## 3. Fazlara Ayrılmış Uygulama Yol Haritası
+
+### Faz 0: Onay, Analiz ve Envanter (TAMAMLANDI — Kullanıcı & Hoca Onayı Bekleniyor)
+- [x] **0.1** Hedef site (`atelierrebul.com.tr`) erişilebilir sayfa, mega menü, modal, drawer ve kullanıcı akışlarının envanterlenmesi (scraping yapılmadan).
+- [x] **0.2** 22+ sayfalık rota/layout/render modu/veri kaynağı/organism eşleme tablosunun oluşturulması.
+- [x] **0.3** Renk paleti, tipografi, spacing, responsive kırılımlar ve merkezi CSS design token sisteminin planlanması.
+- [x] **0.4** Atom, molecule, organism, store, composable, middleware, TS interface, Express endpoint ve Firebase koleksiyon isimlerinin belirlenmesi.
+- [x] **0.5** Brand vs Collection ayrımının tasarlanması ve öğretim üyesiyle netleştirilecek notun kaydedilmesi.
+- [x] **0.6** Misafir sepeti (`localStorage` + Firestore merge) ve Firebase Auth initialization (`authReady`) stratejisinin planlanması.
+- [x] **0.7** `PROJE_YOL_HARITASI.md` ve `REQUIREMENTS_CHECKLIST.md` dosyalarının oluşturulması.
+- [ ] **0.8** Öğretim üyesinden `atelierrebul.com.tr` ve 8 marka yorumu için onay alınması (paralel sürdürülebilir).
+
+### Faz 1: Proje İskeleti, Kurallar ve Temel Doğrulama *(Onay Sonrası Başlanacak)*
+- [ ] **1.1** Git deposunun başlatılması (`git init`, `.gitignore`), ilk anlamlı commit'ler.
+- [ ] **1.2** Nuxt 3 + TypeScript (`strict: true`, `any` yasak) + Pinia kurulumu.
+- [ ] **1.3** Klasör yapısının (`components/atoms|molecules|organisms`, `layouts`, `pages`, `stores`, `composables`, `middleware`, `types`, `utils`, `plugins`, `server-api`, `tests`) kurulması.
+- [ ] **1.4** `AGENTS.md` (mimari bağımlılık kuralları, TS strict kuralları, isimlendirme standartları, yasaklar), `AI-LOG.md`, `.env.example`, `README.md` oluşturulması.
+- [ ] **1.5** `types/` altında 14 TypeScript arayüzünün yazılması.
+- [ ] **1.6 Faz 1 Doğrulama:** `npx nuxi typecheck` ve Vitest kurulumu/smoke testi çalıştırılması.
+
+### Faz 2: Express Yerel API + Örnek JSON Verisi
+- [ ] **2.1** `server-api/data/*.json` içinde en az 100 ürün, 10 kategori, 8 marka/koleksiyon, kampanya ve banner verilerinin özgün olarak üretilmesi.
+- [ ] **2.2** Express sunucusu (`port 3001`), CORS, query doğrulama, tutarlı HTTP hata kodları (`400/404/422/500`), tipli `ApiResponse` / `PaginatedResponse` ve en az 2 uçta filtre/sıralama/sayfalama.
+- [ ] **2.3** `npm run api` ve `npm run dev` scriptlerinin ayarlanması.
+- [ ] **2.4 Faz 2 Doğrulama:** Express endpoint birim/entegrasyon testleri (Vitest) ve TypeScript kontrolü.
+
+### Faz 3: Atomic Design UI Kütüphanesi & Design Token'lar
+- [ ] **3.1** `assets/css/tokens.css` ve temel stil sisteminin yazılması.
+- [ ] **3.2** 4 Layout (`default`, `auth`, `checkout`, `account`).
+- [ ] **3.3** 16 Atom + 13 Molecule + 14 Organism bileşenin bağımlılık yönüne sadık kalarak geliştirilmesi.
+- [ ] **3.4 Faz 3 Doğrulama:** Atom/Molecule birim testleri (Vitest), erişilebilirlik (ARIA/semantic) kontrolü ve `nuxi typecheck`.
+
+### Faz 4: Alışveriş & Statik Sayfalar, Store'lar ve Render Modları
+- [ ] **4.1** 5 Pinia Store ve 7 Composable'ın yazılması.
+- [ ] **4.2** SSR (7 sayfa) ve SSG (7 sayfa) sayfalarının geliştirilmesi, `useSeoMeta` / `useHead` ve loading/error/empty state'lerin eklenmesi.
+- [ ] **4.3** `nuxt.config.ts` `routeRules` yapılandırması.
+- [ ] **4.4 Faz 4 Doğrulama:** Store/Composable Vitest testleri, `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** erken uyumluluk testi + sıfır hidrasyon hatası kontrolü.
+
+### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware
+- [ ] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules`).
+- [ ] **5.2** `localStorage` misafir sepeti → giriş sonrası Firestore sepet birleştirme akışı.
+- [ ] **5.3** 3 Route Middleware (`auth`, `guest`, `cart-not-empty`).
+- [ ] **5.4** Kimlik, Sepet, Çok Adımlı Ödeme Simülasyonu, Sipariş Onayı, İç İçe Hesap Sayfaları ve `error.vue` (4 formda istemci doğrulaması dahil).
+- [ ] **5.5 Faz 5 Doğrulama:** Middleware/Sepet merge testleri, `nuxi typecheck`, `nuxt build`, konsol temizliği kontrolü.
+
+### Faz 6: Cila, Performans, Erişilebilirlik, Test ve Teslim
+- [ ] **6.1** Mobil, tablet ve masaüstü responsive denetimi.
+- [ ] **6.2** Bonus Hedefleri: Lighthouse performans skoru ≥ 80 ve erişilebilirlik iyileştirmeleri doğrulaması; Vitest kapsamının tamamlanması.
+- [ ] **6.3** `nuxt build` ve `nuxt generate` son kontrolü; temiz `npm install` testi.
+- [ ] **6.4** `README.md`, `AI-LOG.md` (≥10 gerçek kayıt), en çok 2 sayfalık kısa rapor ve 3–5 dk demo videosu.
+- [ ] **6.5** En az 50 anlamlı Git commit ve gizli anahtar sızıntısı kontrolü; sözlü savunma hazırlığı.
+
+### Faz 7: Opsiyonel Bonus Özellikler *(Zaman Kalırsa)*
+- [ ] **7.1** Çoklu dil desteği (`@nuxtjs/i18n` — TR/EN).
+- [ ] **7.2** Karanlık tema (Dark Mode CSS token varyantı).
+- [ ] **7.3** Canlı yayın (Deploy).
+
+---
+
+## 4. Yapılan İşlemler Günlüğü
+
+| Tarih / Saat | Yapılan İşlem | Güncellenen Dosyalar |
+| :--- | :--- | :--- |
+| 2026-12-19 22:38 | `proje_gereksinimleri.pdf` incelendi, ilk yol haritası oluşturuldu. | `PROJE_YOL_HARITASI.md` |
+| 2026-12-19 22:51 | Faz 0 tamamlandı: Atelier Rebul sayfa/menü/modal/drawer envanteri, 26 satırlık rota tablosu, CSS design token planı, tüm bileşen/store/endpoint/koleksiyon isim listeleri, Brand-Collection ayrımı notu, misafir sepeti + Firebase `authReady` stratejisi eklendi; gereksinim takip dosyası oluşturuldu. | `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |

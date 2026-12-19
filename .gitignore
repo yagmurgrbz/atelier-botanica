@@ -1,0 +1,19 @@
+# Nuxt / Node
+node_modules/
+.nuxt/
+.output/
+dist/
+.nitro/
+.cache/
+coverage/
+
+# Environment variables (secret keys must never be committed)
+.env
+.env.local
+.env.*.local
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
