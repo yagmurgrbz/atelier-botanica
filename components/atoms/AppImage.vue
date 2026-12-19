@@ -1,0 +1,92 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+
+interface Props {
+  src: string
+  alt: string
+  fallbackSrc?: string
+  aspectRatio?: string
+  loading?: 'lazy' | 'eager'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  fallbackSrc: '/images/placeholders/product-1.svg',
+  aspectRatio: '1 / 1',
+  loading: 'lazy'
+})
+
+const currentSrc = ref(props.src)
+const isLoaded = ref(false)
+
+watch(
+  () => props.src,
+  (next) => {
+    currentSrc.value = next
+    isLoaded.value = false
+  }
+)
+
+function onLoad(): void {
+  isLoaded.value = true
+}
+
+function onError(): void {
+  if (currentSrc.value !== props.fallbackSrc) {
+    currentSrc.value = props.fallbackSrc
+  }
+  isLoaded.value = true
+}
+</script>
+
+<template>
+  <div class="app-image" :style="{ aspectRatio }">
+    <div v-if="!isLoaded" class="app-image__placeholder" aria-hidden="true" />
+    <img
+      :src="currentSrc"
+      :alt="alt"
+      :loading="loading"
+      class="app-image__img"
+      :class="{ 'is-loaded': isLoaded }"
+      @load="onLoad"
+      @error="onError"
+    >
+  </div>
+</template>
+
+<style scoped>
+.app-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-product);
+}
+
+.app-image__placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f4f2ef 25%, #ebe7e1 50%, #f4f2ef 75%);
+  background-size: 200% 100%;
+  animation: img-shimmer 1.4s ease infinite;
+}
+
+.app-image__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.app-image__img.is-loaded {
+  opacity: 1;
+}
+
+@keyframes img-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+</style>
