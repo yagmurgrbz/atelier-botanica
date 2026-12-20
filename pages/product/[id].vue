@@ -1,0 +1,217 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import type { ApiResponse, Product, Review } from '~/types'
+import { useUiStore } from '~/stores/ui'
+import { useCart } from '~/composables/useCart'
+import { useFavorites } from '~/composables/useFavorites'
+import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
+import ProductDetailGallery from '~/components/organisms/ProductDetailGallery.vue'
+import ProductDetailInfo from '~/components/organisms/ProductDetailInfo.vue'
+import ProductReviews from '~/components/organisms/ProductReviews.vue'
+import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
+import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
+import EmptyState from '~/components/molecules/EmptyState.vue'
+import AppButton from '~/components/atoms/AppButton.vue'
+
+definePageMeta({
+  layout: false
+})
+
+const route = useRoute()
+const config = useRuntimeConfig()
+const apiBase = config.public.apiBaseUrl
+
+const uiStore = useUiStore()
+const { addToCart } = useCart()
+const { favoriteIds, isFavorite, toggleFavorite } = useFavorites()
+
+const productIdOrSlug = computed(() => String(route.params.id ?? ''))
+
+const {
+  data: productRes,
+  pending: productLoading,
+  error: productError
+} = await useAsyncData(
+  () => `product-detail-${productIdOrSlug.value}`,
+  () =>
+    $fetch<ApiResponse<Product>>(
+      `${apiBase}/products/${encodeURIComponent(productIdOrSlug.value)}`
+    ),
+  { watch: [productIdOrSlug] }
+)
+
+if (productError.value) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Ürün bulunamadı',
+    fatal: true
+  })
+}
+
+const product = computed(() => productRes.value?.data ?? null)
+
+const {
+  data: relatedRes,
+  pending: relatedLoading,
+  error: relatedError,
+  refresh: refreshRelated
+} = await useAsyncData(
+  () => `product-related-${productIdOrSlug.value}`,
+  () =>
+    $fetch<ApiResponse<Product[]>>(
+      `${apiBase}/products/${encodeURIComponent(productIdOrSlug.value)}/related`
+    ),
+  { watch: [productIdOrSlug] }
+)
+
+const relatedProducts = computed(() => relatedRes.value?.data ?? [])
+
+const sampleReviews = computed<Review[]>(() => {
+  if (!product.value) return []
+  return [
+    {
+      id: `rev-${product.value.id}-1`,
+      productId: product.value.id,
+      userId: 'demo-1',
+      userName: 'Selin K.',
+      rating: 5,
+      comment: 'Kalıcılığı ve şişe tasarımı beklediğimden çok daha zarif.',
+      createdAt: '12 Aralık 2026'
+    },
+    {
+      id: `rev-${product.value.id}-2`,
+      productId: product.value.id,
+      userId: 'demo-2',
+      userName: 'Mert A.',
+      rating: 4,
+      comment: 'Günlük kullanım için dengeli ve ferah bir koku profili sunuyor.',
+      createdAt: '05 Aralık 2026'
+    }
+  ]
+})
+
+const seoTitle = computed(() =>
+  product.value ? `${product.value.title} | Atelier Botanica` : 'Ürün Detayı | Atelier Botanica'
+)
+const seoDescription = computed(
+  () => product.value?.description ?? 'Atelier Botanica imza kokuları ve bakım ürünleri.'
+)
+
+useSeoMeta({
+  title: seoTitle,
+  description: seoDescription,
+  ogTitle: seoTitle,
+  ogDescription: seoDescription,
+  ogType: 'website',
+  ogImage: () => product.value?.images[0] ?? '/images/products/perfume-1.jpg'
+})
+</script>
+
+<template>
+  <DefaultPageShell>
+    <div class="container product-page">
+      <div v-if="productLoading" class="product-page__skeleton">
+        <AppSkeleton height="420px" />
+        <AppSkeleton height="420px" />
+      </div>
+
+      <template v-else-if="product">
+        <Breadcrumb
+          :items="[
+            { label: 'Ana Sayfa', to: '/' },
+            { label: product.categorySlug, to: `/category/${product.categorySlug}` },
+            { label: product.title }
+          ]"
+        />
+
+        <div class="product-page__grid">
+          <ProductDetailGallery
+            :images="product.images"
+            :title="product.title"
+            :badge="product.badge"
+          />
+
+          <ProductDetailInfo
+            :product="product"
+            :is-favorite="isFavorite(product.id)"
+            @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
+            @toggle-favorite="toggleFavorite($event.id, $event.title)"
+          />
+        </div>
+
+        <ProductReviews
+          :rating="product.rating"
+          :review-count="product.reviewCount"
+          :reviews="sampleReviews"
+        />
+
+        <section class="product-page__related" aria-label="Benzer Ürünler">
+          <h2 class="product-page__related-title">Benzer Ürünler</h2>
+
+          <div v-if="relatedError" role="alert">
+            <EmptyState
+              title="Benzer ürünler yüklenemedi"
+              description="Sunucudan öneriler alınırken bir sorun oluştu."
+            >
+              <template #action>
+                <AppButton variant="outline" @click="refreshRelated()">Tekrar Dene</AppButton>
+              </template>
+            </EmptyState>
+          </div>
+
+          <ProductGrid
+            v-else
+            :products="relatedProducts"
+            :loading="relatedLoading"
+            :columns="4"
+            :favorite-ids="favoriteIds"
+            @add-to-cart="addToCart($event)"
+            @quick-view="uiStore.openQuickView($event)"
+            @toggle-favorite="toggleFavorite($event.id, $event.title)"
+          />
+        </section>
+      </template>
+    </div>
+  </DefaultPageShell>
+</template>
+
+<style scoped>
+.product-page {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-12);
+}
+
+.product-page__skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.product-page__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .product-page__skeleton,
+  .product-page__grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.product-page__related {
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+
+.product-page__related-title {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+</style>

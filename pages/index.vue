@@ -1,64 +1,83 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { ApiResponse, Banner, CartItem, Product } from '~/types'
-import AppHeader from '~/components/organisms/AppHeader.vue'
-import AppFooter from '~/components/organisms/AppFooter.vue'
+import type { ApiResponse, Banner, PaginatedResponse, Product, ProductQueryParams } from '~/types'
+import { useUiStore } from '~/stores/ui'
+import { useCart } from '~/composables/useCart'
+import { useFavorites } from '~/composables/useFavorites'
+import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import HeroCarousel from '~/components/organisms/HeroCarousel.vue'
 import EditorialBannerSlider from '~/components/organisms/EditorialBannerSlider.vue'
 import EditorialSplitSection from '~/components/organisms/EditorialSplitSection.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
 import ArtisanalShowcase from '~/components/organisms/ArtisanalShowcase.vue'
 import SeoTextBlock from '~/components/organisms/SeoTextBlock.vue'
-import MiniCartDrawer from '~/components/organisms/MiniCartDrawer.vue'
-import MobileMenuDrawer from '~/components/organisms/MobileMenuDrawer.vue'
-import QuickViewModal from '~/components/organisms/QuickViewModal.vue'
-import AuthModal from '~/components/organisms/AuthModal.vue'
-import ToastContainer, { type ToastMessage } from '~/components/organisms/ToastContainer.vue'
+import EmptyState from '~/components/molecules/EmptyState.vue'
+import AppButton from '~/components/atoms/AppButton.vue'
 
 definePageMeta({
   layout: false
 })
 
+const pageTitle = 'Atelier Botanica | Parfüm, Kolonya, Ev Kokuları ve Kişisel Bakım'
+const pageDescription =
+  '1895 eczacılık mirası ile imza parfümler, kolonyalar, mumlar ve ev kokuları.'
+
 useSeoMeta({
-  title: 'Atelier Botanica | Parfüm, Kolonya, Ev Kokuları ve Kişisel Bakım',
-  description: '1895 eczacılık mirası ile imza parfümler, kolonyalar, mumlar ve ev kokuları.'
+  title: pageTitle,
+  description: pageDescription,
+  ogTitle: pageTitle,
+  ogDescription: pageDescription,
+  ogType: 'website',
+  ogImage: '/images/banners/hero-1.jpg'
 })
 
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl
 
-const { data: bannersRes } = await useAsyncData('home-banners', () =>
-  $fetch<ApiResponse<Banner[]>>(`${apiBase}/banners`).catch(() => ({ success: false, data: [] as Banner[] }))
-)
+const uiStore = useUiStore()
+const { addToCart } = useCart()
+const { favoriteIds, toggleFavorite } = useFavorites()
 
-const { data: productsRes, pending: productsLoading } = await useAsyncData('home-featured', () =>
-  $fetch<ApiResponse<Product[]>>(`${apiBase}/products/featured`).catch(() => ({
-    success: false,
-    data: [] as Product[]
-  }))
-)
-
-const banners = computed(() => bannersRes.value?.data ?? [])
-const allFeatured = computed(() => productsRes.value?.data ?? [])
+const {
+  data: bannersRes,
+  error: bannersError,
+  refresh: refreshBanners
+} = await useAsyncData('home-banners', () => $fetch<ApiResponse<Banner[]>>(`${apiBase}/banners`))
 
 type RecoTab = 'bestsellers' | 'newest' | 'gifts'
 const activeTab = ref<RecoTab>('bestsellers')
 
-const tabProducts = computed(() => {
-  if (activeTab.value === 'newest') {
-    return allFeatured.value.slice(2, 6)
+const tabQueryMap: Record<RecoTab, ProductQueryParams> = {
+  bestsellers: { sort: 'rating_desc', limit: 4, page: 1 },
+  newest: { sort: 'newest', limit: 4, page: 1 },
+  gifts: { category: 'hediye-setleri', sort: 'featured', limit: 4, page: 1 }
+}
+
+const {
+  data: tabProductsRes,
+  pending: productsLoading,
+  error: productsError,
+  refresh: refreshProducts
+} = await useAsyncData(
+  'home-reco-products',
+  () =>
+    $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
+      query: tabQueryMap[activeTab.value]
+    }),
+  {
+    watch: [activeTab]
   }
-  if (activeTab.value === 'gifts') {
-    return allFeatured.value.slice(4, 8)
-  }
-  return allFeatured.value.slice(0, 4)
-})
+)
+
+const banners = computed(() => bannersRes.value?.data ?? [])
+const tabProducts = computed(() => tabProductsRes.value?.data ?? [])
 
 const editorialSlides = [
   {
     id: 'ed-1',
     title: 'Baharatlı Amber Koleksiyonu',
-    description: 'Tarçın, safran ve sıcak amber notalarıyla yaşam alanlarınıza sofistike bir kış atmosferi taşıyın.',
+    description:
+      'Tarçın, safran ve sıcak amber notalarıyla yaşam alanlarınıza sofistike bir kış atmosferi taşıyın.',
     lifestyleImage: '/images/banners/hero-2.jpg',
     productImage: '/images/products/candle-1.jpg',
     to: '/category/mumlar'
@@ -66,96 +85,32 @@ const editorialSlides = [
   {
     id: 'ed-2',
     title: '1895 İmza Özleri',
-    description: 'Asırlık eczacılık formüllerinden ilham alan yüksek konsantrasyonlu parfüm seçkisi.',
+    description:
+      'Asırlık eczacılık formüllerinden ilham alan yüksek konsantrasyonlu parfüm seçkisi.',
     lifestyleImage: '/images/banners/hero-1.jpg',
     productImage: '/images/products/perfume-1.jpg',
     to: '/collections/1895'
   }
 ]
 
-const cartItems = ref<CartItem[]>([])
-const favoriteIds = ref<string[]>([])
-const isCartOpen = ref(false)
-const isMobileMenuOpen = ref(false)
-const isAuthOpen = ref(false)
-const quickViewProduct = ref<Product | null>(null)
-const toasts = ref<ToastMessage[]>([])
-
-const cartCount = computed(() => cartItems.value.reduce((sum, i) => sum + i.quantity, 0))
-
-function pushToast(text: string, type: ToastMessage['type'] = 'success'): void {
-  const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
-  toasts.value.push({ id, type, text })
-  setTimeout(() => {
-    toasts.value = toasts.value.filter((t) => t.id !== id)
-  }, 3500)
-}
-
-function addToCart(product: Product, variantId?: string): void {
-  const variant = variantId
-    ? product.variants.find((v) => v.id === variantId) ?? product.variants[0]
-    : product.variants[0]
-  if (!variant) return
-
-  const existing = cartItems.value.find(
-    (item) => item.productId === product.id && item.variantId === variant.id
-  )
-  if (existing) {
-    existing.quantity += 1
-  } else {
-    cartItems.value.push({
-      productId: product.id,
-      variantId: variant.id,
-      title: product.title,
-      variantLabel: variant.label,
-      price: variant.price,
-      quantity: 1,
-      image: product.images[0] ?? '/images/products/perfume-1.jpg',
-      slug: product.slug
-    })
-  }
-  pushToast(`"${product.title}" sepete eklendi.`)
-  isCartOpen.value = true
-}
-
-function updateCartQuantity(payload: { productId: string; variantId: string; quantity: number }): void {
-  const target = cartItems.value.find(
-    (item) => item.productId === payload.productId && item.variantId === payload.variantId
-  )
-  if (target) target.quantity = payload.quantity
-}
-
-function removeFromCart(payload: { productId: string; variantId: string }): void {
-  cartItems.value = cartItems.value.filter(
-    (item) => !(item.productId === payload.productId && item.variantId === payload.variantId)
-  )
-}
-
-function toggleFavorite(product: Product): void {
-  if (favoriteIds.value.includes(product.id)) {
-    favoriteIds.value = favoriteIds.value.filter((id) => id !== product.id)
-    pushToast('Ürün favorilerden çıkarıldı.', 'info')
-  } else {
-    favoriteIds.value.push(product.id)
-    pushToast('Ürün favorilere eklendi.')
-  }
+function handleToggleFavorite(product: Product): void {
+  toggleFavorite(product.id, product.title)
 }
 </script>
 
 <template>
-  <NuxtLayout name="default">
-    <template #header>
-      <AppHeader
-        :cart-count="cartCount"
-        :favorite-count="favoriteIds.length"
-        @open-cart="isCartOpen = true"
-        @open-mobile-menu="isMobileMenuOpen = true"
-        @open-auth="isAuthOpen = true"
-        @search="pushToast(`Arama: '${$event}'`, 'info')"
-      />
-    </template>
-
-    <HeroCarousel :banners="banners" />
+  <DefaultPageShell>
+    <div v-if="bannersError" class="container home-banner-error" role="alert">
+      <EmptyState
+        title="Vitrin bannerları yüklenemedi"
+        description="Katalog sunucusuna bağlanırken bir sorun oluştu."
+      >
+        <template #action>
+          <AppButton variant="outline" @click="refreshBanners()">Tekrar Dene</AppButton>
+        </template>
+      </EmptyState>
+    </div>
+    <HeroCarousel v-else :banners="banners" />
 
     <EditorialBannerSlider :slides="editorialSlides" />
 
@@ -213,65 +168,56 @@ function toggleFavorite(product: Product): void {
         </div>
       </div>
 
+      <div v-if="productsError" role="alert">
+        <EmptyState
+          title="Ürün seçkisi yüklenemedi"
+          description="Sunucu ile bağlantı kurulamadı. Lütfen tekrar deneyin."
+        >
+          <template #action>
+            <AppButton variant="outline" @click="refreshProducts()">Tekrar Dene</AppButton>
+          </template>
+        </EmptyState>
+      </div>
+
+      <EmptyState
+        v-else-if="!productsLoading && tabProducts.length === 0"
+        title="Bu sekmede ürün bulunamadı"
+        description="Diğer sekmelere veya tüm kategorilere göz atabilirsiniz."
+      />
+
       <ProductGrid
+        v-else
         :products="tabProducts"
         :loading="productsLoading"
         :columns="4"
         :favorite-ids="favoriteIds"
         @add-to-cart="addToCart($event)"
-        @quick-view="quickViewProduct = $event"
-        @toggle-favorite="toggleFavorite($event)"
+        @quick-view="uiStore.openQuickView($event)"
+        @toggle-favorite="handleToggleFavorite($event)"
       />
 
       <div class="home-reco__more">
-        <NuxtLink to="/category/parfum" class="home-reco__more-link">Tümünü Gör</NuxtLink>
+        <NuxtLink
+          :to="activeTab === 'gifts' ? '/category/hediye-setleri' : '/category/parfum'"
+          class="home-reco__more-link"
+        >
+          Tümünü Gör
+        </NuxtLink>
       </div>
     </section>
 
     <ArtisanalShowcase />
 
     <SeoTextBlock />
-
-    <template #footer>
-      <AppFooter @subscribe="pushToast(`${$event} bültene kaydedildi.`)" />
-    </template>
-
-    <MiniCartDrawer
-      :is-open="isCartOpen"
-      :items="cartItems"
-      @close="isCartOpen = false"
-      @update-quantity="updateCartQuantity"
-      @remove="removeFromCart"
-      @go-to-cart="pushToast('Sepet sayfası Faz 5’te eklenecek.', 'info')"
-      @checkout="pushToast('Ödeme akışı Faz 5’te eklenecek.', 'info')"
-    />
-
-    <MobileMenuDrawer
-      :is-open="isMobileMenuOpen"
-      @close="isMobileMenuOpen = false"
-      @open-auth="isAuthOpen = true"
-    />
-
-    <QuickViewModal
-      :product="quickViewProduct"
-      @close="quickViewProduct = null"
-      @add-to-cart="addToCart($event.product, $event.variantId); quickViewProduct = null"
-    />
-
-    <AuthModal
-      :is-open="isAuthOpen"
-      @close="isAuthOpen = false"
-      @submit="pushToast(`${$event.email} için form doğrulandı.`, 'info'); isAuthOpen = false"
-    />
-
-    <ToastContainer
-      :toasts="toasts"
-      @dismiss="toasts = toasts.filter((t) => t.id !== $event)"
-    />
-  </NuxtLayout>
+  </DefaultPageShell>
 </template>
 
 <style scoped>
+.home-banner-error {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
 .home-reco {
   margin-top: 48px;
   margin-bottom: 48px;
