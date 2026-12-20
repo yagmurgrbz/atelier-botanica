@@ -45,12 +45,25 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { ssr: true }
+    '/': { ssr: true },
+    '/category/**': { ssr: true },
+    '/product/**': { ssr: true },
+    '/search': { ssr: true },
+    '/collections/**': { ssr: true },
+    '/brands/**': { ssr: true },
+    '/campaigns': { ssr: true },
+    '/stores': { ssr: true },
+    '/about': { prerender: true },
+    '/faq': { prerender: true },
+    '/contact': { prerender: true },
+    '/privacy-policy': { prerender: true },
+    '/return-policy': { prerender: true },
+    '/terms': { prerender: true }
   },
 
   nitro: {
     prerender: {
-      // Faz 4-5'teki sayfalar eklenene kadar eksik <NuxtLink> rotalarını tarama dışı tutar
+      // Faz 5 CSR sayfaları (/cart, /account vb.) eklenene kadar eksik <NuxtLink> rotaları 404 vermesin
       crawlLinks: false
     }
   }
