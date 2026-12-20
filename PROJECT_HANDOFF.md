@@ -140,15 +140,15 @@
 
 ---
 
-## 10. Kalan Fazlar (Faz 4, 5, 6, 7)
-- **Faz 4 (TAMAMLANDI):** 5 Pinia Store, 7 Composable, 24 eksik katalog görsel referansının düzeltilmesi + görsel testi, ana sayfa sekmelerinin gerçek API filtre/sıralamasına geçirilmesi, modal/drawer focus trap (`utils/focusTrap.ts`), 8 SSR + 6 SSG sayfası, `error.vue` 404 ekranı, URL query senkronizasyonu, `routeRules` + Open Graph ve `.nuxt-build` izolasyonu tamamlandı.
+## 10. Kalan Fazlar (Faz 5, 5.5, 6, 7)
 - **Faz 5 (SIRADAKİ ADIM):** Firebase Auth + Firestore (`plugins/firebase.client.ts`, `authReady` Promise'i, `firestore.rules`), `localStorage` misafir sepeti → Firestore merge, 3 Route Middleware (`auth`, `guest`, `cart-not-empty`), Kimlik/Sepet/Çok Adımlı Ödeme/Sipariş Onayı/İç İçe Hesap sayfaları (12 CSR sayfa) + 4+ form doğrulama.
-- **Faz 6:** Responsive cila & **katalog görsel çeşitlilik iyileştirmeleri**, Lighthouse ≥ 80, temiz `npm install` testi, `README.md`, `AI-LOG.md` (≥10 kayıt), en az 50 Git commit, 2 sayfa kısa rapor, 3–5 dk demo videosu, sözlü savunma hazırlığı.
+- **Faz 5.5 (Kapsam, Katalog ve UX Denetimi):** Atelier Rebul sistematik incelemesi, kategori/ürün/varyant/koku notası/fiyat filtresi kapsamının hedef siteye eşdeğer genişletilmesi, hover alt menüler/dropdown/modal/drawer/galeri tamamlama ve `FEATURE_PARITY_CHECKLIST.md` oluşturulması.
+- **Faz 6 (Görsel Kalite & Final Testleri):** Tekrarlanan görsellerin özgün fotorealistik AI görselleriyle değiştirilmesi, çok açılı ürün galerileri, banner/kategori görselleri, tüm görsel yollarının testi, fonksiyonel/responsive/erişilebilirlik/Lighthouse ≥ 80/SSR-SSG-CSR/temiz `npm install` doğrulamaları, 50+ commit, `AI-LOG.md` (≥10), `README.md`, `AGENTS.md`, 2 sayfa rapor, 3–5 dk demo videosu, GitHub private repo yüklemesi.
 - **Faz 7 (Opsiyonel Bonus):** Çoklu dil (`i18n`), karanlık tema, canlı yayın (deploy).
 
 ---
 
 ## 11. Bir Sonraki Conversation Nasıl Başlamalı?
-Yeni conversation'da kullanıcı Faz 4 onayını verdiğinde:
+Yeni conversation'da kullanıcı ilgili faz onayını verdiğinde:
 1. `PROJECT_HANDOFF.md` ve `AGENTS.md` okunarak bağlam yüklenir.
-2. **Faz 4** ile başlanır: Pinia store'ları (`stores/`), Composable'lar (`composables/`), SSR/SSG alışveriş ve bilgilendirme sayfaları (`pages/`) geliştirilir ve `routeRules` yapılandırılır.
+2. Sıradaki faz (`Faz 5` / `Faz 5.5` / `Faz 6`) onaylı plana göre uygulanır.

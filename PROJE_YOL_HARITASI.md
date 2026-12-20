@@ -227,19 +227,24 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **4.3** `nuxt.config.ts` `routeRules` ve `buildDir` (`.nuxt-build`) yapılandırması; 24 eksik katalog görsel referansının düzeltilmesi ve modal/drawer focus trap eklenmesi.
 - [x] **4.4 Faz 4 Doğrulama:** Store/Composable/Görsel bütünlüğü Vitest testleri (5 dosya, 28 test), `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** doğrulandı.
 
-### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware
-- [ ] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules`).
-- [ ] **5.2** `localStorage` misafir sepeti → giriş sonrası Firestore sepet birleştirme akışı.
-- [ ] **5.3** 3 Route Middleware (`auth`, `guest`, `cart-not-empty`).
-- [ ] **5.4** Kimlik, Sepet, Çok Adımlı Ödeme Simülasyonu, Sipariş Onayı, İç İçe Hesap Sayfaları ve `error.vue` (4 formda istemci doğrulaması dahil).
-- [ ] **5.5 Faz 5 Doğrulama:** Middleware/Sepet merge testleri, `nuxi typecheck`, `nuxt build`, konsol temizliği kontrolü.
+### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware *(SIRADAKİ ADIM — Plan Onayı Bekleniyor)*
+- [ ] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules` — kullanıcı yalnızca kendi verisine erişir).
+- [ ] **5.2** Giriş, kayıt ve şifre sıfırlama akışları (`Firebase Authentication`: e-posta/şifre).
+- [ ] **5.3** `localStorage` misafir sepeti → giriş sonrası Firestore `carts/{uid}` sepet birleştirme akışı; kullanıcı profili (`users`), adresler (`addresses`), favoriler (`favorites`), siparişler (`orders`) ve yorumlar (`reviews`).
+- [ ] **5.4** 3 Route Middleware (`auth`, `guest`, `cart-not-empty`) ve 4+ formda istemci doğrulaması.
+- [ ] **5.5** Planlanan tüm CSR sayfaları (12 sayfa: `/cart`, `/checkout` çok adımlı ödeme simülasyonu, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account`, `/account/orders`, `/account/orders/[id]`, `/account/addresses`, `/account/favorites`, `/account/reviews`).
+- [ ] **5.6 Faz 5 Doğrulama:** Middleware/Sepet merge testleri, `nuxi typecheck`, `nuxt build`, konsol temizliği ve tarayıcı akış kontrolü.
 
-### Faz 6: Cila, Performans, Erişilebilirlik, Test ve Teslim
-- [ ] **6.1** Mobil, tablet ve masaüstü responsive denetimi + **katalog görsel çeşitlilik iyileştirmeleri** (ürün/kategori/koleksiyon bazlı ek özgün görseller).
-- [ ] **6.2** Bonus Hedefleri: Lighthouse performans skoru ≥ 80 ve erişilebilirlik iyileştirmeleri doğrulaması; Vitest kapsamının tamamlanması.
-- [ ] **6.3** `nuxt build` ve `nuxt generate` son kontrolü; temiz `npm install` testi.
-- [ ] **6.4** `README.md`, `AI-LOG.md` (≥10 gerçek kayıt), en çok 2 sayfalık kısa rapor ve 3–5 dk demo videosu.
-- [ ] **6.5** En az 50 anlamlı Git commit ve gizli anahtar sızıntısı kontrolü; sözlü savunma hazırlığı.
+### Faz 5.5: Kapsam, Katalog ve Kullanıcı Denetimi *(Atelier Rebul Eşdeğerlik Denetimi)*
+- [ ] **5.5.1** Atelier Rebul (`atelierrebul.com.tr`) erişilebilir tüm ana/alt sayfaları, ana menü hover alt kategorileri, koleksiyonları, kampanyaları ve kategori bazlı görünür ürün sayılarının sistematik incelenmesi (scraping ve telifli içerik kopyalamadan).
+- [ ] **5.5.2** Örnek kataloğun kategori/ürün sayısı, hacim seçenekleri, fiyat filtreleri, açıklama alanları ve koku notaları bakımından hedef siteyle eşdeğer kapsama genişletilmesi (özgün örnek verilerle).
+- [ ] **5.5.3** Ana menü hover alt menüleri, tüm menü bağlantıları, dropdown seçenekleri, modal/drawer panelleri, ürün galerileri, filtreler ve masaüstü/tablet/mobil etkileşimlerinin eksiksiz tamamlanması.
+- [ ] **5.5.4** Hedef sitedeki işlevleri mevcut projeyle karşılaştıran `FEATURE_PARITY_CHECKLIST.md` dosyasının oluşturulması (tamamlanan / kısmen tamamlanan / eksik işaretlemesi).
+
+### Faz 6: Görsel Kalite, Final Testleri ve Teslim
+- [ ] **6.1** Tekrarlanan ürün fotoğraflarının özgün, fotorealistik AI üretimi görsellerle değiştirilmesi; ürün galerileri için farklı açılardan görseller, banner ve kategori görsellerinin tamamlanması; tüm görsel yollarının doğrulanması.
+- [ ] **6.2** Fonksiyonel testler, responsive (mobil/tablet/masaüstü) kontrolleri, erişilebilirlik, Lighthouse performans ≥ 80, SSR/SSG/CSR davranışları ve temiz `npm install` kurulum doğrulaması.
+- [ ] **6.3** Final teslim paketi: En az 50 anlamlı Git commit, en az 10 anlamlı `AI-LOG.md` kaydı, güncel `README.md` ve `AGENTS.md`, en çok 2 sayfalık kısa rapor, 3–5 dk demo videosu, gizli anahtar sızıntısı kontrolü ve GitHub private repository'ye yükleme.
 
 ### Faz 7: Opsiyonel Bonus Özellikler *(Zaman Kalırsa)*
 - [ ] **7.1** Çoklu dil desteği (`@nuxtjs/i18n` — TR/EN).
@@ -260,3 +265,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-20 01:12 | Faz 3 revizyonu tamamlandı: `atelierrebul.com.tr` 10 ana bölümünün tam analizi sonrası `EditorialBannerSlider`, `EditorialSplitSection`, `ArtisanalShowcase`, `SeoTextBlock` eklendi; 6 fotorealistik ürün/banner `.jpg` görseli üretilip bağlandı; test alanı `pages/ui-preview.vue` sayfasına taşındı; 4 sütun masaüstü grid ve 375px mobil fiyat taşması düzeltildi. | `public/images/products/**`, `public/images/banners/**`, `server-api/data/**`, `assets/css/tokens.css`, `components/**`, `pages/index.vue`, `pages/ui-preview.vue`, `tests/atoms-molecules.spec.ts`, `AI-LOG.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
 | 2026-12-20 18:35 | Yeni conversation geçişi için `PROJECT_HANDOFF.md` oluşturuldu; `README.md` ve `REQUIREMENTS_CHECKLIST.md` tutarlılık güncellemeleri yapıldı. | `PROJECT_HANDOFF.md`, `README.md`, `REQUIREMENTS_CHECKLIST.md`, `PROJE_YOL_HARITASI.md` |
 | 2026-12-20 19:28 | Faz 4 tamamlandı: 24 eksik görsel referansı düzeltildi, `.gitignore` & `buildDir` (`.nuxt-build`) ayrıştırıldı, 5 Pinia store + 7 composable + modal/drawer focus trap + 8 SSR + 6 SSG sayfası + `error.vue` + Open Graph + `routeRules` eklendi ve test edildi. | `.gitignore`, `nuxt.config.ts`, `server-api/data/*.json`, `utils/focusTrap.ts`, `stores/**`, `composables/**`, `components/organisms/**`, `pages/**`, `error.vue`, `app.vue`, `tests/**` |
+| 2026-12-20 20:25 | Yol haritası güncellendi: Faz 5.5 (Kapsam, Katalog ve UX Denetimi + `FEATURE_PARITY_CHECKLIST.md`) ve Faz 6 (Görsel Kalite + Final Testleri) eklendi; Faz 5 planı hazırlandı. | `PROJE_YOL_HARITASI.md`, `PROJECT_HANDOFF.md`, `REQUIREMENTS_CHECKLIST.md` |
