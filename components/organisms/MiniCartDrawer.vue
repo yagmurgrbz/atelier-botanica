@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import type { CartItem } from '~/types'
+import { useFocusTrap } from '~/utils/focusTrap'
 import AppButton from '../atoms/AppButton.vue'
 import AppIcon from '../atoms/AppIcon.vue'
 import AppPrice from '../atoms/AppPrice.vue'
@@ -41,20 +42,18 @@ const progressPercent = computed(() =>
   Math.min(100, Math.round((subtotal.value / props.freeShippingThreshold) * 100))
 )
 
-function onKeyDown(e: KeyboardEvent): void {
-  if (props.isOpen && e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+const dialogRef = ref<HTMLElement | null>(null)
+useFocusTrap(
+  dialogRef,
+  computed(() => props.isOpen),
+  () => emit('close')
+)
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="isOpen" class="drawer-backdrop" @click.self="emit('close')">
-      <aside class="mini-cart" role="dialog" aria-modal="true" aria-label="Sepetim">
+      <aside ref="dialogRef" tabindex="-1" class="mini-cart" role="dialog" aria-modal="true" aria-label="Sepetim">
         <header class="mini-cart__header">
           <h2 class="mini-cart__title">Sepetim ({{ totalCount }} ürün)</h2>
           <button type="button" class="mini-cart__close" aria-label="Sepeti kapat" @click="emit('close')">

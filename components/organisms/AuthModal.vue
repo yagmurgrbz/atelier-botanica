@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import AppButton from '../atoms/AppButton.vue'
+import { useFocusTrap } from '~/utils/focusTrap'
 import AppIcon from '../atoms/AppIcon.vue'
 import AppInput from '../atoms/AppInput.vue'
 import FormField from '../molecules/FormField.vue'
@@ -29,20 +30,18 @@ function handleSubmit(): void {
   emit('submit', { email: email.value.trim(), password: password.value })
 }
 
-function onKeyDown(e: KeyboardEvent): void {
-  if (props.isOpen && e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+const dialogRef = ref<HTMLElement | null>(null)
+useFocusTrap(
+  dialogRef,
+  computed(() => props.isOpen),
+  () => emit('close')
+)
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="isOpen" class="modal-backdrop" @click.self="emit('close')">
-      <div class="auth-modal" role="dialog" aria-modal="true" aria-label="Giriş Yap">
+      <div ref="dialogRef" tabindex="-1" class="auth-modal" role="dialog" aria-modal="true" aria-label="Giriş Yap">
         <button type="button" class="auth-modal__close" aria-label="Pencereyi kapat" @click="emit('close')">
           <AppIcon name="close" :size="20" />
         </button>

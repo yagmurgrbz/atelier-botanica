@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, reactive } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import AppButton from '../atoms/AppButton.vue'
+import { useFocusTrap } from '~/utils/focusTrap'
 import AppCheckbox from '../atoms/AppCheckbox.vue'
 import AppIcon from '../atoms/AppIcon.vue'
 import AppInput from '../atoms/AppInput.vue'
@@ -52,20 +53,18 @@ function handleSave(): void {
   emit('save', { ...form })
 }
 
-function onKeyDown(e: KeyboardEvent): void {
-  if (props.isOpen && e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+const dialogRef = ref<HTMLElement | null>(null)
+useFocusTrap(
+  dialogRef,
+  computed(() => props.isOpen),
+  () => emit('close')
+)
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="isOpen" class="modal-backdrop" @click.self="emit('close')">
-      <div class="addr-modal" role="dialog" aria-modal="true" aria-label="Adres Ekle">
+      <div ref="dialogRef" tabindex="-1" class="addr-modal" role="dialog" aria-modal="true" aria-label="Adres Ekle">
         <button type="button" class="addr-modal__close" aria-label="Pencereyi kapat" @click="emit('close')">
           <AppIcon name="close" :size="20" />
         </button>

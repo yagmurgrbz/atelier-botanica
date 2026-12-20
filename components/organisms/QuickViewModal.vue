@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { Product } from '~/types'
+import { useFocusTrap } from '~/utils/focusTrap'
 import AppButton from '../atoms/AppButton.vue'
 import AppIcon from '../atoms/AppIcon.vue'
 import AppImage from '../atoms/AppImage.vue'
@@ -34,20 +35,18 @@ const activeVariant = computed(() =>
   props.product?.variants.find((v) => v.id === selectedVariantId.value) ?? props.product?.variants[0]
 )
 
-function onKeyDown(e: KeyboardEvent): void {
-  if (props.product && e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+const dialogRef = ref<HTMLElement | null>(null)
+useFocusTrap(
+  dialogRef,
+  computed(() => Boolean(props.product)),
+  () => emit('close')
+)
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="product" class="modal-backdrop" @click.self="emit('close')">
-      <div class="quick-view" role="dialog" aria-modal="true" :aria-label="product.title">
+      <div ref="dialogRef" tabindex="-1" class="quick-view" role="dialog" aria-modal="true" :aria-label="product.title">
         <button type="button" class="quick-view__close" aria-label="Önizlemeyi kapat" @click="emit('close')">
           <AppIcon name="close" :size="20" />
         </button>

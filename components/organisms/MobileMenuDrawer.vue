@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import AppIcon from '../atoms/AppIcon.vue'
+import { useFocusTrap } from '~/utils/focusTrap'
 
 interface Props {
   isOpen: boolean
@@ -24,20 +25,18 @@ const categories = [
   { label: 'Mağazalarımız', to: '/stores' }
 ]
 
-function onKeyDown(e: KeyboardEvent): void {
-  if (props.isOpen && e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+const dialogRef = ref<HTMLElement | null>(null)
+useFocusTrap(
+  dialogRef,
+  computed(() => props.isOpen),
+  () => emit('close')
+)
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="isOpen" class="mobile-backdrop" @click.self="emit('close')">
-      <aside class="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobil Menü">
+      <aside ref="dialogRef" tabindex="-1" class="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobil Menü">
         <header class="mobile-nav__header">
           <div class="mobile-nav__auth">
             <button type="button" class="mobile-nav__auth-btn" @click="emit('openAuth'); emit('close')">

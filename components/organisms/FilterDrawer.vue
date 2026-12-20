@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import AppIcon from '../atoms/AppIcon.vue'
 import AppButton from '../atoms/AppButton.vue'
+import { useFocusTrap } from '~/utils/focusTrap'
 
 interface Props {
   isOpen: boolean
@@ -13,20 +14,18 @@ const emit = defineEmits<{
   close: []
 }>()
 
-function onKeyDown(e: KeyboardEvent): void {
-  if (props.isOpen && e.key === 'Escape') {
-    emit('close')
-  }
-}
-
-onMounted(() => window.addEventListener('keydown', onKeyDown))
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+const dialogRef = ref<HTMLElement | null>(null)
+useFocusTrap(
+  dialogRef,
+  computed(() => props.isOpen),
+  () => emit('close')
+)
 </script>
 
 <template>
   <Teleport to="body">
     <div v-if="isOpen" class="filter-backdrop" @click.self="emit('close')">
-      <aside class="filter-drawer" role="dialog" aria-modal="true" aria-label="Filtre Paneli">
+      <aside ref="dialogRef" tabindex="-1" class="filter-drawer" role="dialog" aria-modal="true" aria-label="Filtre Paneli">
         <header class="filter-drawer__header">
           <h2 class="filter-drawer__title">Filtreler</h2>
           <button type="button" class="filter-drawer__close" aria-label="Filtreleri kapat" @click="emit('close')">
