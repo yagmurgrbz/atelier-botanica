@@ -62,26 +62,30 @@ npm run generate
 
 ---
 
-## Klasör Yapısı (Faz 1)
+## Klasör Yapısı (Faz 3 Sonu)
 
 ```text
 .
+├── assets/css/         # tokens.css, main.css (doğrulanmış tasarım sistemi)
 ├── components/
-│   ├── atoms/          # En küçük UI parçaları (store/API erişimi yok)
-│   ├── molecules/      # Atom birleşimleri (yalnızca props/emit)
-│   └── organisms/      # Bağımsız arayüz bölümleri
-├── layouts/            # Sayfa iskeletleri (Templates)
-├── pages/              # Dosya tabanlı rotalar
-├── stores/             # Pinia store'ları
-├── composables/        # Yeniden kullanılabilir Composition API mantığı
-├── middleware/         # Route middleware'leri
-├── types/              # Merkezi TypeScript arayüzleri (strict)
+│   ├── atoms/          # 16 Atom bileşeni (store/API erişimi yok)
+│   ├── molecules/      # 13 Molecule bileşeni (yalnızca props/emit)
+│   └── organisms/      # 18 Organism bileşeni (Header, Footer, ProductCard, Drawers, Modals vb.)
+├── layouts/            # 4 Sayfa iskeleti (default, auth, checkout, account)
+├── pages/              # index.vue (SSR), ui-preview.vue (geliştirme önizleme)
+├── public/images/      # Üretilmiş fotorealistik ürün/banner görselleri ve SVG yer tutucular
+├── scripts/            # ensure-port.mjs (3000/3001 port kilidi)
+├── stores/             # Pinia store'ları (Faz 4)
+├── composables/        # Composition API mantığı (Faz 4)
+├── middleware/         # Route middleware'leri (Faz 5)
+├── types/              # Merkezi TypeScript arayüzleri (20 tip/arayüz, strict)
 ├── utils/              # Yardımcı saf fonksiyonlar
-├── plugins/            # Nuxt eklentileri (ör. firebase.client.ts)
-├── server-api/         # Express + yerel JSON API (Faz 2'de eklenecek)
-├── tests/              # Vitest birim testleri
+├── plugins/            # Nuxt eklentileri (Faz 5: firebase.client.ts)
+├── server-api/         # Express + yerel JSON API (15 katalog ucu + /api/health)
+├── tests/              # Vitest birim ve Supertest entegrasyon testleri (22 test)
 ├── AGENTS.md           # Ajan ve mimari kuralları
 ├── AI-LOG.md           # Yapay zeka kullanım günlüğü
+├── PROJECT_HANDOFF.md  # Conversation geçiş / devir belgesi
 ├── PROJE_YOL_HARITASI.md
 ├── REQUIREMENTS_CHECKLIST.md
 ├── nuxt.config.ts
@@ -92,4 +96,4 @@ npm run generate
 
 ## Sayfa – Render Modu Tablosu
 
-*Faz 1'de `pages/index.vue` (`ssr: true`) aktiftir. Tüm 26 sayfalık SSR / SSG / CSR tablosu için [PROJE_YOL_HARITASI.md](./PROJE_YOL_HARITASI.md) dosyasına bakınız.*
+*Faz 3 sonunda `pages/index.vue` (`ssr: true`) ve geliştirme önizleme sayfası `pages/ui-preview.vue` aktiftir. Tüm 26 sayfalık SSR / SSG / CSR tablosu için [PROJE_YOL_HARITASI.md](./PROJE_YOL_HARITASI.md) dosyasına bakınız.*

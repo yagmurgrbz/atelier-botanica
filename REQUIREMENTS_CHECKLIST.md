@@ -27,7 +27,7 @@
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 0 | ⬜ Bekliyor | `pages/login.vue`, `pages/register.vue`, `pages/checkout.vue`, `components/organisms/AddressModal.vue`, `pages/contact.vue` | Faz 0 planlandı |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 20 | 🟡 Devam Ediyor | `.git/` | Faz 1–3 revizyonu gerçek commitler |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 20 | 🟡 Devam Ediyor | `.git/` | Faz 0–3 gerçek commitler (+1 devir teslim değişikliği uncommitted) |
 
 ---
 
