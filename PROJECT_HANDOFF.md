@@ -3,13 +3,14 @@
 **Hazırlanma Tarihi:** 2026-12-20  
 **Proje:** Web Programlama Dönem Projesi — Atelier Rebul E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
-**Mevcut Aşama:** Faz 0, Faz 1, Faz 2 ve Faz 3 (revizyon dahil) **TAMAMLANDI**. **Sıradaki Adım: Faz 4** (Pinia store'lar, composable'lar, SSR + SSG sayfaları, `routeRules` ve SEO).
+**Mevcut Aşama:** Faz 0, Faz 1, Faz 2, Faz 3 (revizyon dahil) ve **Faz 4 TAMAMLANDI**. **Sıradaki Adım: Faz 5** (Firebase Auth + Firestore, `localStorage` → Firestore sepet birleştirme, 3 route middleware, 12 CSR sayfası).
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
 > - Kullanıcı VS Code üzerinden **Nuxt Frontend (`http://localhost:3000`)** ve **Express API (`http://localhost:3001`)** sunucularını çalıştırmaktadır. **Kullanıcının açık süreçleri kesinlikle izinsiz kapatılmamalıdır.**
 > - `scripts/ensure-port.mjs` portu kilitler: Nuxt her zaman `3000`, Express API her zaman `3001` portunu kullanır.
-> - **GitHub uzak deposu (remote) bağlantısı** ve **Firebase projesi / `.env` yapılandırması** henüz **yapılmamıştır** (Firebase Faz 5'te kurulacaktır).
+> - `nuxt.config.ts` `buildDir` ayarı `build`/`generate` komutlarında `.nuxt-build` kullanır; böylece çalışan `dev` sunucusunun `.nuxt` klasörüyle çakışmaz.
+> - GitHub uzak deposu (`origin` → `main`) tanımlanmıştır; push işlemi proje tamamlanana kadar ertelenmiştir. **Firebase projesi / `.env` yapılandırması** Faz 5'te kurulacaktır.
 
 ---
 
@@ -33,23 +34,23 @@
 
 | Gereksinim | Asgari | Mevcut Durum |
 | :--- | :---: | :--- |
-| Sayfa (`pages/`) | 15 | `1` ana sayfa (`index.vue`) + `1` dev önizleme (`ui-preview.vue`) — Faz 4 & 5'te 26 sayfaya tamamlanacak |
+| Sayfa (`pages/`) | 15 | **14 aktif** (8 SSR + 6 SSG; `ui-preview.vue` hariç) — Faz 5'te 26 sayfaya tamamlanacak |
 | Template / Layout (`layouts/`) | 4 | **4/4 Tamamlandı** (`default`, `auth`, `checkout`, `account`) |
 | Atom (`components/atoms/`) | 15 | **16/16 Tamamlandı** |
 | Molecule (`components/molecules/`) | 12 | **13/13 Tamamlandı** |
-| Organism (`components/organisms/`) | 8 | **18/33 Tamamlandı** (asgari 8 sağlandı; kalan sayfa-spesifik organism'ler Faz 4–5'te) |
-| Pinia Store (`stores/`) | 5 | 0 (Faz 4'te: `auth`, `cart`, `favorites`, `catalog`, `ui`) |
-| Composable (`composables/`) | 6 | 0 (Faz 4'te: `useProducts`, `useCart`, `useAuth`, `useFavorites`, `useDebounce`, `useFormValidation`, `useToast`) |
+| Organism (`components/organisms/`) | 8 | **31/33 Tamamlandı** (asgari 8 sağlandı; kalan Faz 5 hesap/ödeme organism'leri) |
+| Pinia Store (`stores/`) | 5 | **5/5 Tamamlandı** (`auth`, `cart`, `favorites`, `catalog`, `ui`) |
+| Composable (`composables/`) | 6 | **7/7 Tamamlandı** (`useProducts`, `useCart`, `useAuth`, `useFavorites`, `useDebounce`, `useFormValidation`, `useToast`) |
 | Route Middleware (`middleware/`) | 3 | 0 (Faz 5'te: `auth`, `guest`, `cart-not-empty`) |
-| Dinamik / İç İçe Rota | 4 | 0 (Faz 4–5'te: `category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]`) |
+| Dinamik / İç İçe Rota | 4 | **4/6 Tamamlandı** (`category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`) |
 | Express Endpoint | 12 | **15 katalog ucu + `/api/health` Tamamlandı** |
 | Firebase Koleksiyonu | 4 | 0 (Faz 5'te: `users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`) |
-| Render Modu (`SSR / SSG / CSR`) | 6 / 4 / 2 | Planlanan: `8 / 6 / 12` · Mevcut: `1 / 0 / 0` (`index.vue` SSR) |
+| Render Modu (`SSR / SSG / CSR`) | 6 / 4 / 2 | Planlanan: `8 / 6 / 12` · Mevcut: **8 / 6 / 0** |
 | TypeScript Tip / Arayüz (`types/`) | 12 | **20/20 Tamamlandı** |
 | Responsive Kırılım | 3 | **3/3 Tamamlandı** (Mobil `375px`, Tablet `768px`, Masaüstü `1440px`) |
-| Form Doğrulaması | 4 form | 2 modal formu (`AuthModal`, `AddressModal` + `NewsletterForm`) UI seviyesinde hazır; sayfa formları Faz 4–5'te |
-| Git Commit Geçmişi | 50 | **20** gerçek anlamlı commit (+1 devir teslim güncellemesi commit bekliyor) |
-| `AI-LOG.md` | 10 kayıt | **6** gerçek kayıt (devam ediyor) |
+| Form Doğrulaması | 4 form | `ContactFormSection` + `AuthModal` + `AddressModal` + `NewsletterForm` aktif; kalan sayfa formları Faz 5'te |
+| Git Commit Geçmişi | 50 | Artımlı yerel commitler devam ediyor (`main` dalı) |
+| `AI-LOG.md` | 10 kayıt | **7** gerçek kayıt |
 
 ---
 
@@ -140,9 +141,9 @@
 ---
 
 ## 10. Kalan Fazlar (Faz 4, 5, 6, 7)
-- **Faz 4 (SIRADAKİ ADIM):** 5 Pinia Store (`auth`, `cart`, `favorites`, `catalog`, `ui`), 7 Composable (`useProducts`, `useCart`, `useAuth`, `useFavorites`, `useDebounce`, `useFormValidation`, `useToast`), 8 SSR + 6 SSG sayfa, `nuxt.config.ts` `routeRules`, `useSeoMeta`, loading/error/empty state'ler, `crawlLinks` güncellemesi, Vitest + typecheck + build + generate.
-- **Faz 5:** Firebase Auth + Firestore (`plugins/firebase.client.ts`, `authReady` Promise'i, `firestore.rules`), `localStorage` misafir sepeti → Firestore merge, 3 Route Middleware (`auth`, `guest`, `cart-not-empty`), Kimlik/Sepet/Çok Adımlı Ödeme/Sipariş Onayı/İç İçe Hesap sayfaları (12 CSR sayfa) + `error.vue` + 4+ form doğrulama.
-- **Faz 6:** Responsive cila & görsel karşılaştırma final revizyonu, Lighthouse ≥ 80, temiz `npm install` testi, `README.md`, `AI-LOG.md` (≥10 kayıt), en az 50 Git commit, 2 sayfa kısa rapor, 3–5 dk demo videosu, sözlü savunma hazırlığı.
+- **Faz 4 (TAMAMLANDI):** 5 Pinia Store, 7 Composable, 24 eksik katalog görsel referansının düzeltilmesi + görsel testi, ana sayfa sekmelerinin gerçek API filtre/sıralamasına geçirilmesi, modal/drawer focus trap (`utils/focusTrap.ts`), 8 SSR + 6 SSG sayfası, `error.vue` 404 ekranı, URL query senkronizasyonu, `routeRules` + Open Graph ve `.nuxt-build` izolasyonu tamamlandı.
+- **Faz 5 (SIRADAKİ ADIM):** Firebase Auth + Firestore (`plugins/firebase.client.ts`, `authReady` Promise'i, `firestore.rules`), `localStorage` misafir sepeti → Firestore merge, 3 Route Middleware (`auth`, `guest`, `cart-not-empty`), Kimlik/Sepet/Çok Adımlı Ödeme/Sipariş Onayı/İç İçe Hesap sayfaları (12 CSR sayfa) + 4+ form doğrulama.
+- **Faz 6:** Responsive cila & **katalog görsel çeşitlilik iyileştirmeleri**, Lighthouse ≥ 80, temiz `npm install` testi, `README.md`, `AI-LOG.md` (≥10 kayıt), en az 50 Git commit, 2 sayfa kısa rapor, 3–5 dk demo videosu, sözlü savunma hazırlığı.
 - **Faz 7 (Opsiyonel Bonus):** Çoklu dil (`i18n`), karanlık tema, canlı yayın (deploy).
 
 ---

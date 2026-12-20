@@ -115,7 +115,7 @@
 | 26 | `/account/reviews` | `pages/account/reviews.vue` | `account` | **CSR** (`ssr: false`) | Firestore (`reviews`) | `UserReviewsList` |
 | - | Hata / 404 | `error.vue` (kök) | `default` | Dinamik | Nuxt Error | `ErrorStateSection` |
 
-**Render Modu Dağılımı Özeti:** SSR = **8** (asgari 6; şu an mevcut: 1 `index.vue`) · SSG = **6** (asgari 4; şu an mevcut: 0) · CSR = **12** (asgari 2; şu an mevcut: 0). Toplam = **26 sayfa**.
+**Render Modu Dağılımı Özeti:** SSR = **8** (asgari 6; **8/8 aktif**) · SSG = **6** (asgari 4; **6/6 aktif**) · CSR = **12** (asgari 2; Faz 5'te eklenecek). Toplam = **26 gerçek sayfa** (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır ve zorunlu sayfa sayısına dahil değildir).
 
 ---
 
@@ -221,11 +221,11 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **3.3** 16 Atom + 13 Molecule + 14 temel Organism bileşeninin bağımlılık yönüne sadık kalarak geliştirilmesi ve `pages/index.vue` üzerinde canlı önizleme.
 - [x] **3.4 Faz 3 Doğrulama:** Atom/Molecule Vitest testleri + katman bağımlılık testi (22/22), `localhost:3000` (1440/768/375px) görsel & konsol kontrolü, `typecheck`, `nuxt build` ve `nuxt generate` doğrulandı.
 
-### Faz 4: Alışveriş & Statik Sayfalar, Store'lar ve Render Modları
-- [ ] **4.1** 5 Pinia Store ve 7 Composable'ın yazılması.
-- [ ] **4.2** SSR (8 sayfa) ve SSG (6 sayfa) sayfalarının geliştirilmesi, `useSeoMeta` / `useHead` ve loading/error/empty state'lerin eklenmesi.
-- [ ] **4.3** `nuxt.config.ts` `routeRules` yapılandırması.
-- [ ] **4.4 Faz 4 Doğrulama:** Store/Composable Vitest testleri, `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** erken uyumluluk testi + sıfır hidrasyon hatası kontrolü.
+### Faz 4: Alışveriş & Statik Sayfalar, Store'lar ve Render Modları *(TAMAMLANDI — Faz 5 için Onay Bekleniyor)*
+- [x] **4.1** 5 Pinia Store (`ui`, `catalog`, `cart`, `favorites`, `auth`) ve 7 Composable'ın yazılması (`cart` validasyonları dahil).
+- [x] **4.2** SSR (8 sayfa) ve SSG (6 sayfa) sayfalarının geliştirilmesi, `useSeoMeta` + Open Graph etiketleri, URL query senkronizasyonu, `error.vue` 404 ekranı ve loading/error/empty state'lerin eklenmesi.
+- [x] **4.3** `nuxt.config.ts` `routeRules` ve `buildDir` (`.nuxt-build`) yapılandırması; 24 eksik katalog görsel referansının düzeltilmesi ve modal/drawer focus trap eklenmesi.
+- [x] **4.4 Faz 4 Doğrulama:** Store/Composable/Görsel bütünlüğü Vitest testleri (5 dosya, 28 test), `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** doğrulandı.
 
 ### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware
 - [ ] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules`).
@@ -235,7 +235,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [ ] **5.5 Faz 5 Doğrulama:** Middleware/Sepet merge testleri, `nuxi typecheck`, `nuxt build`, konsol temizliği kontrolü.
 
 ### Faz 6: Cila, Performans, Erişilebilirlik, Test ve Teslim
-- [ ] **6.1** Mobil, tablet ve masaüstü responsive denetimi.
+- [ ] **6.1** Mobil, tablet ve masaüstü responsive denetimi + **katalog görsel çeşitlilik iyileştirmeleri** (ürün/kategori/koleksiyon bazlı ek özgün görseller).
 - [ ] **6.2** Bonus Hedefleri: Lighthouse performans skoru ≥ 80 ve erişilebilirlik iyileştirmeleri doğrulaması; Vitest kapsamının tamamlanması.
 - [ ] **6.3** `nuxt build` ve `nuxt generate` son kontrolü; temiz `npm install` testi.
 - [ ] **6.4** `README.md`, `AI-LOG.md` (≥10 gerçek kayıt), en çok 2 sayfalık kısa rapor ve 3–5 dk demo videosu.
@@ -259,3 +259,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-20 00:35 | Faz 3 tamamlandı: `atelierrebul.com.tr` tarayıcıda incelenerek gerçek tasarım tokenları (`tokens.css`, `main.css`) çıkarıldı; 4 Layout, 16 Atom, 13 Molecule, 14 temel Organism ve `pages/index.vue` canlı önizleme sayfası geliştirildi; Vitest (22/22), `typecheck`, `nuxt build` ve `nuxt generate` doğrulandı. | `assets/css/**`, `public/images/placeholders/**`, `layouts/**`, `components/**`, `pages/index.vue`, `tests/atoms-molecules.spec.ts`, `nuxt.config.ts`, `package.json`, `package-lock.json`, `AI-LOG.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
 | 2026-12-20 01:12 | Faz 3 revizyonu tamamlandı: `atelierrebul.com.tr` 10 ana bölümünün tam analizi sonrası `EditorialBannerSlider`, `EditorialSplitSection`, `ArtisanalShowcase`, `SeoTextBlock` eklendi; 6 fotorealistik ürün/banner `.jpg` görseli üretilip bağlandı; test alanı `pages/ui-preview.vue` sayfasına taşındı; 4 sütun masaüstü grid ve 375px mobil fiyat taşması düzeltildi. | `public/images/products/**`, `public/images/banners/**`, `server-api/data/**`, `assets/css/tokens.css`, `components/**`, `pages/index.vue`, `pages/ui-preview.vue`, `tests/atoms-molecules.spec.ts`, `AI-LOG.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` |
 | 2026-12-20 18:35 | Yeni conversation geçişi için `PROJECT_HANDOFF.md` oluşturuldu; `README.md` ve `REQUIREMENTS_CHECKLIST.md` tutarlılık güncellemeleri yapıldı. | `PROJECT_HANDOFF.md`, `README.md`, `REQUIREMENTS_CHECKLIST.md`, `PROJE_YOL_HARITASI.md` |
+| 2026-12-20 19:28 | Faz 4 tamamlandı: 24 eksik görsel referansı düzeltildi, `.gitignore` & `buildDir` (`.nuxt-build`) ayrıştırıldı, 5 Pinia store + 7 composable + modal/drawer focus trap + 8 SSR + 6 SSG sayfası + `error.vue` + Open Graph + `routeRules` eklendi ve test edildi. | `.gitignore`, `nuxt.config.ts`, `server-api/data/*.json`, `utils/focusTrap.ts`, `stores/**`, `composables/**`, `components/organisms/**`, `pages/**`, `error.vue`, `app.vue`, `tests/**` |

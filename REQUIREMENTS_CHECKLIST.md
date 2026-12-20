@@ -12,18 +12,18 @@
 
 | # | Gereksinim | Asgari | Planlanan | Mevcut | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| 1 | Sayfa (`pages/`) | 15 | 26 | 1 | 🟡 Devam Ediyor | `pages/index.vue` | `pages/index.vue` SSR olarak doğrulandı |
+| 1 | Sayfa (`pages/`) | 15 | 26 | 14 | 🟡 Devam Ediyor | `pages/` (8 SSR + 6 SSG; `ui-preview.vue` hariç) | `ui-preview.vue` zorunlu sayfa sayısına dahil edilmez |
 | 2 | Template / Layout (`layouts/`) | 4 | 4 | 4 | ✅ Tamamlandı | `layouts/{default,auth,checkout,account}.vue` | 4 layout geliştirildi; veri çekme yok |
 | 3 | Atom bileşeni | 15 | 16 | 16 | ✅ Tamamlandı | `components/atoms/*.vue` | 16 atom geliştirildi ve test edildi |
 | 4 | Molecule bileşeni | 12 | 13 | 13 | ✅ Tamamlandı | `components/molecules/*.vue` | 13 molecule geliştirildi ve test edildi |
-| 5 | Organism bileşeni | 8 | 33 | 18 | ✅ Asgari Sağlandı (Devam Ediyor) | `components/organisms/*.vue` | 18 organism geliştirildi (`Editorial*`, `ArtisanalShowcase`, `SeoTextBlock` dahil) |
-| 6 | Pinia Store | 5 | 5 | 0 | ⬜ Bekliyor | `stores/{auth,cart,favorites,catalog,ui}.ts` | Faz 0 planlandı |
-| 7 | Composable | 6 | 7 | 0 | ⬜ Bekliyor | `composables/*.ts` | Faz 0 planlandı |
-| 8 | Route Middleware | 3 | 3 | 0 | ⬜ Bekliyor | `middleware/{auth,guest,cart-not-empty}.ts` | Faz 0 planlandı |
-| 9 | Dinamik / İç İçe Rota | 4 | 6 | 0 | ⬜ Bekliyor | `pages/category/[slug].vue`, `pages/product/[id].vue`, `pages/collections/[slug].vue`, `pages/brands/[slug].vue`, `pages/order-confirmation/[id].vue`, `pages/account/orders/[id].vue` | Faz 0 planlandı |
+| 5 | Organism bileşeni | 8 | 33 | 31 | ✅ Asgari Sağlandı (Devam Ediyor) | `components/organisms/*.vue` | 31 organism geliştirildi (Faz 4 sayfa & kabuk bileşenleri dahil) |
+| 6 | Pinia Store | 5 | 5 | 5 | ✅ Tamamlandı | `stores/{auth,cart,favorites,catalog,ui}.ts` | `cart` validasyonları ve store testleri geçti |
+| 7 | Composable | 6 | 7 | 7 | ✅ Tamamlandı | `composables/*.ts` | 7 composable geliştirildi ve doğrulandı |
+| 8 | Route Middleware | 3 | 3 | 0 | ⬜ Bekliyor | `middleware/{auth,guest,cart-not-empty}.ts` | Faz 5'te eklenecek |
+| 9 | Dinamik / İç İçe Rota | 4 | 6 | 4 | ✅ Asgari Sağlandı (Devam Ediyor) | `pages/category/[slug].vue`, `pages/product/[id].vue`, `pages/collections/[slug].vue`, `pages/brands/[slug].vue` | 4 dinamik SSR rota aktif; kalanlar Faz 5'te |
 | 10 | Express Endpoint | 12 | 15 | 15 | ✅ Tamamlandı | `server-api/src/routes/catalogRoutes.ts` | `/api/health` hariç 15 katalog ucu Supertest ile doğrulandı |
 | 11 | Firebase Koleksiyonu | 4 | 6 | 0 | ⬜ Bekliyor | `firestore.rules`, `plugins/firebase.client.ts` | Faz 0 planlandı |
-| 12 | Render Modu Dağılımı (SSR / SSG / CSR) | 6 / 4 / 2 | 8 / 6 / 12 | 1 / 0 / 0 | 🟡 Devam Ediyor | `nuxt.config.ts` (`routeRules`) | `index.vue` SSR aktif |
+| 12 | Render Modu Dağılımı (SSR / SSG / CSR) | 6 / 4 / 2 | 8 / 6 / 12 | 8 / 6 / 0 | 🟡 Devam Ediyor | `nuxt.config.ts` (`routeRules`) | 8 SSR + 6 SSG aktif; 12 CSR Faz 5'te |
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 0 | ⬜ Bekliyor | `pages/login.vue`, `pages/register.vue`, `pages/checkout.vue`, `components/organisms/AddressModal.vue`, `pages/contact.vue` | Faz 0 planlandı |
@@ -46,8 +46,8 @@
 | 25 | Firebase Auth initialization (`authReady`) & middleware yarış durumu önleme | ⬜ Bekliyor | `plugins/firebase.client.ts`, `stores/auth.ts`, `middleware/` | Strateji Faz 0'da planlandı |
 | 26 | Firestore güvenlik kuralları (yalnızca kendi verisine erişim) | ⬜ Bekliyor | `firestore.rules` | - |
 | 27 | Gizli anahtarlar repoda ve AI bağlamında yok (`.env.example` mevcut) | ✅ Tamamlandı | `.env.example`, `.gitignore` | `.gitignore` `.env*` hariç tutuyor; `.env.example` oluşturuldu |
-| 28 | Tüm açık sayfalarda `useSeoMeta` / `useHead` + loading/error/empty state | ⬜ Bekliyor | `pages/*.vue` | - |
-| 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ⬜ Bekliyor | `nuxt.config.ts` | - |
+| 28 | Tüm açık sayfalarda `useSeoMeta` / `useHead` + loading/error/empty state | ✅ Tamamlandı (Faz 4) | `pages/*.vue` | Tüm 14 SSR/SSG sayfasında `useSeoMeta` + Open Graph ve loading/error/empty ekranları mevcut |
+| 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ✅ Tamamlandı (Faz 4) | `nuxt.config.ts` | `.nuxt-build` izolasyonu ile `build` ve `generate` hatasız tamamlandı |
 | 30 | Telifli logo/fotoğraf/metin ve scraping yok (özgün/AI/lisanssız içerik) | ⬜ Bekliyor | `public/`, `server-api/data/` | Faz 0'da scraping yapılmadı |
 
 ---
@@ -57,7 +57,7 @@
 | # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
 | 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 6 gerçek kayıt eklendi |
+| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 7 gerçek kayıt eklendi |
 | 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | 🟡 Devam Ediyor | `README.md` | Faz 1 kurulum ve çalıştırma adımları eklendi |
 | 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
@@ -69,7 +69,7 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 4 dosya, 22 test geçti (`smoke`, `catalog-data`, `api`, `atoms-molecules`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 5 dosya, 28 test geçti (`smoke`, `catalog-data`, `stores-composables`, `atoms-molecules`, `api`) |
 | B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

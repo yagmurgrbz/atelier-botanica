@@ -62,7 +62,7 @@ npm run generate
 
 ---
 
-## Klasör Yapısı (Faz 3 Sonu)
+## Klasör Yapısı (Faz 4 Sonu)
 
 ```text
 .
@@ -70,19 +70,20 @@ npm run generate
 ├── components/
 │   ├── atoms/          # 16 Atom bileşeni (store/API erişimi yok)
 │   ├── molecules/      # 13 Molecule bileşeni (yalnızca props/emit)
-│   └── organisms/      # 18 Organism bileşeni (Header, Footer, ProductCard, Drawers, Modals vb.)
+│   └── organisms/      # 31 Organism bileşeni (Header, Footer, ProductCard, Drawers, Modals, Sayfa Bölümleri)
 ├── layouts/            # 4 Sayfa iskeleti (default, auth, checkout, account)
-├── pages/              # index.vue (SSR), ui-preview.vue (geliştirme önizleme)
+├── pages/              # 14 aktif kullanıcı sayfası (8 SSR + 6 SSG) + ui-preview.vue (dev)
 ├── public/images/      # Üretilmiş fotorealistik ürün/banner görselleri ve SVG yer tutucular
 ├── scripts/            # ensure-port.mjs (3000/3001 port kilidi)
-├── stores/             # Pinia store'ları (Faz 4)
-├── composables/        # Composition API mantığı (Faz 4)
+├── stores/             # 5 Pinia store (ui, catalog, cart, favorites, auth)
+├── composables/        # 7 Composable (useProducts, useCart, useFavorites, useAuth, useDebounce, useFormValidation, useToast)
 ├── middleware/         # Route middleware'leri (Faz 5)
 ├── types/              # Merkezi TypeScript arayüzleri (20 tip/arayüz, strict)
-├── utils/              # Yardımcı saf fonksiyonlar
+├── utils/              # Yardımcı saf fonksiyonlar (focusTrap.ts vb.)
 ├── plugins/            # Nuxt eklentileri (Faz 5: firebase.client.ts)
 ├── server-api/         # Express + yerel JSON API (15 katalog ucu + /api/health)
-├── tests/              # Vitest birim ve Supertest entegrasyon testleri (22 test)
+├── tests/              # Vitest birim ve Supertest entegrasyon testleri (28 test)
+├── error.vue           # Özel 404 / hata ekranı
 ├── AGENTS.md           # Ajan ve mimari kuralları
 ├── AI-LOG.md           # Yapay zeka kullanım günlüğü
 ├── PROJECT_HANDOFF.md  # Conversation geçiş / devir belgesi
@@ -96,4 +97,4 @@ npm run generate
 
 ## Sayfa – Render Modu Tablosu
 
-*Faz 3 sonunda `pages/index.vue` (`ssr: true`) ve geliştirme önizleme sayfası `pages/ui-preview.vue` aktiftir. Tüm 26 sayfalık SSR / SSG / CSR tablosu için [PROJE_YOL_HARITASI.md](./PROJE_YOL_HARITASI.md) dosyasına bakınız.*
+*Faz 4 sonunda **8 SSR** (`/`, `/category/[slug]`, `/product/[id]`, `/search`, `/collections/[slug]`, `/brands/[slug]`, `/campaigns`, `/stores`) ve **6 SSG** (`/about`, `/faq`, `/contact`, `/privacy-policy`, `/return-policy`, `/terms`) sayfası aktiftir (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır). Faz 5'te 12 CSR sayfası eklenecektir.*
