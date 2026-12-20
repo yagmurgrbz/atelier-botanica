@@ -5,7 +5,7 @@
     "name": "İstanbul Koleksiyonu",
     "tagline": "Baharat ve Boğazın Büyüsü",
     "description": "Tarçın, safran ve amber notalarının sıcak uyumu.",
-    "heroImage": "/images/placeholders/col-istanbul.svg",
+    "heroImage": "/images/banners/hero-2.jpg",
     "scentProfile": "Oryantal Baharatlı"
   },
   {
@@ -14,7 +14,7 @@
     "name": "Pera Koleksiyonu",
     "tagline": "Nostaljik ve Sofistike",
     "description": "Gül, zencefil ve paçuli ile zamansız bir imza.",
-    "heroImage": "/images/placeholders/col-pera.svg",
+    "heroImage": "/images/banners/hero-1.jpg",
     "scentProfile": "Çiçeksi Odunsu"
   },
   {
@@ -23,7 +23,7 @@
     "name": "1895 Koleksiyonu",
     "tagline": "Asırlık Eczacılık Mirası",
     "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık.",
-    "heroImage": "/images/placeholders/col-1895.svg",
+    "heroImage": "/images/banners/hero-1.jpg",
     "scentProfile": "Turunçgil Aromatik"
   },
   {
@@ -32,7 +32,7 @@
     "name": "Çırağan Koleksiyonu",
     "tagline": "Saray Bahçelerinden Esinti",
     "description": "Yasemin, beyaz çay ve sedir ağacı notaları.",
-    "heroImage": "/images/placeholders/col-ciragan.svg",
+    "heroImage": "/images/banners/hero-2.jpg",
     "scentProfile": "Çiçeksi Misk"
   },
   {
@@ -41,7 +41,7 @@
     "name": "Original Formula",
     "tagline": "Saf ve Yalın Klasikler",
     "description": "Lavanta ve limon çiçeğinin geleneksel dengesi.",
-    "heroImage": "/images/placeholders/col-original.svg",
+    "heroImage": "/images/banners/hero-1.jpg",
     "scentProfile": "Aromatik Ferah"
   },
   {
@@ -50,7 +50,7 @@
     "name": "Botanical Koleksiyonu",
     "tagline": "Doğadan Gelen Denge",
     "description": "Biberiye, adaçayı ve yeşil yaprak özleri.",
-    "heroImage": "/images/placeholders/col-botanical.svg",
+    "heroImage": "/images/banners/hero-2.jpg",
     "scentProfile": "Yeşil Bitkisel"
   },
   {
@@ -59,7 +59,7 @@
     "name": "Green Tea Koleksiyonu",
     "tagline": "Arındırıcı Tazelik",
     "description": "Yeşil çay yaprakları ve taze bergamot enerjisi.",
-    "heroImage": "/images/placeholders/col-greentea.svg",
+    "heroImage": "/images/banners/hero-1.jpg",
     "scentProfile": "Ferah Yeşil"
   },
   {
@@ -68,7 +68,7 @@
     "name": "Mandarin Koleksiyonu",
     "tagline": "Akdeniz Güneşi",
     "description": "Bodrum mandalinası, misket limonu ve beyaz misk.",
-    "heroImage": "/images/placeholders/col-mandarin.svg",
+    "heroImage": "/images/banners/hero-2.jpg",
     "scentProfile": "Turunçgil Meyveli"
   }
 ]

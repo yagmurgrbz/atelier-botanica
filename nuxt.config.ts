@@ -1,6 +1,9 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-03-01',
   devtools: { enabled: true },
+  buildDir:
+    process.env.NUXT_BUILD_DIR ||
+    (process.argv.some((arg) => arg === 'build' || arg === 'generate') ? '.nuxt-build' : '.nuxt'),
 
   devServer: {
     port: 3000,

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, it, expect } from 'vitest'
 import products from '../server-api/data/products.json'
 import categories from '../server-api/data/categories.json'
@@ -42,6 +44,22 @@ describe('Catalog JSON Data Integrity', () => {
       expect(product.scentNotes.top.length).toBeGreaterThan(0)
       expect(product.scentNotes.heart.length).toBeGreaterThan(0)
       expect(product.scentNotes.base.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('has existing public image files for all catalog image references', () => {
+    const publicDir = resolve(__dirname, '..', 'public')
+    const allImagePaths = new Set<string>([
+      ...products.flatMap((p) => p.images),
+      ...categories.map((c) => c.image),
+      ...collections.map((c) => c.heroImage),
+      ...campaigns.map((c) => c.bannerImage),
+      ...banners.flatMap((b) => [b.imageDesktop, b.imageMobile])
+    ])
+
+    for (const imgPath of allImagePaths) {
+      const normalized = imgPath.startsWith('/') ? imgPath.slice(1) : imgPath
+      expect(existsSync(resolve(publicDir, normalized)), `Missing public asset: ${imgPath}`).toBe(true)
     }
   })
 })

@@ -1,7 +1,9 @@
 # Nuxt / Node
 node_modules/
 .nuxt/
+.nuxt-build/
 .output/
+.data/
 dist/
 .nitro/
 .cache/
@@ -9,8 +11,8 @@ coverage/
 
 # Environment variables (secret keys must never be committed)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Logs & OS
 *.log

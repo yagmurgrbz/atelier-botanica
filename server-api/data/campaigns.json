@@ -5,7 +5,7 @@
     "title": "Kış Koku Seçkisi",
     "description": "Sıcak baharatlı ve odunsu ev kokularında özel fırsatlar.",
     "discountLabel": "%20 İndirim",
-    "bannerImage": "/images/placeholders/camp-1.svg",
+    "bannerImage": "/images/banners/hero-2.jpg",
     "validUntil": "2027-02-28",
     "isActive": true
   },
@@ -15,7 +15,7 @@
     "title": "Hediye Setlerinde İkili Avantaj",
     "description": "Seçili parfüm ve el kremi setlerinde özel kutu hediyesi.",
     "discountLabel": "Özel Kutu",
-    "bannerImage": "/images/placeholders/camp-2.svg",
+    "bannerImage": "/images/banners/hero-1.jpg",
     "validUntil": "2027-03-15",
     "isActive": true
   },
@@ -25,7 +25,7 @@
     "title": "Refill ile Doğayı Koru",
     "description": "Yedek şişe alımlarında avantajlı fiyatlar.",
     "discountLabel": "%15 Avantaj",
-    "bannerImage": "/images/placeholders/camp-3.svg",
+    "bannerImage": "/images/banners/hero-2.jpg",
     "validUntil": "2027-06-30",
     "isActive": true
   },
@@ -35,7 +35,7 @@
     "title": "İlk Siparişe Özel Hoş Geldin",
     "description": "Yeni üyelere özel ilk alışveriş indirimi.",
     "discountLabel": "%10 Hoş Geldin",
-    "bannerImage": "/images/placeholders/camp-4.svg",
+    "bannerImage": "/images/banners/hero-1.jpg",
     "validUntil": "2027-12-31",
     "isActive": true
   }

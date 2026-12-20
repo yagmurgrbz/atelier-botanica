@@ -4,7 +4,7 @@
     "slug": "parfum",
     "name": "Parfüm",
     "description": "Zarif ve kalıcı imza parfümler.",
-    "image": "/images/placeholders/cat-parfum.svg",
+    "image": "/images/products/perfume-1.jpg",
     "productCount": 9
   },
   {
@@ -12,7 +12,7 @@
     "slug": "kadin-parfum",
     "name": "Kadın Parfüm",
     "description": "Çiçeksi ve pudramsı kadın parfümleri.",
-    "image": "/images/placeholders/cat-kadin-parfum.svg",
+    "image": "/images/products/perfume-1.jpg",
     "parentSlug": "parfum",
     "productCount": 9
   },
@@ -21,7 +21,7 @@
     "slug": "erkek-parfum",
     "name": "Erkek Parfüm",
     "description": "Odunsu ve baharatlı erkek parfümleri.",
-    "image": "/images/placeholders/cat-erkek-parfum.svg",
+    "image": "/images/products/cologne-1.jpg",
     "parentSlug": "parfum",
     "productCount": 9
   },
@@ -30,7 +30,7 @@
     "slug": "kolonya",
     "name": "Kolonya",
     "description": "1895 eczacılık mirasıyla modern kolonyalar.",
-    "image": "/images/placeholders/cat-kolonya.svg",
+    "image": "/images/products/cologne-1.jpg",
     "productCount": 9
   },
   {
@@ -38,7 +38,7 @@
     "slug": "ev-kokulari",
     "name": "Ev Kokuları",
     "description": "Çubuklu oda kokuları ve ortam spreyleri.",
-    "image": "/images/placeholders/cat-ev-kokulari.svg",
+    "image": "/images/products/diffuser-1.jpg",
     "productCount": 9
   },
   {
@@ -46,7 +46,7 @@
     "slug": "mumlar",
     "name": "Kokulu Mumlar",
     "description": "Doğal balmumu bazlı lüks kokulu mumlar.",
-    "image": "/images/placeholders/cat-mumlar.svg",
+    "image": "/images/products/candle-1.jpg",
     "parentSlug": "ev-kokulari",
     "productCount": 9
   },
@@ -55,7 +55,7 @@
     "slug": "banyo-vucut",
     "name": "Banyo & Vücut",
     "description": "Duş jelleri ve arındırıcı vücut bakımı.",
-    "image": "/images/placeholders/cat-banyo-vucut.svg",
+    "image": "/images/products/diffuser-1.jpg",
     "productCount": 9
   },
   {
@@ -63,7 +63,7 @@
     "slug": "sivi-sabun",
     "name": "Sıvı Sabunlar",
     "description": "Bitkisel özlü el ve vücut sıvı sabunları.",
-    "image": "/images/placeholders/cat-sivi-sabun.svg",
+    "image": "/images/products/cologne-1.jpg",
     "parentSlug": "banyo-vucut",
     "productCount": 9
   },
@@ -72,7 +72,7 @@
     "slug": "el-vucut-bakimi",
     "name": "El & Vücut Bakımı",
     "description": "Besleyici el kremleri ve vücut losyonları.",
-    "image": "/images/placeholders/cat-el-vucut.svg",
+    "image": "/images/products/perfume-1.jpg",
     "parentSlug": "banyo-vucut",
     "productCount": 9
   },
@@ -81,7 +81,7 @@
     "slug": "sac-bakim",
     "name": "Saç Bakım",
     "description": "Botanik özlü şampuan ve saç mistleri.",
-    "image": "/images/placeholders/cat-sac-bakim.svg",
+    "image": "/images/products/diffuser-1.jpg",
     "productCount": 9
   },
   {
@@ -89,7 +89,7 @@
     "slug": "hediye-setleri",
     "name": "Hediye Setleri",
     "description": "Özel kutulu lüks hediye kombinasyonları.",
-    "image": "/images/placeholders/cat-hediye.svg",
+    "image": "/images/products/candle-1.jpg",
     "productCount": 9
   },
   {
@@ -97,7 +97,7 @@
     "slug": "seyahat-boylari",
     "name": "Seyahat Boyları",
     "description": "Çanta ve seyahat için pratik koku boyları.",
-    "image": "/images/placeholders/cat-seyahat.svg",
+    "image": "/images/products/perfume-1.jpg",
     "productCount": 9
   }
 ]
