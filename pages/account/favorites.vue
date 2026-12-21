@@ -27,19 +27,23 @@ const { fetchProductById } = useProducts()
 
 const products = ref<Product[]>([])
 const loading = ref(true)
+const error = ref<string | null>(null)
 
 async function loadFavoriteProducts(): Promise<void> {
   if (favoriteIds.value.length === 0) {
     products.value = []
+    error.value = null
     loading.value = false
     return
   }
   loading.value = true
+  error.value = null
   try {
-    const results = await Promise.all(
-      favoriteIds.value.map((id) => fetchProductById(id).catch(() => null))
+    products.value = await Promise.all(
+      favoriteIds.value.map((id) => fetchProductById(id))
     )
-    products.value = results.filter((p): p is Product => p !== null)
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : 'Favori ürünler yüklenemedi.'
   } finally {
     loading.value = false
   }
@@ -53,8 +57,16 @@ watch(favoriteIds, loadFavoriteProducts)
   <AccountPageShell>
     <h1 class="account-fav-title">Favorilerim</h1>
 
+    <div v-if="error" role="alert">
+      <EmptyState title="Favoriler yüklenemedi" :description="error">
+        <template #action>
+          <AppButton variant="outline" @click="loadFavoriteProducts">Tekrar Dene</AppButton>
+        </template>
+      </EmptyState>
+    </div>
+
     <EmptyState
-      v-if="!loading && products.length === 0"
+      v-else-if="!loading && products.length === 0"
       title="Favori listeniz boş"
       description="Beğendiğiniz ürünleri kalp ikonuna tıklayarak favorilerinize ekleyebilirsiniz."
     >

@@ -5,7 +5,9 @@ import { useFirestoreData, type AddressInput } from '~/composables/useFirestoreD
 import AccountPageShell from '~/components/organisms/AccountPageShell.vue'
 import AddressBook from '~/components/organisms/AddressBook.vue'
 import AddressModal from '~/components/organisms/AddressModal.vue'
+import EmptyState from '~/components/molecules/EmptyState.vue'
 import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
+import AppButton from '~/components/atoms/AppButton.vue'
 
 definePageMeta({
   layout: false,
@@ -20,16 +22,22 @@ useSeoMeta({
 const { fetchAddresses, addAddress, deleteAddress } = useFirestoreData()
 const addresses = ref<Address[]>([])
 const loading = ref(true)
+const error = ref<string | null>(null)
 const isModalOpen = ref(false)
 
-onMounted(async () => {
+async function loadAddresses(): Promise<void> {
   loading.value = true
+  error.value = null
   try {
     addresses.value = await fetchAddresses()
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : 'Adresler yüklenirken bir hata oluştu.'
   } finally {
     loading.value = false
   }
-})
+}
+
+onMounted(loadAddresses)
 
 async function handleSave(draft: AddressInput): Promise<void> {
   const created = await addAddress(draft)
@@ -48,6 +56,13 @@ async function handleDelete(id: string): Promise<void> {
 <template>
   <AccountPageShell>
     <AppSkeleton v-if="loading" height="200px" />
+    <div v-else-if="error" role="alert">
+      <EmptyState title="Adresler yüklenemedi" :description="error">
+        <template #action>
+          <AppButton variant="outline" @click="loadAddresses">Tekrar Dene</AppButton>
+        </template>
+      </EmptyState>
+    </div>
     <AddressBook
       v-else
       :addresses="addresses"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Order } from '~/types'
+import { formatOrderStatus } from '~/utils/orderStatus'
 import AppBadge from '../atoms/AppBadge.vue'
 import AppPrice from '../atoms/AppPrice.vue'
 import AppButton from '../atoms/AppButton.vue'
@@ -33,7 +34,7 @@ defineProps<Props>()
             <p class="order-card__id">Sipariş #{{ order.id }}</p>
             <p class="order-card__date">{{ new Date(order.createdAt).toLocaleDateString('tr-TR') }}</p>
           </div>
-          <AppBadge variant="gold">{{ order.status }}</AppBadge>
+          <AppBadge variant="gold">{{ formatOrderStatus(order.status) }}</AppBadge>
         </div>
 
         <div class="order-card__foot">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Order } from '~/types'
+import { formatOrderStatus, formatShippingMethod } from '~/utils/orderStatus'
 import AppBadge from '../atoms/AppBadge.vue'
 import AppPrice from '../atoms/AppPrice.vue'
 import AppDivider from '../atoms/AppDivider.vue'
@@ -20,7 +21,7 @@ defineProps<Props>()
           {{ new Date(order.createdAt).toLocaleString('tr-TR') }}
         </p>
       </div>
-      <AppBadge variant="gold">{{ order.status }}</AppBadge>
+      <AppBadge variant="gold">{{ formatOrderStatus(order.status) }}</AppBadge>
     </div>
 
     <AppDivider />
@@ -44,7 +45,7 @@ defineProps<Props>()
         <AppPrice :amount="order.subtotal" />
       </div>
       <div>
-        <span>Kargo ({{ order.shippingMethod }})</span>
+        <span>Kargo ({{ formatShippingMethod(order.shippingMethod) }})</span>
         <AppPrice :amount="order.shippingCost" />
       </div>
       <div class="order-detail__total">

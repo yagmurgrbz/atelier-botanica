@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { Review } from '~/types'
 import AppRating from '../atoms/AppRating.vue'
 import AppButton from '../atoms/AppButton.vue'
+import AppTextarea from '../atoms/AppTextarea.vue'
 import EmptyState from '../molecules/EmptyState.vue'
 
 interface Props {
@@ -11,8 +13,37 @@ interface Props {
 defineProps<Props>()
 
 const emit = defineEmits<{
+  updateReview: [payload: { id: string; rating: number; comment: string }]
   deleteReview: [id: string]
 }>()
+
+const editingId = ref<string | null>(null)
+const editRating = ref(5)
+const editComment = ref('')
+const editError = ref('')
+
+function startEdit(rev: Review): void {
+  editingId.value = rev.id
+  editRating.value = rev.rating
+  editComment.value = rev.comment
+  editError.value = ''
+}
+
+function cancelEdit(): void {
+  editingId.value = null
+  editError.value = ''
+}
+
+function saveEdit(id: string): void {
+  const trimmed = editComment.value.trim()
+  if (trimmed.length < 5) {
+    editError.value = 'Yorumunuz en az 5 karakter olmalıdır.'
+    return
+  }
+  emit('updateReview', { id, rating: editRating.value, comment: trimmed })
+  editingId.value = null
+  editError.value = ''
+}
 </script>
 
 <template>
@@ -32,11 +63,39 @@ const emit = defineEmits<{
           <span class="user-reviews__date">
             {{ new Date(rev.createdAt).toLocaleDateString('tr-TR') }}
           </span>
+          <AppButton
+            v-if="editingId !== rev.id"
+            variant="ghost"
+            size="sm"
+            @click="startEdit(rev)"
+          >
+            Düzenle
+          </AppButton>
           <AppButton variant="ghost" size="sm" @click="emit('deleteReview', rev.id)">
             Sil
           </AppButton>
         </div>
-        <p class="user-reviews__comment">{{ rev.comment }}</p>
+
+        <form v-if="editingId === rev.id" class="user-reviews__edit" @submit.prevent="saveEdit(rev.id)">
+          <label class="user-reviews__rating-label">
+            <span>Puan:</span>
+            <select v-model.number="editRating" class="user-reviews__select">
+              <option :value="5">5 Yıldız</option>
+              <option :value="4">4 Yıldız</option>
+              <option :value="3">3 Yıldız</option>
+              <option :value="2">2 Yıldız</option>
+              <option :value="1">1 Yıldız</option>
+            </select>
+          </label>
+          <AppTextarea v-model="editComment" :rows="3" />
+          <p v-if="editError" class="user-reviews__err">{{ editError }}</p>
+          <div class="user-reviews__edit-actions">
+            <AppButton type="submit" variant="dark" size="sm">Kaydet</AppButton>
+            <AppButton type="button" variant="outline" size="sm" @click="cancelEdit">İptal</AppButton>
+          </div>
+        </form>
+
+        <p v-else class="user-reviews__comment">{{ rev.comment }}</p>
       </li>
     </ul>
   </section>
@@ -65,7 +124,7 @@ const emit = defineEmits<{
 .user-reviews__head {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin-bottom: var(--space-2);
 }
 
@@ -78,5 +137,35 @@ const emit = defineEmits<{
 .user-reviews__comment {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
+}
+
+.user-reviews__edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.user-reviews__rating-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.user-reviews__select {
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+}
+
+.user-reviews__err {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+}
+
+.user-reviews__edit-actions {
+  display: flex;
+  gap: var(--space-2);
 }
 </style>

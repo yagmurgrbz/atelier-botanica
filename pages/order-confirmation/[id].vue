@@ -24,21 +24,35 @@ const { fetchOrderById } = useFirestoreData()
 const orderId = computed(() => String(route.params.id ?? ''))
 const order = ref<Order | null>(null)
 const loading = ref(true)
+const error = ref<string | null>(null)
 
-onMounted(async () => {
+async function loadOrder(): Promise<void> {
   loading.value = true
+  error.value = null
   try {
     order.value = await fetchOrderById(orderId.value)
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : 'Sipariş bilgisi alınırken bir hata oluştu.'
   } finally {
     loading.value = false
   }
-})
+}
+
+onMounted(loadOrder)
 </script>
 
 <template>
   <NuxtLayout name="checkout" :active-step="3">
     <div v-if="loading" class="order-confirm-skeleton">
       <AppSkeleton height="320px" />
+    </div>
+
+    <div v-else-if="error" role="alert">
+      <EmptyState title="Sipariş bilgisi yüklenemedi" :description="error">
+        <template #action>
+          <AppButton variant="outline" @click="loadOrder">Tekrar Dene</AppButton>
+        </template>
+      </EmptyState>
     </div>
 
     <OrderConfirmationCard v-else-if="order" :order="order" />

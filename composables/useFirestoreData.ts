@@ -220,6 +220,28 @@ export function useFirestoreData() {
     return review
   }
 
+  async function updateReview(
+    reviewId: string,
+    payload: { rating: number; comment: string }
+  ): Promise<Review | null> {
+    const db = getDb()
+    const uid = requireUid()
+    if (!db || !uid) return null
+
+    const trimmed = payload.comment.trim()
+    if (payload.rating < 1 || payload.rating > 5 || trimmed.length < 5) {
+      uiStore.addToast('Puan 1-5 arası, yorum en az 5 karakter olmalıdır.', 'error')
+      return null
+    }
+
+    await updateDoc(doc(db, 'reviews', reviewId), {
+      rating: payload.rating,
+      comment: trimmed
+    })
+    uiStore.addToast('Yorumunuz güncellendi.', 'success')
+    return null
+  }
+
   async function deleteReview(reviewId: string): Promise<void> {
     const db = getDb()
     const uid = requireUid()
@@ -242,6 +264,7 @@ export function useFirestoreData() {
     fetchProductReviews,
     fetchUserReviews,
     addReview,
+    updateReview,
     deleteReview
   }
 }

@@ -24,15 +24,21 @@ const { fetchOrderById } = useFirestoreData()
 const orderId = computed(() => String(route.params.id ?? ''))
 const order = ref<Order | null>(null)
 const loading = ref(true)
+const error = ref<string | null>(null)
 
-onMounted(async () => {
+async function loadOrder(): Promise<void> {
   loading.value = true
+  error.value = null
   try {
     order.value = await fetchOrderById(orderId.value)
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : 'Sipariş detayı yüklenemedi.'
   } finally {
     loading.value = false
   }
-})
+}
+
+onMounted(loadOrder)
 </script>
 
 <template>
@@ -44,6 +50,13 @@ onMounted(async () => {
     </div>
 
     <AppSkeleton v-if="loading" height="240px" />
+    <div v-else-if="error" role="alert">
+      <EmptyState title="Sipariş detayı yüklenemedi" :description="error">
+        <template #action>
+          <AppButton variant="outline" @click="loadOrder">Tekrar Dene</AppButton>
+        </template>
+      </EmptyState>
+    </div>
     <OrderDetailCard v-else-if="order" :order="order" />
     <EmptyState
       v-else

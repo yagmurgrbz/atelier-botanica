@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import type { CartItem, Product } from '../types'
 import { mergeCartItems } from '../utils/cartMerge'
+import { formatOrderStatus, formatShippingMethod } from '../utils/orderStatus'
 import { useCartStore } from '../stores/cart'
 import { useFavoritesStore } from '../stores/favorites'
 import { useAuthStore } from '../stores/auth'
@@ -135,5 +136,19 @@ describe('Phase 5 Cart Merge, Auth Reset & Firestore Rules', () => {
     expect(firestoreComposable).toContain("collection(db, 'orders'),\n      where('userId', '==', uid)")
     expect(firestoreComposable).toContain("collection(db, 'reviews'),\n      where('userId', '==', uid)")
     expect(firestoreComposable).toContain('if (data.userId !== uid) return null')
+  })
+
+  it('localizes order statuses and defines required Firestore composite indexes', () => {
+    expect(formatOrderStatus('confirmed')).toBe('Onaylandı')
+    expect(formatOrderStatus('shipped')).toBe('Kargoya Verildi')
+    expect(formatShippingMethod('standard')).toBe('Standart Kargo')
+
+    const indexesRaw = readFileSync(resolve(__dirname, '..', 'firestore.indexes.json'), 'utf-8')
+    const parsed = JSON.parse(indexesRaw) as {
+      indexes: Array<{ collectionGroup: string; fields: Array<{ fieldPath: string }> }>
+    }
+    const groups = parsed.indexes.map((i) => i.collectionGroup)
+    expect(groups).toContain('orders')
+    expect(groups).toContain('reviews')
   })
 })

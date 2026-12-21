@@ -31,6 +31,8 @@ const { favoriteIds, isFavorite, toggleFavorite } = useFavorites()
 const { isAuthenticated } = useAuth()
 const { fetchProductReviews, addReview } = useFirestoreData()
 const cloudReviews = ref<Review[]>([])
+const reviewsLoading = ref(false)
+const reviewsError = ref<string | null>(null)
 
 const productIdOrSlug = computed(() => String(route.params.id ?? ''))
 
@@ -98,14 +100,20 @@ const sampleReviews = computed<Review[]>(() => {
   ]
 })
 
-onMounted(async () => {
+async function loadProductReviews(): Promise<void> {
   if (!product.value) return
+  reviewsLoading.value = true
+  reviewsError.value = null
   try {
     cloudReviews.value = await fetchProductReviews(product.value.id)
-  } catch {
-    cloudReviews.value = []
+  } catch (err) {
+    reviewsError.value = err instanceof Error ? err.message : 'Yorumlar yüklenemedi.'
+  } finally {
+    reviewsLoading.value = false
   }
-})
+}
+
+onMounted(loadProductReviews)
 
 async function handleReviewSubmit(payload: { rating: number; comment: string }): Promise<void> {
   if (!product.value) return
@@ -168,7 +176,15 @@ useSeoMeta({
           />
         </div>
 
+        <div v-if="reviewsError" role="alert">
+          <EmptyState title="Ürün yorumları yüklenemedi" :description="reviewsError">
+            <template #action>
+              <AppButton variant="outline" @click="loadProductReviews">Tekrar Dene</AppButton>
+            </template>
+          </EmptyState>
+        </div>
         <ProductReviews
+          v-else
           :rating="product.rating"
           :review-count="product.reviewCount"
           :reviews="sampleReviews"

@@ -10,6 +10,7 @@ import AddressSelector from '~/components/organisms/AddressSelector.vue'
 import PaymentSimulationForm from '~/components/organisms/PaymentSimulationForm.vue'
 import CheckoutSummary from '~/components/organisms/CheckoutSummary.vue'
 import AddressModal from '~/components/organisms/AddressModal.vue'
+import EmptyState from '~/components/molecules/EmptyState.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 import AppPrice from '~/components/atoms/AppPrice.vue'
 
@@ -31,6 +32,7 @@ const { fetchAddresses, addAddress, createOrder, isPlacingOrder } = useFirestore
 const step = ref<1 | 2 | 3>(1)
 const addresses = ref<Address[]>([])
 const loadingAddresses = ref(true)
+const addressError = ref<string | null>(null)
 const selectedAddressId = ref('')
 const shippingMethod = ref<ShippingMethod>('standard')
 const isAddressModalOpen = ref(false)
@@ -42,18 +44,23 @@ const effectiveShippingCost = computed(() => {
 
 const grandTotal = computed(() => subtotal.value + effectiveShippingCost.value)
 
-onMounted(async () => {
+async function loadAddresses(): Promise<void> {
   loadingAddresses.value = true
+  addressError.value = null
   try {
     addresses.value = await fetchAddresses()
     const def = addresses.value.find((a) => a.isDefault) ?? addresses.value[0]
     if (def) {
       selectedAddressId.value = def.id
     }
+  } catch (err) {
+    addressError.value = err instanceof Error ? err.message : 'Adresler yüklenemedi.'
   } finally {
     loadingAddresses.value = false
   }
-})
+}
+
+onMounted(loadAddresses)
 
 async function handleSaveAddress(draft: AddressInput): Promise<void> {
   const created = await addAddress(draft)
@@ -101,7 +108,15 @@ async function handleConfirmOrder(): Promise<void> {
     <div class="checkout-page__grid">
       <div class="checkout-page__main">
         <template v-if="step === 1">
+          <div v-if="addressError" role="alert">
+            <EmptyState title="Teslimat adresleri yüklenemedi" :description="addressError">
+              <template #action>
+                <AppButton variant="outline" @click="loadAddresses">Tekrar Dene</AppButton>
+              </template>
+            </EmptyState>
+          </div>
           <AddressSelector
+            v-else
             v-model:selected-id="selectedAddressId"
             :addresses="addresses"
             :loading="loadingAddresses"
