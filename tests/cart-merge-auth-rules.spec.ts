@@ -103,7 +103,7 @@ describe('Phase 5 Cart Merge, Auth Reset & Firestore Rules', () => {
     expect(auth.isAuthenticated).toBe(false)
   })
 
-  it('defines granular read/create/update/delete rules for all 6 Firestore collections and denies catch-all', () => {
+  it('defines granular read/create/update/delete rules, schema field allowlists, immutable orders and denies catch-all', () => {
     const rules = readFileSync(resolve(__dirname, '..', 'firestore.rules'), 'utf-8')
     const collections = ['users', 'carts', 'favorites', 'addresses', 'orders', 'reviews']
     for (const col of collections) {
@@ -114,6 +114,26 @@ describe('Phase 5 Cart Merge, Auth Reset & Firestore Rules', () => {
     expect(rules).toContain('allow update:')
     expect(rules).toContain('allow delete:')
     expect(rules).toContain('preservesOwnerOnUpdate')
+    expect(rules).toContain('isValidUserData')
+    expect(rules).toContain('isValidCartData')
+    expect(rules).toContain('isValidFavoritesData')
+    expect(rules).toContain('isValidAddressData')
+    expect(rules).toContain('isValidOrderData')
+    expect(rules).toContain('isValidReviewData')
+    expect(rules).toContain('keys().hasOnly(')
+    expect(rules).toMatch(/match \/orders\/\{orderId\}[\s\S]*allow update: if false;/)
+    expect(rules).toMatch(/match \/orders\/\{orderId\}[\s\S]*allow delete: if false;/)
     expect(rules).toContain('allow read, write: if false;')
+  })
+
+  it('enforces userId filters in Firestore queries for user-scoped collections', () => {
+    const firestoreComposable = readFileSync(
+      resolve(__dirname, '..', 'composables', 'useFirestoreData.ts'),
+      'utf-8'
+    )
+    expect(firestoreComposable).toContain("collection(db, 'addresses'), where('userId', '==', uid)")
+    expect(firestoreComposable).toContain("collection(db, 'orders'),\n      where('userId', '==', uid)")
+    expect(firestoreComposable).toContain("collection(db, 'reviews'),\n      where('userId', '==', uid)")
+    expect(firestoreComposable).toContain('if (data.userId !== uid) return null')
   })
 })
