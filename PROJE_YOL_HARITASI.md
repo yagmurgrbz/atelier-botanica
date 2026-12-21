@@ -227,13 +227,13 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **4.3** `nuxt.config.ts` `routeRules` ve `buildDir` (`.nuxt-build`) yapılandırması; 24 eksik katalog görsel referansının düzeltilmesi ve modal/drawer focus trap eklenmesi.
 - [x] **4.4 Faz 4 Doğrulama:** Store/Composable/Görsel bütünlüğü Vitest testleri (5 dosya, 28 test), `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** doğrulandı.
 
-### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware *(SIRADAKİ ADIM — Plan Onayı Bekleniyor)*
-- [ ] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules` — kullanıcı yalnızca kendi verisine erişir).
-- [ ] **5.2** Giriş, kayıt ve şifre sıfırlama akışları (`Firebase Authentication`: e-posta/şifre).
-- [ ] **5.3** `localStorage` misafir sepeti → giriş sonrası Firestore `carts/{uid}` sepet birleştirme akışı; kullanıcı profili (`users`), adresler (`addresses`), favoriler (`favorites`), siparişler (`orders`) ve yorumlar (`reviews`).
-- [ ] **5.4** 3 Route Middleware (`auth`, `guest`, `cart-not-empty`) ve 4+ formda istemci doğrulaması.
-- [ ] **5.5** Planlanan tüm CSR sayfaları (12 sayfa: `/cart`, `/checkout` çok adımlı ödeme simülasyonu, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account`, `/account/orders`, `/account/orders/[id]`, `/account/addresses`, `/account/favorites`, `/account/reviews`).
-- [ ] **5.6 Faz 5 Doğrulama:** Middleware/Sepet merge testleri, `nuxi typecheck`, `nuxt build`, konsol temizliği ve tarayıcı akış kontrolü.
+### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware *(TAMAMLANDI — Emulator / Canlı Yetki Doğrulaması Kullanıcıda)*
+- [x] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules` — kullanıcı yalnızca kendi verisine erişir, sahiplik değişimi engelli).
+- [x] **5.2** Giriş, kayıt ve şifre sıfırlama akışları (`Firebase Authentication`: e-posta/şifre).
+- [x] **5.3** `localStorage` misafir sepeti → giriş sonrası Firestore `carts/{uid}` idempotent sepet birleştirme akışı; çıkışta tüm özel store durumlarının temizlenmesi; kullanıcı profili (`users`), adresler (`addresses`), favoriler (`favorites`), siparişler (`orders`) ve yorumlar (`reviews`).
+- [x] **5.4** 3 Route Middleware (`auth`, `guest`, `cart-not-empty`) ve 4+ formda istemci doğrulaması.
+- [x] **5.5** Planlanan tüm CSR sayfaları (12 sayfa: `/cart`, `/checkout` çok adımlı ödeme simülasyonu, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account`, `/account/orders`, `/account/orders/[id]`, `/account/addresses`, `/account/favorites`, `/account/reviews`).
+- [x] **5.6 Faz 5 Doğrulama:** Store/Cart merge/Rules Vitest testleri (6 dosya, 31/31), `nuxi typecheck` (0 hata), `nuxt build` ve `nuxt generate` doğrulandı. *(Not: Yerel makinede Java & Firebase CLI bulunmadığından Firebase Emulator testi çalıştırılamadı; iki test kullanıcısıyla canlı kural testi kullanıcı tarafından Firebase Console Rules Publish sonrası yapılacaktır.)*
 
 ### Faz 5.5: Kapsam, Katalog ve Kullanıcı Denetimi *(Atelier Rebul Eşdeğerlik Denetimi)*
 - [ ] **5.5.1** Atelier Rebul (`atelierrebul.com.tr`) erişilebilir tüm ana/alt sayfaları, ana menü hover alt kategorileri, koleksiyonları, kampanyaları ve kategori bazlı görünür ürün sayılarının sistematik incelenmesi (scraping ve telifli içerik kopyalamadan).
@@ -242,7 +242,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [ ] **5.5.4** Hedef sitedeki işlevleri mevcut projeyle karşılaştıran `FEATURE_PARITY_CHECKLIST.md` dosyasının oluşturulması (tamamlanan / kısmen tamamlanan / eksik işaretlemesi).
 
 ### Faz 6: Görsel Kalite, Final Testleri ve Teslim
-- [ ] **6.1** Tekrarlanan ürün fotoğraflarının özgün, fotorealistik AI üretimi görsellerle değiştirilmesi; ürün galerileri için farklı açılardan görseller, banner ve kategori görsellerinin tamamlanması; tüm görsel yollarının doğrulanması.
+- [ ] **6.1** Öğretim üyesinin eğitim amaçlı kullanım izni doğrultusunda yapay zekâ üretimi geçici görsellerin referans sitedeki orijinal ürün/banner görselleriyle değiştirilmesi; ürün galerileri için farklı açılardan görseller, banner ve kategori görsellerinin tamamlanması; tüm görsel yollarının doğrulanması.
 - [ ] **6.2** Fonksiyonel testler, responsive (mobil/tablet/masaüstü) kontrolleri, erişilebilirlik, Lighthouse performans ≥ 80, SSR/SSG/CSR davranışları ve temiz `npm install` kurulum doğrulaması.
 - [ ] **6.3** Final teslim paketi: En az 50 anlamlı Git commit, en az 10 anlamlı `AI-LOG.md` kaydı, güncel `README.md` ve `AGENTS.md`, en çok 2 sayfalık kısa rapor, 3–5 dk demo videosu, gizli anahtar sızıntısı kontrolü ve GitHub private repository'ye yükleme.
 
@@ -266,3 +266,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-20 18:35 | Yeni conversation geçişi için `PROJECT_HANDOFF.md` oluşturuldu; `README.md` ve `REQUIREMENTS_CHECKLIST.md` tutarlılık güncellemeleri yapıldı. | `PROJECT_HANDOFF.md`, `README.md`, `REQUIREMENTS_CHECKLIST.md`, `PROJE_YOL_HARITASI.md` |
 | 2026-12-20 19:28 | Faz 4 tamamlandı: 24 eksik görsel referansı düzeltildi, `.gitignore` & `buildDir` (`.nuxt-build`) ayrıştırıldı, 5 Pinia store + 7 composable + modal/drawer focus trap + 8 SSR + 6 SSG sayfası + `error.vue` + Open Graph + `routeRules` eklendi ve test edildi. | `.gitignore`, `nuxt.config.ts`, `server-api/data/*.json`, `utils/focusTrap.ts`, `stores/**`, `composables/**`, `components/organisms/**`, `pages/**`, `error.vue`, `app.vue`, `tests/**` |
 | 2026-12-20 20:25 | Yol haritası güncellendi: Faz 5.5 (Kapsam, Katalog ve UX Denetimi + `FEATURE_PARITY_CHECKLIST.md`) ve Faz 6 (Görsel Kalite + Final Testleri) eklendi; Faz 5 planı hazırlandı. | `PROJE_YOL_HARITASI.md`, `PROJECT_HANDOFF.md`, `REQUIREMENTS_CHECKLIST.md` |
+| 2026-12-21 21:01 | Faz 5 tamamlandı ve doğrulandı: `firebase` SDK, `plugins/firebase.client.ts`, `firestore.rules`, idempotent sepet birleştirme (`utils/cartMerge.ts`), çıkışta özel durum temizliği, `useFirestoreData.ts`, 3 middleware, 13 organism, 12 CSR sayfası eklendi; Rollup `error: 4551` sorunu `@rollup/wasm-node@4.71.1` ile çözüldü; Vitest (31/31), `typecheck`, `build` ve `generate` geçti. | `package.json`, `package-lock.json`, `nuxt.config.ts`, `firestore.rules`, `plugins/**`, `utils/cartMerge.ts`, `stores/**`, `composables/**`, `middleware/**`, `components/organisms/**`, `pages/**`, `tests/**` |

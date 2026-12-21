@@ -97,4 +97,4 @@ npm run generate
 
 ## Sayfa – Render Modu Tablosu
 
-*Faz 4 sonunda **8 SSR** (`/`, `/category/[slug]`, `/product/[id]`, `/search`, `/collections/[slug]`, `/brands/[slug]`, `/campaigns`, `/stores`) ve **6 SSG** (`/about`, `/faq`, `/contact`, `/privacy-policy`, `/return-policy`, `/terms`) sayfası aktiftir (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır). Faz 5'te 12 CSR sayfası eklenecektir.*
+*Faz 5 ile birlikte **8 SSR**, **6 SSG** ve **12 CSR** sayfasının tamamı (`/cart`, `/checkout`, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account/*`) oluşturulmuştur (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır).*

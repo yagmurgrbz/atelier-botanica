@@ -3,7 +3,7 @@
 **Hazırlanma Tarihi:** 2026-12-20  
 **Proje:** Web Programlama Dönem Projesi — Atelier Rebul E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
-**Mevcut Aşama:** Faz 0, Faz 1, Faz 2, Faz 3 (revizyon dahil) ve **Faz 4 TAMAMLANDI**. **Sıradaki Adım: Faz 5** (Firebase Auth + Firestore, `localStorage` → Firestore sepet birleştirme, 3 route middleware, 12 CSR sayfası).
+**Mevcut Aşama:** Faz 0, Faz 1, Faz 2, Faz 3 (revizyon dahil), Faz 4 ve **Faz 5 TAMAMLANDI**. **Sıradaki Adım: Faz 5.5** (Kapsam, Katalog ve Kullanıcı Denetimi).
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
@@ -26,7 +26,7 @@
 - **Kullanıcı Verisi (Faz 5):** Firebase Authentication + Cloud Firestore (`plugins/firebase.client.ts` + güvenlik kuralları)
 - **Mimari:** Atomic Design ([Brad Frost Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/))
 - **Test:** Vitest (`^3.1.1` / `3.2.7`) + `@vue/test-utils` + `supertest` + `happy-dom`
-- **Etik & Telif:** Hedef sitenin logosu, fotoğrafları, metinleri kopyalanmaz; API scraping yapılmaz. Eğitim amaçlı *Atelier Botanica* adı ve telifsiz/AI üretimi görseller kullanılır.
+- **Etik & Telif:** API scraping yapılmaz. *(Öğretim üyesi güncellemesi: Referans sitedeki orijinal ürün ve banner görsellerinin eğitim projesinde kullanılmasına izin verilmiştir; mevcut geçici AI görsellerin orijinal görsellerle değiştirilmesi Faz 6'da yapılacaktır.)*
 
 ---
 

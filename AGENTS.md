@@ -56,6 +56,6 @@ Bileşenler `components/` altında katmanlara ayrılır ve bağımlılık yönü
 - Vue Options API (`data()`, `methods:`, `mounted()`) kullanmak.
 - Hazır e-ticaret şablonu veya başka bir projenin kodunu izinsiz kopyalamak.
 - `json-server` gibi hazır mock sunucuları Express yerine kullanmak.
-- Hedef sitenin gerçek API'lerine otomatik istek (scraping) atmak veya telifli logo/fotoğraf/metinleri doğrudan kopyalamak.
+- Hedef sitenin gerçek API'lerine otomatik istek (scraping) atmak yasaktır. *(Öğretim üyesi güncellemesi: Referans sitedeki orijinal ürün ve banner görsellerinin yalnızca bu eğitim projesinde kullanılmasına ders kapsamında izin verilmiştir; görsel değişimi Faz 6'da yapılacaktır.)*
 - `.env` veya Firebase gizli anahtarlarını Git reposuna veya yapay zeka bağlamına koymak.
 - Çalıştırılıp doğrulanmamış kodu commit etmek.
