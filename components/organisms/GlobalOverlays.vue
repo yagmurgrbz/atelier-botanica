@@ -5,6 +5,7 @@ import { storeToRefs } from 'pinia'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
+import { useAuth } from '~/composables/useAuth'
 import MiniCartDrawer from './MiniCartDrawer.vue'
 import MobileMenuDrawer from './MobileMenuDrawer.vue'
 import QuickViewModal from './QuickViewModal.vue'
@@ -30,6 +31,7 @@ const {
   removeFromCart
 } = useCart()
 const { hydrateFavorites } = useFavorites()
+const { login } = useAuth()
 
 onMounted(() => {
   hydrateCart()
@@ -56,12 +58,11 @@ function handleQuickViewAdd(payload: {
   }
 }
 
-function handleAuthSubmit(payload: { email: string; password: string }): void {
-  uiStore.closeAuthModal()
-  uiStore.addToast(
-    `Firebase kimlik doğrulama Faz 5'te aktif edilecektir (${payload.email}).`,
-    'info'
-  )
+async function handleAuthSubmit(payload: { email: string; password: string }): Promise<void> {
+  const ok = await login(payload.email, payload.password)
+  if (ok) {
+    uiStore.closeAuthModal()
+  }
 }
 </script>
 

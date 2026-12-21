@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { Review } from '~/types'
 import AppAvatar from '../atoms/AppAvatar.vue'
 import AppRating from '../atoms/AppRating.vue'
+import AppButton from '../atoms/AppButton.vue'
+import AppTextarea from '../atoms/AppTextarea.vue'
 import RatingSummary from '../molecules/RatingSummary.vue'
 import EmptyState from '../molecules/EmptyState.vue'
 
@@ -9,9 +12,31 @@ interface Props {
   rating: number
   reviewCount: number
   reviews: Review[]
+  canReview?: boolean
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), {
+  canReview: false
+})
+
+const emit = defineEmits<{
+  submitReview: [payload: { rating: number; comment: string }]
+}>()
+
+const newRating = ref(5)
+const newComment = ref('')
+const commentError = ref('')
+
+function handleAddReview(): void {
+  if (newComment.value.trim().length < 5) {
+    commentError.value = 'Yorumunuz en az 5 karakter olmalıdır.'
+    return
+  }
+  commentError.value = ''
+  emit('submitReview', { rating: newRating.value, comment: newComment.value.trim() })
+  newComment.value = ''
+  newRating.value = 5
+}
 </script>
 
 <template>
@@ -20,6 +45,22 @@ defineProps<Props>()
       <h2 class="pd-reviews__title">Değerlendirmeler</h2>
       <RatingSummary :rating="rating" :review-count="reviewCount" />
     </div>
+
+    <form v-if="canReview" class="pd-reviews__form" @submit.prevent="handleAddReview">
+      <div class="pd-reviews__form-row">
+        <label for="rev-rating">Puanınız:</label>
+        <select id="rev-rating" v-model.number="newRating" class="pd-reviews__select">
+          <option :value="5">5 Yıldız</option>
+          <option :value="4">4 Yıldız</option>
+          <option :value="3">3 Yıldız</option>
+          <option :value="2">2 Yıldız</option>
+          <option :value="1">1 Yıldız</option>
+        </select>
+      </div>
+      <AppTextarea v-model="newComment" placeholder="Ürün hakkındaki deneyiminizi yazın..." :rows="3" />
+      <p v-if="commentError" class="pd-reviews__err">{{ commentError }}</p>
+      <AppButton type="submit" variant="outline" size="sm">Yorumu Gönder</AppButton>
+    </form>
 
     <EmptyState
       v-if="reviews.length === 0"
@@ -104,5 +145,34 @@ defineProps<Props>()
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   line-height: 1.6;
+}
+
+.pd-reviews__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  align-items: flex-start;
+}
+
+.pd-reviews__form-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.pd-reviews__select {
+  height: 34px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+}
+
+.pd-reviews__err {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
 }
 </style>

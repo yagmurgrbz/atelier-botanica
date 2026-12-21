@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import type { ApiResponse, Product, Review } from '~/types'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
+import { useAuth } from '~/composables/useAuth'
+import { useFirestoreData } from '~/composables/useFirestoreData'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import ProductDetailGallery from '~/components/organisms/ProductDetailGallery.vue'
 import ProductDetailInfo from '~/components/organisms/ProductDetailInfo.vue'
@@ -26,6 +28,9 @@ const apiBase = config.public.apiBaseUrl
 const uiStore = useUiStore()
 const { addToCart } = useCart()
 const { favoriteIds, isFavorite, toggleFavorite } = useFavorites()
+const { isAuthenticated } = useAuth()
+const { fetchProductReviews, addReview } = useFirestoreData()
+const cloudReviews = ref<Review[]>([])
 
 const productIdOrSlug = computed(() => String(route.params.id ?? ''))
 
@@ -69,6 +74,7 @@ const {
 const relatedProducts = computed(() => relatedRes.value?.data ?? [])
 
 const sampleReviews = computed<Review[]>(() => {
+  if (cloudReviews.value.length > 0) return cloudReviews.value
   if (!product.value) return []
   return [
     {
@@ -91,6 +97,27 @@ const sampleReviews = computed<Review[]>(() => {
     }
   ]
 })
+
+onMounted(async () => {
+  if (!product.value) return
+  try {
+    cloudReviews.value = await fetchProductReviews(product.value.id)
+  } catch {
+    cloudReviews.value = []
+  }
+})
+
+async function handleReviewSubmit(payload: { rating: number; comment: string }): Promise<void> {
+  if (!product.value) return
+  const created = await addReview({
+    productId: product.value.id,
+    rating: payload.rating,
+    comment: payload.comment
+  })
+  if (created) {
+    cloudReviews.value = [created, ...cloudReviews.value]
+  }
+}
 
 const seoTitle = computed(() =>
   product.value ? `${product.value.title} | Atelier Botanica` : 'Ürün Detayı | Atelier Botanica'
@@ -145,6 +172,8 @@ useSeoMeta({
           :rating="product.rating"
           :review-count="product.reviewCount"
           :reviews="sampleReviews"
+          :can-review="isAuthenticated"
+          @submit-review="handleReviewSubmit"
         />
 
         <section class="product-page__related" aria-label="Benzer Ürünler">

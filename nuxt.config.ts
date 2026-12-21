@@ -58,12 +58,21 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/privacy-policy': { prerender: true },
     '/return-policy': { prerender: true },
-    '/terms': { prerender: true }
+    '/terms': { prerender: true },
+    '/cart': { ssr: false },
+    '/checkout': { ssr: false },
+    '/order-confirmation/**': { ssr: false },
+    '/login': { ssr: false },
+    '/register': { ssr: false },
+    '/forgot-password': { ssr: false },
+    '/account': { ssr: false },
+    '/account/**': { ssr: false }
   },
 
   nitro: {
     prerender: {
-      // Faz 5 CSR sayfaları (/cart, /account vb.) eklenene kadar eksik <NuxtLink> rotaları 404 vermesin
+      // Yalnızca routeRules içinde prerender: true olan 6 SSG sayfası önceden derlenir;
+      // dinamik SSR rotaları (/category/*, /collections/*, /product/*) çalışma zamanında Express API ile sunulur.
       crawlLinks: false
     }
   }
