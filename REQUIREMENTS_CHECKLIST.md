@@ -22,7 +22,7 @@
 | 8 | Route Middleware | 3 | 3 | 3 | ✅ Tamamlandı | `middleware/{auth,guest,cart-not-empty}.ts` | 3 middleware oluşturuldu ve derlendi |
 | 9 | Dinamik / İç İçe Rota | 4 | 6 | 6 | ✅ Tamamlandı | `category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]` | 6 dinamik/iç içe rota oluşturuldu |
 | 10 | Express Endpoint | 12 | 15 | 15 | ✅ Tamamlandı | `server-api/src/routes/catalogRoutes.ts` | `/api/health` hariç 15 katalog ucu Supertest ile doğrulandı |
-| 11 | Firebase Koleksiyonu | 4 | 6 | 6 | 🟡 Console Publish Bekliyor | `firestore.rules`, `plugins/firebase.client.ts` | 6 koleksiyon + kurallar yazıldı; Emulator (Java/Firebase CLI) yok, Console'da yayınlanacak |
+| 11 | Firebase Koleksiyonu | 4 | 6 | 6 | ✅ Canlı Manuel Doğrulandı | `firestore.rules`, `firestore.indexes.json`, `plugins/firebase.client.ts` | Rules Playground + 2 test hesabı + `ORD-317225-8V2` ile canlı doğrulandı (Emulator kullanılmadı) |
 | 12 | Render Modu Dağılımı (SSR / SSG / CSR) | 6 / 4 / 2 | 8 / 6 / 12 | 8 / 6 / 12 | ✅ Tamamlandı | `nuxt.config.ts` (`routeRules`) | `8 SSR + 6 SSG + 12 CSR` doğrulandı |
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
@@ -42,9 +42,9 @@
 | 21 | Atomic Design yukarı yönlü bağımlılık kuralı | ✅ Tamamlandı | `AGENTS.md`, `components/`, `tests/atoms-molecules.spec.ts` | Atom/Molecule katman uyumu Vitest ile doğrulandı |
 | 22 | Express sunucusu (`json-server` yok, ≥100 ürün, ≥10 kategori, ≥8 marka/seri, ≥2 uçta filtre/sıralama/sayfalama) | ✅ Tamamlandı | `server-api/` | 108 ürün, 12 kategori, 8 marka, 8 koleksiyon; Supertest ile doğrulandı |
 | 23 | Standart tipli Express response ve tutarlı HTTP hata kodları + CORS + query doğrulama | ✅ Tamamlandı | `server-api/src/` | `ApiResponse<T>` / `PaginatedResponse<T>`, `400/404/500`, CORS doğrulandı |
-| 24 | Misafir sepeti (`localStorage`) + giriş sonrası Firestore sepet birleştirme | 🟡 Doğrulama Bekliyor | `stores/cart.ts`, `utils/cartMerge.ts` | Idempotent `mergeCartItems` yazıldı |
-| 25 | Firebase Auth initialization (`authReady`) & middleware yarış durumu önleme | 🟡 Doğrulama Bekliyor | `plugins/firebase.client.ts`, `stores/auth.ts`, `middleware/` | `waitForAuthReady` eklendi |
-| 26 | Firestore güvenlik kuralları (yalnızca kendi verisine erişim) | 🟡 Doğrulama Bekliyor | `firestore.rules` | 6 koleksiyon için ayrı read/create/update/delete kuralları yazıldı |
+| 24 | Misafir sepeti (`localStorage`) + giriş sonrası Firestore sepet birleştirme | ✅ Doğrulandı | `stores/cart.ts`, `utils/cartMerge.ts` | Idempotent `mergeCartItems` + canlı test doğrulandı |
+| 25 | Firebase Auth initialization (`authReady`) & middleware yarış durumu önleme | ✅ Doğrulandı | `plugins/firebase.client.ts`, `stores/auth.ts`, `middleware/` | `syncWithFirestore` sonrası `markAuthReady` + önbellek |
+| 26 | Firestore güvenlik kuralları (yalnızca kendi verisine erişim) | ✅ Canlı Manuel Doğrulandı | `firestore.rules`, `firestore.indexes.json` | Console Rules Playground + 2 kullanıcı ile doğrulandı (Emulator yok) |
 | 27 | Gizli anahtarlar repoda ve AI bağlamında yok (`.env.example` mevcut) | ✅ Tamamlandı | `.env.example`, `.gitignore` | `.gitignore` `.env*` hariç tutuyor; `.env.example` oluşturuldu |
 | 28 | Tüm açık sayfalarda `useSeoMeta` / `useHead` + loading/error/empty state | ✅ Tamamlandı (Faz 4) | `pages/*.vue` | Tüm 14 SSR/SSG sayfasında `useSeoMeta` + Open Graph ve loading/error/empty ekranları mevcut |
 | 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ✅ Tamamlandı (Faz 4) | `nuxt.config.ts` | `.nuxt-build` izolasyonu ile `build` ve `generate` hatasız tamamlandı |
@@ -57,7 +57,7 @@
 | # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
 | 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 8 gerçek kayıt eklendi |
+| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 9 gerçek kayıt eklendi |
 | 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | 🟡 Devam Ediyor | `README.md` | Faz 4 klasör yapısı ve render tablosu güncellendi |
 | 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
@@ -70,7 +70,7 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 6 dosya, 31 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `stores-composables`, `atoms-molecules`, `api`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 6 dosya, 33 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `stores-composables`, `atoms-molecules`, `api`) |
 | B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
