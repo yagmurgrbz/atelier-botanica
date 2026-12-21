@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore'
 import type { CartItem, Product } from '~/types'
+import { mergeCartItems } from '~/utils/cartMerge'
 
 const GUEST_CART_KEY = 'ar_guest_cart'
 const FREE_SHIPPING_THRESHOLD = 1500
@@ -42,6 +44,9 @@ function isValidCartItem(value: unknown): value is CartItem {
 export const useCartStore = defineStore('cart', () => {
   const items = ref<CartItem[]>([])
   const hydrated = ref(false)
+  const syncedUid = ref<string | null>(null)
+  const mergedForUid = ref<string | null>(null)
+  let activeDb: Firestore | null = null
 
   const totalCount = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0))
   const subtotal = computed(() =>
@@ -57,8 +62,29 @@ export const useCartStore = defineStore('cart', () => {
   })
   const total = computed(() => subtotal.value + shippingCost.value)
 
-  function persistToStorage(): void {
+  function readGuestCartFromStorage(): CartItem[] {
+    if (!import.meta.client) return []
+    try {
+      const raw = window.localStorage.getItem(GUEST_CART_KEY)
+      if (!raw) return []
+      const parsed: unknown = JSON.parse(raw)
+      return Array.isArray(parsed) ? parsed.filter(isValidCartItem) : []
+    } catch {
+      return []
+    }
+  }
+
+  function clearGuestStorage(): void {
     if (!import.meta.client) return
+    try {
+      window.localStorage.removeItem(GUEST_CART_KEY)
+    } catch {
+      // localStorage erişimi kısıtlıysa sessizce yoksayılır
+    }
+  }
+
+  function persistToStorage(): void {
+    if (!import.meta.client || syncedUid.value !== null) return
     try {
       window.localStorage.setItem(GUEST_CART_KEY, JSON.stringify(items.value))
     } catch {
@@ -66,19 +92,75 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-  function hydrateFromStorage(): void {
-    if (!import.meta.client || hydrated.value) return
-    hydrated.value = true
+  async function persistToCloud(): Promise<void> {
+    if (!import.meta.client || !syncedUid.value || !activeDb) return
     try {
-      const raw = window.localStorage.getItem(GUEST_CART_KEY)
-      if (!raw) return
-      const parsed: unknown = JSON.parse(raw)
-      if (Array.isArray(parsed)) {
-        items.value = parsed.filter(isValidCartItem)
+      await setDoc(
+        doc(activeDb, 'carts', syncedUid.value),
+        {
+          userId: syncedUid.value,
+          items: items.value,
+          updatedAt: new Date().toISOString()
+        },
+        { merge: true }
+      )
+    } catch {
+      // Firestore yazma hatası durumunda yerel state korunur
+    }
+  }
+
+  function persist(): void {
+    if (syncedUid.value) {
+      void persistToCloud()
+    } else {
+      persistToStorage()
+    }
+  }
+
+  function hydrateFromStorage(): void {
+    if (!import.meta.client || hydrated.value || syncedUid.value !== null) return
+    hydrated.value = true
+    items.value = readGuestCartFromStorage()
+  }
+
+  async function syncWithFirestore(uid: string, db: Firestore): Promise<void> {
+    if (mergedForUid.value === uid) return
+    activeDb = db
+    syncedUid.value = uid
+    mergedForUid.value = uid
+
+    const guestItems = readGuestCartFromStorage()
+    clearGuestStorage()
+
+    let cloudItems: CartItem[] = []
+    try {
+      const snap = await getDoc(doc(db, 'carts', uid))
+      if (snap.exists()) {
+        const data = snap.data() as { items?: unknown }
+        if (Array.isArray(data.items)) {
+          cloudItems = data.items.filter(isValidCartItem)
+        }
       }
     } catch {
-      items.value = []
+      cloudItems = []
     }
+
+    const merged = mergeCartItems(guestItems, cloudItems)
+    items.value = merged
+    hydrated.value = true
+
+    if (guestItems.length > 0) {
+      await persistToCloud()
+    }
+  }
+
+  function resetPrivateState(): void {
+    items.value = []
+    syncedUid.value = null
+    mergedForUid.value = null
+    activeDb = null
+    hydrated.value = false
+    clearGuestStorage()
   }
 
   function addItem(product: Product, variantId?: string, quantity = 1): CartActionResult {
@@ -138,7 +220,7 @@ export const useCartStore = defineStore('cart', () => {
       })
     }
 
-    persistToStorage()
+    persist()
     return { ok: true }
   }
 
@@ -175,7 +257,7 @@ export const useCartStore = defineStore('cart', () => {
       }
     }
 
-    persistToStorage()
+    persist()
     return { ok: true }
   }
 
@@ -191,18 +273,19 @@ export const useCartStore = defineStore('cart', () => {
         message: 'Sepetten çıkarılacak ürün bulunamadı.'
       }
     }
-    persistToStorage()
+    persist()
     return { ok: true }
   }
 
   function clearCart(): void {
     items.value = []
-    persistToStorage()
+    persist()
   }
 
   return {
     items,
     hydrated,
+    syncedUid,
     totalCount,
     subtotal,
     isEmpty,
@@ -211,6 +294,8 @@ export const useCartStore = defineStore('cart', () => {
     shippingCost,
     total,
     hydrateFromStorage,
+    syncWithFirestore,
+    resetPrivateState,
     addItem,
     updateQuantity,
     removeItem,

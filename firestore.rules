@@ -1,0 +1,98 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasValidOwnerOnCreate() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function preservesOwnerOnUpdate() {
+      return isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId;
+    }
+
+    // Kullanıcı profilleri (belge kimliği = uid)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email is string;
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email;
+      allow delete: if isOwner(userId);
+    }
+
+    // Kullanıcı sepetleri (belge kimliği = uid)
+    match /carts/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.items is list;
+      allow update: if isOwner(userId)
+        && request.resource.data.items is list;
+      allow delete: if isOwner(userId);
+    }
+
+    // Kullanıcı favorileri (belge kimliği = uid)
+    match /favorites/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.productIds is list;
+      allow update: if isOwner(userId)
+        && request.resource.data.productIds is list;
+      allow delete: if isOwner(userId);
+    }
+
+    // Adres defteri (userId alanı ile sahiplik)
+    match /addresses/{addressId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if hasValidOwnerOnCreate()
+        && request.resource.data.title is string
+        && request.resource.data.fullName is string
+        && request.resource.data.city is string
+        && request.resource.data.addressLine is string;
+      allow update: if preservesOwnerOnUpdate();
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Siparişler (kullanıcı yalnızca kendi siparişini okuyabilir ve oluşturabilir; sahiplik değiştirilemez)
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if hasValidOwnerOnCreate()
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.total is number
+        && request.resource.data.total >= 0;
+      allow update: if preservesOwnerOnUpdate();
+      allow delete: if false;
+    }
+
+    // Ürün yorumları (herkes okuyabilir; yalnızca giriş yapan kullanıcı kendi userId'si ile yazabilir/silebilir)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if hasValidOwnerOnCreate()
+        && request.resource.data.productId is string
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string;
+      allow update: if preservesOwnerOnUpdate()
+        && request.resource.data.productId == resource.data.productId;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Tanımsız tüm diğer koleksiyonlara erişim kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
