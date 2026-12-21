@@ -28,6 +28,10 @@ export default defineNuxtPlugin(() => {
   const cartStore = useCartStore()
   const favoritesStore = useFavoritesStore()
 
+  // Sayfa yenilemede anında önbellekten yükle (0'a düşmeyi önler)
+  cartStore.hydrateFromStorage()
+  favoritesStore.hydrateFromStorage()
+
   if (!hasConfig) {
     authStore.markAuthReady(null)
     const unconfigured: FirebaseClientServices = {
@@ -94,13 +98,13 @@ export default defineNuxtPlugin(() => {
       // Firestore kuralları veya ağ geçici olarak yanıt vermezse Auth profili korunur
     }
 
-    authStore.markAuthReady(profile)
-    authStore.setUser(profile)
-
     await Promise.all([
       cartStore.syncWithFirestore(firebaseUser.uid, db),
       favoritesStore.syncWithFirestore(firebaseUser.uid, db)
     ])
+
+    authStore.setUser(profile)
+    authStore.markAuthReady(profile)
   })
 
   const services: FirebaseClientServices = {

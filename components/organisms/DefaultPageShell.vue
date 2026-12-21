@@ -22,6 +22,13 @@ function handleSearch(query: string): void {
 function handleNewsletterSubscribe(email: string): void {
   uiStore.addToast(`E-bülten kaydınız alındı: ${email}`, 'success')
 }
+function handleAuthClick(): void {
+  if (isAuthenticated.value) {
+    router.push('/account')
+  } else {
+    uiStore.openAuthModal()
+  }
+}
 </script>
 
 <template>
@@ -34,7 +41,7 @@ function handleNewsletterSubscribe(email: string): void {
         :user-name="user?.displayName ?? ''"
         @open-cart="uiStore.openCart()"
         @open-mobile-menu="uiStore.openMobileMenu()"
-        @open-auth="uiStore.openAuthModal()"
+        @open-auth="handleAuthClick"
         @search="handleSearch"
       />
     </template>

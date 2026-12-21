@@ -28,6 +28,13 @@ async function handleLogout(): Promise<void> {
   await logout()
   await router.push('/')
 }
+function handleAuthClick(): void {
+  if (isAuthenticated.value) {
+    router.push('/account')
+  } else {
+    uiStore.openAuthModal()
+  }
+}
 </script>
 
 <template>
@@ -40,7 +47,7 @@ async function handleLogout(): Promise<void> {
         :user-name="user?.displayName ?? ''"
         @open-cart="uiStore.openCart()"
         @open-mobile-menu="uiStore.openMobileMenu()"
-        @open-auth="uiStore.openAuthModal()"
+        @open-auth="handleAuthClick"
         @search="handleSearch"
       />
     </template>

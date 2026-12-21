@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore'
 
 const FAVORITES_STORAGE_KEY = 'ar_favorites'
+const FAVORITES_CLOUD_CACHE_KEY = 'ar_favorites_cloud_cache'
 
 export const useFavoritesStore = defineStore('favorites', () => {
   const productIds = ref<string[]>([])
@@ -11,6 +12,38 @@ export const useFavoritesStore = defineStore('favorites', () => {
   let activeDb: Firestore | null = null
 
   const count = computed(() => productIds.value.length)
+
+  function readCloudCache(): string[] {
+    if (!import.meta.client) return []
+    try {
+      const raw = window.localStorage.getItem(FAVORITES_CLOUD_CACHE_KEY)
+      if (!raw) return []
+      const parsed: unknown = JSON.parse(raw)
+      return Array.isArray(parsed)
+        ? parsed.filter((id): id is string => typeof id === 'string')
+        : []
+    } catch {
+      return []
+    }
+  }
+
+  function writeCloudCache(ids: string[]): void {
+    if (!import.meta.client) return
+    try {
+      window.localStorage.setItem(FAVORITES_CLOUD_CACHE_KEY, JSON.stringify(ids))
+    } catch {
+      // yoksay
+    }
+  }
+
+  function clearCloudCache(): void {
+    if (!import.meta.client) return
+    try {
+      window.localStorage.removeItem(FAVORITES_CLOUD_CACHE_KEY)
+    } catch {
+      // yoksay
+    }
+  }
 
   function persistToStorage(): void {
     if (!import.meta.client || syncedUid.value !== null) return
@@ -23,6 +56,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
 
   async function persistToCloud(): Promise<void> {
     if (!import.meta.client || !syncedUid.value || !activeDb) return
+    writeCloudCache(productIds.value)
     try {
       await setDoc(
         doc(activeDb, 'favorites', syncedUid.value),
@@ -51,13 +85,16 @@ export const useFavoritesStore = defineStore('favorites', () => {
     hydrated.value = true
     try {
       const raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY)
-      if (!raw) return
-      const parsed: unknown = JSON.parse(raw)
-      if (Array.isArray(parsed)) {
-        productIds.value = parsed.filter((id): id is string => typeof id === 'string')
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw)
+        if (Array.isArray(parsed)) {
+          productIds.value = parsed.filter((id): id is string => typeof id === 'string')
+          return
+        }
       }
+      productIds.value = readCloudCache()
     } catch {
-      productIds.value = []
+      productIds.value = readCloudCache()
     }
   }
 
@@ -66,14 +103,20 @@ export const useFavoritesStore = defineStore('favorites', () => {
     activeDb = db
     syncedUid.value = uid
 
-    const localIds = [...productIds.value]
-    if (import.meta.client) {
+    const localGuestIds = (() => {
+      if (!import.meta.client) return [] as string[]
       try {
+        const raw = window.localStorage.getItem(FAVORITES_STORAGE_KEY)
+        if (!raw) return [] as string[]
+        const parsed: unknown = JSON.parse(raw)
         window.localStorage.removeItem(FAVORITES_STORAGE_KEY)
+        return Array.isArray(parsed)
+          ? parsed.filter((id): id is string => typeof id === 'string')
+          : []
       } catch {
-        // yoksay
+        return [] as string[]
       }
-    }
+    })()
 
     let cloudIds: string[] = []
     try {
@@ -85,14 +128,15 @@ export const useFavoritesStore = defineStore('favorites', () => {
         }
       }
     } catch {
-      cloudIds = []
+      cloudIds = readCloudCache()
     }
 
-    const merged = Array.from(new Set([...cloudIds, ...localIds]))
+    const merged = Array.from(new Set([...cloudIds, ...localGuestIds]))
     productIds.value = merged
     hydrated.value = true
+    writeCloudCache(merged)
 
-    if (localIds.length > 0) {
+    if (localGuestIds.length > 0) {
       await persistToCloud()
     }
   }
@@ -102,6 +146,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
     syncedUid.value = null
     activeDb = null
     hydrated.value = false
+    clearCloudCache()
     if (import.meta.client) {
       try {
         window.localStorage.removeItem(FAVORITES_STORAGE_KEY)

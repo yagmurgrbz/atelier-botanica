@@ -203,7 +203,9 @@ onUnmounted(() => {
         <div class="site-header__right">
           <NuxtLink to="/account/favorites" class="site-header__icon-btn" aria-label="Favorilerim">
             <AppIcon name="heart" :size="20" />
-            <span v-if="favoriteCount > 0" class="site-header__count">{{ favoriteCount }}</span>
+            <ClientOnly>
+              <span v-if="favoriteCount > 0" class="site-header__count">{{ favoriteCount }}</span>
+            </ClientOnly>
           </NuxtLink>
           <button
             type="button"
@@ -212,7 +214,9 @@ onUnmounted(() => {
             @click="emit('openCart')"
           >
             <AppIcon name="bag" :size="20" />
-            <span class="site-header__count" data-testid="header-cart-count">{{ cartCount }}</span>
+            <ClientOnly>
+              <span class="site-header__count" data-testid="header-cart-count">{{ cartCount }}</span>
+            </ClientOnly>
           </button>
           <button
             type="button"

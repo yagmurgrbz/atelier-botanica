@@ -62,6 +62,8 @@ export const useCartStore = defineStore('cart', () => {
   })
   const total = computed(() => subtotal.value + shippingCost.value)
 
+  const CLOUD_CACHE_KEY = 'ar_cloud_cart_cache'
+
   function readGuestCartFromStorage(): CartItem[] {
     if (!import.meta.client) return []
     try {
@@ -74,12 +76,42 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
+  function readCloudCacheFromStorage(): CartItem[] {
+    if (!import.meta.client) return []
+    try {
+      const raw = window.localStorage.getItem(CLOUD_CACHE_KEY)
+      if (!raw) return []
+      const parsed: unknown = JSON.parse(raw)
+      return Array.isArray(parsed) ? parsed.filter(isValidCartItem) : []
+    } catch {
+      return []
+    }
+  }
+
+  function writeCloudCache(nextItems: CartItem[]): void {
+    if (!import.meta.client) return
+    try {
+      window.localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(nextItems))
+    } catch {
+      // yoksay
+    }
+  }
+
   function clearGuestStorage(): void {
     if (!import.meta.client) return
     try {
       window.localStorage.removeItem(GUEST_CART_KEY)
     } catch {
       // localStorage erişimi kısıtlıysa sessizce yoksayılır
+    }
+  }
+
+  function clearCloudCache(): void {
+    if (!import.meta.client) return
+    try {
+      window.localStorage.removeItem(CLOUD_CACHE_KEY)
+    } catch {
+      // yoksay
     }
   }
 
@@ -94,6 +126,7 @@ export const useCartStore = defineStore('cart', () => {
 
   async function persistToCloud(): Promise<void> {
     if (!import.meta.client || !syncedUid.value || !activeDb) return
+    writeCloudCache(items.value)
     try {
       await setDoc(
         doc(activeDb, 'carts', syncedUid.value),
@@ -120,7 +153,8 @@ export const useCartStore = defineStore('cart', () => {
   function hydrateFromStorage(): void {
     if (!import.meta.client || hydrated.value || syncedUid.value !== null) return
     hydrated.value = true
-    items.value = readGuestCartFromStorage()
+    const guest = readGuestCartFromStorage()
+    items.value = guest.length > 0 ? guest : readCloudCacheFromStorage()
   }
 
   async function syncWithFirestore(uid: string, db: Firestore): Promise<void> {
@@ -142,12 +176,13 @@ export const useCartStore = defineStore('cart', () => {
         }
       }
     } catch {
-      cloudItems = []
+      cloudItems = readCloudCacheFromStorage()
     }
 
     const merged = mergeCartItems(guestItems, cloudItems)
     items.value = merged
     hydrated.value = true
+    writeCloudCache(merged)
 
     if (guestItems.length > 0) {
       await persistToCloud()
@@ -161,6 +196,7 @@ export const useCartStore = defineStore('cart', () => {
     activeDb = null
     hydrated.value = false
     clearGuestStorage()
+    clearCloudCache()
   }
 
   function addItem(product: Product, variantId?: string, quantity = 1): CartActionResult {
