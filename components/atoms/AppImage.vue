@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 
 interface Props {
   src: string
@@ -15,14 +15,32 @@ const props = withDefaults(defineProps<Props>(), {
   loading: 'lazy'
 })
 
+const imgRef = ref<HTMLImageElement | null>(null)
 const currentSrc = ref(props.src)
 const isLoaded = ref(false)
 
+function syncCompleteState(): void {
+  const el = imgRef.value
+  if (!el || !el.complete) return
+  if (el.naturalWidth > 0) {
+    isLoaded.value = true
+  } else {
+    onError()
+  }
+}
+
+onMounted(() => {
+  syncCompleteState()
+})
+
 watch(
   () => props.src,
-  (next) => {
+  async (next) => {
+    if (next === currentSrc.value) return
     currentSrc.value = next
     isLoaded.value = false
+    await nextTick()
+    syncCompleteState()
   }
 )
 
@@ -42,6 +60,7 @@ function onError(): void {
   <div class="app-image" :style="{ aspectRatio }">
     <div v-if="!isLoaded" class="app-image__placeholder" aria-hidden="true" />
     <img
+      ref="imgRef"
       :src="currentSrc"
       :alt="alt"
       :loading="loading"

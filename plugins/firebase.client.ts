@@ -13,7 +13,7 @@ export interface FirebaseClientServices {
   configured: boolean
 }
 
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin((nuxtApp) => {
   const config = useRuntimeConfig()
   const pub = config.public
 
@@ -28,9 +28,17 @@ export default defineNuxtPlugin(() => {
   const cartStore = useCartStore()
   const favoritesStore = useFavoritesStore()
 
-  // Sayfa yenilemede anında önbellekten yükle (0'a düşmeyi önler)
-  cartStore.hydrateFromStorage()
-  favoritesStore.hydrateFromStorage()
+  // Hidrasyon uyuşmazlığını önlemek için localStorage önbelleği yalnızca app:mounted sonrasında yüklenir
+  let resolveAppMounted: (() => void) | null = null
+  const appMountedPromise = new Promise<void>((resolve) => {
+    resolveAppMounted = resolve
+  })
+
+  nuxtApp.hook('app:mounted', () => {
+    cartStore.hydrateFromStorage()
+    favoritesStore.hydrateFromStorage()
+    resolveAppMounted?.()
+  })
 
   if (!hasConfig) {
     authStore.markAuthReady(null)
@@ -63,6 +71,8 @@ export default defineNuxtPlugin(() => {
   let activeUid: string | null = null
 
   onAuthStateChanged(auth, async (firebaseUser) => {
+    await appMountedPromise
+
     if (!firebaseUser) {
       if (activeUid !== null) {
         activeUid = null

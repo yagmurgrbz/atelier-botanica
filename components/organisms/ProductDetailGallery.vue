@@ -31,7 +31,7 @@ watch(
         :src="images[activeIndex] ?? images[0] ?? '/images/placeholders/product-1.svg'"
         :alt="title"
         aspect-ratio="1 / 1"
-        :eager="true"
+        loading="eager"
       />
     </div>
 
