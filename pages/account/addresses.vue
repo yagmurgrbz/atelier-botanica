@@ -16,14 +16,15 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Adreslerim | Atelier Botanica',
-  description: 'Teslimat adreslerinizi ekleyin ve yönetin.'
+  description: 'Teslimat adreslerinizi ekleyin, düzenleyin ve yönetin.'
 })
 
-const { fetchAddresses, addAddress, deleteAddress } = useFirestoreData()
+const { fetchAddresses, addAddress, updateAddress, deleteAddress } = useFirestoreData()
 const addresses = ref<Address[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
 const isModalOpen = ref(false)
+const editingAddress = ref<Address | null>(null)
 
 async function loadAddresses(): Promise<void> {
   loading.value = true
@@ -39,7 +40,28 @@ async function loadAddresses(): Promise<void> {
 
 onMounted(loadAddresses)
 
+function openAddModal(): void {
+  editingAddress.value = null
+  isModalOpen.value = true
+}
+
+function openEditModal(address: Address): void {
+  editingAddress.value = address
+  isModalOpen.value = true
+}
+
 async function handleSave(draft: AddressInput): Promise<void> {
+  if (editingAddress.value) {
+    const targetId = editingAddress.value.id
+    await updateAddress(targetId, draft)
+    addresses.value = addresses.value.map((a) =>
+      a.id === targetId ? { ...a, ...draft } : a
+    )
+    editingAddress.value = null
+    isModalOpen.value = false
+    return
+  }
+
   const created = await addAddress(draft)
   if (created) {
     addresses.value.push(created)
@@ -66,9 +88,15 @@ async function handleDelete(id: string): Promise<void> {
     <AddressBook
       v-else
       :addresses="addresses"
-      @add-new="isModalOpen = true"
+      @add-new="openAddModal"
+      @edit-address="openEditModal"
       @delete-address="handleDelete"
     />
-    <AddressModal :is-open="isModalOpen" @close="isModalOpen = false" @save="handleSave" />
+    <AddressModal
+      :is-open="isModalOpen"
+      :initial-address="editingAddress"
+      @close="isModalOpen = false"
+      @save="handleSave"
+    />
   </AccountPageShell>
 </template>

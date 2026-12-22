@@ -12,6 +12,7 @@ defineProps<Props>()
 
 const emit = defineEmits<{
   addNew: []
+  editAddress: [address: Address]
   deleteAddress: [id: string]
 }>()
 </script>
@@ -39,10 +40,13 @@ const emit = defineEmits<{
           <h2>{{ addr.title }}</h2>
           <AppBadge v-if="addr.isDefault" variant="gold">Varsayılan</AppBadge>
         </div>
-        <p>{{ addr.fullName }} · {{ addr.phone }}</p>
+        <p>{{ addr.fullName }}<span v-if="addr.phone"> · {{ addr.phone }}</span></p>
         <p>{{ addr.addressLine }}</p>
-        <p>{{ addr.district }} / {{ addr.city }} {{ addr.postalCode }}</p>
+        <p>{{ addr.district }} / {{ addr.city }} <span v-if="addr.postalCode">{{ addr.postalCode }}</span></p>
         <div class="addr-book__actions">
+          <AppButton variant="outline" size="sm" @click="emit('editAddress', addr)">
+            Düzenle
+          </AppButton>
           <AppButton variant="ghost" size="sm" @click="emit('deleteAddress', addr.id)">
             Sil
           </AppButton>
