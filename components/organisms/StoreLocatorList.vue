@@ -13,18 +13,42 @@ interface Props {
 const props = defineProps<Props>()
 
 const selectedCity = ref('')
+const searchQuery = ref('')
 
 const cities = computed(() => Array.from(new Set(props.stores.map((s) => s.city))))
 
-const filteredStores = computed(() =>
-  selectedCity.value
-    ? props.stores.filter((s) => s.city === selectedCity.value)
-    : props.stores
-)
+const filteredStores = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  return props.stores.filter((s) => {
+    const cityMatch = !selectedCity.value || s.city === selectedCity.value
+    const queryMatch =
+      !q ||
+      s.name.toLowerCase().includes(q) ||
+      s.city.toLowerCase().includes(q) ||
+      s.district.toLowerCase().includes(q) ||
+      s.address.toLowerCase().includes(q)
+    return cityMatch && queryMatch
+  })
+})
 </script>
 
 <template>
   <section class="store-locator" aria-label="Mağazalarımız">
+    <div class="store-locator__toolbar">
+      <div class="store-locator__search-wrap">
+        <input
+          v-model="searchQuery"
+          type="search"
+          class="store-locator__search"
+          placeholder="Şehir, ilçe veya mağaza adı ara..."
+          aria-label="Mağaza ara"
+        />
+      </div>
+      <p class="store-locator__count">
+        Toplam Mağaza Sayısı: <strong>{{ filteredStores.length }}</strong>
+      </p>
+    </div>
+
     <div class="store-locator__filters">
       <FilterChip
         label="Tüm Şehirler"
@@ -61,13 +85,57 @@ const filteredStores = computed(() =>
           <span>{{ store.address }}</span>
         </p>
         <p class="store-card__line">Tel: {{ store.phone }}</p>
-        <p class="store-card__hours">Çalışma Saatleri: {{ store.workingHours }}</p>
+        <div class="store-card__footer">
+          <p class="store-card__hours">Çalışma Saatleri: {{ store.workingHours }}</p>
+          <a
+            :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.address + ', ' + store.city)}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="store-card__directions"
+          >
+            Yol Tarifi →
+          </a>
+        </div>
       </article>
     </div>
   </section>
 </template>
 
 <style scoped>
+.store-locator__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.store-locator__search-wrap {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.store-locator__search {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.store-locator__search:focus {
+  outline: none;
+  border-color: var(--color-text-primary);
+}
+
+.store-locator__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .store-locator__filters {
   display: flex;
   flex-wrap: wrap;
@@ -130,10 +198,29 @@ const filteredStores = computed(() =>
   line-height: 1.5;
 }
 
-.store-card__hours {
+.store-card__footer {
   margin-top: auto;
-  padding-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.store-card__hours {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
+}
+
+.store-card__directions {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-accent-gold);
+  white-space: nowrap;
+}
+
+.store-card__directions:hover {
+  text-decoration: underline;
 }
 </style>

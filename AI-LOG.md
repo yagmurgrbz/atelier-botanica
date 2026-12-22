@@ -93,3 +93,18 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **İstem Özeti:** Gereksinim belgesindeki tüm zorunlu ve bonus maddelerin kaynak kodu üzerinden doğrulanması; Faz 7.4 geç yüklenme incelemesi ve Lighthouse ölçümü; Firebase güvenlik doğrulaması; ayrı geçici dizinde temiz `npm install` testi ve final puanlama raporu.
 - **Çıktı Değerlendirmesi:** `package.json` içindeki `rollup` `EOVERRIDE` çakışması yakalanıp `"$rollup"` ile düzeltildi. `plugins/firebase.client.ts` başlangıç beklemesi kaldırılıp paralel senkronizasyona alındı, Google Fonts engeli kaldırıldı ve görseller ~%80 sıkıştırıldı. 375px mobil header ikon taşması `AppHeader.vue` içinde düzeltildi.
 - **Doğrulama / Düzeltme:** Geçici dizinde temiz `npm install` (850 paket, exit 0), `test` (50/50), `typecheck` (0), `build` ve `generate` (exit 0) geçti. Production build üzerinde Lighthouse Masaüstü **Perf 98 / A11y 93 / BP 100 / SEO 100** (CLS 0), Mobil **Perf 75 / A11y 93 / BP 100 / SEO 100** (CLS 0) ölçüldü. `firebase-tools` CLI bulunmadığından Firebase Emulator testi çalıştırılamadı.
+
+
+---
+
+### 2026-12-22 — Kapsam Genişletme, Yeni Kurumsal/Bilgi Sayfaları, Koku Danışmanı ve Görsel Çeşitlendirme
+- **Amaç:** Hedef site (`atelierrebul.com.tr`) kapsamına paralel olarak eksik kurumsal/bilgilendirme sayfalarını, ana sayfa tanıtım sütunlarını, koku danışmanını ve ürün görsel çeşitliliğini tamamlamak.
+- **Kapsam:**
+  - Yeni SSG sayfaları oluşturuldu ve `nuxt.config.ts` `routeRules` ile prerender listesine eklendi: `/sustainability` (`pages/sustainability.vue`), `/shipping` (`pages/shipping.vue`), `/corporate` (`pages/corporate.vue`).
+  - `components/organisms/AppFooter.vue` bağlantıları `/sustainability`, `/shipping` ve `/corporate` rotalarına bağlandı.
+  - `server-api/data/stores.json` 6 mağazadan 12 mağazaya çıkarıldı; `StoreLocatorList.vue` canlı arama, toplam mağaza sayısı ve Google Haritalar yol tarifi bağlantısı ile güçlendirildi.
+  - `pages/about.vue` 2 anlatı bloğu ve 6 kilometre taşlı zaman çizelgesiyle (`1895`, `1920`, `1936`, `1938`, `1939`, `2026`) güncellendi.
+  - `pages/faq.vue` 3 sütunlu müşteri hizmetleri iletişim bloğu, canlı arama filtresi ve 15 soruyla genişletildi.
+  - `components/organisms/BrandPillarsSection.vue` (4 tanıtım kartı) ve `components/organisms/ScentFinderModal.vue` (`İmza Kokunu Bul` 3 adımlı etkileşimli test) oluşturularak `pages/index.vue` içine eklendi.
+  - Yeni üretilen `public/images/products/hair-mist.jpg` ve `public/images/products/perfume-4.jpg` görselleri sıkıştırılarak `products.json` içinde 39 ürüne atandı (ek görsel üretimleri API kota sınırı HTTP 429 nedeniyle durduruldu).
+- **Doğrulama:** `npm.cmd run typecheck` (exit 0), `npm.cmd test` (50/50), `npm.cmd run build` (exit 0), `npm.cmd run generate` (11 rota / 20 çıktı prerender edildi). Tarayıcıda masaüstü (`1440x900`), tablet (`768x1024`) ve mobil (`375x812`) testlerinde konsol/hidrasyon hatası ve yatay taşma gözlenmedi; önceden açık olan Express API (`localhost:3001`) yeniden başlatılmadığı için `/stores` ve `/category/sac-vucut-misti` güncel JSON verisi için sunucu yeniden başlatma gerektirir.

@@ -34,6 +34,28 @@
   },
   {
     "id": "store-4",
+    "slug": "istinye-park",
+    "name": "İstinyePark Butik",
+    "city": "İstanbul",
+    "district": "Sarıyer",
+    "address": "Pınar Mah. Katar Cad. No: 11, İstinye",
+    "phone": "+90 212 555 0107",
+    "workingHours": "10:00 - 22:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-5",
+    "slug": "zorlu-center",
+    "name": "Zorlu Center Butik",
+    "city": "İstanbul",
+    "district": "Beşiktaş",
+    "address": "Levazım Mah. Koru Sok. No: 2, Beşiktaş",
+    "phone": "+90 212 555 0108",
+    "workingHours": "10:00 - 22:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-6",
     "slug": "ankara-tunali",
     "name": "Tunalı Hilmi Butik",
     "city": "Ankara",
@@ -44,7 +66,18 @@
     "isFlagship": false
   },
   {
-    "id": "store-5",
+    "id": "store-7",
+    "slug": "ankara-armada",
+    "name": "Armada AVM Butik",
+    "city": "Ankara",
+    "district": "Yenimahalle",
+    "address": "Eskişehir Yolu No: 6, Söğütözü",
+    "phone": "+90 312 555 0109",
+    "workingHours": "10:00 - 22:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-8",
     "slug": "izmir-alsancak",
     "name": "Alsancak Kordon Butik",
     "city": "İzmir",
@@ -55,7 +88,18 @@
     "isFlagship": false
   },
   {
-    "id": "store-6",
+    "id": "store-9",
+    "slug": "izmir-mavibahce",
+    "name": "MaviBahçe Butik",
+    "city": "İzmir",
+    "district": "Karşıyaka",
+    "address": "Mavişehir Mah. Caher Dudayev Blv. No: 40",
+    "phone": "+90 232 555 0110",
+    "workingHours": "10:00 - 22:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-10",
     "slug": "bodrum-marina",
     "name": "Bodrum Yalıkavak Butik",
     "city": "Muğla",
@@ -63,6 +107,28 @@
     "address": "Yalıkavak Marina No: 14",
     "phone": "+90 252 555 0106",
     "workingHours": "10:30 - 23:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-11",
+    "slug": "bursa-korupark",
+    "name": "Bursa Korupark Butik",
+    "city": "Bursa",
+    "district": "Osmangazi",
+    "address": "Emek Adnan Menderes Mah. Mudanya Yolu No: 2",
+    "phone": "+90 224 555 0111",
+    "workingHours": "10:00 - 22:00",
+    "isFlagship": false
+  },
+  {
+    "id": "store-12",
+    "slug": "antalya-terra-city",
+    "name": "Antalya TerraCity Butik",
+    "city": "Antalya",
+    "district": "Muratpaşa",
+    "address": "Fener Mah. Tekelioğlu Cad. No: 55",
+    "phone": "+90 242 555 0112",
+    "workingHours": "10:00 - 22:00",
     "isFlagship": false
   }
 ]

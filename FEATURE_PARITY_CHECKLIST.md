@@ -185,3 +185,16 @@ Durum kodları:
    - `FEATURE_PARITY_CHECKLIST.md` durumlarının güncellenmesi, yeni Vitest testleri, `typecheck`, `build`, `generate`.
 4. **Faz 6 — Görsel Kalite, Final Testleri ve Teslim:**
    - Öğretim üyesi izniyle geçici AI görsellerin orijinal ürün/banner ve çok açılı galeri görselleriyle değiştirilmesi, Lighthouse ≥ 80, temiz `npm install` testi, 50+ commit, kısa rapor ve demo videosu.
+
+
+---
+
+## Faz 6+ Ek Kapsam Tamamlama Özeti (22.12.2026)
+
+- **Ana Sayfa Tanıtım Kartları & Koku Danışmanı:** `BrandPillarsSection.vue` (`Mağaza Bulucu`, `Hikayemiz`, `Sürdürülebilirlik`, `SSS`) ve `ScentFinderModal.vue` (`İmza Kokunu Bul` 3 adımlı etkileşimli test) ana sayfaya eklendi.
+- **Yeni SSG Sayfaları:** `/sustainability` (`pages/sustainability.vue`), `/shipping` (`pages/shipping.vue`), `/corporate` (`pages/corporate.vue`) oluşturuldu, `nuxt.config.ts` prerender kurallarına ve `AppFooter.vue` bağlantılarına eklendi.
+- **Mevcut Bilgi Sayfalarının Derinleştirilmesi:**
+  - `/stores`: `stores.json` 12 mağazaya çıkarıldı; `StoreLocatorList.vue` içine canlı arama, toplam sayı ve yol tarifi eklendi.
+  - `/about`: 2 editoryal bölüm ve 6 aşamalı `1895–2026` zaman çizelgesine genişletildi.
+  - `/faq`: 3 sütunlu iletişim kutuları, canlı SSS arama filtresi ve 15 soru/cevap eklendi.
+- **Katalog Görsel Çeşitliliği:** `hair-mist.jpg` ve `perfume-4.jpg` görselleri oluşturuldu ve `products.json` içindeki 39 ürüne atandı (ek görsel üretimi HTTP 429 kota sınırına takıldığı için 16 benzersiz ürün görseli + 4 banner görseliyle sınırlandı).
