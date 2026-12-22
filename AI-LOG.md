@@ -117,3 +117,13 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   - `server-api/data/banners.json` ve `campaigns.json` dosyalarına `Yılbaşı Özel Hediye Seçkisi` bannerı (`ban-0`) ve Yılbaşı kampanyaları (`camp-0`, `camp-1`) eklendi; `pages/index.vue` üzerinde `Yılbaşı Özel & Sezon Seçkisi` ve `Yılbaşı hediyeleri` sekmesi güncellendi.
   - `components/organisms/ProductDetailGallery.vue` bileşenine önceki/sonraki görsel okları, `1 / 3` görsel sayacı ve tıklayarak tam ekran büyütme (lightbox) modalı eklendi.
 - **Doğrulama:** `typecheck`, `vitest run` (50/50), `nuxt build`, `nuxt generate` ve tarayıcı doğrulaması (`1440x900` ve `375x812`) hatasız geçti.
+
+---
+
+### 2026-12-23 — Güncel Gereksinim Belgesi (`Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf`) ile Dokümantasyon Hizalama Kaydı
+- **Amaç:** Eski `proje_gereksinimleri.pdf` döneminden kalan ve güncel öğretim üyesi gereksinim belgesiyle çelişen dokümantasyon talimatlarını güncellemek; geçmiş `AI-LOG.md` kayıtlarını değiştirmeden gereksinim değişikliğini şeffaf biçimde kaydetmek.
+- **Tespit Edilen Çelişkiler ve Yapılan Güncellemeler:**
+  1. **Görsel Politikası:** Eski belgelerde yer alan *"yalnızca yapay zekâ üretimi görsel kullanılması"* / *"görsel değişimi Faz 6'da yapılacaktır"* talimatları kaldırıldı. Güncel PDF Bölüm 3 ve öğretim üyesi izni doğrultusunda, **Atelier Botanica** marka adı korunarak kullanım izni bulunan orijinal ürün ve kampanya görselleri ile özgün görsellerin eğitim projesinde birlikte kullanılabilmesine olanak tanındı.
+  2. **Katalog ve Sayfa Kapsamı:** `100 ürün / 10 kategori / 8 marka / 15 sayfa` değerlerinin üst sınır değil **asgari teknik eşik** olduğu tüm belgelerde açıkça vurgulandı; hedef sitenin tüm sayfa ve işlev kapsamının (`355 ürün`, `765 varyant`, `30 kategori`, `26 koleksiyon`, `29 sayfa`) denetlenmesi zorunlu tutuldu.
+  3. **Korunan Güvenlik ve Etik Sınırlar:** Otomatik API scraping yasağı, Firebase güvenlik kurallarının gevşetilmemesi, gizli anahtarların repoya konmaması ve gerçek ödeme/kart/kargo entegrasyonu yapılmaması kuralları korundu.
+  4. **Referans ve Sayım Senkronizasyonu:** `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` ve `PROJECT_HANDOFF.md` içindeki eski `proje_gereksinimleri.pdf` bağlantıları ve eski Faz 1/Faz 5 sayfa-ürün-mağaza sayımları (`26` → `29` sayfa, `108` → `355` ürün, `6` → `12` mağaza) güncel duruma getirildi.

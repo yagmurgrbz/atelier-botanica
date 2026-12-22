@@ -48,14 +48,16 @@ Bileşenler `components/` altında katmanlara ayrılır ve bağımlılık yönü
 - SSR sayfalarında (özellikle Header, sepet rozeti, kullanıcı menüsü ve favori ikonları) sunucu HTML'i ile istemci durumu arasında **hidrasyon uyuşmazlığı** oluşturulmamalıdır.
 - İstemciye özel dinamik durumlar (`localStorage` sepeti, Firebase oturum durumu) `<ClientOnly>` veya `onMounted` / güvenli başlangıç state'i ile senkronize edilir.
 
-## 6. Tasarım Doğrulama Kuralı
-- `PROJE_YOL_HARITASI.md` içinde yer alan ilk renk, font, spacing ve responsive değerleri başlangıç tahminidir.
-- Faz 3 tasarım uygulamasına geçilmeden önce Atelier Rebul (`atelierrebul.com.tr`) tarayıcı üzerinden görsel olarak incelenerek token değerleri doğrulanacaktır.
+## 6. Tasarım, Marka ve Kapsam Doğrulama Kuralları
+- **Marka Kimliği:** Projede **Atelier Botanica** marka adı korunacaktır.
+- **Tasarım Doğrulama:** `PROJE_YOL_HARITASI.md` içinde yer alan ilk renk, font, spacing ve responsive değerleri başlangıç tahminidir; tasarım kararları Atelier Rebul (`atelierrebul.com.tr`) tarayıcı incelemesiyle doğrulanır.
+- **Tam Kapsam Zorunluluğu:** Güncel `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` belgesi temel gereksinim kaynağıdır. 100 ürün, 10 kategori, 8 marka ve 15 sayfa yalnızca **asgari teknik alt sınırlardır**; katalog 100 ürünle sınırlandırılamaz, hedef sitenin tüm sayfa, kategori, koleksiyon, varyant, galeri, kampanya, yardımcı sayfa ve kullanıcı işlev kapsamı denetlenerek karşılanmalıdır.
 
-## 7. Yapılmaması Gerekenler (Kesin Yasaklar)
+## 7. Yapılmaması Gerekenler ve Telif/Güvenlik Sınırları
 - Vue Options API (`data()`, `methods:`, `mounted()`) kullanmak.
-- Hazır e-ticaret şablonu veya başka bir projenin kodunu izinsiz kopyalamak.
+- Hazır e-ticaret şablonu veya başka bir öğrencinin/projenin kodunu izinsiz kopyalamak.
 - `json-server` gibi hazır mock sunucuları Express yerine kullanmak.
-- Hedef sitenin gerçek API'lerine otomatik istek (scraping) atmak yasaktır. *(Öğretim üyesi güncellemesi: Referans sitedeki orijinal ürün ve banner görsellerinin yalnızca bu eğitim projesinde kullanılmasına ders kapsamında izin verilmiştir; görsel değişimi Faz 6'da yapılacaktır.)*
-- `.env` veya Firebase gizli anahtarlarını Git reposuna veya yapay zeka bağlamına koymak.
+- Hedef sitenin gerçek API'lerine otomatik istek (scraping) atmak yasaktır. *(Güncel gereksinim belgesi Bölüm 3 ve öğretim üyesi izni doğrultusunda, yalnızca bu eğitim projesinde kullanım izni bulunan orijinal ürün ve kampanya görselleri ile özgün görseller kullanılabilir; yalnızca yapay zekâ üretimi görsel kullanma zorunluluğu kaldırılmıştır.)*
+- Gerçek ödeme, gerçek kargo veya gerçek kart bilgisi toplama işlemi yapmak (ödeme adımları simüle edilir).
+- Firebase güvenlik kurallarını gevşetmek veya `.env` / Firebase gizli anahtarlarını Git reposuna / yapay zeka bağlamına koymak.
 - Çalıştırılıp doğrulanmamış kodu commit etmek.

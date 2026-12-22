@@ -16,7 +16,7 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 
 | # | Teknik Gereksinim | PDF Asgari Değer | Gerçek Mevcut Değer | Durum | Kaynak Kodu Kanıtı |
 | :-: | :--- | :---: | :---: | :---: | :--- |
-| 1 | Sayfa (`pages/`) | 15 | **26 gerçek sayfa** (+ `ui-preview.vue` + `error.vue`) | ✅ Sağlandı | `pages/**/*.vue` (27 dosya; `ui-preview.vue` geliştirme önizleme sayfası) |
+| 1 | Sayfa (`pages/`) | 15 | **29 gerçek sayfa** (+ `ui-preview.vue` + `error.vue`) | ✅ Sağlandı | `pages/**/*.vue` (`sustainability`, `shipping`, `corporate` eklendi) |
 | 2 | Template / Layout (`layouts/`) | 4 | **4** (`default`, `auth`, `checkout`, `account`) | ✅ Sağlandı | `layouts/{default,auth,checkout,account}.vue` |
 | 3 | Atom bileşeni | 15 | **16** | ✅ Sağlandı | `components/atoms/*.vue` (16 dosya) |
 | 4 | Molecule bileşeni | 12 | **14** (`MegaMenuPanel.vue` eklendi) | ✅ Sağlandı | `components/molecules/*.vue` (14 dosya) |
@@ -26,7 +26,7 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 | 8 | Route middleware | 3 | **3** | ✅ Sağlandı | `middleware/{auth,cart-not-empty,guest}.ts` |
 | 9 | Dinamik / iç içe rota | 4 | **6** | ✅ Sağlandı | `pages/category/[slug].vue`, `product/[id].vue`, `collections/[slug].vue`, `brands/[slug].vue`, `order-confirmation/[id].vue`, `account/orders/[id].vue` |
 | 10 | Express API uçları | 12 | **16 katalog ucu** (+ `/api/health`) | ✅ Sağlandı | `server-api/src/routes/catalogRoutes.ts` (`/api/categories/tree` dahil) |
-| 11 | Katalog örnek veri alt sınırı | 100 ürün / 10 kat. / 8 marka | **355 ürün (765 varyant) / 30 kat. (5 ana + 25 alt) / 8 marka / 26 koleksiyon** (+ 4 kampanya, 4 banner, 6 mağaza) | ✅ Tam Kapsam Sağlandı | `server-api/data/*.json` |
+| 11 | Katalog örnek veri alt sınırı (üst sınır değildir) | 100 ürün / 10 kat. / 8 marka | **355 ürün (765 varyant) / 30 kat. (5 ana + 25 alt) / 8 marka / 26 koleksiyon** (+ 5 kampanya, 4 banner, 12 mağaza) | ✅ Tam Kapsam Sağlandı | `server-api/data/*.json` |
 | 12 | Firebase koleksiyonu | 4 | **6** (`users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`) | ✅ Sağlandı | `firestore.rules`, `firestore.indexes.json` |
 | 13 | Render modu dağılımı | SSR 6 · SSG 4 · CSR 2 | **SSR 8 · SSG 6 · CSR 12** | ✅ Sağlandı | `nuxt.config.ts` (`routeRules`) |
 | 14 | TypeScript tip / arayüz | 12 | **27 dışa aktarılan tip/arayüz** (23 interface + 4 type) | ✅ Sağlandı | `types/{api,catalog,order,product,user}.ts` |
@@ -183,8 +183,8 @@ Durum kodları:
    - **P2:** Duyuru barında kopyalanabilir kupon kodu, `EditorialBannerSlider` (4 slayt), `AppFooter` ek bağlantılar ve `SearchBar` popüler/hızlı kategori önerileri.
 3. **Faz 5.5.4 — Kapanış Doğrulaması:**
    - `FEATURE_PARITY_CHECKLIST.md` durumlarının güncellenmesi, yeni Vitest testleri, `typecheck`, `build`, `generate`.
-4. **Faz 6 — Görsel Kalite, Final Testleri ve Teslim:**
-   - Öğretim üyesi izniyle geçici AI görsellerin orijinal ürün/banner ve çok açılı galeri görselleriyle değiştirilmesi, Lighthouse ≥ 80, temiz `npm install` testi, 50+ commit, kısa rapor ve demo videosu.
+4. **Faz 6+ — Görsel Kalite, Final Testleri ve Teslim:**
+   - **Atelier Botanica** marka adı korunarak kullanım izni bulunan orijinal ürün/kampanya görselleri ve özgün görsellerin kullanımı, çok açılı galeri (oklar + sayaç + lightbox), Lighthouse ≥ 80, temiz `npm install` testi, 60+ commit, kısa rapor ve demo videosu.
 
 
 ---

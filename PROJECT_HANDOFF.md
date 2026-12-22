@@ -1,10 +1,10 @@
 # PROJECT_HANDOFF.md — Conversation Geçiş ve Proje Devir Belgesi
 
-**Son Güncelleme:** 2026-12-22  
-**Proje:** Web Programlama Dönem Projesi — Atelier Rebul E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
+**Son Güncelleme:** 2026-12-23  
+**Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
-**Gereksinim Belgesi:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` *(Bölüm 3 görsel benzerlik beklentisi güncellendi)*  
-**Mevcut Aşama:** Faz 0–7 teknik doğrulamaları tamamlandı (`355 ürün / 765 varyant / 30 kategori / 26 koleksiyon`, `14 ürün + 4 banner = 18 özgün stüdyo görseli`, `50/50 Vitest`, `typecheck 0`, `build`/`generate` exit 0, geçici dizinde temiz `npm install` doğrulandı, Lighthouse Masaüstü **Perf 98**, Mobil **Perf 75**, CLS `0`). **Teslim öncesi kalan kullanıcı adımları:** 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
+**Gereksinim Belgesi:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` *(Temel gereksinim kaynağı; Bölüm 3 kapsam ve görsel benzerlik kuralları güncellendi)*  
+**Mevcut Aşama:** Faz 0–7 ve kapsam tamamlama çalışmaları tamamlandı (`29 gerçek sayfa`, `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon / 12 mağaza`, `16 ürün + 4 banner görseli`, `50/50 Vitest`, `typecheck 0`, `build`/`generate` exit 0, `61` commit). **Teslim öncesi kalan kullanıcı adımları:** 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
@@ -28,7 +28,8 @@
 - **Kullanıcı Verisi:** Firebase Authentication + Cloud Firestore (`plugins/firebase.client.ts`, `firestore.rules`, `firestore.indexes.json`)
 - **Mimari:** Atomic Design ([Brad Frost Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/))
 - **Test:** Vitest (`^3.1.1` / `3.2.7`) + `@vue/test-utils` + `supertest` + `happy-dom`
-- **Etik & Telif:** API scraping yapılmaz. *(Öğretim üyesi güncellemesi: Referans sitedeki orijinal ürün ve banner görsellerinin eğitim projesinde kullanılmasına izin verilmiştir; mevcut geçici AI görsellerin orijinal görsellerle değiştirilmesi Faz 6'da yapılacaktır.)*
+- **Marka & Kapsam Kuralı:** Uygulamada **Atelier Botanica** marka adı korunur. `100 ürün / 10 kategori / 8 marka / 15 sayfa` değerleri yalnızca teknik asgari eşiktir; katalog 100 ürünle sınırlandırılmaz ve hedef sitenin tüm sayfa ve işlev kapsamı denetlenir.
+- **Etik, Görsel & Güvenlik:** Kullanım izni bulunan orijinal ürün ve kampanya görselleri ile özgün görseller eğitim kapsamında kullanılabilir (yalnızca yapay zekâ görseli kullanma zorunluluğu kaldırılmıştır). API scraping, Firebase güvenlik kurallarının gevşetilmesi ve gerçek ödeme entegrasyonu kesinlikle yasaktır.
 
 ---
 
@@ -105,16 +106,18 @@ npm.cmd run generate
 
 ---
 
-## 6. Kalan Fazlar & Eksikler (Faz 5.5, 6, 7)
+## 6. Güncel Durum ve Teslim Öncesi Kalan Adımlar
 
-- **Faz 5.5 (SIRADAKİ ADIM — HENÜZ BAŞLAMADI; İlk Görev: `Faz 5.5.1` Kapsam Denetimi):**
-  - Güncellenmiş `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` Bölüm 3 doğrultusunda artırılan görsel benzerlik beklentisi esas alınarak `atelierrebul.com.tr` sistematik olarak incelenecektir.
-  - Tespit edilen eksikler: misafir olarak alışveriş ve ödeme akışı, adres formunda telefon ve posta kodu alanları, üye/misafir ödeme akışı karşılaştırması, hover alt menüler/dropdown/modal/drawer/galeri tamamlama, katalog/ürün/varyant kapsam genişletmesi ve `FEATURE_PARITY_CHECKLIST.md` oluşturulması.
-- **Faz 6 (Görsel Kalite & Final Testleri):** Öğretim üyesi izniyle geçici AI görsellerin referans sitedeki orijinal ürün/banner görselleriyle değiştirilmesi, çok açılı galeriler, Lighthouse ≥ 80, temiz `npm install` testi, 50+ commit, 2 sayfa rapor, 3–5 dk demo videosu, GitHub private repo yüklemesi.
-- **Faz 7 (Opsiyonel Bonus):** Çoklu dil (`i18n`), karanlık tema, canlı yayın (deploy), **bazı sayfalarda gözlemlenen geç yüklenme için performans incelemesi (`7.4`)**.
+- **Tamamlanan Fazlar (Faz 0 – Faz 7 + Kapsam Tamamlama):**
+  - `FEATURE_PARITY_CHECKLIST.md` oluşturuldu; misafir ödeme akışı, telefon/posta kodlu adres formu, kupon/hediye paketi, hover mega menüler, gelişmiş filtreler, ürün detay galerisi/büyütme modalı, `İmza Kokunu Bul`, `/sustainability`, `/shipping`, `/corporate`, 12 mağazalı `/stores`, 6 aşamalı `/about` ve 15 sorulu `/faq` sayfaları tamamlandı.
+  - Katalog `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon` kapsamına genişletildi ve tüm ürün açıklamalarından şablon ifadeler kaldırıldı.
+- **Teslim Öncesi Kalan Adımlar (Kullanıcı):**
+  1. `3–5` dakikalık demo videosu (hedef site ile yan yana karşılaştırma ve ana akışlar).
+  2. En çok `2` sayfalık kısa proje raporu.
+  3. GitHub deposuna push ve öğretim üyesine erişim verilmesi.
 
 ---
 
 ## 7. Yeni Conversation Nasıl Başlamalı?
-1. `PROJECT_HANDOFF.md`, `PROJE_YOL_HARITASI.md`, `AGENTS.md` ve güncel `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` okunarak bağlam yüklenir.
-2. Kullanıcı onayıyla **Faz 5.5.1** (Atelier Rebul kapsam, kategori/ürün/menü/ödeme akışı sistematik denetimi ve `FEATURE_PARITY_CHECKLIST.md`) başlatılır.
+1. `PROJECT_HANDOFF.md`, `AGENTS.md` ve güncel `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` okunarak bağlam yüklenir.
+2. Kod veya görsel güncellemesi yapılacaksa önce yerel Express (`3001`) ve Nuxt (`3000`) sunucularının güncel JSON verisiyle çalıştığı doğrulanır.
