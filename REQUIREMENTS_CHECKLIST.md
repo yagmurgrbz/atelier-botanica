@@ -21,13 +21,13 @@
 | 7 | Composable | 6 | 7 | 8 | ✅ Tamamlandı | `composables/*.ts` | 7 temel + `useFirestoreData.ts` |
 | 8 | Route Middleware | 3 | 3 | 3 | ✅ Tamamlandı | `middleware/{auth,guest,cart-not-empty}.ts` | 3 middleware oluşturuldu ve derlendi |
 | 9 | Dinamik / İç İçe Rota | 4 | 6 | 6 | ✅ Tamamlandı | `category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]` | 6 dinamik/iç içe rota oluşturuldu |
-| 10 | Express Endpoint | 12 | 15 | 15 | ✅ Tamamlandı | `server-api/src/routes/catalogRoutes.ts` | `/api/health` hariç 15 katalog ucu Supertest ile doğrulandı |
+| 10 | Express Endpoint | 12 | 15 | 16 | ✅ Tamamlandı | `server-api/src/routes/catalogRoutes.ts` | `/api/health` hariç 16 katalog ucu (`/api/categories/tree` dahil) Supertest ile doğrulandı |
 | 11 | Firebase Koleksiyonu | 4 | 6 | 6 | ✅ Canlı Manuel Doğrulandı | `firestore.rules`, `firestore.indexes.json`, `plugins/firebase.client.ts` | Rules Playground + 2 test hesabı + `ORD-317225-8V2` ile canlı doğrulandı (Emulator kullanılmadı) |
 | 12 | Render Modu Dağılımı (SSR / SSG / CSR) | 6 / 4 / 2 | 8 / 6 / 12 | 8 / 6 / 12 | ✅ Tamamlandı | `nuxt.config.ts` (`routeRules`) | `8 SSR + 6 SSG + 12 CSR` doğrulandı |
-| 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
+| 13 | TypeScript Tip / Arayüz | 12 | 20 | 27 | ✅ Tamamlandı | `types/*.ts` | 23 interface + 4 type; `npm run typecheck` 0 hata |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 6 form | ✅ Tamamlandı | `AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal` | İstemci doğrulamaları aktif |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 53+ | ✅ Tamamlandı | `.git/` | Faz 0–5.5 gerçek yerel commitler (`main` dalı) |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 57+ | ✅ Tamamlandı | `.git/` | Faz 0–7 gerçek yerel commitler (`main` dalı) |
 
 ---
 
@@ -37,7 +37,7 @@
 | :-: | :--- | :---: | :--- | :--- |
 | 17 | Hedef site (`atelierrebul.com.tr`) öğretim üyesi onayı | ⚠️ Netleştirilecek | `PROJE_YOL_HARITASI.md` | Kullanıcı hocadan onay alacak |
 | 18 | 8 Marka vs Koleksiyon ayrımı (`Brand` / `Collection` ayrı modeller; hocayla netleştirme) | ⚠️ Netleştirilecek | `PROJE_YOL_HARITASI.md`, `types/brand.ts`, `types/collection.ts` | Ayrım planlandı, hoca onayı bekleniyor |
-| 19 | Vue 3 `<script setup lang="ts">` zorunluluğu (Options API yok) | ⬜ Bekliyor | `components/`, `pages/`, `layouts/` | - |
+| 19 | Vue 3 `<script setup lang="ts">` zorunluluğu (Options API yok) | ✅ Tamamlandı | `components/`, `pages/`, `layouts/` | Script içeren tüm `.vue` dosyalarında `<script setup lang="ts">` doğrulandı (`layouts/default.vue` ve `layouts/auth.vue` yalnızca template+style) |
 | 20 | TypeScript `strict: true` ve sıfır açık `any` | ✅ Tamamlandı | `tsconfig.json`, `types/*.ts` | `nuxi typecheck` 0 hata |
 | 21 | Atomic Design yukarı yönlü bağımlılık kuralı | ✅ Tamamlandı | `AGENTS.md`, `components/`, `tests/atoms-molecules.spec.ts` | Atom/Molecule katman uyumu Vitest ile doğrulandı |
 | 22 | Express sunucusu (`json-server` yok, ≥100 ürün, ≥10 kategori, ≥8 marka/seri, ≥2 uçta filtre/sıralama/sayfalama) | ✅ Tamamlandı | `server-api/` | 108 ürün, 12 kategori, 8 marka, 8 koleksiyon; Supertest ile doğrulandı |
@@ -57,11 +57,11 @@
 | # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
 | 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | ✅ Asgari Sağlandı | `AI-LOG.md` | 12 gerçek kayıt eklendi |
-| 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | 🟡 Devam Ediyor | `README.md` | Faz 4 klasör yapısı ve render tablosu güncellendi |
-| 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
-| 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
-| 36 | Temiz `npm install` sonrası 1–2 komutla çalışma | ⬜ Bekliyor | `package.json` | Faz 6'da doğrulanacak |
+| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | ✅ Tamamlandı | `AI-LOG.md` | 16 gerçek kayıt eklendi |
+| 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | ✅ Tamamlandı | `README.md` | Güncel klasör yapısı, kurulum ve sayfa/render tablosu doğrulandı |
+| 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Kullanıcı tarafından teslim öncesi çekilecek |
+| 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Kullanıcı tarafından teslim öncesi hazırlanacak |
+| 36 | Temiz `npm install` sonrası 1–2 komutla çalışma | ✅ Doğrulandı | `package.json` | Ayrı geçici dizinde temiz `npm install` (850 paket, exit 0) + `test` + `typecheck` + `build` + `generate` doğrulandı |
 | 37 | Hedef site kapsam & UX denetimi (`FEATURE_PARITY_CHECKLIST.md`) | ✅ Tamamlandı | `FEATURE_PARITY_CHECKLIST.md` | Faz 5.5 kapsamında oluşturuldu ve doğrulandı |
 
 ---
@@ -70,8 +70,8 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 50/50 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
-| B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | ✅ Tamamlandı | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 50/50 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
+| B2 | Lighthouse performans skoru ≥ 80 | 🟡 Kısmen Sağlandı | `nuxt.config.ts`, `HeroCarousel.vue` | Production build: Masaüstü **Perf 98** (A11y 93, BP 100, SEO 100, CLS 0); Mobil **Perf 75** (CLS 0, FCP 1.4s, LCP 5.5s — 80 hedefinin 5 puan altında) |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
 | B5 | Karanlık tema *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

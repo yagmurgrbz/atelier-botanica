@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — Atelier Rebul E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
 **Gereksinim Belgesi:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` *(Bölüm 3 görsel benzerlik beklentisi güncellendi)*  
-**Mevcut Aşama:** Faz 0–5, **Faz 5.5** ve **Faz 6 (Görsel Kalite & Katalog Galerileri)** tamamlandı (`14 ürün + 4 banner = 18 özgün stüdyo görseli`, 355 ürünün tamamında 3 farklı görselli galeri, 50/50 Vitest, `typecheck`, `build`, `generate` ve 1440/768/375px tarayıcı denetimi geçti). **Kalan final teslim kalemleri:** Lighthouse ≥ 80 ölçümü, temiz `npm install` testi, 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
+**Mevcut Aşama:** Faz 0–7 teknik doğrulamaları tamamlandı (`355 ürün / 765 varyant / 30 kategori / 26 koleksiyon`, `14 ürün + 4 banner = 18 özgün stüdyo görseli`, `50/50 Vitest`, `typecheck 0`, `build`/`generate` exit 0, geçici dizinde temiz `npm install` doğrulandı, Lighthouse Masaüstü **Perf 98**, Mobil **Perf 75**, CLS `0`). **Teslim öncesi kalan kullanıcı adımları:** 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
