@@ -23,6 +23,8 @@ export interface Brand {
   logoText: string
 }
 
+export type CollectionKind = 'signature' | 'collection' | 'creation'
+
 export interface Collection {
   id: string
   slug: string
@@ -31,6 +33,10 @@ export interface Collection {
   description: string
   heroImage: string
   scentProfile: string
+  kind?: CollectionKind
+  displayOrder?: number
+  isNavVisible?: boolean
+  productCount?: number
 }
 
 export interface Campaign {

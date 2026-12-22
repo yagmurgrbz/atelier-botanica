@@ -12,6 +12,7 @@ import type {
   Category,
   CategoryTreeNode,
   Collection,
+  CollectionKind,
   PaginationMeta,
   Product,
   ProductQueryParams,
@@ -20,10 +21,19 @@ import type {
 import { HttpError } from '../utils/httpError'
 import { matchesTurkishSearch } from '../utils/turkishText'
 
+const VALID_COLLECTION_KINDS: readonly CollectionKind[] = ['signature', 'collection', 'creation']
+
+function toCollectionKind(raw: string | undefined): CollectionKind | undefined {
+  return VALID_COLLECTION_KINDS.includes(raw as CollectionKind) ? (raw as CollectionKind) : undefined
+}
+
 const products: Product[] = productsData
 const categories: Category[] = categoriesData
 const brands: Brand[] = brandsData
-const collections: Collection[] = collectionsData
+const collections: Collection[] = collectionsData.map((c) => ({
+  ...c,
+  kind: toCollectionKind(c.kind)
+}))
 const campaigns: Campaign[] = campaignsData
 const banners: Banner[] = bannersData
 const stores: StoreLocation[] = storesData
@@ -219,8 +229,14 @@ export function getBrandBySlug(slug: string): { brand: Brand; products: Product[
   }
 }
 
-export function getAllCollections(): Collection[] {
-  return collections
+function withComputedCollectionCount(collection: Collection): Collection {
+  const productCount = products.filter((p) => p.collectionSlug === collection.slug).length
+  return { ...collection, productCount }
+}
+
+export function getAllCollections(kind?: CollectionKind): Collection[] {
+  const ordered = sortByDisplayOrder(collections).map(withComputedCollectionCount)
+  return kind ? ordered.filter((c) => c.kind === kind) : ordered
 }
 
 export function getCollectionBySlug(slug: string): { collection: Collection; products: Product[] } {
@@ -229,7 +245,7 @@ export function getCollectionBySlug(slug: string): { collection: Collection; pro
     throw new HttpError(404, 'COLLECTION_NOT_FOUND', `Koleksiyon bulunamadı: '${slug}'.`)
   }
   return {
-    collection,
+    collection: withComputedCollectionCount(collection),
     products: products.filter((p) => p.collectionSlug === slug)
   }
 }

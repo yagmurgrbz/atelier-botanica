@@ -6,7 +6,10 @@
     "tagline": "Baharat ve Boğazın Büyüsü",
     "description": "Tarçın, safran ve amber notalarının sıcak uyumu.",
     "heroImage": "/images/banners/hero-2.jpg",
-    "scentProfile": "Oryantal Baharatlı"
+    "scentProfile": "Oryantal Baharatlı",
+    "kind": "signature",
+    "displayOrder": 1,
+    "isNavVisible": true
   },
   {
     "id": "col-2",
@@ -15,7 +18,10 @@
     "tagline": "Nostaljik ve Sofistike",
     "description": "Gül, zencefil ve paçuli ile zamansız bir imza.",
     "heroImage": "/images/banners/hero-1.jpg",
-    "scentProfile": "Çiçeksi Odunsu"
+    "scentProfile": "Çiçeksi Odunsu",
+    "kind": "signature",
+    "displayOrder": 2,
+    "isNavVisible": true
   },
   {
     "id": "col-3",
@@ -24,7 +30,10 @@
     "tagline": "Asırlık Eczacılık Mirası",
     "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık.",
     "heroImage": "/images/banners/hero-1.jpg",
-    "scentProfile": "Turunçgil Aromatik"
+    "scentProfile": "Turunçgil Aromatik",
+    "kind": "signature",
+    "displayOrder": 3,
+    "isNavVisible": true
   },
   {
     "id": "col-4",
@@ -33,7 +42,10 @@
     "tagline": "Saray Bahçelerinden Esinti",
     "description": "Yasemin, beyaz çay ve sedir ağacı notaları.",
     "heroImage": "/images/banners/hero-2.jpg",
-    "scentProfile": "Çiçeksi Misk"
+    "scentProfile": "Çiçeksi Misk",
+    "kind": "collection",
+    "displayOrder": 10,
+    "isNavVisible": true
   },
   {
     "id": "col-5",
@@ -42,7 +54,10 @@
     "tagline": "Saf ve Yalın Klasikler",
     "description": "Lavanta ve limon çiçeğinin geleneksel dengesi.",
     "heroImage": "/images/banners/hero-1.jpg",
-    "scentProfile": "Aromatik Ferah"
+    "scentProfile": "Aromatik Ferah",
+    "kind": "collection",
+    "displayOrder": 11,
+    "isNavVisible": true
   },
   {
     "id": "col-6",
@@ -51,7 +66,10 @@
     "tagline": "Doğadan Gelen Denge",
     "description": "Biberiye, adaçayı ve yeşil yaprak özleri.",
     "heroImage": "/images/banners/hero-2.jpg",
-    "scentProfile": "Yeşil Bitkisel"
+    "scentProfile": "Yeşil Bitkisel",
+    "kind": "collection",
+    "displayOrder": 12,
+    "isNavVisible": true
   },
   {
     "id": "col-7",
@@ -60,7 +78,10 @@
     "tagline": "Arındırıcı Tazelik",
     "description": "Yeşil çay yaprakları ve taze bergamot enerjisi.",
     "heroImage": "/images/banners/hero-1.jpg",
-    "scentProfile": "Ferah Yeşil"
+    "scentProfile": "Ferah Yeşil",
+    "kind": "creation",
+    "displayOrder": 20,
+    "isNavVisible": true
   },
   {
     "id": "col-8",
@@ -69,6 +90,225 @@
     "tagline": "Akdeniz Güneşi",
     "description": "Bodrum mandalinası, misket limonu ve beyaz misk.",
     "heroImage": "/images/banners/hero-2.jpg",
-    "scentProfile": "Turunçgil Meyveli"
+    "scentProfile": "Turunçgil Meyveli",
+    "kind": "creation",
+    "displayOrder": 21,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-9",
+    "slug": "istanbul-golden-hour",
+    "name": "İstanbul Golden Hour",
+    "tagline": "Gün Batımında Altın Işıltı",
+    "description": "Sıcak kehribar, baharatlı vanilya ve çiçeksi altın notalar.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Oryantal Çiçeksi",
+    "kind": "signature",
+    "displayOrder": 4,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-10",
+    "slug": "istanbul-bosphorus",
+    "name": "İstanbul Bosphorus",
+    "tagline": "Boğazın Serin Esintisi",
+    "description": "Deniz tuzu, mavi çam ve ferah su notalarının buluşması.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Akuatik Odunsu",
+    "kind": "signature",
+    "displayOrder": 5,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-11",
+    "slug": "jcr-koleksiyonu",
+    "name": "J.C.R. Koleksiyonu",
+    "tagline": "Kurucu Mirasın İmzası",
+    "description": "Jean Cesar Reboul anısına yüksek konsantrasyonlu imza seçki.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Odunsu Baharatlı",
+    "kind": "signature",
+    "displayOrder": 6,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-12",
+    "slug": "parfum-artisanal",
+    "name": "Parfum Artisanal",
+    "tagline": "Nadir Özlerin Zanaatkarlığı",
+    "description": "No.1'den No.7'ye uzanan yüksek esanslı extrait de parfum serisi.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Niş Extrait",
+    "kind": "signature",
+    "displayOrder": 7,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-13",
+    "slug": "collection-atelier",
+    "name": "Collection Atelier",
+    "tagline": "Özel Atölye Kompozisyonları",
+    "description": "Majesté, Amourose, Oud Royal ve nadir atölye parfümleri.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Niş Odunsu",
+    "kind": "collection",
+    "displayOrder": 13,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-14",
+    "slug": "bereket",
+    "name": "Bereket Koleksiyonu",
+    "tagline": "Nar ve Sıcak Baharat Ritüeli",
+    "description": "Anadolu'nun bereket simgelerinden ilham alan sıcak ev kokuları.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Meyveli Baharatlı",
+    "kind": "collection",
+    "displayOrder": 14,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-15",
+    "slug": "japon-koleksiyonu",
+    "name": "Japon Koleksiyonu",
+    "tagline": "Kiraz Çiçeği ve Huzur",
+    "description": "Sakura, beyaz çay ve bambu ile sakinleştirici denge.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Çiçeksi Ferah",
+    "kind": "collection",
+    "displayOrder": 15,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-16",
+    "slug": "de-stress",
+    "name": "De-Stress Koleksiyonu",
+    "tagline": "Rahatlatıcı Aromaterapi",
+    "description": "Lavanta, papatya ve okaliptüs ile gün sonu dinginliği.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Aromatik Rahatlatıcı",
+    "kind": "collection",
+    "displayOrder": 16,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-17",
+    "slug": "fleur-mediterraneenne",
+    "name": "Fleur Méditerranéenne",
+    "tagline": "Akdeniz Çiçekleri",
+    "description": "Portakal çiçeği, yasemin ve güneşle ısınmış turunçgiller.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Çiçeksi Turunçgil",
+    "kind": "collection",
+    "displayOrder": 17,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-18",
+    "slug": "menthe-aloe-vera",
+    "name": "Menthe & Aloe Vera",
+    "tagline": "Canlandırıcı Doğal Ferahlık",
+    "description": "Taze nane yaprakları ve yatıştırıcı aloe vera özleri.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Ferah Yeşil",
+    "kind": "collection",
+    "displayOrder": 18,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-19",
+    "slug": "my-beautiful-garden",
+    "name": "My Beautiful Garden",
+    "tagline": "Botanik Bahçe Esintisi",
+    "description": "Şakayık, frezya ve taze kesilmiş yeşil sap notaları.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Çiçeksi Yeşil",
+    "kind": "collection",
+    "displayOrder": 19,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-20",
+    "slug": "cologne-absolue",
+    "name": "Cologne Absolue",
+    "tagline": "Yoğunlaştırılmış Kolonya Sanatı",
+    "description": "Yüksek esans oranıyla kalıcı ve sofistike kolonya yorumları.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Turunçgil Odunsu",
+    "kind": "collection",
+    "displayOrder": 19,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-21",
+    "slug": "leopard",
+    "name": "Leopard Koleksiyonu",
+    "tagline": "İddialı Ev Tasarımı",
+    "description": "Özel desenli seramik mum ve çubuklu oda kokusu serisi.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Odunsu Amber",
+    "kind": "collection",
+    "displayOrder": 19,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-22",
+    "slug": "amber",
+    "name": "Amber Kreasyonu",
+    "tagline": "Sıcak ve Kadifemsi Derinlik",
+    "description": "Altın amber, labdanum ve yumuşak vanilya notaları.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Oryantal Amber",
+    "kind": "creation",
+    "displayOrder": 22,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-23",
+    "slug": "yasemin",
+    "name": "Yasemin Kreasyonu",
+    "tagline": "Gece Açan Beyaz Çiçek",
+    "description": "Saf beyaz yasemin ve narin misk dokunuşu.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Çiçeksi",
+    "kind": "creation",
+    "displayOrder": 23,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-24",
+    "slug": "gul",
+    "name": "Gül Kreasyonu",
+    "tagline": "Isparta Güllerinin Zarafeti",
+    "description": "Kadifemsi gül yaprakları ve hafif pembe biber.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Çiçeksi",
+    "kind": "creation",
+    "displayOrder": 24,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-25",
+    "slug": "ice",
+    "name": "Ice Kreasyonu",
+    "tagline": "Buz Gibi Serinlik",
+    "description": "Buzul nane, limon kabuğu ve kristal ferahlık.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Ferah Aromatik",
+    "kind": "creation",
+    "displayOrder": 25,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-26",
+    "slug": "limon-otu-bal",
+    "name": "Limon Otu & Bal Kreasyonu",
+    "tagline": "Enerji ve Yumuşaklık",
+    "description": "Canlı limon otu ve sıcak doğal bal uyumu.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "scentProfile": "Turunçgil Aromatik",
+    "kind": "creation",
+    "displayOrder": 26,
+    "isNavVisible": true
   }
 ]

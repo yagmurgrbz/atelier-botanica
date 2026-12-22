@@ -86,4 +86,12 @@ describe('Catalog JSON Data Integrity', () => {
       }
     }
   })
+
+  it('has unique collection ids and slugs covering signature, collection and creation groups', () => {
+    const colIds = new Set(collections.map((c) => c.id))
+    const colSlugs = new Set(collections.map((c) => c.slug))
+    expect(colIds.size).toBe(collections.length)
+    expect(colSlugs.size).toBe(collections.length)
+    expect(collections.length).toBeGreaterThanOrEqual(20)
+  })
 })

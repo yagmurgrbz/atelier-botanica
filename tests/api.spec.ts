@@ -117,6 +117,28 @@ describe('Express Catalog API Integration Tests', () => {
     ).toBe(true)
   })
 
+  it('supports expanded collections, ?kind filter, and dynamic productCount', async () => {
+    const allRes = await request(app).get('/api/collections')
+    expect(allRes.status).toBe(200)
+    expect(allRes.body.data.length).toBeGreaterThanOrEqual(20)
+
+    const istanbul = allRes.body.data.find((c: { slug: string }) => c.slug === 'istanbul')
+    expect(istanbul?.productCount).toBeGreaterThan(0)
+
+    const sigRes = await request(app).get('/api/collections?kind=signature')
+    expect(sigRes.status).toBe(200)
+    expect(sigRes.body.data.length).toBeGreaterThanOrEqual(5)
+    expect(sigRes.body.data.every((c: { kind?: string }) => c.kind === 'signature')).toBe(true)
+
+    const bosphorusRes = await request(app).get('/api/collections/istanbul-bosphorus')
+    expect(bosphorusRes.status).toBe(200)
+    expect(bosphorusRes.body.data.collection.slug).toBe('istanbul-bosphorus')
+
+    const badKind = await request(app).get('/api/collections?kind=invalid')
+    expect(badKind.status).toBe(400)
+    expect(badKind.body.error.code).toBe('INVALID_QUERY_PARAM')
+  })
+
   it('GET /api/search handles Turkish characters case-insensitively and /suggestions works', async () => {
     const lowerAscii = await request(app).get('/api/search?q=istanbul')
     const upperTurkish = await request(app).get('/api/search?q=' + encodeURIComponent('İSTANBUL'))

@@ -16,6 +16,7 @@ import {
   getSearchSuggestions,
   queryProducts
 } from '../services/catalogService'
+import type { CollectionKind } from '../../../types'
 import { HttpError, sendPaginated, sendSuccess } from '../utils/httpError'
 import { parseProductQuery } from '../utils/queryParser'
 
@@ -97,9 +98,20 @@ catalogRouter.get('/brands/:slug', (req, res, next) => {
   }
 })
 
-// 9. Tüm koleksiyonlar
-catalogRouter.get('/collections', (_req, res) => {
-  sendSuccess(res, getAllCollections())
+// 9. Tüm koleksiyonlar (isteğe bağlı ?kind=signature|collection|creation filtresi)
+catalogRouter.get('/collections', (req, res, next) => {
+  try {
+    const rawKind = typeof req.query.kind === 'string' ? req.query.kind.trim() : undefined
+    const validKinds: readonly CollectionKind[] = ['signature', 'collection', 'creation']
+    if (rawKind && !validKinds.includes(rawKind as CollectionKind)) {
+      throw new HttpError(400, 'INVALID_QUERY_PARAM', `Geçersiz koleksiyon türü: '${rawKind}'.`, {
+        kind: `Geçerli değerler: ${validKinds.join(', ')}`
+      })
+    }
+    sendSuccess(res, getAllCollections(rawKind as CollectionKind | undefined))
+  } catch (err) {
+    next(err)
+  }
 })
 
 // 10. Koleksiyon detay ve ürünleri

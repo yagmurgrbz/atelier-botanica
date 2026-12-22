@@ -26,17 +26,17 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 | 8 | Route middleware | 3 | **3** | ✅ Sağlandı | `middleware/{auth,cart-not-empty,guest}.ts` |
 | 9 | Dinamik / iç içe rota | 4 | **6** | ✅ Sağlandı | `pages/category/[slug].vue`, `product/[id].vue`, `collections/[slug].vue`, `brands/[slug].vue`, `order-confirmation/[id].vue`, `account/orders/[id].vue` |
 | 10 | Express API uçları | 12 | **16 katalog ucu** (+ `/api/health`) | ✅ Sağlandı | `server-api/src/routes/catalogRoutes.ts` (`/api/categories/tree` dahil) |
-| 11 | Katalog örnek veri alt sınırı | 100 ürün / 10 kat. / 8 marka | **108 ürün / 30 kat. (5 ana + 25 alt) / 8 marka** (+ 8 koleksiyon, 4 kampanya, 4 banner, 6 mağaza) | ✅ Asgari Sağlandı *(Ürün & koleksiyon kapsamı genişletilecek)* | `server-api/data/*.json` |
+| 11 | Katalog örnek veri alt sınırı | 100 ürün / 10 kat. / 8 marka | **108 ürün / 30 kat. (5 ana + 25 alt) / 8 marka / 26 koleksiyon** (+ 4 kampanya, 4 banner, 6 mağaza) | ✅ Asgari Sağlandı *(Ürün kapsamı genişletilecek)* | `server-api/data/*.json` |
 | 12 | Firebase koleksiyonu | 4 | **6** (`users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`) | ✅ Sağlandı | `firestore.rules`, `firestore.indexes.json` |
 | 13 | Render modu dağılımı | SSR 6 · SSG 4 · CSR 2 | **SSR 8 · SSG 6 · CSR 12** | ✅ Sağlandı | `nuxt.config.ts` (`routeRules`) |
-| 14 | TypeScript tip / arayüz | 12 | **23 dışa aktarılan tip/arayüz** (20 interface + 3 type) | ✅ Sağlandı | `types/{api,catalog,order,product,user}.ts` |
+| 14 | TypeScript tip / arayüz | 12 | **24 dışa aktarılan tip/arayüz** (20 interface + 4 type) | ✅ Sağlandı | `types/{api,catalog,order,product,user}.ts` |
 | 15 | TypeScript `strict: true` ve sıfır `any` | `strict: true`, 0 `any` | `strict: true`, **0 açık `any` / `@ts-ignore`**, `typecheck` 0 hata | ✅ Sağlandı | `tsconfig.json`, `nuxt.config.ts`, `npm.cmd run typecheck` |
 | 16 | `<script setup lang="ts">` | Tüm script blokları | Script içeren tüm `.vue` dosyalarında **%100** (`layouts/default.vue` ve `layouts/auth.vue` yalnızca `<template>` + `<style>`) | ✅ Sağlandı | `components/`, `layouts/`, `pages/`, `app.vue`, `error.vue` |
 | 17 | Form doğrulaması | 4 form | **6 form** (`AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal`) | ✅ Sağlandı | `components/organisms/*.vue` + `composables/useFormValidation.ts` |
 | 18 | Responsive kırılım | 3 | **3** (Mobil `<768px`, Tablet `768–1023px`, Masaüstü `>=1024px`) | ✅ Sağlandı | `assets/css/tokens.css`, `assets/css/main.css` |
 | 19 | Git commit geçmişi | 50 | **43 commit** (`main` dalı) | 🟡 Devam Ediyor | `git rev-list --count HEAD` → `43` (Faz 5.5–6 commitleriyle 50+ olacak) |
 | 20 | `AI-LOG.md` kayıt sayısı | 10 | **11 gerçek kayıt** *(Başlıkta Kayıt 4'ten 6'ya atlanmış, toplam 11 kayıt var)* | ✅ Sağlandı | `AI-LOG.md` |
-| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 42/42 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
+| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 44/44 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
 
 ---
 
@@ -88,7 +88,7 @@ Durum kodları:
 | # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: |
 | U1 | **Ürün Kataloğu Genişliği:** Hedef sitede `tüm ürünler (353)` (`banyo & vücut 88` vb.) | `products.json` içinde **108 ürün** (asgari 100 şartını karşılıyor) | `server-api/data/products.json` | Kısmen tamamlandı | Yeni alt kategorilerle uyumlu olacak şekilde katalog ürün sayısını ve çeşitliliğini (ör. 140–180+ ürün) genişletme | P1 · Faz 5.5.2 |
-| U2 | **Koleksiyonlar & Kreasyonlar:** İstanbul, Golden Hour, 1895, Pera, Bosphorus, Çırağan, Collection Atelier, J.C.R., Bereket, Japon Koleksiyonu, My Beautiful Garden + Kreasyonlar (Yeşil Çay, Mandalina, Amber, Yasemin, Gül, Ice vb.) | `collections.json` içinde **8 koleksiyon** mevcut (`istanbul`, `pera`, `1895`, `ciragan`, `original-formula`, `botanical`, `green-tea`, `mandarin`) | `server-api/data/collections.json`, `pages/collections/[slug].vue` | Kısmen tamamlandı | Hedef sitedeki öne çıkan koleksiyonları (*İstanbul Bosphorus*, *Golden Hour*, *J.C.R.*, *Collection Atelier*, *Bereket*) ekleme | P1 · Faz 5.5.2 |
+| U2 | **Koleksiyonlar & Kreasyonlar:** İstanbul, Golden Hour, 1895, Pera, Bosphorus, Çırağan, Collection Atelier, J.C.R., Parfum Artisanal, Bereket, Japon Koleksiyonu, My Beautiful Garden, Leopard + Kreasyonlar (Yeşil Çay, Mandalina, Amber, Yasemin, Gül, Ice, Limon Otu & Bal vb.) | `collections.json` **26 koleksiyona** (`signature`, `collection`, `creation` türleri) çıkarıldı; `CollectionKind`, `GET /api/collections?kind=` ve dinamik `productCount` eklendi (mevcut 8 ID/slug ve ürün ilişkileri korundu) | `server-api/data/collections.json`, `types/catalog.ts`, `server-api/src/services/catalogService.ts`, `server-api/src/routes/catalogRoutes.ts` | Kısmen tamamlandı | Koleksiyon altyapısı ve API tamamlandı; yeni koleksiyonlara örnek ürün dağıtımı ve mega menü bağlantıları sonraki adımlarda eklenecek | Faz 5.5.2 (Altyapı Tamamlandı) · Faz 5.5.3 |
 | U3 | **Markalar (PDF Gereksinimi):** PDF'te 8 marka zorunlu | `brands.json` içinde **8 örnek marka** + `/brands/[slug]` | `server-api/data/brands.json`, `pages/brands/[slug].vue` | Tamamlandı | Korunacak (PDF gereksinimi gereği) | - |
 
 ---
