@@ -15,7 +15,7 @@
     "title": "Hediye Setlerinde İkili Avantaj",
     "description": "Seçili parfüm ve el kremi setlerinde özel kutu hediyesi.",
     "discountLabel": "Özel Kutu",
-    "bannerImage": "/images/banners/hero-1.jpg",
+    "bannerImage": "/images/banners/hero-3.jpg",
     "validUntil": "2027-03-15",
     "isActive": true
   },
@@ -25,7 +25,7 @@
     "title": "Refill ile Doğayı Koru",
     "description": "Yedek şişe alımlarında avantajlı fiyatlar.",
     "discountLabel": "%15 Avantaj",
-    "bannerImage": "/images/banners/hero-2.jpg",
+    "bannerImage": "/images/banners/hero-4.jpg",
     "validUntil": "2027-06-30",
     "isActive": true
   },
