@@ -11,8 +11,9 @@ const columns = [
     links: [
       { label: 'Hikayemiz', to: '/about' },
       { label: 'Mağazalarımız', to: '/stores' },
-      { label: 'Sürdürülebilirlik', to: '/about' },
-      { label: 'Kampanyalar', to: '/campaigns' }
+      { label: 'Sürdürülebilirlik', to: '/sustainability' },
+      { label: 'Kampanyalar', to: '/campaigns' },
+      { label: 'Kurumsal Satış', to: '/corporate' }
     ]
   },
   {
@@ -31,6 +32,7 @@ const columns = [
     links: [
       { label: 'İletişim', to: '/contact' },
       { label: 'Sıkça Sorulan Sorular', to: '/faq' },
+      { label: 'Teslimat ve Kargo', to: '/shipping' },
       { label: 'İade ve Değişim Koşulları', to: '/return-policy' }
     ]
   },

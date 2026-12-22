@@ -10,6 +10,8 @@ import EditorialBannerSlider from '~/components/organisms/EditorialBannerSlider.
 import EditorialSplitSection from '~/components/organisms/EditorialSplitSection.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
 import ArtisanalShowcase from '~/components/organisms/ArtisanalShowcase.vue'
+import BrandPillarsSection from '~/components/organisms/BrandPillarsSection.vue'
+import ScentFinderModal from '~/components/organisms/ScentFinderModal.vue'
 import SeoTextBlock from '~/components/organisms/SeoTextBlock.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
@@ -125,6 +127,8 @@ const editorialSlides = [
 function handleToggleFavorite(product: Product): void {
   toggleFavorite(product.id, product.title)
 }
+
+const scentFinderOpen = ref(false)
 </script>
 
 <template>
@@ -155,8 +159,8 @@ function handleToggleFavorite(product: Product): void {
       title="Aynı Gün Teslimat"
       description="İstanbul içi seçili siparişlerinizde aynı gün kurye teslimatı ile kokularınız aynı gün kapınızda."
       image="/images/banners/hero-3.jpg"
-      cta-label="Keşfet"
-      cta-link="/collections/istanbul"
+      cta-label="Teslimat Seçenekleri"
+      cta-link="/shipping"
       reverse
     />
 
@@ -237,7 +241,26 @@ function handleToggleFavorite(product: Product): void {
 
     <ArtisanalShowcase />
 
+    <section class="container home-scent-finder" aria-label="İmza Kokunu Bul">
+      <div class="home-scent-finder__box">
+        <div>
+          <p class="home-scent-finder__eyebrow">Kişisel Koku Danışmanı</p>
+          <h2 class="home-scent-finder__title">Hangi Koku Sizi Yansıtıyor?</h2>
+          <p class="home-scent-finder__desc">
+            3 kısa adımda koku tercihinize en uygun parfüm, kolonya veya ev kokusu önerisini keşfedin.
+          </p>
+        </div>
+        <AppButton variant="dark" size="lg" @click="scentFinderOpen = true">
+          İmza Kokunu Bul
+        </AppButton>
+      </div>
+    </section>
+
+    <BrandPillarsSection />
+
     <SeoTextBlock />
+
+    <ScentFinderModal :open="scentFinderOpen" @close="scentFinderOpen = false" />
   </DefaultPageShell>
 </template>
 
@@ -308,5 +331,41 @@ function handleToggleFavorite(product: Product): void {
   letter-spacing: 0.14em;
   text-decoration: underline;
   color: var(--color-text-primary);
+}
+
+.home-scent-finder {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-4);
+}
+
+.home-scent-finder__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  padding: var(--space-6) var(--space-8);
+}
+
+.home-scent-finder__eyebrow {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-gold);
+  margin-bottom: var(--space-1);
+}
+
+.home-scent-finder__title {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.home-scent-finder__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  max-width: 560px;
 }
 </style>
