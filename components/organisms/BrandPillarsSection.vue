@@ -121,15 +121,10 @@ const pillars: BrandPillar[] = [
   gap: var(--space-5);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .brand-pillars__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .brand-pillars__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
   }
 }
 
@@ -179,9 +174,16 @@ const pillars: BrandPillar[] = [
 }
 
 .pillar-card__title {
-  font-size: var(--text-lg);
-  color: var(--color-text-primary);
+  font-size: 24px;
+  color: #444444;
   margin-bottom: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .pillar-card__title {
+    font-size: 32px;
+    line-height: 1.15;
+  }
 }
 
 .pillar-card__desc {

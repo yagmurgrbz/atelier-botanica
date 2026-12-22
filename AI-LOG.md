@@ -127,3 +127,14 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   2. **Katalog ve Sayfa Kapsamı:** `100 ürün / 10 kategori / 8 marka / 15 sayfa` değerlerinin üst sınır değil **asgari teknik eşik** olduğu tüm belgelerde açıkça vurgulandı; hedef sitenin tüm sayfa ve işlev kapsamının (`355 ürün`, `765 varyant`, `30 kategori`, `26 koleksiyon`, `29 sayfa`) denetlenmesi zorunlu tutuldu.
   3. **Korunan Güvenlik ve Etik Sınırlar:** Otomatik API scraping yasağı, Firebase güvenlik kurallarının gevşetilmemesi, gizli anahtarların repoya konmaması ve gerçek ödeme/kart/kargo entegrasyonu yapılmaması kuralları korundu.
   4. **Referans ve Sayım Senkronizasyonu:** `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` ve `PROJECT_HANDOFF.md` içindeki eski `proje_gereksinimleri.pdf` bağlantıları ve eski Faz 1/Faz 5 sayfa-ürün-mağaza sayımları (`26` → `29` sayfa, `108` → `355` ürün, `6` → `12` mağaza) güncel duruma getirildi.
+
+---
+
+### 2026-12-23 — Referans Site (`atelierrebul.com.tr`) Görsel Revizyonu ve Responsive Doğrulama
+- **Kapsam:**
+  - `atelierrebul.com.tr` masaüstü (`1440px`), tablet (`768px`) ve mobil (`375px`) ekranlarda incelenerek tipografi, renk, boşluk, kart yapısı ve sayfa yerleşimleri doğrulandı.
+  - `components/organisms/ProductCard.vue`: Kart başlıkları mobil `17px` / masaüstü `20px` `EB Garamond` ve alt bölünmüş fiyat/sepet çubuğu (`42px`/`46px`, hover renk inversiyonu) referans siteyle hizalandı.
+  - `components/organisms/BrandPillarsSection.vue`: Ana sayfadaki 4 tanıtım kartı masaüstü/tablette **2x2 ızgara** ve `32px` başlıklarla güncellendi.
+  - `pages/index.vue`: Masaüstünde sağ kenara sabitlenmiş **`İmza Kokunu Bul`** dikey tetikleyici sekmesi eklendi.
+  - `pages/sustainability.vue` ve `pages/faq.vue`: Sürdürülebilirlik sayfasında dönüşümlü `#faf8f7` ve `#e8ebc8` bant renkleri; SSS sayfasında alt çizgili tam genişlik arama çubuğu uygulandı.
+- **Doğrulama:** `typecheck` (0 hata), `vitest run` (50/50), `nuxt build` ve `nuxt generate` (exit 0) geçti. Tarayıcıda `1440px`, `768px` ve `375px` çözünürlüklerde `0` konsol/hidrasyon hatası, `0` bozuk görsel ve `0` yatay taşma doğrulandı.

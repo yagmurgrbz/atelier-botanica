@@ -232,9 +232,10 @@ const filteredFaqItems = computed(() => {
 
 .faq-search-bar__input {
   width: 100%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-bg-surface);
+  padding: var(--space-3) var(--space-1);
+  border: 0;
+  border-bottom: 1px solid var(--color-text-primary);
+  background-color: transparent;
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: var(--color-text-primary);

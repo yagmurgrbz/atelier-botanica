@@ -151,9 +151,15 @@ const activeImage = computed(() => {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.3;
   color: var(--color-text-primary);
+}
+
+@media (min-width: 768px) {
+  .product-card__title {
+    font-size: 20px;
+  }
 }
 
 .product-card__footer {

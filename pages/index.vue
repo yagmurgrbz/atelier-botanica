@@ -261,6 +261,15 @@ const scentFinderOpen = ref(false)
     <SeoTextBlock />
 
     <ScentFinderModal :open="scentFinderOpen" @close="scentFinderOpen = false" />
+
+    <button
+      type="button"
+      class="floating-scent-tab"
+      aria-label="İmza Kokunu Bul"
+      @click="scentFinderOpen = true"
+    >
+      İmza Kokunu Bul
+    </button>
   </DefaultPageShell>
 </template>
 
@@ -367,5 +376,35 @@ const scentFinderOpen = ref(false)
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   max-width: 560px;
+}
+
+.floating-scent-tab {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .floating-scent-tab {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: var(--z-dropdown);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    background-color: var(--color-accent-hover);
+    color: var(--color-text-inverse);
+    border: 0;
+    padding: 16px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+  }
+
+  .floating-scent-tab:hover {
+    background-color: var(--color-text-primary);
+  }
 }
 </style>

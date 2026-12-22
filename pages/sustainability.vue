@@ -111,10 +111,19 @@ const pillars = [
 .sust-card {
   border: 1px solid var(--color-border);
   background-color: var(--color-bg-surface);
-  padding: var(--space-6);
+  padding: var(--space-8) var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.sust-card:nth-child(2) {
+  background-color: #faf8f7;
+}
+
+.sust-card:nth-child(4) {
+  background-color: #e8ebc8;
+  border-color: #d3d8a8;
 }
 
 .sust-card__eyebrow {
