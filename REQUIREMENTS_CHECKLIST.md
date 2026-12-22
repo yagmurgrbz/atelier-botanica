@@ -57,7 +57,7 @@
 | # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
 | 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | 🟡 Devam Ediyor | `AI-LOG.md` | 9 gerçek kayıt eklendi |
+| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | ✅ Asgari Sağlandı (Devam Ediyor) | `AI-LOG.md` | 10 gerçek kayıt eklendi |
 | 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | 🟡 Devam Ediyor | `README.md` | Faz 4 klasör yapısı ve render tablosu güncellendi |
 | 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
@@ -70,7 +70,7 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 6 dosya, 33 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `stores-composables`, `atoms-molecules`, `api`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 37 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
 | B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

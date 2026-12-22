@@ -46,7 +46,7 @@ Tarayıcıda görüntüleme ve test adresleri:
 - **Kategoriler / Markalar / Koleksiyonlar / Mağazalar:** `/api/categories`, `/api/brands`, `/api/collections`, `/api/campaigns`, `/api/banners`, `/api/stores`
 
 ### 4. Firebase & Firestore İndeks Gereksinimleri
-Proje `firestore.rules` ve [firestore.indexes.json](./firestore.indexes.json) dosyalarını içerir. Firebase Console → **Firestore Database → Indexes → Composite** altında aşağıdaki birleşik indeksler tanımlanmalıdır:
+Proje `firestore.rules` ve [firestore.indexes.json](./firestore.indexes.json) dosyalarını içerir. Firebase Console → **Firestore Database → Indexes** altında aşağıdaki 3 birleşik indeks `Enabled` olmalıdır:
 1. **`orders`:** `userId` (`Ascending`) + `createdAt` (`Descending`)
 2. **`reviews`:** `productId` (`Ascending`) + `createdAt` (`Descending`)
 3. **`reviews`:** `userId` (`Ascending`) + `createdAt` (`Descending`)
