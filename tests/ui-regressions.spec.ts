@@ -10,6 +10,10 @@ import AppImage from '../components/atoms/AppImage.vue'
 import AppIcon from '../components/atoms/AppIcon.vue'
 import ProductCard from '../components/organisms/ProductCard.vue'
 import ProductDetailGallery from '../components/organisms/ProductDetailGallery.vue'
+import ProductDetailInfo from '../components/organisms/ProductDetailInfo.vue'
+import FindInStoreModal from '../components/organisms/FindInStoreModal.vue'
+import MobileMenuDrawer from '../components/organisms/MobileMenuDrawer.vue'
+import FilterSidebar from '../components/organisms/FilterSidebar.vue'
 import AppHeader from '../components/organisms/AppHeader.vue'
 import ProductReviews from '../components/organisms/ProductReviews.vue'
 
@@ -150,6 +154,10 @@ describe('UI & Review Regressions', () => {
   })
 
   it('opens and closes desktop mega menus on hover, escape and navigation click', async () => {
+    ;(globalThis as Record<string, unknown>).useRuntimeConfig = () => ({
+      public: { apiBaseUrl: 'http://localhost:3001/api' }
+    })
+
     const wrapper = mount(AppHeader, {
       global: {
         stubs: {
@@ -189,5 +197,108 @@ describe('UI & Review Regressions', () => {
     expect(wrapper.find('.mega-panel').exists()).toBe(true)
     await wrapper.find('header.site-header').trigger('mouseleave')
     expect(wrapper.find('.mega-panel').exists()).toBe(false)
+  })
+
+  it('expands MobileMenuDrawer accordions, emits FilterSidebar advanced filters, and handles PDP accordions + FindInStoreModal', async () => {
+    const mobile = mount(MobileMenuDrawer, {
+      props: { isOpen: true },
+      global: {
+        stubs: {
+          Teleport: true,
+          NuxtLink: { props: ['to'], template: '<a :href="to"><slot /></a>' }
+        }
+      }
+    })
+    const accordionBtns = mobile.findAll('.mobile-nav__accordion-btn')
+    expect(accordionBtns.length).toBe(8)
+    await accordionBtns[0]!.trigger('click')
+    expect(mobile.find('.mobile-nav__panel').exists()).toBe(true)
+
+    const sidebar = mount(FilterSidebar, {
+      props: {
+        categories: [{ label: 'Parfüm', value: 'parfum' }],
+        collections: [{ label: 'İstanbul', value: 'istanbul' }],
+        scentFamilies: [{ label: 'Oryantal', value: 'Oryantal' }],
+        selectedCategory: '',
+        selectedCollection: '',
+        selectedScentFamily: '',
+        selectedPriceRange: '',
+        selectedVolume: '',
+        inStockOnly: false
+      }
+    })
+    await sidebar.find('#filter-collection-select').setValue('istanbul')
+    expect(sidebar.emitted('update:selectedCollection')?.[0]).toEqual(['istanbul'])
+    await sidebar.find('input[type="checkbox"]').setValue(true)
+    expect(sidebar.emitted('update:inStockOnly')?.[0]).toEqual([true])
+
+    const pdpProduct = {
+      id: 'prod-001',
+      slug: 'istanbul-edp',
+      title: 'İstanbul EDP',
+      subtitle: 'Test',
+      description: 'Test açıklama',
+      categorySlug: 'parfum',
+      brandSlug: 'maison-rebul',
+      collectionSlug: 'istanbul',
+      scentFamily: 'Oryantal',
+      scentNotes: { top: ['Bergamot'], heart: ['Tarçın'], base: ['Amber'] },
+      variants: [
+        { id: 'v-1', label: '50 ml', volumeMl: 50, price: 1200, sku: 'S1', inStock: true }
+      ],
+      images: ['/images/products/perfume-1.jpg'],
+      rating: 4.5,
+      reviewCount: 2,
+      isFeatured: true,
+      isNew: false,
+      createdAt: '2026-01-01T00:00:00.000Z'
+    }
+
+    const pdp = mount(ProductDetailInfo, {
+      props: { product: pdpProduct }
+    })
+    expect(pdp.find('.pd-info__performance').exists()).toBe(true)
+    const accTriggers = pdp.findAll('.pd-info__acc-trigger')
+    expect(accTriggers.length).toBe(4)
+    await accTriggers[1]!.trigger('click')
+    expect(pdp.text()).toContain('Alcohol Denat.')
+    await pdp.find('.pd-info__store-btn').trigger('click')
+    expect(pdp.emitted('openFindInStore')?.length).toBe(1)
+
+    const storeModal = mount(FindInStoreModal, {
+      props: {
+        isOpen: true,
+        productTitle: 'İstanbul EDP',
+        variantLabel: '50 ml',
+        stores: [
+          {
+            id: 's1',
+            slug: 'nisantasi',
+            name: 'Nişantaşı Flagship',
+            city: 'İstanbul',
+            district: 'Şişli',
+            address: 'Abdi İpekçi Cad. No: 12',
+            phone: '0212 000 00 00',
+            workingHours: '10:00 - 22:00',
+            isFlagship: true
+          },
+          {
+            id: 's2',
+            slug: 'ankara',
+            name: 'Ankara Mağaza',
+            city: 'Ankara',
+            district: 'Çankaya',
+            address: 'Tunalı Hilmi Cad. No: 5',
+            phone: '0312 000 00 00',
+            workingHours: '10:00 - 22:00',
+            isFlagship: false
+          }
+        ]
+      },
+      global: { stubs: { Teleport: true } }
+    })
+    expect(storeModal.findAll('.store-modal__item').length).toBe(2)
+    await storeModal.find('input[type="search"]').setValue('Ankara')
+    expect(storeModal.findAll('.store-modal__item').length).toBe(1)
   })
 })

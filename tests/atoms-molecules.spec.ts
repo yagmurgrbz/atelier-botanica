@@ -134,8 +134,16 @@ describe('Molecule Components', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['v1'])
   })
 
-  it('SearchBar submits current query and NewsletterForm validates email', async () => {
-    const search = mount(SearchBar, { props: { modelValue: 'kolonya' } })
+  it('SearchBar submits current query, renders suggestions and emits selectSuggestion', async () => {
+    const search = mount(SearchBar, {
+      props: { modelValue: 'kolonya', suggestions: ['İstanbul Kolonya', 'Lavanta Kolonya'] }
+    })
+    await search.find('input').trigger('focus')
+    const options = search.findAll('.search-bar__suggestion-btn')
+    expect(options.length).toBe(2)
+    await options[0]?.trigger('mousedown')
+    expect(search.emitted('selectSuggestion')?.[0]).toEqual(['İstanbul Kolonya'])
+
     await search.find('form').trigger('submit.prevent')
     expect(search.emitted('submit')?.[0]).toEqual(['kolonya'])
 

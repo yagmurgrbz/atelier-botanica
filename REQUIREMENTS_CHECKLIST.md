@@ -15,8 +15,8 @@
 | 1 | Sayfa (`pages/`) | 15 | 26 | 26 | ✅ Tamamlandı | `pages/` (8 SSR + 6 SSG + 12 CSR; `ui-preview.vue` hariç) | Tüm 26 sayfa `build` ve `generate` ile doğrulandı |
 | 2 | Template / Layout (`layouts/`) | 4 | 4 | 4 | ✅ Tamamlandı | `layouts/{default,auth,checkout,account}.vue` | 4 layout geliştirildi; veri çekme yok |
 | 3 | Atom bileşeni | 15 | 16 | 16 | ✅ Tamamlandı | `components/atoms/*.vue` | 16 atom geliştirildi ve test edildi |
-| 4 | Molecule bileşeni | 12 | 13 | 13 | ✅ Tamamlandı | `components/molecules/*.vue` | 13 molecule geliştirildi ve test edildi |
-| 5 | Organism bileşeni | 8 | 33 | 44 | ✅ Asgari Sağlandı | `components/organisms/*.vue` | 44 organism geliştirildi (Faz 5 sepet/ödeme/hesap/kimlik dahil) |
+| 4 | Molecule bileşeni | 12 | 14 | 14 | ✅ Tamamlandı | `components/molecules/*.vue` | 14 molecule geliştirildi ve test edildi |
+| 5 | Organism bileşeni | 8 | 33 | 46 | ✅ Asgari Sağlandı | `components/organisms/*.vue` | 46 organism geliştirildi (`FindInStoreModal` dahil) |
 | 6 | Pinia Store | 5 | 5 | 5 | ✅ Tamamlandı | `stores/{auth,cart,favorites,catalog,ui}.ts` | Firestore sync & logout temizliği eklendi |
 | 7 | Composable | 6 | 7 | 8 | ✅ Tamamlandı | `composables/*.ts` | 7 temel + `useFirestoreData.ts` |
 | 8 | Route Middleware | 3 | 3 | 3 | ✅ Tamamlandı | `middleware/{auth,guest,cart-not-empty}.ts` | 3 middleware oluşturuldu ve derlendi |
@@ -27,7 +27,7 @@
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 6 form | ✅ Tamamlandı | `AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal` | İstemci doğrulamaları aktif |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 42 | 🟡 Devam Ediyor | `.git/` | Faz 0–5 gerçek yerel commitler (`main` dalı) |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 48+ | 🟡 Devam Ediyor | `.git/` | Faz 0–5.5.3 gerçek yerel commitler (`main` dalı) |
 
 ---
 
@@ -70,7 +70,7 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 40 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 48/48 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
 | B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

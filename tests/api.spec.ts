@@ -139,6 +139,26 @@ describe('Express Catalog API Integration Tests', () => {
     expect(badKind.body.error.code).toBe('INVALID_QUERY_PARAM')
   })
 
+  it('supports volume and inStock filters on GET /api/products and validates invalid values', async () => {
+    const filtered = await request(app).get('/api/products?volume=50&inStock=true&limit=10')
+    expect(filtered.status).toBe(200)
+    expect(filtered.body.data.length).toBeGreaterThan(0)
+    for (const product of filtered.body.data as Array<{
+      variants: Array<{ volumeMl: number; inStock: boolean }>
+    }>) {
+      expect(product.variants.some((v) => v.volumeMl === 50)).toBe(true)
+      expect(product.variants.some((v) => v.inStock)).toBe(true)
+    }
+
+    const badVol = await request(app).get('/api/products?volume=0')
+    expect(badVol.status).toBe(400)
+    expect(badVol.body.error.code).toBe('INVALID_QUERY_PARAM')
+
+    const badStock = await request(app).get('/api/products?inStock=evet')
+    expect(badStock.status).toBe(400)
+    expect(badStock.body.error.code).toBe('INVALID_QUERY_PARAM')
+  })
+
   it('GET /api/search handles Turkish characters case-insensitively and /suggestions works', async () => {
     const lowerAscii = await request(app).get('/api/search?q=istanbul')
     const upperTurkish = await request(app).get('/api/search?q=' + encodeURIComponent('İSTANBUL'))

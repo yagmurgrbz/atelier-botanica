@@ -7,10 +7,12 @@ interface Props {
   images: string[]
   title: string
   badge?: string
+  activeSlideIndex?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  badge: ''
+  badge: '',
+  activeSlideIndex: undefined
 })
 
 const activeIndex = ref(0)
@@ -19,6 +21,15 @@ watch(
   () => props.images,
   () => {
     activeIndex.value = 0
+  }
+)
+
+watch(
+  () => props.activeSlideIndex,
+  (nextIdx) => {
+    if (typeof nextIdx === 'number' && props.images.length > 0) {
+      activeIndex.value = nextIdx % props.images.length
+    }
   }
 )
 </script>

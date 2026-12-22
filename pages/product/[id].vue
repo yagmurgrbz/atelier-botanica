@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import type { ApiResponse, Product, Review } from '~/types'
+import type { ApiResponse, Product, Review, StoreLocation } from '~/types'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
@@ -10,6 +10,7 @@ import { useFirestoreData } from '~/composables/useFirestoreData'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import ProductDetailGallery from '~/components/organisms/ProductDetailGallery.vue'
 import ProductDetailInfo from '~/components/organisms/ProductDetailInfo.vue'
+import FindInStoreModal from '~/components/organisms/FindInStoreModal.vue'
 import ProductReviews from '~/components/organisms/ProductReviews.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
@@ -33,6 +34,9 @@ const { fetchProductReviews, addReview } = useFirestoreData()
 const cloudReviews = ref<Review[]>([])
 const reviewsLoading = ref(false)
 const reviewsError = ref<string | null>(null)
+const activeVariantSlideIndex = ref(0)
+const isStoreModalOpen = ref(false)
+const storeModalVariantLabel = ref('')
 
 const productIdOrSlug = ref(String(route.params.id ?? ''))
 
@@ -83,6 +87,16 @@ const {
 )
 
 const relatedProducts = computed(() => relatedRes.value?.data ?? [])
+
+const { data: storesRes } = await useAsyncData('pdp-stores-list', () =>
+  $fetch<ApiResponse<StoreLocation[]>>(`${apiBase}/stores`)
+)
+const stores = computed(() => storesRes.value?.data ?? [])
+
+function handleOpenFindInStore(variantLabel: string): void {
+  storeModalVariantLabel.value = variantLabel
+  isStoreModalOpen.value = true
+}
 
 const demoReviews = computed<Review[]>(() => {
   if (!product.value) return []
@@ -196,6 +210,7 @@ useSeoMeta({
             :images="product.images"
             :title="product.title"
             :badge="product.badge"
+            :active-slide-index="activeVariantSlideIndex"
           />
 
           <ProductDetailInfo
@@ -205,8 +220,18 @@ useSeoMeta({
             :review-count-override="dynamicReviewCount"
             @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
             @toggle-favorite="toggleFavorite($event.id, $event.title)"
+            @variant-change="activeVariantSlideIndex = $event.index"
+            @open-find-in-store="handleOpenFindInStore"
           />
         </div>
+
+        <FindInStoreModal
+          :is-open="isStoreModalOpen"
+          :product-title="product.title"
+          :variant-label="storeModalVariantLabel"
+          :stores="stores"
+          @close="isStoreModalOpen = false"
+        />
 
         <div v-if="reviewsError" role="alert">
           <EmptyState title="Ürün yorumları yüklenemedi" :description="reviewsError">
