@@ -87,6 +87,36 @@ describe('Express Catalog API Integration Tests', () => {
     }
   })
 
+  it('supports hierarchical category tree, parent-child details, and descendant product filtering', async () => {
+    const treeRes = await request(app).get('/api/categories/tree')
+    expect(treeRes.status).toBe(200)
+    expect(treeRes.body.success).toBe(true)
+    expect(treeRes.body.data.length).toBe(5)
+
+    const parfumNode = treeRes.body.data.find((c: { slug: string }) => c.slug === 'parfum')
+    expect(parfumNode).toBeDefined()
+    expect(parfumNode.children.length).toBeGreaterThanOrEqual(5)
+    expect(parfumNode.productCount).toBeGreaterThan(9)
+
+    const detailRes = await request(app).get('/api/categories/parfum')
+    expect(detailRes.status).toBe(200)
+    expect(detailRes.body.data.parentCategory).toBeNull()
+    expect(detailRes.body.data.subcategories.length).toBeGreaterThanOrEqual(5)
+    expect(detailRes.body.data.products.some((p: { categorySlug: string }) => p.categorySlug === 'kadin-parfum')).toBe(
+      true
+    )
+
+    const subDetailRes = await request(app).get('/api/categories/kadin-parfum')
+    expect(subDetailRes.status).toBe(200)
+    expect(subDetailRes.body.data.parentCategory?.slug).toBe('parfum')
+
+    const parentFilterRes = await request(app).get('/api/products?category=parfum&limit=50')
+    expect(parentFilterRes.status).toBe(200)
+    expect(
+      parentFilterRes.body.data.some((p: { categorySlug: string }) => p.categorySlug === 'kadin-parfum')
+    ).toBe(true)
+  })
+
   it('GET /api/search handles Turkish characters case-insensitively and /suggestions works', async () => {
     const lowerAscii = await request(app).get('/api/search?q=istanbul')
     const upperTurkish = await request(app).get('/api/search?q=' + encodeURIComponent('İSTANBUL'))

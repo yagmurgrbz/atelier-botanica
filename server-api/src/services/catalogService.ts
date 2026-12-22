@@ -10,6 +10,7 @@ import type {
   Brand,
   Campaign,
   Category,
+  CategoryTreeNode,
   Collection,
   PaginationMeta,
   Product,
@@ -33,6 +34,35 @@ function getBasePrice(product: Product): number {
   return product.variants.reduce((min, v) => (v.price < min ? v.price : min), first.price)
 }
 
+function getCategoryAndDescendantSlugs(rootSlug: string): Set<string> {
+  const result = new Set<string>()
+  const queue = [rootSlug]
+
+  while (queue.length > 0) {
+    const current = queue.shift()
+    if (!current || result.has(current)) continue
+    result.add(current)
+
+    for (const cat of categories) {
+      if (cat.parentSlug === current && !result.has(cat.slug)) {
+        queue.push(cat.slug)
+      }
+    }
+  }
+
+  return result
+}
+
+function withComputedCategoryCount(category: Category): Category {
+  const scope = getCategoryAndDescendantSlugs(category.slug)
+  const productCount = products.filter((p) => scope.has(p.categorySlug)).length
+  return { ...category, productCount }
+}
+
+function sortByDisplayOrder<T extends { displayOrder?: number }>(list: T[]): T[] {
+  return [...list].sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999))
+}
+
 export function queryProducts(params: ProductQueryParams): {
   items: Product[]
   meta: PaginationMeta
@@ -47,8 +77,10 @@ export function queryProducts(params: ProductQueryParams): {
     throw new HttpError(400, 'INVALID_COLLECTION', `Geçersiz koleksiyon: '${params.collection}'.`)
   }
 
+  const categoryScope = params.category ? getCategoryAndDescendantSlugs(params.category) : null
+
   let filtered = products.filter((product) => {
-    if (params.category && product.categorySlug !== params.category) return false
+    if (categoryScope && !categoryScope.has(product.categorySlug)) return false
     if (params.brand && product.brandSlug !== params.brand) return false
     if (params.collection && product.collectionSlug !== params.collection) return false
     if (params.scentFamily && !matchesTurkishSearch(product.scentFamily, params.scentFamily)) {
@@ -128,17 +160,47 @@ export function getRelatedProducts(idOrSlug: string, limit = 4): Product[] {
 }
 
 export function getAllCategories(): Category[] {
-  return categories
+  return sortByDisplayOrder(categories).map(withComputedCategoryCount)
 }
 
-export function getCategoryBySlug(slug: string): { category: Category; products: Product[] } {
-  const category = categories.find((c) => c.slug === slug)
-  if (!category) {
+export function getCategoryTree(): CategoryTreeNode[] {
+  const ordered = getAllCategories()
+  const buildBranch = (parentSlug?: string): CategoryTreeNode[] =>
+    ordered
+      .filter((c) => (parentSlug === undefined ? !c.parentSlug : c.parentSlug === parentSlug))
+      .map((c) => ({
+        ...c,
+        children: buildBranch(c.slug)
+      }))
+
+  return buildBranch(undefined)
+}
+
+export function getCategoryBySlug(slug: string): {
+  category: Category
+  subcategories: Category[]
+  parentCategory: Category | null
+  products: Product[]
+} {
+  const rawCategory = categories.find((c) => c.slug === slug)
+  if (!rawCategory) {
     throw new HttpError(404, 'CATEGORY_NOT_FOUND', `Kategori bulunamadı: '${slug}'.`)
   }
+
+  const scope = getCategoryAndDescendantSlugs(slug)
+  const category = withComputedCategoryCount(rawCategory)
+  const subcategories = sortByDisplayOrder(categories.filter((c) => c.parentSlug === slug)).map(
+    withComputedCategoryCount
+  )
+  const rawParent = rawCategory.parentSlug
+    ? categories.find((c) => c.slug === rawCategory.parentSlug)
+    : undefined
+
   return {
     category,
-    products: products.filter((p) => p.categorySlug === slug)
+    subcategories,
+    parentCategory: rawParent ? withComputedCategoryCount(rawParent) : null,
+    products: products.filter((p) => scope.has(p.categorySlug))
   }
 }
 

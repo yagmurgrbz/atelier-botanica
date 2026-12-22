@@ -5,6 +5,8 @@
     "name": "Parfüm",
     "description": "Zarif ve kalıcı imza parfümler.",
     "image": "/images/products/perfume-1.jpg",
+    "displayOrder": 1,
+    "isNavVisible": true,
     "productCount": 9
   },
   {
@@ -14,6 +16,8 @@
     "description": "Çiçeksi ve pudramsı kadın parfümleri.",
     "image": "/images/products/perfume-1.jpg",
     "parentSlug": "parfum",
+    "displayOrder": 2,
+    "isNavVisible": true,
     "productCount": 9
   },
   {
@@ -23,6 +27,41 @@
     "description": "Odunsu ve baharatlı erkek parfümleri.",
     "image": "/images/products/cologne-1.jpg",
     "parentSlug": "parfum",
+    "displayOrder": 3,
+    "isNavVisible": true,
+    "productCount": 9
+  },
+  {
+    "id": "cat-13",
+    "slug": "unisex-parfum",
+    "name": "Unisex Parfüm",
+    "description": "Cinsiyetsiz, dengeli ve sofistike koku kompozisyonları.",
+    "image": "/images/products/perfume-1.jpg",
+    "parentSlug": "parfum",
+    "displayOrder": 4,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-14",
+    "slug": "nis-parfum",
+    "name": "Niş Parfüm",
+    "description": "Yüksek konsantrasyonlu özel seri niş parfümler.",
+    "image": "/images/products/perfume-1.jpg",
+    "parentSlug": "parfum",
+    "displayOrder": 5,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-12",
+    "slug": "seyahat-boylari",
+    "name": "Seyahat Boyları",
+    "description": "Çanta ve seyahat için pratik koku boyları.",
+    "image": "/images/products/perfume-1.jpg",
+    "parentSlug": "parfum",
+    "displayOrder": 6,
+    "isNavVisible": true,
     "productCount": 9
   },
   {
@@ -31,15 +70,74 @@
     "name": "Kolonya",
     "description": "1895 eczacılık mirasıyla modern kolonyalar.",
     "image": "/images/products/cologne-1.jpg",
+    "displayOrder": 10,
+    "isNavVisible": true,
     "productCount": 9
+  },
+  {
+    "id": "cat-15",
+    "slug": "klasik-kolonya",
+    "name": "Klasik Kolonyalar",
+    "description": "Geleneksel 80° ferahlatıcı klasik kolonya serisi.",
+    "image": "/images/products/cologne-1.jpg",
+    "parentSlug": "kolonya",
+    "displayOrder": 11,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-16",
+    "slug": "imza-kolonya",
+    "name": "İmza Kolonyalar",
+    "description": "İstanbul, Lavanda, Ice ve botanik imza kolonyalar.",
+    "image": "/images/products/cologne-1.jpg",
+    "parentSlug": "kolonya",
+    "displayOrder": 12,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-17",
+    "slug": "kolonyali-mendil",
+    "name": "Kolonyalı Mendil",
+    "description": "Gün boyu tazelik sunan tek kullanımlık kolonyalı mendiller.",
+    "image": "/images/products/cologne-1.jpg",
+    "parentSlug": "kolonya",
+    "displayOrder": 13,
+    "isNavVisible": true,
+    "productCount": 0
   },
   {
     "id": "cat-5",
     "slug": "ev-kokulari",
     "name": "Ev Kokuları",
-    "description": "Çubuklu oda kokuları ve ortam spreyleri.",
+    "description": "Çubuklu oda kokuları, mumlar ve ortam spreyleri.",
     "image": "/images/products/diffuser-1.jpg",
+    "displayOrder": 20,
+    "isNavVisible": true,
     "productCount": 9
+  },
+  {
+    "id": "cat-18",
+    "slug": "cubuklu-oda-kokusu",
+    "name": "Çubuklu Oda Kokusu",
+    "description": "Yaşam alanlarına kalıcı atmosfer katan çubuklu difüzörler.",
+    "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 21,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-19",
+    "slug": "oda-spreyi",
+    "name": "Ev Parfümleri & Oda Spreyleri",
+    "description": "Anında ferahlık sağlayan oda ve çamaşır spreyleri.",
+    "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 22,
+    "isNavVisible": true,
+    "productCount": 0
   },
   {
     "id": "cat-6",
@@ -48,14 +146,40 @@
     "description": "Doğal balmumu bazlı lüks kokulu mumlar.",
     "image": "/images/products/candle-1.jpg",
     "parentSlug": "ev-kokulari",
+    "displayOrder": 23,
+    "isNavVisible": true,
     "productCount": 9
+  },
+  {
+    "id": "cat-20",
+    "slug": "dev-mumlar",
+    "name": "Dev Mumlar & Şamdan",
+    "description": "Çok fitilli büyük ve dev tasarım mumlar.",
+    "image": "/images/products/candle-1.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 24,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-21",
+    "slug": "ev-aksesuarlari",
+    "name": "Ev Aksesuarları",
+    "description": "Mum söndürücü, şamdan ve dekoratif tamamlayıcılar.",
+    "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 25,
+    "isNavVisible": true,
+    "productCount": 0
   },
   {
     "id": "cat-7",
     "slug": "banyo-vucut",
     "name": "Banyo & Vücut",
-    "description": "Duş jelleri ve arındırıcı vücut bakımı.",
+    "description": "Duş jelleri, sıvı sabunlar ve arındırıcı vücut bakımı.",
     "image": "/images/products/diffuser-1.jpg",
+    "displayOrder": 30,
+    "isNavVisible": true,
     "productCount": 9
   },
   {
@@ -65,23 +189,74 @@
     "description": "Bitkisel özlü el ve vücut sıvı sabunları.",
     "image": "/images/products/cologne-1.jpg",
     "parentSlug": "banyo-vucut",
+    "displayOrder": 31,
+    "isNavVisible": true,
     "productCount": 9
+  },
+  {
+    "id": "cat-22",
+    "slug": "sivi-sabun-refill",
+    "name": "Sıvı Sabun Refill",
+    "description": "Çevre dostu ekonomik sıvı sabun yedek ambalajları.",
+    "image": "/images/products/cologne-1.jpg",
+    "parentSlug": "banyo-vucut",
+    "displayOrder": 32,
+    "isNavVisible": true,
+    "productCount": 0
   },
   {
     "id": "cat-9",
     "slug": "el-vucut-bakimi",
     "name": "El & Vücut Bakımı",
-    "description": "Besleyici el kremleri ve vücut losyonları.",
+    "description": "Besleyici el ve vücut losyonları.",
     "image": "/images/products/perfume-1.jpg",
     "parentSlug": "banyo-vucut",
+    "displayOrder": 33,
+    "isNavVisible": true,
     "productCount": 9
+  },
+  {
+    "id": "cat-23",
+    "slug": "el-kremleri",
+    "name": "El Kremleri",
+    "description": "Yoğun nemlendirici botanik el kremleri.",
+    "image": "/images/products/perfume-1.jpg",
+    "parentSlug": "banyo-vucut",
+    "displayOrder": 34,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-24",
+    "slug": "dus-jelleri",
+    "name": "Duş Jelleri",
+    "description": "Cildi kurutmayan aromatik duş jelleri.",
+    "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "banyo-vucut",
+    "displayOrder": 35,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-25",
+    "slug": "sac-vucut-misti",
+    "name": "Saç & Vücut Misti",
+    "description": "Hafif ve ferahlatıcı saç ve vücut spreyleri.",
+    "image": "/images/products/perfume-1.jpg",
+    "parentSlug": "banyo-vucut",
+    "displayOrder": 36,
+    "isNavVisible": true,
+    "productCount": 0
   },
   {
     "id": "cat-10",
     "slug": "sac-bakim",
     "name": "Saç Bakım",
-    "description": "Botanik özlü şampuan ve saç mistleri.",
+    "description": "Botanik özlü şampuan, saç kremi ve bakım ürünleri.",
     "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "banyo-vucut",
+    "displayOrder": 37,
+    "isNavVisible": true,
     "productCount": 9
   },
   {
@@ -90,14 +265,63 @@
     "name": "Hediye Setleri",
     "description": "Özel kutulu lüks hediye kombinasyonları.",
     "image": "/images/products/candle-1.jpg",
+    "displayOrder": 40,
+    "isNavVisible": true,
     "productCount": 9
   },
   {
-    "id": "cat-12",
-    "slug": "seyahat-boylari",
-    "name": "Seyahat Boyları",
-    "description": "Çanta ve seyahat için pratik koku boyları.",
+    "id": "cat-26",
+    "slug": "parfum-hediye-setleri",
+    "name": "Parfüm Hediye Setleri",
+    "description": "İmza parfümler ve tamamlayıcı bakımlardan oluşan hediye kutuları.",
     "image": "/images/products/perfume-1.jpg",
-    "productCount": 9
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 41,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-27",
+    "slug": "ev-kokusu-setleri",
+    "name": "Ev & Oda Kokusu Setleri",
+    "description": "Çubuklu oda kokusu ve mum ikili hediye setleri.",
+    "image": "/images/products/candle-1.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 42,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-28",
+    "slug": "kolonya-hediye-setleri",
+    "name": "Kolonya Hediye Setleri",
+    "description": "Klasik ve imza kolonyalardan oluşan özel setler.",
+    "image": "/images/products/cologne-1.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 43,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-29",
+    "slug": "banyo-vucut-setleri",
+    "name": "Banyo & Vücut Bakım Setleri",
+    "description": "Sıvı sabun ve el losyonu ikili bakım setleri.",
+    "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 44,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-30",
+    "slug": "indirimli-hediye-setleri",
+    "name": "İndirimli Hediye Setleri",
+    "description": "Avantajlı fiyatlarla sunulan sezonluk hediye setleri.",
+    "image": "/images/products/candle-1.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 45,
+    "isNavVisible": true,
+    "productCount": 0
   }
 ]

@@ -5,7 +5,13 @@ export interface Category {
   description: string
   image: string
   parentSlug?: string
+  displayOrder?: number
+  isNavVisible?: boolean
   productCount: number
+}
+
+export interface CategoryTreeNode extends Category {
+  children: CategoryTreeNode[]
 }
 
 export interface Brand {

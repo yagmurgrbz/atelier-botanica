@@ -1,0 +1,187 @@
+# FEATURE_PARITY_CHECKLIST.md — Atelier Rebul Kapsam ve Eşdeğerlik Denetimi (Faz 5.5.1)
+
+**Denetim Tarihi:** 2026-12-22  
+**Hedef Site:** `https://www.atelierrebul.com.tr/`  
+**Mevcut Uygulama:** Atelier Botanica (`c:\Users\Am0nR2\Desktop\Web tasarım`)  
+**Referans Belgeler:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf`, `AGENTS.md`, `PROJECT_HANDOFF.md`
+
+> [!NOTE]
+> **Denetim Kısıtları ve Yöntem:** Hedef siteye otomatik API isteği (scraping) atılmamış, gerçek sipariş/ödeme adımı tetiklenmemiş ve yalnızca halka açık sayfalar ile misafir sepet/ödeme giriş ekranları tarayıcı üzerinden incelenmiştir. Üye girişi gerektiren hesap içi ekranlar (`hesap özeti`, `kayıtlı adresler`, `favorilerim`, `sipariş takibi`) hedef sitede oturum açılmadığı için **Doğrulanamadı** olarak işaretlenmiştir.
+
+---
+
+## 1. Teknik Gereksinimler Doğrulama Tablosu (Gerçek Kaynak Kodu Kanıtlı)
+
+Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak dosyaları taranarak doğrulanmıştır:
+
+| # | Teknik Gereksinim | PDF Asgari Değer | Gerçek Mevcut Değer | Durum | Kaynak Kodu Kanıtı |
+| :-: | :--- | :---: | :---: | :---: | :--- |
+| 1 | Sayfa (`pages/`) | 15 | **26 gerçek sayfa** (+ `ui-preview.vue` + `error.vue`) | ✅ Sağlandı | `pages/**/*.vue` (27 dosya; `ui-preview.vue` geliştirme önizleme sayfası) |
+| 2 | Template / Layout (`layouts/`) | 4 | **4** (`default`, `auth`, `checkout`, `account`) | ✅ Sağlandı | `layouts/{default,auth,checkout,account}.vue` |
+| 3 | Atom bileşeni | 15 | **16** | ✅ Sağlandı | `components/atoms/*.vue` (16 dosya) |
+| 4 | Molecule bileşeni | 12 | **13** | ✅ Sağlandı | `components/molecules/*.vue` (13 dosya) |
+| 5 | Organism bileşeni | 8 | **45** | ✅ Sağlandı | `components/organisms/*.vue` (45 dosya) |
+| 6 | Pinia store | 5 | **5** | ✅ Sağlandı | `stores/{auth,cart,catalog,favorites,ui}.ts` |
+| 7 | Composable | 6 | **8** | ✅ Sağlandı | `composables/use{Auth,Cart,Debounce,Favorites,FirestoreData,FormValidation,Products,Toast}.ts` |
+| 8 | Route middleware | 3 | **3** | ✅ Sağlandı | `middleware/{auth,cart-not-empty,guest}.ts` |
+| 9 | Dinamik / iç içe rota | 4 | **6** | ✅ Sağlandı | `pages/category/[slug].vue`, `product/[id].vue`, `collections/[slug].vue`, `brands/[slug].vue`, `order-confirmation/[id].vue`, `account/orders/[id].vue` |
+| 10 | Express API uçları | 12 | **16 katalog ucu** (+ `/api/health`) | ✅ Sağlandı | `server-api/src/routes/catalogRoutes.ts` (`/api/categories/tree` dahil) |
+| 11 | Katalog örnek veri alt sınırı | 100 ürün / 10 kat. / 8 marka | **108 ürün / 30 kat. (5 ana + 25 alt) / 8 marka** (+ 8 koleksiyon, 4 kampanya, 4 banner, 6 mağaza) | ✅ Asgari Sağlandı *(Ürün & koleksiyon kapsamı genişletilecek)* | `server-api/data/*.json` |
+| 12 | Firebase koleksiyonu | 4 | **6** (`users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`) | ✅ Sağlandı | `firestore.rules`, `firestore.indexes.json` |
+| 13 | Render modu dağılımı | SSR 6 · SSG 4 · CSR 2 | **SSR 8 · SSG 6 · CSR 12** | ✅ Sağlandı | `nuxt.config.ts` (`routeRules`) |
+| 14 | TypeScript tip / arayüz | 12 | **23 dışa aktarılan tip/arayüz** (20 interface + 3 type) | ✅ Sağlandı | `types/{api,catalog,order,product,user}.ts` |
+| 15 | TypeScript `strict: true` ve sıfır `any` | `strict: true`, 0 `any` | `strict: true`, **0 açık `any` / `@ts-ignore`**, `typecheck` 0 hata | ✅ Sağlandı | `tsconfig.json`, `nuxt.config.ts`, `npm.cmd run typecheck` |
+| 16 | `<script setup lang="ts">` | Tüm script blokları | Script içeren tüm `.vue` dosyalarında **%100** (`layouts/default.vue` ve `layouts/auth.vue` yalnızca `<template>` + `<style>`) | ✅ Sağlandı | `components/`, `layouts/`, `pages/`, `app.vue`, `error.vue` |
+| 17 | Form doğrulaması | 4 form | **6 form** (`AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal`) | ✅ Sağlandı | `components/organisms/*.vue` + `composables/useFormValidation.ts` |
+| 18 | Responsive kırılım | 3 | **3** (Mobil `<768px`, Tablet `768–1023px`, Masaüstü `>=1024px`) | ✅ Sağlandı | `assets/css/tokens.css`, `assets/css/main.css` |
+| 19 | Git commit geçmişi | 50 | **43 commit** (`main` dalı) | 🟡 Devam Ediyor | `git rev-list --count HEAD` → `43` (Faz 5.5–6 commitleriyle 50+ olacak) |
+| 20 | `AI-LOG.md` kayıt sayısı | 10 | **11 gerçek kayıt** *(Başlıkta Kayıt 4'ten 6'ya atlanmış, toplam 11 kayıt var)* | ✅ Sağlandı | `AI-LOG.md` |
+| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 42/42 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
+
+---
+
+## 2. Hedef Site (Atelier Rebul) – Proje Eşdeğerlik Karşılaştırması
+
+Durum kodları:
+- **Tamamlandı:** Hedef sitedeki karşılık mevcut projede işlevsel ve görsel olarak karşılanıyor.
+- **Kısmen tamamlandı:** Temel yapı mevcut ancak kapsam, alt alan, veri veya etkileşim eksikliği var.
+- **Eksik:** Hedef sitede mevcut olup projede henüz bulunmuyor.
+- **Doğrulanamadı:** Hedef sitede oturum/yetki veya harici servis engeli nedeniyle doğrulanamadı.
+
+### 2.1 Ana Sayfa
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| A1 | **Hero Banner Carousel:** 6 slayt, nokta göstergeleri, ileri/geri okları (`%15 İndirimli Hediye Setleri`, `Collection Atelier` vb.) | `HeroCarousel` mevcut (4 banner gösteriyor) | `components/organisms/HeroCarousel.vue`, `server-api/data/banners.json`, `pages/index.vue` | Kısmen tamamlandı | Banner sayısını/içeriğini hedef siteyle eşleştirme ve Faz 6'da orijinal görsellere geçiş | P2 · Faz 5.5.2 / Faz 6 |
+| A2 | **Editoryal Özellik Karuseli:** 4 slaytlı orta slider (`Apple Cinnamon Mum` vb. yaşam tarzı + ürün ikilisi) | `EditorialBannerSlider` (2 statik slayt) | `components/organisms/EditorialBannerSlider.vue`, `pages/index.vue` | Kısmen tamamlandı | Slayt sayısını 4'e çıkarma ve gerçek kampanya/ürün bağlantılarını bağlama | P2 · Faz 5.5.3 |
+| A3 | **2 Sütunlu Editoryal Promo Kartları:** *Hediye Sanatı* & *Aynı Gün Teslimat* (İstanbul içi 12:00 öncesi sipariş aynı gün 21:00'a kadar) | `EditorialSplitSection` (2 blok mevcut) | `components/organisms/EditorialSplitSection.vue`, `pages/index.vue` | Tamamlandı | İçerik/görsel hizalaması Faz 6'da orijinal görsellerle güncellenecek | P3 · Faz 6 |
+| A4 | **Çok Satanlar / Yeni Gelenler / Sezon Hediyeleri Sekmeli Ürün Karuseli** | 3 sekmeli `ProductGrid` (`bestsellers`, `newest`, `gifts`) | `pages/index.vue`, `components/organisms/ProductGrid.vue` | Tamamlandı | Sekme etiketlerini ve ürün seçkisini hedef vitrinle eşleştirme | P2 · Faz 5.5.2 |
+| A5 | **Parfum Artisanal Vitrini:** No.1–No.7 şişeler, doğrudan `100 ml` / `10 ml` linkleri ve `Seyahat Travel Case` | `ArtisanalShowcase` mevcut | `components/organisms/ArtisanalShowcase.vue`, `pages/index.vue` | Kısmen tamamlandı | No.1–No.7 ve 100 ml / 10 ml varyant kısayollarını gerçek katalog ürünlerine bağlama | P2 · Faz 5.5.2 |
+| A6 | **4 Marka Bilgi Kartı:** Mağaza Bulucu, Hikayemiz, Sürdürülebilirlik, SSS | `pages/index.vue` içinde 4 bilgi kartı | `pages/index.vue` | Tamamlandı | Görselleri Faz 6'da orijinal görsellerle güncelleme | P3 · Faz 6 |
+| A7 | **Daraltılabilir SEO İçerik Bloğu:** `H1` + 6 `H2` alt başlık + `Devamını Göster` düğmesi | `SeoTextBlock` mevcut | `components/organisms/SeoTextBlock.vue` | Tamamlandı | İçerik kapsamını hedef sitedeki alt başlık yapısıyla zenginleştirme | P3 · Faz 5.5.3 |
+| A8 | **Yüzen Widget'lar (Opsiyonel/Vitrinsel):** Sağ kenar `İmza Kokunu Bul` koku eşleştirme sekmesi, `%10 İndirim` karşılama popup'ı | Projede yok | - | Eksik | Eğitim kapsamı için hafif bir *İmza Kokunu Bul* hızlı yönlendirme veya kupon bilgi modalı değerlendirilebilir (chatbot harici servis olduğu için kapsam dışı) | P3 · Faz 5.5.3 |
+
+---
+
+### 2.2 Header, Footer ve Mega Menüler
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| H1 | **Duyuru Barı:** `"İlk Siparişe Özel %10 İndirim! Kod: TANISMA10"` + tıklanabilir kopyalama butonu; sağda `TR \| EN` ve `Yardım` | Geri sayım barı var; kopyalanabilir kupon kodu ve `Yardım` bağlantısı yok | `components/organisms/AppHeader.vue` | Kısmen tamamlandı | Duyuru barına kopyalanabilir kupon kodu (`TANISMA10` vb.) ve `Yardım` bağlantısı ekleme (`TR \| EN` Faz 7 i18n kapsamındadır) | P1 · Faz 5.5.3 |
+| H2 | **Header Üst Satır Düzeni:** Sol arama ikonu (drawer açar), ortada `DEPUIS 1895` logo, sağda Favoriler, Sepet (rozetli), Hesabım | Ortada logo, sağda arama/hesap/favori/sepet ikonları mevcut | `components/organisms/AppHeader.vue` | Tamamlandı | İkon sıralamasını ve arama çekmecesi tetikleyicisini hedef site düzenine yaklaştırma | P2 · Faz 5.5.3 |
+| H3 | **9 Üst Menü Öğesi ve Hover Mega Menüler:** 9 başlığın 8'inde çok sütunlu mega menü (*Yılbaşı Özel*, *Hediyeler*, *Parfum Artisanal*, *Parfüm*, *Koleksiyonlar*, *Kolonya 80°*, *Ev Dekorasyonu*, *Banyo ve Vücut*) | 9 nav öğesi var ama **yalnızca 2'sinde** (`Parfüm`, `Kolonya 80°`) hover mega menü tanımlı | `components/organisms/AppHeader.vue` | Kısmen tamamlandı | Kalan 6 açılır üst menü öğesi (*Sezon Özel*, *Hediyeler*, *Parfum Artisanal*, *Koleksiyonlar*, *Ev Dekorasyonu*, *Banyo ve Vücut*) için tam sütunlu hover mega menülerin eklenmesi | **P0 · Faz 5.5.3** |
+| H4 | **Footer Bülten & Marka & 4 Link Sütunu:** Newsletter (onay kutulu), 4 sütun (*Hakkımızda*, *Popüler Kategoriler*, *Müşteri Hizmetleri*, *Özel Sayfalar*), sosyal ikonlar, B Corp / Cruelty Free rozetleri | `AppFooter` mevcut: Newsletter + 4 sütun + rozetler + Visa/Mastercard | `components/organisms/AppFooter.vue` | Kısmen tamamlandı | Hedef sitedeki eksik müşteri hizmetleri bağlantılarını (*Teslimat ve Kargo*, *Kurumsal Satış*, *Çerez Politikası*) ve sosyal medya ikonlarını ekleme | P2 · Faz 5.5.3 |
+
+---
+
+### 2.3 Kategoriler ve Alt Kategoriler
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| K1 | **Kapsamlı Kategori & Alt Kategori Ağacı:** Parfüm (Niş, Kadın, Erkek, Unisex, Seyahat), Kolonya (Klasik, İmza, Mendil), Ev Dekorasyonu (Çubuklu Oda Kokusu, Oda Spreyleri, Mumlar, Dev Mumlar, Ev Aksesuarları), Banyo & Vücut (Sıvı Sabun, Refill, Losyon, El Kremi, Duş Jeli, Saç Bakım, Saç & Vücut Misti), Hediye Setleri | `categories.json` **30 kategoriye (5 ana + 25 alt kategori)** çıkarıldı; `CategoryTreeNode`, `/api/categories/tree`, `subcategories`/`parentCategory` ve üst kategori ürün filtreleme eklendi (`product.categorySlug` ilişkileri korundu) | `server-api/data/categories.json`, `types/catalog.ts`, `server-api/src/services/catalogService.ts`, `server-api/src/routes/catalogRoutes.ts` | Kısmen tamamlandı | Kategori ağacı ve API altyapısı hazır; sonraki adımlarda yeni alt kategorilere örnek ürün dağıtımı ve mega menü/filtre UI entegrasyonu yapılacak | Faz 5.5.2 (Kısmen Tamamlandı) · Faz 5.5.3 |
+| K2 | **Kategori Sayfası Üst SEO Açıklaması (`Devamını Göster`):** H1 + daraltılabilir kategori tanıtım metni | Basit başlık + açıklama var, daraltma yok | `pages/category/[slug].vue` | Kısmen tamamlandı | Kategori açıklamasına `Devamını Göster / Gizle` akordeonu ekleme | P2 · Faz 5.5.3 |
+
+---
+
+### 2.4 Ürün ve Koleksiyon Kapsamı
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| U1 | **Ürün Kataloğu Genişliği:** Hedef sitede `tüm ürünler (353)` (`banyo & vücut 88` vb.) | `products.json` içinde **108 ürün** (asgari 100 şartını karşılıyor) | `server-api/data/products.json` | Kısmen tamamlandı | Yeni alt kategorilerle uyumlu olacak şekilde katalog ürün sayısını ve çeşitliliğini (ör. 140–180+ ürün) genişletme | P1 · Faz 5.5.2 |
+| U2 | **Koleksiyonlar & Kreasyonlar:** İstanbul, Golden Hour, 1895, Pera, Bosphorus, Çırağan, Collection Atelier, J.C.R., Bereket, Japon Koleksiyonu, My Beautiful Garden + Kreasyonlar (Yeşil Çay, Mandalina, Amber, Yasemin, Gül, Ice vb.) | `collections.json` içinde **8 koleksiyon** mevcut (`istanbul`, `pera`, `1895`, `ciragan`, `original-formula`, `botanical`, `green-tea`, `mandarin`) | `server-api/data/collections.json`, `pages/collections/[slug].vue` | Kısmen tamamlandı | Hedef sitedeki öne çıkan koleksiyonları (*İstanbul Bosphorus*, *Golden Hour*, *J.C.R.*, *Collection Atelier*, *Bereket*) ekleme | P1 · Faz 5.5.2 |
+| U3 | **Markalar (PDF Gereksinimi):** PDF'te 8 marka zorunlu | `brands.json` içinde **8 örnek marka** + `/brands/[slug]` | `server-api/data/brands.json`, `pages/brands/[slug].vue` | Tamamlandı | Korunacak (PDF gereksinimi gereği) | - |
+
+---
+
+### 2.5 Ürün Varyantları, Detay Sayfası ve Galeriler
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| V1 | **Çok Açılı Ürün Galerisi:** 50 ml'de 8 görsel, 125 ml'de 5 görsel, oklar ve küçük görsel sekmeleri | `ProductDetailGallery` mevcut; ancak `products.json` genelinde yalnızca **4 benzersiz ürün görseli** dönüyor | `components/organisms/ProductDetailGallery.vue`, `server-api/data/products.json` | Kısmen tamamlandı | Faz 5.5.2'de galeri oklarını/zoom deneyimini iyileştirme; Faz 6'da öğretim üyesi izniyle çok açılı gerçek ürün görsellerine geçme | P1 · Faz 5.5.3 / Faz 6 |
+| V2 | **Varyant Seçimi (Hacim / Konsantrasyon):** Küçük görselli varyant butonları (`125ML`, `50ML`, `12ML`, `Extrait`), anlık fiyat, SKU ve galeri değişimi | `VariantSelector` mevcut (metin butonları); fiyat ve SKU değişiyor | `components/molecules/VariantSelector.vue`, `components/organisms/ProductDetailInfo.vue` | Kısmen tamamlandı | Varyant butonlarına görsel küçük önizleme/aktif stok bilgisi ve varyant bazlı görsel değişimi ekleme | P1 · Faz 5.5.3 |
+| V3 | **Koku Piramidi & Kalıcılık / Yayılma Göstergeleri:** Üst/Kalp/Dip notalar + `Koku Karakteri`, `Uçuculuk`, `Kalıcılık Seviyesi` (nokta ölçeği) | `ScentNotesList` mevcut (Üst/Kalp/Dip); kalıcılık/yayılma ölçeği yok | `components/molecules/ScentNotesList.vue`, `types/product.ts` | Kısmen tamamlandı | Ürün modeline `longevity` (kalıcılık), `sillage` (yayılma), `ingredients` (içerik) ve `usage` (kullanım) alanları ekleme | P1 · Faz 5.5.2 |
+| V4 | **5 Ürün Detay Akordeonu:** `Açıklama`, `Ürün İçeriği`, `Kullanım`, `SSS`, `Yorumlar` + `Mağazada Bul` modalı | Yalnızca düz `Açıklama` paragrafı + alt kısımda `ProductReviews` mevcut | `components/organisms/ProductDetailInfo.vue`, `pages/product/[id].vue` | Kısmen tamamlandı | `Açıklama / Ürün İçeriği / Kullanım / SSS` akordeonlarını ve bilgi amaçlı `Mağazada Bul` modalını ekleme | P1 · Faz 5.5.3 |
+| V5 | **Benzer Ürünler & Koleksiyonun Diğer Ürünleri:** Detayda ilgili ürünler karuseli | `Benzer Ürünler` (`ProductGrid`) mevcut | `pages/product/[id].vue` | Tamamlandı | İsteğe bağlı `Koleksiyonun Diğer Ürünleri` bağlantısı eklenebilir | P3 · Faz 5.5.3 |
+
+---
+
+### 2.6 Arama, Filtreleme, Sıralama ve Sayfalama
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| S1 | **Canlı Arama Çekmecesi:** Üst arama ikonuna tıklayınca açılan panel, hızlı kategori etiketleri, canlı öneriler, `Popüler Ürünler` & `Yeni Gelenler` sütunları | `SearchBar` içinde inline açılır öneri listesi mevcut | `components/molecules/SearchBar.vue`, `server-api/src/routes/catalogRoutes.ts` | Kısmen tamamlandı | Arama öneri panelini hızlı kategori etiketleri ve popüler ürünler içerecek şekilde zenginleştirme | P2 · Faz 5.5.3 |
+| S2 | **Filtreleme (Kategori & Arama):** Hedef sitede 12 akordeon faset (kategori sayılarıyla, koku karakteri, kalıcılık, koleksiyon, fiyat aralığı, cinsiyet, yayılma vb.) | `FilterSidebar` ve `FilterDrawer` yalnızca `Kategori` + `Koku Ailesi` sunuyor (API `minPrice`/`maxPrice`/`collection` desteklese de UI'da yok) | `components/organisms/FilterSidebar.vue`, `components/organisms/FilterDrawer.vue`, `pages/category/[slug].vue`, `pages/search.vue` | Kısmen tamamlandı | UI'a **Fiyat Aralığı**, **Koleksiyon**, **Hacim / Varyant** ve **Stok Durumu** filtrelerinin eklenmesi; fasetlerin daraltılabilir yapılması | **P0 · Faz 5.5.3** |
+| S3 | **Sıralama & Sayfalama:** `Varsayılan`, `Yeni Gelenler`, `Artan Fiyat`, `Azalan Fiyat`, `En Çok Değerlendirilen` + numaralı sayfalama | `PaginationControls` ve 5 sıralama seçeneği Express API + UI'da tam çalışıyor | `components/molecules/PaginationControls.vue`, `server-api/src/utils/queryParser.ts` | Tamamlandı | Korunacak | - |
+
+---
+
+### 2.7 Sepet ve Favoriler
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| C1 | **Mini Sepet Çekmecesi (`MiniCartDrawer`):** Adet artırma/azaltma, silme, ücretsiz kargo barı (hedef: 3000 TL, proje: 1500 TL), sepette çapraz satış ürünleri | Adet/silme/ücretsiz kargo barı/Sepeti Görüntüle/Ödemeye Geç mevcut; sepette önerilen ürünler yok | `components/organisms/MiniCartDrawer.vue` | Tamamlandı | İsteğe bağlı ücretsiz kargo eşiğini (ör. 3000 TL) hedef siteyle hizalama ve önerilen ürünler ekleme | P2 · Faz 5.5.3 |
+| C2 | **Sepet Sayfası & Hediye Paketi / Kupon:** `Hediye Paketi İstiyorum` (Hediye Baş Harfi + Hediye Notu), kupon kodu alanı, çapraz satış | `pages/cart.vue` içinde sepet listesi ve özet var; hediye paketi/notu ve kupon simülasyonu yok | `pages/cart.vue`, `components/organisms/CartList.vue`, `components/organisms/CheckoutSummary.vue` | Kısmen tamamlandı | Sepet sayfasına **Kupon Kodu** (ör. `TANISMA10` %10 indirim simülasyonu) ve **Hediye Paketi / Hediye Notu** seçeneklerinin eklenmesi | P1 · Faz 5.5.3 |
+| C3 | **Favoriler:** Kalp ikonuyla ekleme/çıkarma, giriş yapmayan misafiri giriş modalına/sayfasına yönlendirme, `/account/favorites` listesi | Tam çalışıyor (Firestore + Auth) | `composables/useFavorites.ts`, `stores/favorites.ts`, `pages/account/favorites.vue` | Tamamlandı | Korunacak | - |
+
+---
+
+### 2.8 Üyelik ve Hesap İşlemleri
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| M1 | **Giriş / Kayıt / Şifre Sıfırlama:** Kayıtta Ad, Soyad, E-posta, Telefon, Şifre, Doğum Tarihi, Cinsiyet, Üyelik/Açık Rıza onayları | `AuthForm` içinde Ad Soyad, E-posta, Şifre mevcut; telefon ve sözleşme onayı yok | `components/organisms/AuthForm.vue`, `pages/login.vue`, `pages/register.vue`, `pages/forgot-password.vue` | Kısmen tamamlandı | Kayıt formuna telefon alanı (opsiyonel/zorunlu) ve üyelik/aydınlatma onay kutusu ekleme | P2 · Faz 5.5.3 |
+| M2 | **Hesabım Sayfaları (`/account/*`):** Profilim, Siparişlerim (Liste + Detay), Adreslerim, Favorilerim, Yorumlarım | 6 CSR sayfası + Firestore CRUD + yorum düzenleme/silme tam çalışıyor | `pages/account/**/*.vue`, `composables/useFirestoreData.ts` | Tamamlandı | *(Not: Hedef sitedeki üye paneli giriş gerektirdiği için birebir ekran karşılaştırması **Doğrulanamadı**)* | - |
+
+---
+
+### 2.9 Üye ve Misafir Ödeme Akışları
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| P1 | **Misafir Olarak Ödeme (Guest Checkout):** `/orders/checkout/` ekranında `Giriş Yap` yanında `Misafir Olarak Ödeme` (E-posta + Telefon + KVKK onayı ile üye olmadan devam etme) | `/checkout` sayfasında `middleware: ['auth', 'cart-not-empty']` olduğu için **misafir kullanıcı zorunlu olarak `/login` sayfasına yönlendiriliyor** | `pages/checkout.vue`, `middleware/auth.ts`, `stores/cart.ts` | **Eksik** | **Misafir Ödeme Akışı:** Sepet doluysa misafir kullanıcıların e-posta + telefon + KVKK onayı ile misafir teslimat adresi girerek simüle edilmiş sipariş oluşturabilmesi (sipariş özeti `localStorage`/oturum veya onay ekranında görüntülenir; üye ise Firestore `orders` koleksiyonuna yazılır) | **P0 · Faz 5.5.3** |
+| P2 | **Çok Adımlı Ödeme & Onay:** `1. Adres & Kargo` → `2. Ödeme Seçenekleri` → `3. Onay` | 3 adımlı ödeme (`CheckoutStepper`, `AddressSelector`, kargo seçimi, `PaymentSimulationForm`, `OrderConfirmationCard`) üyeler için tam çalışıyor | `pages/checkout.vue`, `pages/order-confirmation/[id].vue` | Kısmen tamamlandı | Üye + misafir akışlarının tek çatı altında sorunsuz çalışması, hediye/kupon bilgisinin sipariş özetine taşınması | **P0 · Faz 5.5.3** |
+
+---
+
+### 2.10 Teslimat ve Adres Formları
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| T1 | **Adres Formu Alanları:** `Adres Başlığı`, `Ad Soyad`, `Telefon Numarası`, `İl`, `İlçe`, `Posta Kodu` / `Açık Adres`, `Fatura Adresi` / `Bireysel-Kurumsal` | `types/user.ts` (`Address`) ve `firestore.rules` içinde **`phone` ve `postalCode` alanları tanımlı**, ancak `AddressModal.vue` formunda **Telefon ve Posta Kodu inputları UI'a eklenmemiş** (boş string kaydediliyor) | `components/organisms/AddressModal.vue`, `types/user.ts`, `firestore.rules` | **Kısmen tamamlandı** | `AddressModal.vue` içine **Telefon Numarası** (doğrulamalı, zorunlu) ve **Posta Kodu** alanlarının eklenmesi; ayrıca teslimat adımında *Fatura Adresi Aynı* seçeneğinin eklenmesi | **P0 · Faz 5.5.3** |
+| T2 | **Kargo Seçenekleri:** Standart Teslimat (3000 TL üzeri ücretsiz), Aynı Gün Teslimat, Hızlı Teslimat | `Standart Kargo` (1500 TL üzeri ücretsiz) + `Hızlı Kargo` mevcut | `pages/checkout.vue`, `types/order.ts` | Tamamlandı | Teslimat açıklamalarını hedef sitedeki seçeneklerle (Standart / Aynı Gün / Hızlı) uyumlu hale getirme | P2 · Faz 5.5.3 |
+
+---
+
+### 2.11 Kampanyalar ve Yardımcı Sayfalar
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| Y1 | **Kampanyalar / İndirimli Setler:** Hedef sitede `/kampanyalar/` 404 veriyor; aktif kampanyalar `/indirimli-hediye-setleri-2026/` ve `/yilbasi-ozel/` üzerinden sunuluyor | `/campaigns` SSR sayfası çalışıyor (4 kampanya) | `pages/campaigns.vue`, `server-api/data/campaigns.json` | Tamamlandı | Kampanya kartlarını indirimli ürün/koleksiyon rotalarına bağlama | P2 · Faz 5.5.2 |
+| Y2 | **Mağaza Bulucu (`/address/stores/`):** Ülke/konum bazlı mağaza listesi ve arama | `/stores` SSR sayfası mevcut (6 mağaza) | `pages/stores.vue`, `components/organisms/StoreLocatorList.vue` | Tamamlandı | Şehir/ilçe filtreleme veya arama kutusu eklenebilir | P2 · Faz 5.5.3 |
+| Y3 | **Statik / Bilgilendirme Sayfaları:** Hakkımızda (`/miras/`), SSS (`/sikca-sorulan-sorular/`), İletişim (`/bize-ulasin/`), KVKK/Gizlilik, İade ve Değişim, Teslimat ve Kargo | 6 SSG sayfası (`/about`, `/faq`, `/contact`, `/privacy-policy`, `/return-policy`, `/terms`) mevcut | `pages/{about,faq,contact,privacy-policy,return-policy,terms}.vue` | Tamamlandı | SSS ve İade metinlerine hedef sitedeki teslimat/kargo özetlerinin eklenmesi | P3 · Faz 5.5.3 |
+
+---
+
+### 2.12 Mobil, Tablet ve Masaüstü Davranışları
+
+| # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
+| :-: | :--- | :--- | :--- | :---: | :--- | :---: |
+| R1 | **Mobil Menü Çekmecesi (375px):** Üstte `Giriş Yap \| Üye Ol`, 9 kategorinin alt menü oklarıyla (`>`) açılan iç ağacı | `MobileMenuDrawer` yalnızca 8 düz link gösteriyor; alt kategori ağacı yok | `components/organisms/MobileMenuDrawer.vue` | Kısmen tamamlandı | Mobil menüye **akordeon / alt kategori ağacı** eklenmesi (hedef sitedeki 9 kategori ve alt menülerle uyumlu) | P1 · Faz 5.5.3 |
+| R2 | **Mobil Filtre Çekmecesi & 2 Sütun Grid:** 375px'te 2 sütun ürün gridi, `Filtrele` & `Sıralama` butonları | 2 sütun grid ve `FilterDrawer` mevcut | `components/organisms/FilterDrawer.vue`, `components/organisms/ProductGrid.vue` | Kısmen tamamlandı | `FilterDrawer` içindeki filtrelerin `FilterSidebar` iyileştirmeleriyle (fiyat, koleksiyon, hacim) eşitlenmesi | P1 · Faz 5.5.3 |
+| R3 | **Tablet (768px) & Masaüstü (1440px):** 3 ve 4 sütun grid, tam mega menü, sabit sol filtre paneli | Mevcut ve çalışıyor | `assets/css/main.css`, `components/organisms/ProductGrid.vue` | Tamamlandı | Mega menü genişletmesi sonrası tablet/masaüstü taşma kontrolü yapılacak | P1 · Faz 5.5.3 |
+
+---
+
+## 3. Önerilen Uygulama Sırası (Faz 5.5.2 → Faz 6)
+
+1. **Faz 5.5.2 — Katalog ve Veri Kapsamı Genişletmesi:**
+   - `categories.json` içine alt kategoriler (`refill`, `el-kremi`, `oda-spreyi`, `kolonyali-mendil`, `sac-vucut-misti`, `unisex-parfum`, `nis-parfum` vb.) ve kategori hiyerarşisi eklenmesi.
+   - `collections.json` ve `products.json` kapsamının (yeni koleksiyonlar, kalıcılık/yayılma/içerik/kullanım alanları, daha zengin varyantlar ve ürün çeşitliliği) genişletilmesi.
+2. **Faz 5.5.3 — UX, Mega Menü, Filtre, Adres ve Misafir Ödeme Eksiklerinin Giderilmesi:**
+   - **P0:** `AddressModal.vue` telefon & posta kodu alanları; **Misafir Olarak Ödeme (Guest Checkout)** akışı; `AppHeader.vue` içindeki tüm üst menü öğeleri için hover mega menüler; `FilterSidebar.vue` / `FilterDrawer.vue` fiyat/koleksiyon/hacim filtreleri.
+   - **P1:** `MobileMenuDrawer.vue` alt kategori akordeonu; `ProductDetailInfo.vue` akordeon sekmeleri (Açıklama / İçerik / Kullanım / SSS) + kalıcılık/yayılma göstergesi + `Mağazada Bul` modalı; `pages/cart.vue` kupon kodu & hediye paketi/notu.
+   - **P2:** Duyuru barında kopyalanabilir kupon kodu, `EditorialBannerSlider` (4 slayt), `AppFooter` ek bağlantılar ve `SearchBar` popüler/hızlı kategori önerileri.
+3. **Faz 5.5.4 — Kapanış Doğrulaması:**
+   - `FEATURE_PARITY_CHECKLIST.md` durumlarının güncellenmesi, yeni Vitest testleri, `typecheck`, `build`, `generate`.
+4. **Faz 6 — Görsel Kalite, Final Testleri ve Teslim:**
+   - Öğretim üyesi izniyle geçici AI görsellerin orijinal ürün/banner ve çok açılı galeri görselleriyle değiştirilmesi, Lighthouse ≥ 80, temiz `npm install` testi, 50+ commit, kısa rapor ve demo videosu.

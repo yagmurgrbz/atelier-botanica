@@ -8,6 +8,7 @@ import {
   getAllStores,
   getBrandBySlug,
   getCategoryBySlug,
+  getCategoryTree,
   getCollectionBySlug,
   getFeaturedProducts,
   getProductByIdOrSlug,
@@ -61,9 +62,14 @@ catalogRouter.get('/products/:id/related', (req, res, next) => {
   }
 })
 
-// 5. Tüm kategoriler
+// 5. Tüm kategoriler (düz liste)
 catalogRouter.get('/categories', (_req, res) => {
   sendSuccess(res, getAllCategories())
+})
+
+// 5b. Kategori ağacı (ana kategori + alt kategoriler)
+catalogRouter.get('/categories/tree', (_req, res) => {
+  sendSuccess(res, getCategoryTree())
 })
 
 // 6. Kategori detay ve ürünleri

@@ -62,4 +62,28 @@ describe('Catalog JSON Data Integrity', () => {
       expect(existsSync(resolve(publicDir, normalized)), `Missing public asset: ${imgPath}`).toBe(true)
     }
   })
+
+  it('has unique category ids/slugs, valid parentSlug references, and no circular hierarchy', () => {
+    const catIds = new Set(categories.map((c) => c.id))
+    const catSlugs = new Set(categories.map((c) => c.slug))
+    expect(catIds.size).toBe(categories.length)
+    expect(catSlugs.size).toBe(categories.length)
+    expect(categories.length).toBeGreaterThanOrEqual(25)
+
+    const parentBySlug = new Map(categories.map((c) => [c.slug, c.parentSlug]))
+    for (const cat of categories) {
+      if (cat.parentSlug) {
+        expect(catSlugs.has(cat.parentSlug), `Invalid parentSlug: ${cat.parentSlug}`).toBe(true)
+        expect(cat.parentSlug).not.toBe(cat.slug)
+      }
+
+      const visited = new Set<string>([cat.slug])
+      let cursor = cat.parentSlug
+      while (cursor) {
+        expect(visited.has(cursor), `Circular category hierarchy at: ${cursor}`).toBe(false)
+        visited.add(cursor)
+        cursor = parentBySlug.get(cursor)
+      }
+    }
+  })
 })
