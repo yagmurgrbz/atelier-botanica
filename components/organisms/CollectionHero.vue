@@ -59,6 +59,7 @@ withDefaults(defineProps<Props>(), {
 
 .collection-hero__content.has-image {
   position: relative;
+  z-index: 2;
   background-color: var(--color-bg-surface);
   margin-top: -40px;
   padding: var(--space-6) var(--space-6);

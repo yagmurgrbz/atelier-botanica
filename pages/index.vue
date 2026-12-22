@@ -79,7 +79,7 @@ const editorialSlides = [
     description:
       'Tarçın, safran ve sıcak amber notalarıyla yaşam alanlarınıza sofistike bir kış atmosferi taşıyın.',
     lifestyleImage: '/images/banners/hero-2.jpg',
-    productImage: '/images/products/candle-1.jpg',
+    productImage: '/images/products/candle-2.jpg',
     to: '/category/mumlar'
   },
   {
@@ -88,8 +88,26 @@ const editorialSlides = [
     description:
       'Asırlık eczacılık formüllerinden ilham alan yüksek konsantrasyonlu parfüm seçkisi.',
     lifestyleImage: '/images/banners/hero-1.jpg',
-    productImage: '/images/products/perfume-1.jpg',
+    productImage: '/images/products/perfume-2.jpg',
     to: '/collections/1895'
+  },
+  {
+    id: 'ed-3',
+    title: 'Ev Atmosferi & Difüzörler',
+    description:
+      'Doğal rattan çubuklu oda kokuları ve ortam spreyleri ile kalıcı bir huzur alanı oluşturun.',
+    lifestyleImage: '/images/banners/hero-3.jpg',
+    productImage: '/images/products/diffuser-2.jpg',
+    to: '/category/cubuklu-oda-kokusu'
+  },
+  {
+    id: 'ed-4',
+    title: 'Özel Tasarım Hediye Kutuları',
+    description:
+      'Parfüm, mum ve bakım ritüellerini bir araya getiren özel kutulu hediye setlerini keşfedin.',
+    lifestyleImage: '/images/banners/hero-4.jpg',
+    productImage: '/images/products/gift-set.jpg',
+    to: '/category/hediye-setleri'
   }
 ]
 
@@ -117,7 +135,7 @@ function handleToggleFavorite(product: Product): void {
     <EditorialSplitSection
       title="Hediye Sanatı"
       description="Sevdikleriniz için özenle hazırlanmış, imza kokularla dolu özel tasarım hediye kutularını keşfedin."
-      image="/images/banners/hero-1.jpg"
+      image="/images/banners/hero-4.jpg"
       cta-label="Keşfet"
       cta-link="/category/hediye-setleri"
     />
@@ -125,7 +143,7 @@ function handleToggleFavorite(product: Product): void {
     <EditorialSplitSection
       title="Aynı Gün Teslimat"
       description="İstanbul içi seçili siparişlerinizde aynı gün kurye teslimatı ile kokularınız aynı gün kapınızda."
-      image="/images/banners/hero-2.jpg"
+      image="/images/banners/hero-3.jpg"
       cta-label="Keşfet"
       cta-link="/collections/istanbul"
       reverse

@@ -427,7 +427,8 @@ useSeoMeta({
 }
 
 .catalog-page__sort {
-  height: 38px;
+  height: 36px;
+  line-height: 1.2;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-border-strong);
   background-color: var(--color-bg-surface);
