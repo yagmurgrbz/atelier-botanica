@@ -89,10 +89,12 @@ function onError(): void {
 }
 
 .app-image__img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
+  opacity: 1;
   transition: opacity var(--transition-base);
 }
 
