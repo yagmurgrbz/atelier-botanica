@@ -31,6 +31,17 @@ useSeoMeta({
   ogImage: '/images/banners/hero-1.jpg'
 })
 
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/images/banners/hero-1.jpg',
+      fetchpriority: 'high'
+    }
+  ]
+})
+
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl
 

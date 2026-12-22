@@ -22,7 +22,9 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@300;400;500;600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Work+Sans:wght@300;400;500;600&display=optional',
+          media: 'print',
+          onload: "this.media='all'"
         }
       ]
     }
@@ -70,6 +72,7 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    compressPublicAssets: true,
     prerender: {
       // Yalnızca routeRules içinde prerender: true olan 6 SSG sayfası önceden derlenir;
       // dinamik SSR rotaları (/category/*, /collections/*, /product/*) çalışma zamanında Express API ile sunulur.

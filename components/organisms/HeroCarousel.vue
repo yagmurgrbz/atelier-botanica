@@ -29,10 +29,17 @@ function prev(): void {
       :key="banner.id"
       class="hero-carousel__slide"
     >
-      <img :src="banner.imageDesktop" :alt="banner.title" class="hero-carousel__bg">
+      <img
+        :src="banner.imageDesktop"
+        :alt="banner.title"
+        :loading="idx === 0 ? 'eager' : 'lazy'"
+        :fetchpriority="idx === 0 ? 'high' : 'low'"
+        decoding="async"
+        class="hero-carousel__bg"
+      >
       <div class="hero-carousel__overlay" aria-hidden="true" />
       <div class="container hero-carousel__content">
-        <h1 class="hero-carousel__title">{{ banner.title }}</h1>
+        <component :is="idx === 0 ? 'h1' : 'h2'" class="hero-carousel__title">{{ banner.title }}</component>
         <p class="hero-carousel__subtitle">{{ banner.subtitle }}</p>
         <NuxtLink :to="banner.ctaLink" class="hero-carousel__cta">
           {{ banner.ctaLabel }}
@@ -68,7 +75,7 @@ function prev(): void {
 .hero-carousel {
   position: relative;
   width: 100%;
-  min-height: 400px;
+  height: 440px;
   background-color: var(--color-bg-header);
   color: var(--color-text-inverse);
   overflow: hidden;

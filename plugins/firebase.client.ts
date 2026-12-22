@@ -78,29 +78,27 @@ export default defineNuxtPlugin(() => {
       createdAt: firebaseUser.metadata.creationTime ?? new Date().toISOString()
     }
 
-    try {
-      const userSnap = await getDoc(doc(db, 'users', firebaseUser.uid))
-      if (userSnap.exists()) {
-        const data = userSnap.data() as Partial<UserProfile>
-        profile = {
-          uid: firebaseUser.uid,
-          email: data.email ?? profile.email,
-          displayName: data.displayName ?? profile.displayName,
-          phone: data.phone,
-          createdAt: data.createdAt ?? profile.createdAt
-        }
-      }
-    } catch {
-      // Firestore kuralları veya ağ geçici olarak yanıt vermezse Auth profili korunur
-    }
+    // Auth middleware'leri bekletmemek için temel oturum bilgisini hemen hazır işaretle;
+    // profil, sepet ve favori Firestore senkronizasyonunu arka planda paralel yürüt.
+    authStore.markAuthReady(profile)
 
-    await Promise.all([
+    const [userSnapResult] = await Promise.allSettled([
+      getDoc(doc(db, 'users', firebaseUser.uid)),
       cartStore.syncWithFirestore(firebaseUser.uid, db),
       favoritesStore.syncWithFirestore(firebaseUser.uid, db)
     ])
 
-    authStore.setUser(profile)
-    authStore.markAuthReady(profile)
+    if (userSnapResult.status === 'fulfilled' && userSnapResult.value.exists()) {
+      const data = userSnapResult.value.data() as Partial<UserProfile>
+      profile = {
+        uid: firebaseUser.uid,
+        email: data.email ?? profile.email,
+        displayName: data.displayName ?? profile.displayName,
+        phone: data.phone,
+        createdAt: data.createdAt ?? profile.createdAt
+      }
+      authStore.setUser(profile)
+    }
   })
 
   const services: FirebaseClientServices = {

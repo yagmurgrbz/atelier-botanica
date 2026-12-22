@@ -341,7 +341,14 @@ onUnmounted(() => {
 .site-header__right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
+}
+
+@media (min-width: 768px) {
+  .site-header__left,
+  .site-header__right {
+    gap: 10px;
+  }
 }
 
 .site-header__right {
@@ -357,8 +364,8 @@ onUnmounted(() => {
 
 .site-header__logo {
   font-family: var(--font-heading);
-  font-size: 16px;
-  letter-spacing: 0.14em;
+  font-size: 14px;
+  letter-spacing: 0.08em;
   white-space: nowrap;
 }
 
@@ -381,10 +388,16 @@ onUnmounted(() => {
   border: 0;
   color: var(--color-text-inverse);
   cursor: pointer;
-  padding: 6px;
+  padding: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .site-header__icon-btn {
+    padding: 6px;
+  }
 }
 
 .site-header__count {
