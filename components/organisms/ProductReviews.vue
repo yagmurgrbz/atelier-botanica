@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Review } from '~/types'
+import { formatTurkishDate } from '~/utils/dateFormat'
 import AppAvatar from '../atoms/AppAvatar.vue'
+import AppBadge from '../atoms/AppBadge.vue'
 import AppRating from '../atoms/AppRating.vue'
 import AppButton from '../atoms/AppButton.vue'
 import AppTextarea from '../atoms/AppTextarea.vue'
@@ -73,8 +75,13 @@ function handleAddReview(): void {
         <div class="pd-reviews__user">
           <AppAvatar :name="review.userName" size="sm" />
           <div>
-            <p class="pd-reviews__name">{{ review.userName }}</p>
-            <p class="pd-reviews__date">{{ review.createdAt }}</p>
+            <p class="pd-reviews__name">
+              {{ review.userName }}
+              <AppBadge v-if="review.isDemo" variant="outline" class="pd-reviews__demo-badge">
+                Demo
+              </AppBadge>
+            </p>
+            <p class="pd-reviews__date">{{ formatTurkishDate(review.createdAt) }}</p>
           </div>
           <AppRating :rating="review.rating" class="pd-reviews__stars" />
         </div>
@@ -127,9 +134,16 @@ function handleAddReview(): void {
 }
 
 .pd-reviews__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-primary);
+}
+
+.pd-reviews__demo-badge {
+  font-size: 10px;
 }
 
 .pd-reviews__date {

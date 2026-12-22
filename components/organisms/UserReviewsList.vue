@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Review } from '~/types'
+import { formatTurkishDate } from '~/utils/dateFormat'
 import AppRating from '../atoms/AppRating.vue'
 import AppButton from '../atoms/AppButton.vue'
 import AppTextarea from '../atoms/AppTextarea.vue'
@@ -61,7 +62,7 @@ function saveEdit(id: string): void {
         <div class="user-reviews__head">
           <AppRating :rating="rev.rating" />
           <span class="user-reviews__date">
-            {{ new Date(rev.createdAt).toLocaleDateString('tr-TR') }}
+            {{ formatTurkishDate(rev.createdAt) }}
           </span>
           <AppButton
             v-if="editingId !== rev.id"

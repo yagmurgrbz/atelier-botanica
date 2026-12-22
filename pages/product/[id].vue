@@ -75,29 +75,50 @@ const {
 
 const relatedProducts = computed(() => relatedRes.value?.data ?? [])
 
-const sampleReviews = computed<Review[]>(() => {
-  if (cloudReviews.value.length > 0) return cloudReviews.value
+const demoReviews = computed<Review[]>(() => {
   if (!product.value) return []
   return [
     {
-      id: `rev-${product.value.id}-1`,
+      id: `demo-rev-${product.value.id}-1`,
       productId: product.value.id,
       userId: 'demo-1',
       userName: 'Selin K.',
       rating: 5,
       comment: 'Kalıcılığı ve şişe tasarımı beklediğimden çok daha zarif.',
-      createdAt: '12 Aralık 2026'
+      createdAt: '2026-12-12T10:00:00.000Z',
+      isDemo: true
     },
     {
-      id: `rev-${product.value.id}-2`,
+      id: `demo-rev-${product.value.id}-2`,
       productId: product.value.id,
       userId: 'demo-2',
       userName: 'Mert A.',
       rating: 4,
       comment: 'Günlük kullanım için dengeli ve ferah bir koku profili sunuyor.',
-      createdAt: '05 Aralık 2026'
+      createdAt: '2026-12-05T14:30:00.000Z',
+      isDemo: true
     }
   ]
+})
+
+const mergedReviews = computed<Review[]>(() => {
+  const byId = new Map<string, Review>()
+  for (const rev of demoReviews.value) {
+    byId.set(rev.id, rev)
+  }
+  for (const rev of cloudReviews.value) {
+    byId.set(rev.id, { ...rev, isDemo: false })
+  }
+  return Array.from(byId.values()).sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  )
+})
+
+const dynamicReviewCount = computed(() => mergedReviews.value.length)
+const dynamicAverageRating = computed(() => {
+  if (mergedReviews.value.length === 0) return 0
+  const sum = mergedReviews.value.reduce((acc, item) => acc + item.rating, 0)
+  return Math.round((sum / mergedReviews.value.length) * 10) / 10
 })
 
 async function loadProductReviews(): Promise<void> {
@@ -171,6 +192,8 @@ useSeoMeta({
           <ProductDetailInfo
             :product="product"
             :is-favorite="isFavorite(product.id)"
+            :rating-override="dynamicAverageRating"
+            :review-count-override="dynamicReviewCount"
             @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
             @toggle-favorite="toggleFavorite($event.id, $event.title)"
           />
@@ -185,9 +208,9 @@ useSeoMeta({
         </div>
         <ProductReviews
           v-else
-          :rating="product.rating"
-          :review-count="product.reviewCount"
-          :reviews="sampleReviews"
+          :rating="dynamicAverageRating"
+          :review-count="dynamicReviewCount"
+          :reviews="mergedReviews"
           :can-review="isAuthenticated"
           @submit-review="handleReviewSubmit"
         />

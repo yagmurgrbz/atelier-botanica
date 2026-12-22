@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest'
+import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import type { Review } from '../types'
+import { formatTurkishDate } from '../utils/dateFormat'
+import AppImage from '../components/atoms/AppImage.vue'
+import AppIcon from '../components/atoms/AppIcon.vue'
+import ProductReviews from '../components/organisms/ProductReviews.vue'
+
+describe('UI & Review Regressions', () => {
+  it('formats ISO timestamps into Turkish long date format', () => {
+    expect(formatTurkishDate('2026-12-22T16:49:02.430Z')).toBe('22 Aralık 2026')
+    expect(formatTurkishDate('12 Aralık 2026')).toBe('12 Aralık 2026')
+  })
+
+  it('marks AppImage as loaded when img.complete and naturalWidth > 0 on mount', async () => {
+    const wrapper = mount(AppImage, {
+      props: {
+        src: '/images/products/perfume-1.jpg',
+        alt: 'Mandarin Kadife Doku Eau de Parfum'
+      }
+    })
+
+    const img = wrapper.find('img').element as HTMLImageElement
+    Object.defineProperty(img, 'complete', { value: true, configurable: true })
+    Object.defineProperty(img, 'naturalWidth', { value: 600, configurable: true })
+
+    await img.dispatchEvent(new Event('load'))
+    await nextTick()
+
+    expect(wrapper.find('img').classes()).toContain('is-loaded')
+    expect(wrapper.find('.app-image__placeholder').exists()).toBe(false)
+  })
+
+  it('renders AppIcon heart without fill attribute when not filled and with fill when filled', () => {
+    const emptyHeart = mount(AppIcon, { props: { name: 'heart' } })
+    expect(emptyHeart.find('path').attributes('fill')).toBeUndefined()
+
+    const filledHeart = mount(AppIcon, { props: { name: 'heart-filled' } })
+    expect(filledHeart.find('path').attributes('fill')).toBe('currentColor')
+  })
+
+  it('renders merged demo and Firebase reviews with Turkish dates and demo badge', () => {
+    const reviews: Review[] = [
+      {
+        id: 'fb-1',
+        productId: 'prod-008',
+        userId: 'u-1',
+        userName: 'Yağmur G.',
+        rating: 5,
+        comment: 'Harika bir koku.',
+        createdAt: '2026-12-22T16:49:02.430Z',
+        isDemo: false
+      },
+      {
+        id: 'demo-1',
+        productId: 'prod-008',
+        userId: 'demo-1',
+        userName: 'Selin K.',
+        rating: 4,
+        comment: 'Kalıcı ve zarif.',
+        createdAt: '2026-12-12T10:00:00.000Z',
+        isDemo: true
+      }
+    ]
+
+    const wrapper = mount(ProductReviews, {
+      props: {
+        rating: 4.5,
+        reviewCount: 2,
+        reviews,
+        canReview: false
+      }
+    })
+
+    expect(wrapper.text()).toContain('22 Aralık 2026')
+    expect(wrapper.text()).toContain('12 Aralık 2026')
+    expect(wrapper.text()).toContain('Demo')
+    expect(wrapper.text()).toContain('2 değerlendirme')
+  })
+})

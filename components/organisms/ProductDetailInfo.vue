@@ -14,11 +14,18 @@ import ScentNotesList from '../molecules/ScentNotesList.vue'
 interface Props {
   product: Product
   isFavorite?: boolean
+  ratingOverride?: number
+  reviewCountOverride?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  isFavorite: false
+  isFavorite: false,
+  ratingOverride: undefined,
+  reviewCountOverride: undefined
 })
+
+const effectiveRating = computed(() => props.ratingOverride ?? props.product.rating)
+const effectiveReviewCount = computed(() => props.reviewCountOverride ?? props.product.reviewCount)
 
 const emit = defineEmits<{
   addToCart: [payload: { product: Product; variantId: string; quantity: number }]
@@ -58,7 +65,7 @@ function handleAdd(): void {
   <div class="pd-info">
     <div class="pd-info__meta">
       <AppTag :label="product.scentFamily" />
-      <RatingSummary :rating="product.rating" :review-count="product.reviewCount" />
+      <RatingSummary :rating="effectiveRating" :review-count="effectiveReviewCount" />
     </div>
 
     <h1 class="pd-info__title">{{ product.title }}</h1>
