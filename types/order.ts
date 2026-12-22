@@ -31,3 +31,27 @@ export interface Order {
   status: OrderStatus
   createdAt: string
 }
+
+export interface OrderExtras {
+  couponCode?: string
+  discountAmount?: number
+  giftWrap?: boolean
+  giftWrapCost?: number
+  giftNote?: string
+}
+
+export interface GuestShippingAddress {
+  fullName: string
+  phone: string
+  city: string
+  district: string
+  postalCode: string
+  addressLine: string
+}
+
+export interface GuestOrder extends Omit<Order, 'userId' | 'shippingAddressId'>, OrderExtras {
+  isGuest: true
+  guestEmail: string
+  guestPhone: string
+  shippingAddress: GuestShippingAddress
+}

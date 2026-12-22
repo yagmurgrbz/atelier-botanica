@@ -10,6 +10,11 @@ export function useCart() {
     items,
     totalCount,
     subtotal,
+    couponCode,
+    giftWrap,
+    giftNote,
+    discountAmount,
+    giftWrapCost,
     isEmpty,
     remainingForFreeShipping,
     shippingCost,
@@ -55,10 +60,26 @@ export function useCart() {
     return true
   }
 
+  function applyCoupon(code: string): boolean {
+    const res = cartStore.applyCoupon(code)
+    uiStore.addToast(res.message, res.ok ? 'success' : 'error')
+    return res.ok
+  }
+
+  function removeCoupon(): void {
+    cartStore.removeCoupon()
+    uiStore.addToast('Kupon kodu kaldırıldı.', 'info')
+  }
+
   return {
     items,
     totalCount,
     subtotal,
+    couponCode,
+    giftWrap,
+    giftNote,
+    discountAmount,
+    giftWrapCost,
     isEmpty,
     freeShippingThreshold: cartStore.freeShippingThreshold,
     remainingForFreeShipping,
@@ -68,6 +89,9 @@ export function useCart() {
     addToCart,
     updateCartQuantity,
     removeFromCart,
+    applyCoupon,
+    removeCoupon,
+    setGiftOptions: cartStore.setGiftOptions,
     clearCart: cartStore.clearCart
   }
 }

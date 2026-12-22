@@ -7,10 +7,23 @@ interface Props {
   subtotal: number
   shippingCost: number
   itemCount: number
+  couponCode?: string
+  discountAmount?: number
+  giftWrap?: boolean
+  giftWrapCost?: number
 }
 
-const props = defineProps<Props>()
-const total = computed(() => props.subtotal + props.shippingCost)
+const props = withDefaults(defineProps<Props>(), {
+  couponCode: '',
+  discountAmount: 0,
+  giftWrap: false,
+  giftWrapCost: 0
+})
+
+const total = computed(
+  () =>
+    Math.max(0, props.subtotal - props.discountAmount) + props.giftWrapCost + props.shippingCost
+)
 </script>
 
 <template>
@@ -19,6 +32,14 @@ const total = computed(() => props.subtotal + props.shippingCost)
     <div class="checkout-summary__row">
       <span>Ürünler ({{ itemCount }} adet)</span>
       <AppPrice :amount="subtotal" size="sm" />
+    </div>
+    <div v-if="discountAmount > 0" class="checkout-summary__row checkout-summary__discount">
+      <span>İndirim ({{ couponCode }})</span>
+      <span>-<AppPrice :amount="discountAmount" size="sm" /></span>
+    </div>
+    <div v-if="giftWrap && giftWrapCost > 0" class="checkout-summary__row">
+      <span>Hediye Paketi</span>
+      <AppPrice :amount="giftWrapCost" size="sm" />
     </div>
     <div class="checkout-summary__row">
       <span>Kargo</span>
@@ -54,6 +75,11 @@ const total = computed(() => props.subtotal + props.shippingCost)
   align-items: center;
   justify-content: space-between;
   font-size: var(--text-sm);
+}
+
+.checkout-summary__discount {
+  color: var(--color-accent-primary);
+  font-weight: 500;
 }
 
 .checkout-summary__free {

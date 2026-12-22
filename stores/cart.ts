@@ -3,6 +3,12 @@ import { computed, ref } from 'vue'
 import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore'
 import type { CartItem, Product } from '~/types'
 import { mergeCartItems } from '~/utils/cartMerge'
+import {
+  computeCartTotals,
+  readCartExtrasFromStorage,
+  validateCoupon,
+  writeCartExtrasToStorage
+} from '~/utils/cartExtras'
 
 const GUEST_CART_KEY = 'ar_guest_cart'
 const FREE_SHIPPING_THRESHOLD = 1500
@@ -46,6 +52,9 @@ export const useCartStore = defineStore('cart', () => {
   const hydrated = ref(false)
   const syncedUid = ref<string | null>(null)
   const mergedForUid = ref<string | null>(null)
+  const couponCode = ref('')
+  const giftWrap = ref(false)
+  const giftNote = ref('')
   let activeDb: Firestore | null = null
 
   const totalCount = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0))
@@ -53,14 +62,22 @@ export const useCartStore = defineStore('cart', () => {
     items.value.reduce((sum, item) => sum + item.price * item.quantity, 0)
   )
   const isEmpty = computed(() => items.value.length === 0)
-  const remainingForFreeShipping = computed(() =>
-    Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal.value)
+  const totalsBreakdown = computed(() =>
+    computeCartTotals({
+      subtotal: subtotal.value,
+      couponCode: couponCode.value,
+      giftWrap: giftWrap.value,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      standardShippingCost: STANDARD_SHIPPING_COST
+    })
   )
-  const shippingCost = computed(() => {
-    if (items.value.length === 0) return 0
-    return subtotal.value >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_COST
-  })
-  const total = computed(() => subtotal.value + shippingCost.value)
+  const discountAmount = computed(() => totalsBreakdown.value.discountAmount)
+  const giftWrapCost = computed(() => totalsBreakdown.value.giftWrapCost)
+  const remainingForFreeShipping = computed(() =>
+    Math.max(0, FREE_SHIPPING_THRESHOLD - totalsBreakdown.value.discountedSubtotal)
+  )
+  const shippingCost = computed(() => totalsBreakdown.value.shippingCost)
+  const total = computed(() => totalsBreakdown.value.total)
 
   const CLOUD_CACHE_KEY = 'ar_cloud_cart_cache'
 
@@ -158,6 +175,10 @@ export const useCartStore = defineStore('cart', () => {
     hydrated.value = true
     const guest = readGuestCartFromStorage()
     items.value = guest.length > 0 ? guest : readCloudCacheFromStorage()
+    const extras = readCartExtrasFromStorage()
+    couponCode.value = extras.couponCode
+    giftWrap.value = extras.giftWrap
+    giftNote.value = extras.giftNote
   }
 
   async function syncWithFirestore(uid: string, db: Firestore): Promise<void> {
@@ -316,15 +337,53 @@ export const useCartStore = defineStore('cart', () => {
     return { ok: true }
   }
 
+  function persistExtras(): void {
+    writeCartExtrasToStorage({
+      couponCode: couponCode.value,
+      giftWrap: giftWrap.value,
+      giftNote: giftNote.value
+    })
+  }
+
+  function applyCoupon(rawCode: string): { ok: boolean; message: string } {
+    const result = validateCoupon(rawCode, subtotal.value)
+    if (!result.valid) {
+      return { ok: false, message: result.message }
+    }
+    couponCode.value = result.code
+    persistExtras()
+    return { ok: true, message: result.message }
+  }
+
+  function removeCoupon(): void {
+    couponCode.value = ''
+    persistExtras()
+  }
+
+  function setGiftOptions(wrap: boolean, note: string): void {
+    giftWrap.value = wrap
+    giftNote.value = note.slice(0, 250)
+    persistExtras()
+  }
+
   function clearCart(): void {
     items.value = []
+    couponCode.value = ''
+    giftWrap.value = false
+    giftNote.value = ''
     persist()
+    persistExtras()
   }
 
   return {
     items,
     hydrated,
     syncedUid,
+    couponCode,
+    giftWrap,
+    giftNote,
+    discountAmount,
+    giftWrapCost,
     totalCount,
     subtotal,
     isEmpty,
@@ -338,6 +397,9 @@ export const useCartStore = defineStore('cart', () => {
     addItem,
     updateQuantity,
     removeItem,
+    applyCoupon,
+    removeCoupon,
+    setGiftOptions,
     clearCart
   }
 })
