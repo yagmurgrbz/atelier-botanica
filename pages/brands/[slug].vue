@@ -26,7 +26,16 @@ const uiStore = useUiStore()
 const { addToCart } = useCart()
 const { favoriteIds, toggleFavorite } = useFavorites()
 
-const slug = computed(() => String(route.params.slug ?? ''))
+const slug = ref(String(route.params.slug ?? ''))
+
+watch(
+  () => route.params.slug,
+  (nextSlug) => {
+    if (typeof nextSlug === 'string' && nextSlug.trim().length > 0) {
+      slug.value = nextSlug
+    }
+  }
+)
 
 const validSorts: ProductSortOption[] = [
   'featured',

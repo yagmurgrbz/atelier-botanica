@@ -9,6 +9,7 @@ import { formatTurkishDate } from '../utils/dateFormat'
 import AppImage from '../components/atoms/AppImage.vue'
 import AppIcon from '../components/atoms/AppIcon.vue'
 import ProductCard from '../components/organisms/ProductCard.vue'
+import ProductDetailGallery from '../components/organisms/ProductDetailGallery.vue'
 import ProductReviews from '../components/organisms/ProductReviews.vue'
 
 describe('UI & Review Regressions', () => {
@@ -128,5 +129,22 @@ describe('UI & Review Regressions', () => {
     )
     expect(pluginSource).not.toContain('appMountedPromise')
     expect(pluginSource).toContain('authStore.markAuthReady')
+  })
+
+  it('guards dynamic route params against clearing to empty string on route teardown and handles empty gallery images', () => {
+    const productPageSource = readFileSync(
+      resolve(__dirname, '..', 'pages', 'product', '[id].vue'),
+      'utf-8'
+    )
+    expect(productPageSource).not.toContain('computed(() => String(route.params.id')
+    expect(productPageSource).toContain("typeof nextId === 'string' && nextId.trim().length > 0")
+
+    const gallery = mount(ProductDetailGallery, {
+      props: {
+        images: [],
+        title: 'Boş Galeri Testi'
+      }
+    })
+    expect(gallery.find('img').attributes('src')).toBe('/images/placeholders/product-1.svg')
   })
 })

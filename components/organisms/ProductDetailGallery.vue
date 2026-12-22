@@ -28,14 +28,14 @@ watch(
     <div class="pd-gallery__main">
       <AppBadge v-if="badge" variant="default" class="pd-gallery__badge">{{ badge }}</AppBadge>
       <AppImage
-        :src="images[activeIndex] ?? images[0] ?? '/images/placeholders/product-1.svg'"
+        :src="images?.[activeIndex] ?? images?.[0] ?? '/images/placeholders/product-1.svg'"
         :alt="title"
         aspect-ratio="1 / 1"
         loading="eager"
       />
     </div>
 
-    <div v-if="images.length > 1" class="pd-gallery__thumbs" role="list" aria-label="Ürün görselleri">
+    <div v-if="(images?.length ?? 0) > 1" class="pd-gallery__thumbs" role="list" aria-label="Ürün görselleri">
       <button
         v-for="(img, idx) in images"
         :key="`${img}-${idx}`"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import type { ApiResponse, Product, Review } from '~/types'
 import { useUiStore } from '~/stores/ui'
@@ -34,7 +34,16 @@ const cloudReviews = ref<Review[]>([])
 const reviewsLoading = ref(false)
 const reviewsError = ref<string | null>(null)
 
-const productIdOrSlug = computed(() => String(route.params.id ?? ''))
+const productIdOrSlug = ref(String(route.params.id ?? ''))
+
+watch(
+  () => route.params.id,
+  (nextId) => {
+    if (typeof nextId === 'string' && nextId.trim().length > 0) {
+      productIdOrSlug.value = nextId
+    }
+  }
+)
 
 const {
   data: productRes,
@@ -161,7 +170,7 @@ useSeoMeta({
   ogTitle: seoTitle,
   ogDescription: seoDescription,
   ogType: 'website',
-  ogImage: () => product.value?.images[0] ?? '/images/products/perfume-1.jpg'
+  ogImage: () => product.value?.images?.[0] ?? '/images/products/perfume-1.jpg'
 })
 </script>
 

@@ -35,7 +35,7 @@ const uiStore = useUiStore()
 const { addToCart } = useCart()
 const { favoriteIds, toggleFavorite } = useFavorites()
 
-const slug = computed(() => String(route.params.slug ?? ''))
+const slug = ref(String(route.params.slug ?? ''))
 
 const validSorts: ProductSortOption[] = [
   'featured',
@@ -69,7 +69,10 @@ const isMobileFilterOpen = ref(false)
 watch(
   () => route.params.slug,
   (nextSlug) => {
-    selectedCategory.value = String(nextSlug ?? '')
+    if (typeof nextSlug === 'string' && nextSlug.trim().length > 0) {
+      slug.value = nextSlug
+      selectedCategory.value = nextSlug
+    }
   }
 )
 
