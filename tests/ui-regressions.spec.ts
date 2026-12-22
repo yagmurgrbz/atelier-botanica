@@ -10,6 +10,7 @@ import AppImage from '../components/atoms/AppImage.vue'
 import AppIcon from '../components/atoms/AppIcon.vue'
 import ProductCard from '../components/organisms/ProductCard.vue'
 import ProductDetailGallery from '../components/organisms/ProductDetailGallery.vue'
+import AppHeader from '../components/organisms/AppHeader.vue'
 import ProductReviews from '../components/organisms/ProductReviews.vue'
 
 describe('UI & Review Regressions', () => {
@@ -146,5 +147,47 @@ describe('UI & Review Regressions', () => {
       }
     })
     expect(gallery.find('img').attributes('src')).toBe('/images/placeholders/product-1.svg')
+  })
+
+  it('opens and closes desktop mega menus on hover, escape and navigation click', async () => {
+    const wrapper = mount(AppHeader, {
+      global: {
+        stubs: {
+          NuxtLink: {
+            props: ['to'],
+            template: '<a :href="to"><slot /></a>'
+          },
+          ClientOnly: {
+            template: '<slot />'
+          }
+        }
+      }
+    })
+
+    const navItems = wrapper.findAll('.site-header__nav-item')
+    expect(navItems.length).toBe(9)
+
+    // Hovering "Ev Dekorasyonu" opens its mega menu
+    const evItem = navItems.find((n) => n.text().includes('Ev Dekorasyonu'))
+    expect(evItem).toBeDefined()
+    await evItem!.trigger('mouseenter')
+    expect(wrapper.find('.mega-panel').attributes('aria-label')).toContain('Ev Dekorasyonu')
+
+    // Pressing Escape closes the mega menu
+    await wrapper.find('.mega-panel').trigger('keydown.escape')
+    expect(wrapper.find('.mega-panel').exists()).toBe(false)
+
+    // Focusin on "Banyo ve Vücut" opens its mega menu; clicking a link closes it
+    const banyoItem = navItems.find((n) => n.text().includes('Banyo ve Vücut'))
+    await banyoItem!.trigger('focusin')
+    expect(wrapper.find('.mega-panel').attributes('aria-label')).toContain('Banyo ve Vücut')
+    await wrapper.find('.mega-panel__link').trigger('click')
+    expect(wrapper.find('.mega-panel').exists()).toBe(false)
+
+    // Mouseleave from header closes any open mega menu
+    await evItem!.trigger('mouseenter')
+    expect(wrapper.find('.mega-panel').exists()).toBe(true)
+    await wrapper.find('header.site-header').trigger('mouseleave')
+    expect(wrapper.find('.mega-panel').exists()).toBe(false)
   })
 })

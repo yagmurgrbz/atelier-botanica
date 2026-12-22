@@ -19,7 +19,7 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 | 1 | Sayfa (`pages/`) | 15 | **26 gerçek sayfa** (+ `ui-preview.vue` + `error.vue`) | ✅ Sağlandı | `pages/**/*.vue` (27 dosya; `ui-preview.vue` geliştirme önizleme sayfası) |
 | 2 | Template / Layout (`layouts/`) | 4 | **4** (`default`, `auth`, `checkout`, `account`) | ✅ Sağlandı | `layouts/{default,auth,checkout,account}.vue` |
 | 3 | Atom bileşeni | 15 | **16** | ✅ Sağlandı | `components/atoms/*.vue` (16 dosya) |
-| 4 | Molecule bileşeni | 12 | **13** | ✅ Sağlandı | `components/molecules/*.vue` (13 dosya) |
+| 4 | Molecule bileşeni | 12 | **14** (`MegaMenuPanel.vue` eklendi) | ✅ Sağlandı | `components/molecules/*.vue` (14 dosya) |
 | 5 | Organism bileşeni | 8 | **45** | ✅ Sağlandı | `components/organisms/*.vue` (45 dosya) |
 | 6 | Pinia store | 5 | **5** | ✅ Sağlandı | `stores/{auth,cart,catalog,favorites,ui}.ts` |
 | 7 | Composable | 6 | **8** | ✅ Sağlandı | `composables/use{Auth,Cart,Debounce,Favorites,FirestoreData,FormValidation,Products,Toast}.ts` |
@@ -36,7 +36,7 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 | 18 | Responsive kırılım | 3 | **3** (Mobil `<768px`, Tablet `768–1023px`, Masaüstü `>=1024px`) | ✅ Sağlandı | `assets/css/tokens.css`, `assets/css/main.css` |
 | 19 | Git commit geçmişi | 50 | **43 commit** (`main` dalı) | 🟡 Devam Ediyor | `git rev-list --count HEAD` → `43` (Faz 5.5–6 commitleriyle 50+ olacak) |
 | 20 | `AI-LOG.md` kayıt sayısı | 10 | **11 gerçek kayıt** *(Başlıkta Kayıt 4'ten 6'ya atlanmış, toplam 11 kayıt var)* | ✅ Sağlandı | `AI-LOG.md` |
-| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 44/44 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
+| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 46/46 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
 
 ---
 
@@ -69,7 +69,7 @@ Durum kodları:
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: |
 | H1 | **Duyuru Barı:** `"İlk Siparişe Özel %10 İndirim! Kod: TANISMA10"` + tıklanabilir kopyalama butonu; sağda `TR \| EN` ve `Yardım` | Geri sayım barı var; kopyalanabilir kupon kodu ve `Yardım` bağlantısı yok | `components/organisms/AppHeader.vue` | Kısmen tamamlandı | Duyuru barına kopyalanabilir kupon kodu (`TANISMA10` vb.) ve `Yardım` bağlantısı ekleme (`TR \| EN` Faz 7 i18n kapsamındadır) | P1 · Faz 5.5.3 |
 | H2 | **Header Üst Satır Düzeni:** Sol arama ikonu (drawer açar), ortada `DEPUIS 1895` logo, sağda Favoriler, Sepet (rozetli), Hesabım | Ortada logo, sağda arama/hesap/favori/sepet ikonları mevcut | `components/organisms/AppHeader.vue` | Tamamlandı | İkon sıralamasını ve arama çekmecesi tetikleyicisini hedef site düzenine yaklaştırma | P2 · Faz 5.5.3 |
-| H3 | **9 Üst Menü Öğesi ve Hover Mega Menüler:** 9 başlığın 8'inde çok sütunlu mega menü (*Yılbaşı Özel*, *Hediyeler*, *Parfum Artisanal*, *Parfüm*, *Koleksiyonlar*, *Kolonya 80°*, *Ev Dekorasyonu*, *Banyo ve Vücut*) | 9 nav öğesi var ama **yalnızca 2'sinde** (`Parfüm`, `Kolonya 80°`) hover mega menü tanımlı | `components/organisms/AppHeader.vue` | Kısmen tamamlandı | Kalan 6 açılır üst menü öğesi (*Sezon Özel*, *Hediyeler*, *Parfum Artisanal*, *Koleksiyonlar*, *Ev Dekorasyonu*, *Banyo ve Vücut*) için tam sütunlu hover mega menülerin eklenmesi | **P0 · Faz 5.5.3** |
+| H3 | **9 Üst Menü Öğesi ve Hover Mega Menüler:** 9 başlığın 8'inde çok sütunlu mega menü (*Yılbaşı Özel*, *Hediyeler*, *Parfum Artisanal*, *Parfüm*, *Koleksiyonlar*, *Kolonya 80°*, *Ev Dekorasyonu*, *Banyo ve Vücut*) | Veri tabanlı `DESKTOP_NAV_ITEMS` (`utils/navigationData.ts`) ve yeniden kullanılabilir `MegaMenuPanel.vue` (molecule) ile **8 açılır mega menünün tamamı** 30 kategori & 26 koleksiyonla bağlandı; hover, `focusin`/`focusout`, `ArrowDown`, `Escape` ve yönlendirme kapanması tamamlandı | `utils/navigationData.ts`, `components/molecules/MegaMenuPanel.vue`, `components/organisms/AppHeader.vue` | **Tamamlandı** | Korunacak | Faz 5.5.3 (Tamamlandı) |
 | H4 | **Footer Bülten & Marka & 4 Link Sütunu:** Newsletter (onay kutulu), 4 sütun (*Hakkımızda*, *Popüler Kategoriler*, *Müşteri Hizmetleri*, *Özel Sayfalar*), sosyal ikonlar, B Corp / Cruelty Free rozetleri | `AppFooter` mevcut: Newsletter + 4 sütun + rozetler + Visa/Mastercard | `components/organisms/AppFooter.vue` | Kısmen tamamlandı | Hedef sitedeki eksik müşteri hizmetleri bağlantılarını (*Teslimat ve Kargo*, *Kurumsal Satış*, *Çerez Politikası*) ve sosyal medya ikonlarını ekleme | P2 · Faz 5.5.3 |
 
 ---

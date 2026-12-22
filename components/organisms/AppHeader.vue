@@ -1,20 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed, nextTick, ref, onMounted, onUnmounted } from 'vue'
+import { DESKTOP_NAV_ITEMS, type NavMenuItem } from '~/utils/navigationData'
 import AppIcon from '../atoms/AppIcon.vue'
+import MegaMenuPanel from '../molecules/MegaMenuPanel.vue'
 import SearchBar from '../molecules/SearchBar.vue'
-
-interface MegaMenuColumn {
-  title: string
-  links: Array<{ label: string; to: string }>
-}
-
-interface NavItem {
-  label: string
-  to: string
-  promoTitle?: string
-  promoLink?: string
-  columns?: MegaMenuColumn[]
-}
 
 interface Props {
   cartCount?: number
@@ -37,75 +26,16 @@ const emit = defineEmits<{
   search: [query: string]
 }>()
 
-const navItems: NavItem[] = [
-  { label: 'İndirimli Hediye Setleri', to: '/category/hediye-setleri' },
-  { label: 'Sezon Özel', to: '/campaigns' },
-  { label: 'Hediyeler', to: '/category/hediye-setleri' },
-  { label: 'Parfum Artisanal', to: '/collections/1895' },
-  {
-    label: 'Parfüm',
-    to: '/category/parfum',
-    promoTitle: '1895 İmza Parfümleri',
-    promoLink: '/collections/1895',
-    columns: [
-      {
-        title: 'Kategoriler',
-        links: [
-          { label: 'Tüm Parfümler', to: '/category/parfum' },
-          { label: 'Kadın Parfüm', to: '/category/kadin-parfum' },
-          { label: 'Erkek Parfüm', to: '/category/erkek-parfum' },
-          { label: 'Seyahat Boyları', to: '/category/seyahat-boylari' }
-        ]
-      },
-      {
-        title: 'Koleksiyonlar',
-        links: [
-          { label: 'İstanbul Koleksiyonu', to: '/collections/istanbul' },
-          { label: 'Pera Koleksiyonu', to: '/collections/pera' },
-          { label: '1895 Koleksiyonu', to: '/collections/1895' }
-        ]
-      },
-      {
-        title: 'Koku Aileleri',
-        links: [
-          { label: 'Oryantal & Baharatlı', to: '/search?q=oryantal' },
-          { label: 'Çiçeksi & Misk', to: '/search?q=ciceksi' },
-          { label: 'Odunsu & Amber', to: '/search?q=odunsu' }
-        ]
-      }
-    ]
-  },
-  { label: 'Koleksiyonlar', to: '/collections/istanbul' },
-  {
-    label: 'Kolonya 80°',
-    to: '/category/kolonya',
-    promoTitle: 'Asırlık Eczacılık Formülleri',
-    promoLink: '/collections/original-formula',
-    columns: [
-      {
-        title: 'Kolonyalar',
-        links: [
-          { label: 'Tüm Kolonyalar', to: '/category/kolonya' },
-          { label: 'Original Formula', to: '/collections/original-formula' },
-          { label: 'Mandarin Serisi', to: '/collections/mandarin' }
-        ]
-      },
-      {
-        title: 'Botanik Seriler',
-        links: [
-          { label: 'Green Tea', to: '/collections/green-tea' },
-          { label: 'Botanical', to: '/collections/botanical' }
-        ]
-      }
-    ]
-  },
-  { label: 'Ev Dekorasyonu', to: '/category/ev-kokulari' },
-  { label: 'Banyo ve Vücut', to: '/category/banyo-vucut' }
-]
+const navItems: NavMenuItem[] = DESKTOP_NAV_ITEMS
 
+const headerRef = ref<HTMLElement | null>(null)
 const activeMegaMenu = ref<string | null>(null)
 const isSearchOpen = ref(false)
 const searchQuery = ref('')
+
+const activeNavItem = computed<NavMenuItem | null>(
+  () => navItems.find((n) => n.label === activeMegaMenu.value) ?? null
+)
 
 // SSR hidrasyon güvenliği için sabit başlangıç, onMounted sonrası geri sayım
 const countdown = ref({ hours: '11', minutes: '02', seconds: '30' })
@@ -113,12 +43,30 @@ let timer: ReturnType<typeof setInterval> | null = null
 
 function openMega(label: string): void {
   const item = navItems.find((n) => n.label === label)
-  activeMegaMenu.value = item?.columns ? label : null
+  activeMegaMenu.value = item?.columns?.length ? label : null
 }
 
 function closeMenus(): void {
   activeMegaMenu.value = null
   isSearchOpen.value = false
+}
+
+function handleHeaderFocusOut(event: FocusEvent): void {
+  const nextTarget = event.relatedTarget as Node | null
+  if (nextTarget && headerRef.value?.contains(nextTarget)) return
+  activeMegaMenu.value = null
+}
+
+async function handleNavKeyDown(event: KeyboardEvent, item: NavMenuItem): Promise<void> {
+  if (event.key === 'ArrowDown' && item.columns?.length) {
+    event.preventDefault()
+    openMega(item.label)
+    await nextTick()
+    const firstLink = headerRef.value?.querySelector<HTMLElement>('.mega-panel__link')
+    firstLink?.focus()
+  } else if (event.key === 'Escape') {
+    activeMegaMenu.value = null
+  }
 }
 
 function handleSearchSubmit(query: string): void {
@@ -155,7 +103,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="site-header" @mouseleave="activeMegaMenu = null">
+  <header
+    ref="headerRef"
+    class="site-header"
+    @mouseleave="activeMegaMenu = null"
+    @focusout="handleHeaderFocusOut"
+  >
     <div class="site-header__announcement">
       <div class="container site-header__announcement-inner">
         <div class="site-header__countdown-wrap">
@@ -242,6 +195,10 @@ onUnmounted(() => {
               :to="item.to"
               class="site-header__nav-link"
               :class="{ 'is-active': activeMegaMenu === item.label }"
+              :aria-haspopup="item.columns?.length ? 'true' : undefined"
+              :aria-expanded="item.columns?.length ? activeMegaMenu === item.label : undefined"
+              @click="closeMenus"
+              @keydown="handleNavKeyDown($event, item)"
             >
               {{ item.label }}
             </NuxtLink>
@@ -264,36 +221,11 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <div
-      v-if="activeMegaMenu"
-      class="site-header__mega"
-      role="region"
-      :aria-label="`${activeMegaMenu} alt menüsü`"
-    >
-      <div class="container site-header__mega-grid">
-        <template v-for="item in navItems" :key="item.label">
-          <template v-if="item.label === activeMegaMenu && item.columns">
-            <div v-for="col in item.columns" :key="col.title" class="site-header__mega-col">
-              <h3 class="site-header__mega-title">{{ col.title }}</h3>
-              <ul class="site-header__mega-list">
-                <li v-for="link in col.links" :key="link.to">
-                  <NuxtLink :to="link.to" class="site-header__mega-link" @click="closeMenus">
-                    {{ link.label }}
-                  </NuxtLink>
-                </li>
-              </ul>
-            </div>
-            <div v-if="item.promoTitle && item.promoLink" class="site-header__mega-promo">
-              <p class="site-header__mega-promo-label">Öne Çıkan</p>
-              <p class="site-header__mega-promo-title">{{ item.promoTitle }}</p>
-              <NuxtLink :to="item.promoLink" class="site-header__mega-promo-cta" @click="closeMenus">
-                Keşfet
-              </NuxtLink>
-            </div>
-          </template>
-        </template>
-      </div>
-    </div>
+    <MegaMenuPanel
+      :item="activeNavItem"
+      @navigate="closeMenus"
+      @close="activeMegaMenu = null"
+    />
   </header>
 </template>
 
@@ -524,87 +456,5 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-}
-
-.site-header__mega {
-  position: absolute;
-  left: 0;
-  right: 0;
-  background-color: var(--color-bg-header);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: var(--space-8) 0;
-  z-index: var(--z-dropdown);
-}
-
-.site-header__mega-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
-}
-
-.site-header__mega-col {
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  padding-right: var(--space-4);
-}
-
-.site-header__mega-title {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-accent-gold);
-  margin-bottom: var(--space-3);
-}
-
-.site-header__mega-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.site-header__mega-link {
-  font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.site-header__mega-link:hover {
-  color: var(--color-text-inverse);
-  text-decoration: underline;
-}
-
-.site-header__mega-promo {
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.site-header__mega-promo-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-accent-gold);
-  margin: 0;
-}
-
-.site-header__mega-promo-title {
-  font-family: var(--font-heading);
-  font-size: 22px;
-  margin: var(--space-2) 0 var(--space-4);
-}
-
-.site-header__mega-promo-cta {
-  align-self: flex-start;
-  padding: 8px 18px;
-  border: 1px solid var(--color-text-inverse);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
 }
 </style>

@@ -14,6 +14,10 @@ import ProductPrice from '../components/molecules/ProductPrice.vue'
 import VariantSelector from '../components/molecules/VariantSelector.vue'
 import SearchBar from '../components/molecules/SearchBar.vue'
 import NewsletterForm from '../components/molecules/NewsletterForm.vue'
+import MegaMenuPanel from '../components/molecules/MegaMenuPanel.vue'
+import { DESKTOP_NAV_ITEMS } from '../utils/navigationData'
+import categoriesData from '../server-api/data/categories.json'
+import collectionsData from '../server-api/data/collections.json'
 
 describe('Atomic Design Layer Compliance', () => {
   it('ensures atoms and molecules do not import stores, APIs or upper layers', () => {
@@ -143,5 +147,49 @@ describe('Molecule Components', () => {
     await newsletter.find('input').setValue('test@example.com')
     await newsletter.find('form').trigger('submit.prevent')
     expect(newsletter.emitted('subscribe')?.[0]).toEqual(['test@example.com'])
+  })
+
+  it('MegaMenuPanel renders columns/promo and validates all DESKTOP_NAV_ITEMS routes against catalog JSON', async () => {
+    const categorySlugs = new Set(categoriesData.map((c) => c.slug))
+    const collectionSlugs = new Set(collectionsData.map((c) => c.slug))
+
+    const megaItems = DESKTOP_NAV_ITEMS.filter((item) => Boolean(item.columns?.length))
+    expect(DESKTOP_NAV_ITEMS.length).toBe(9)
+    expect(megaItems.length).toBe(8)
+
+    for (const item of DESKTOP_NAV_ITEMS) {
+      const urls = [
+        item.to,
+        ...(item.promoLink ? [item.promoLink] : []),
+        ...(item.columns?.flatMap((col) => col.links.map((l) => l.to)) ?? [])
+      ]
+      for (const url of urls) {
+        if (url.startsWith('/category/')) {
+          const slug = url.replace('/category/', '')
+          expect(categorySlugs.has(slug), `Missing category slug in nav: ${slug}`).toBe(true)
+        } else if (url.startsWith('/collections/')) {
+          const slug = url.replace('/collections/', '')
+          expect(collectionSlugs.has(slug), `Missing collection slug in nav: ${slug}`).toBe(true)
+        }
+      }
+    }
+
+    const sampleItem = megaItems[0]
+    const panel = mount(MegaMenuPanel, {
+      props: { item: sampleItem ?? null },
+      global: {
+        stubs: {
+          NuxtLink: {
+            props: ['to'],
+            template: '<a :href="to"><slot /></a>'
+          }
+        }
+      }
+    })
+    expect(panel.find('[role="region"]').exists()).toBe(true)
+    await panel.find('.mega-panel__link').trigger('click')
+    expect(panel.emitted('navigate')?.length).toBe(1)
+    await panel.find('[role="region"]').trigger('keydown.escape')
+    expect(panel.emitted('close')?.length).toBe(1)
   })
 })
