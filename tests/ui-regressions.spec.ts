@@ -1,10 +1,14 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
-import type { Review } from '../types'
+import { createSSRApp, nextTick } from 'vue'
+import { renderToString } from 'vue/server-renderer'
+import type { Product, Review } from '../types'
 import { formatTurkishDate } from '../utils/dateFormat'
 import AppImage from '../components/atoms/AppImage.vue'
 import AppIcon from '../components/atoms/AppIcon.vue'
+import ProductCard from '../components/organisms/ProductCard.vue'
 import ProductReviews from '../components/organisms/ProductReviews.vue'
 
 describe('UI & Review Regressions', () => {
@@ -77,5 +81,52 @@ describe('UI & Review Regressions', () => {
     expect(wrapper.text()).toContain('12 Aralık 2026')
     expect(wrapper.text()).toContain('Demo')
     expect(wrapper.text()).toContain('2 değerlendirme')
+  })
+
+  it('renders ProductCard favorite icon consistently on SSR and updates after mount', async () => {
+    const product: Product = {
+      id: 'prod-001',
+      slug: 'istanbul-edp',
+      title: 'İstanbul EDP',
+      subtitle: 'Test',
+      description: 'Test',
+      categorySlug: 'parfum',
+      brandSlug: 'atelier-botanica',
+      collectionSlug: 'istanbul',
+      scentFamily: 'Oryantal',
+      scentNotes: { top: ['Bergamot'], heart: ['Tarçın'], base: ['Amber'] },
+      variants: [{ id: 'v-1', label: '50 ml', volumeMl: 50, price: 1200, sku: 'S1', inStock: true }],
+      images: ['/images/products/perfume-1.jpg'],
+      rating: 4.5,
+      reviewCount: 2,
+      isFeatured: true,
+      isNew: false,
+      createdAt: '2026-01-01T00:00:00.000Z'
+    }
+
+    const ssrHtml = await renderToString(
+      createSSRApp(ProductCard, { product, isFavorite: true })
+    )
+    expect(ssrHtml).not.toContain('fill="currentColor"')
+
+    const wrapper = mount(ProductCard, {
+      props: { product, isFavorite: true },
+      global: {
+        stubs: {
+          NuxtLink: { template: '<a><slot /></a>' }
+        }
+      }
+    })
+    await nextTick()
+    expect(wrapper.find('path[fill="currentColor"]').exists()).toBe(true)
+  })
+
+  it('does not block firebase authReady on app:mounted hook', () => {
+    const pluginSource = readFileSync(
+      resolve(__dirname, '..', 'plugins', 'firebase.client.ts'),
+      'utf-8'
+    )
+    expect(pluginSource).not.toContain('appMountedPromise')
+    expect(pluginSource).toContain('authStore.markAuthReady')
   })
 })

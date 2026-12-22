@@ -76,22 +76,25 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-  function readCloudCacheFromStorage(): CartItem[] {
+  function readCloudCacheFromStorage(expectedUid?: string): CartItem[] {
     if (!import.meta.client) return []
     try {
       const raw = window.localStorage.getItem(CLOUD_CACHE_KEY)
       if (!raw) return []
       const parsed: unknown = JSON.parse(raw)
-      return Array.isArray(parsed) ? parsed.filter(isValidCartItem) : []
+      if (!parsed || typeof parsed !== 'object') return []
+      const record = parsed as { uid?: unknown; items?: unknown }
+      if (expectedUid && record.uid !== expectedUid) return []
+      return Array.isArray(record.items) ? record.items.filter(isValidCartItem) : []
     } catch {
       return []
     }
   }
 
-  function writeCloudCache(nextItems: CartItem[]): void {
+  function writeCloudCache(uid: string, nextItems: CartItem[]): void {
     if (!import.meta.client) return
     try {
-      window.localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(nextItems))
+      window.localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({ uid, items: nextItems }))
     } catch {
       // yoksay
     }
@@ -126,7 +129,7 @@ export const useCartStore = defineStore('cart', () => {
 
   async function persistToCloud(): Promise<void> {
     if (!import.meta.client || !syncedUid.value || !activeDb) return
-    writeCloudCache(items.value)
+    writeCloudCache(syncedUid.value, items.value)
     try {
       await setDoc(
         doc(activeDb, 'carts', syncedUid.value),
@@ -176,13 +179,13 @@ export const useCartStore = defineStore('cart', () => {
         }
       }
     } catch {
-      cloudItems = readCloudCacheFromStorage()
+      cloudItems = readCloudCacheFromStorage(uid)
     }
 
     const merged = mergeCartItems(guestItems, cloudItems)
     items.value = merged
     hydrated.value = true
-    writeCloudCache(merged)
+    writeCloudCache(uid, merged)
 
     if (guestItems.length > 0) {
       await persistToCloud()

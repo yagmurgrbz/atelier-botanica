@@ -13,24 +13,27 @@ export const useFavoritesStore = defineStore('favorites', () => {
 
   const count = computed(() => productIds.value.length)
 
-  function readCloudCache(): string[] {
+  function readCloudCache(expectedUid?: string): string[] {
     if (!import.meta.client) return []
     try {
       const raw = window.localStorage.getItem(FAVORITES_CLOUD_CACHE_KEY)
       if (!raw) return []
       const parsed: unknown = JSON.parse(raw)
-      return Array.isArray(parsed)
-        ? parsed.filter((id): id is string => typeof id === 'string')
+      if (!parsed || typeof parsed !== 'object') return []
+      const record = parsed as { uid?: unknown; productIds?: unknown }
+      if (expectedUid && record.uid !== expectedUid) return []
+      return Array.isArray(record.productIds)
+        ? record.productIds.filter((id): id is string => typeof id === 'string')
         : []
     } catch {
       return []
     }
   }
 
-  function writeCloudCache(ids: string[]): void {
+  function writeCloudCache(uid: string, ids: string[]): void {
     if (!import.meta.client) return
     try {
-      window.localStorage.setItem(FAVORITES_CLOUD_CACHE_KEY, JSON.stringify(ids))
+      window.localStorage.setItem(FAVORITES_CLOUD_CACHE_KEY, JSON.stringify({ uid, productIds: ids }))
     } catch {
       // yoksay
     }
@@ -56,7 +59,7 @@ export const useFavoritesStore = defineStore('favorites', () => {
 
   async function persistToCloud(): Promise<void> {
     if (!import.meta.client || !syncedUid.value || !activeDb) return
-    writeCloudCache(productIds.value)
+    writeCloudCache(syncedUid.value, productIds.value)
     try {
       await setDoc(
         doc(activeDb, 'favorites', syncedUid.value),
@@ -128,13 +131,13 @@ export const useFavoritesStore = defineStore('favorites', () => {
         }
       }
     } catch {
-      cloudIds = readCloudCache()
+      cloudIds = readCloudCache(uid)
     }
 
     const merged = Array.from(new Set([...cloudIds, ...localGuestIds]))
     productIds.value = merged
     hydrated.value = true
-    writeCloudCache(merged)
+    writeCloudCache(uid, merged)
 
     if (localGuestIds.length > 0) {
       await persistToCloud()

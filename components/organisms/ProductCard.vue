@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { Product } from '~/types'
 import AppImage from '../atoms/AppImage.vue'
 import AppBadge from '../atoms/AppBadge.vue'
@@ -22,6 +22,13 @@ const emit = defineEmits<{
 }>()
 
 const isHovered = ref(false)
+const isClientMounted = ref(false)
+
+onMounted(() => {
+  isClientMounted.value = true
+})
+
+const effectiveFavorite = computed(() => isClientMounted.value && props.isFavorite)
 
 const primaryVariant = computed(() => props.product.variants[0])
 const activeImage = computed(() => {
@@ -51,10 +58,10 @@ const activeImage = computed(() => {
         <button
           type="button"
           class="product-card__icon-action"
-          :aria-label="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
+          :aria-label="effectiveFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
           @click="emit('toggleFavorite', product)"
         >
-          <AppIcon :name="isFavorite ? 'heart-filled' : 'heart'" :size="15" />
+          <AppIcon :name="effectiveFavorite ? 'heart-filled' : 'heart'" :size="15" />
         </button>
         <button
           type="button"

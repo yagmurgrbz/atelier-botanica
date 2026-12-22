@@ -50,7 +50,7 @@ async function loadFavoriteProducts(): Promise<void> {
 }
 
 onMounted(loadFavoriteProducts)
-watch(favoriteIds, loadFavoriteProducts)
+watch(favoriteIds, loadFavoriteProducts, { deep: true })
 </script>
 
 <template>

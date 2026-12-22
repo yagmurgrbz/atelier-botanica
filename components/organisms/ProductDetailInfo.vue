@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import type { Product } from '~/types'
 import AppButton from '../atoms/AppButton.vue'
 import AppDivider from '../atoms/AppDivider.vue'
@@ -34,6 +34,13 @@ const emit = defineEmits<{
 
 const selectedVariantId = ref('')
 const quantity = ref(1)
+const isClientMounted = ref(false)
+
+onMounted(() => {
+  isClientMounted.value = true
+})
+
+const effectiveFavorite = computed(() => isClientMounted.value && props.isFavorite)
 
 watch(
   () => props.product,
@@ -96,11 +103,11 @@ function handleAdd(): void {
       <button
         type="button"
         class="pd-info__fav-btn"
-        :aria-label="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
-        :aria-pressed="isFavorite"
+        :aria-label="effectiveFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
+        :aria-pressed="effectiveFavorite"
         @click="emit('toggleFavorite', product)"
       >
-        <AppIcon :name="isFavorite ? 'heart-filled' : 'heart'" :size="20" />
+        <AppIcon :name="effectiveFavorite ? 'heart-filled' : 'heart'" :size="20" />
       </button>
     </div>
 
