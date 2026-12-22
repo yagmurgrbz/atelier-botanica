@@ -138,3 +138,15 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   - `pages/index.vue`: Masaüstünde sağ kenara sabitlenmiş **`İmza Kokunu Bul`** dikey tetikleyici sekmesi eklendi.
   - `pages/sustainability.vue` ve `pages/faq.vue`: Sürdürülebilirlik sayfasında dönüşümlü `#faf8f7` ve `#e8ebc8` bant renkleri; SSS sayfasında alt çizgili tam genişlik arama çubuğu uygulandı.
 - **Doğrulama:** `typecheck` (0 hata), `vitest run` (50/50), `nuxt build` ve `nuxt generate` (exit 0) geçti. Tarayıcıda `1440px`, `768px` ve `375px` çözünürlüklerde `0` konsol/hidrasyon hatası, `0` bozuk görsel ve `0` yatay taşma doğrulandı.
+
+---
+
+### 2026-12-23 — Çapraz Kategori Galeri Eşleştirmelerinin Düzeltilmesi, Yılbaşı & Tanıtım Kartı Görselleri ve Dürüst Kapsam Güncellemesi
+- **Tespit Edilen Sorunlar:**
+  1. `server-api/data/products.json` içinde 264/355 üründe kategori dışı görsel sızıntısı (parfüm galerisinde kolonya, el kremi `prod-279` galerisinde sıvı sabun ve parfüm görseli) tespit edildi.
+  2. `banners.json` içindeki Yılbaşı bannerı `hero-4.jpg`'yi tekrar kullanıyordu; `BrandPillarsSection.vue` kartları da genel ürün/banner görsellerini kullanıyordu.
+  3. `FEATURE_PARITY_CHECKLIST.md` ve `PROJECT_HANDOFF.md` içinde görsel kapsam tamamlanmış gibi görünüyordu.
+- **Uygulanan Düzeltmeler:**
+  - `hand-cream-detail.jpg`, `liquid-soap-detail.jpg`, `hair-mist-detail.jpg` ve `gift-set-detail.jpg` detay kırpmaları üretilip `products.json` güncellendi; `355/355` üründe kategori dışı görsel sızıntısı `0`a indirildi ve `tests/catalog-data.spec.ts` içine regresyon testi eklendi (`51/51` geçti).
+  - Özgün `public/images/banners/newyear-hero.svg` (Yılbaşı Özel hero) ve 4 konuya özel `public/images/pillars/{stores,heritage,sustainability,faq}.svg` görseli oluşturularak `banners.json` ve `BrandPillarsSection.vue` içine bağlandı.
+  - `image-generator` ile yeni fotorealistik yılbaşı/ürün fotoğrafı denemesi `HTTP 429 RESOURCE_EXHAUSTED` (`3h3m41s`) hatasına takıldığı için `FEATURE_PARITY_CHECKLIST.md` (`A1`, `V1`) ve `PROJECT_HANDOFF.md` **Kısmen tamamlandı** / açık görsel kısıtı ile güncellendi.

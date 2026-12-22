@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
 **Gereksinim Belgesi:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` *(Temel gereksinim kaynağı; Bölüm 3 kapsam ve görsel benzerlik kuralları güncellendi)*  
-**Mevcut Aşama:** Faz 0–7 ve kapsam tamamlama çalışmaları tamamlandı (`29 gerçek sayfa`, `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon / 12 mağaza`, `16 ürün + 4 banner görseli`, `50/50 Vitest`, `typecheck 0`, `build`/`generate` exit 0, `61` commit). **Teslim öncesi kalan kullanıcı adımları:** 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
+**Mevcut Aşama:** Teknik altyapı (Faz 0–7), bilgi sayfaları ve çapraz kategori galeri eşleştirmesi (`355/355`) tamamlandı (`29 gerçek sayfa`, `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon / 12 mağaza`, `51/51 Vitest`, `typecheck 0`, `build`/`generate` exit 0). **Görsel Kapsam Notu:** `16` temel stüdyo ürün fotoğrafı + `4` stüdyo detay kırpması + `1` Yılbaşı SVG hero + `4` tanıtım kartı SVG görseli mevcuttur; 355 ürün için daha fazla benzersiz ürün fotoğrafı `image-generator` kota sınırı (`HTTP 429`) nedeniyle üretilememiştir. **Teslim öncesi kalan kullanıcı adımları:** Kalan benzersiz ürün görselleri (kota sonrası veya izinli varlıklarla), 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**

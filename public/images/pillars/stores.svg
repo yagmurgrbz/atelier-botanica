@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f4f2ef"/>
+  <!-- Minimalist Architectural Map Grid -->
+  <g stroke="#e0dcd5" stroke-width="1.5" fill="none">
+    <path d="M0 140 L800 220 M0 380 L800 310 M180 0 L240 600 M560 0 L490 600"/>
+    <circle cx="400" cy="300" r="210" stroke-dasharray="6 6"/>
+  </g>
+  <!-- Boutique Facade & Pin -->
+  <g transform="translate(230, 145)">
+    <rect x="20" y="90" width="300" height="220" fill="#ffffff" stroke="#253830" stroke-width="2"/>
+    <path d="M70 310 L70 175 C70 130, 150 130, 150 175 L150 310" fill="#faf8f7" stroke="#253830" stroke-width="2"/>
+    <path d="M190 310 L190 175 C190 130, 270 130, 270 175 L270 310" fill="#faf8f7" stroke="#253830" stroke-width="2"/>
+    <rect x="10" y="72" width="320" height="22" fill="#253830"/>
+    <!-- Golden Location Pin -->
+    <path d="M295 20 C268 20, 248 41, 248 67 C248 102, 295 148, 295 148 C295 148, 342 102, 342 67 C342 41, 322 20, 295 20 Z" fill="#c9992b" stroke="#1f1b1f" stroke-width="2"/>
+    <circle cx="295" cy="67" r="16" fill="#ffffff"/>
+  </g>
+</svg>

@@ -109,4 +109,25 @@ describe('Catalog JSON Data Integrity', () => {
       expect(usedColSlugs.has(col.slug), `Collection has 0 products: ${col.slug}`).toBe(true)
     }
   })
+
+  it('has coherent category-matched product gallery images without cross-category leaks', () => {
+    const perfumeCats = new Set(['parfum', 'kadin-parfum', 'erkek-parfum', 'unisex-parfum', 'nis-parfum'])
+    for (const prod of products) {
+      if (perfumeCats.has(prod.categorySlug)) {
+        for (const img of prod.images) {
+          expect(img).toMatch(/\/images\/products\/perfume-[1-4]\.jpg$/)
+        }
+      }
+      if (prod.categorySlug === 'el-kremleri') {
+        for (const img of prod.images) {
+          expect(img).toMatch(/\/images\/products\/hand-cream(-detail)?\.jpg$/)
+        }
+      }
+      if (prod.categorySlug === 'sivi-sabun' || prod.categorySlug === 'sivi-sabun-refill') {
+        for (const img of prod.images) {
+          expect(img).toMatch(/\/images\/products\/liquid-soap(-detail)?\.jpg$/)
+        }
+      }
+    }
+  })
 })
