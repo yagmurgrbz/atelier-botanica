@@ -20,7 +20,7 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 | 2 | Template / Layout (`layouts/`) | 4 | **4** (`default`, `auth`, `checkout`, `account`) | ✅ Sağlandı | `layouts/{default,auth,checkout,account}.vue` |
 | 3 | Atom bileşeni | 15 | **16** | ✅ Sağlandı | `components/atoms/*.vue` (16 dosya) |
 | 4 | Molecule bileşeni | 12 | **14** (`MegaMenuPanel.vue` eklendi) | ✅ Sağlandı | `components/molecules/*.vue` (14 dosya) |
-| 5 | Organism bileşeni | 8 | **46** (`FindInStoreModal.vue` eklendi) | ✅ Sağlandı | `components/organisms/*.vue` (46 dosya) |
+| 5 | Organism bileşeni | 8 | **47** (`FindInStoreModal.vue`, `GuestCheckoutForm.vue` eklendi) | ✅ Sağlandı | `components/organisms/*.vue` (47 dosya) |
 | 6 | Pinia store | 5 | **5** | ✅ Sağlandı | `stores/{auth,cart,catalog,favorites,ui}.ts` |
 | 7 | Composable | 6 | **8** | ✅ Sağlandı | `composables/use{Auth,Cart,Debounce,Favorites,FirestoreData,FormValidation,Products,Toast}.ts` |
 | 8 | Route middleware | 3 | **3** | ✅ Sağlandı | `middleware/{auth,cart-not-empty,guest}.ts` |
@@ -29,14 +29,14 @@ Aşağıdaki değerler dokümantasyondan kopyalanmamış, doğrudan proje kaynak
 | 11 | Katalog örnek veri alt sınırı | 100 ürün / 10 kat. / 8 marka | **355 ürün (765 varyant) / 30 kat. (5 ana + 25 alt) / 8 marka / 26 koleksiyon** (+ 4 kampanya, 4 banner, 6 mağaza) | ✅ Tam Kapsam Sağlandı | `server-api/data/*.json` |
 | 12 | Firebase koleksiyonu | 4 | **6** (`users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`) | ✅ Sağlandı | `firestore.rules`, `firestore.indexes.json` |
 | 13 | Render modu dağılımı | SSR 6 · SSG 4 · CSR 2 | **SSR 8 · SSG 6 · CSR 12** | ✅ Sağlandı | `nuxt.config.ts` (`routeRules`) |
-| 14 | TypeScript tip / arayüz | 12 | **24 dışa aktarılan tip/arayüz** (20 interface + 4 type) | ✅ Sağlandı | `types/{api,catalog,order,product,user}.ts` |
+| 14 | TypeScript tip / arayüz | 12 | **27 dışa aktarılan tip/arayüz** (23 interface + 4 type) | ✅ Sağlandı | `types/{api,catalog,order,product,user}.ts` |
 | 15 | TypeScript `strict: true` ve sıfır `any` | `strict: true`, 0 `any` | `strict: true`, **0 açık `any` / `@ts-ignore`**, `typecheck` 0 hata | ✅ Sağlandı | `tsconfig.json`, `nuxt.config.ts`, `npm.cmd run typecheck` |
 | 16 | `<script setup lang="ts">` | Tüm script blokları | Script içeren tüm `.vue` dosyalarında **%100** (`layouts/default.vue` ve `layouts/auth.vue` yalnızca `<template>` + `<style>`) | ✅ Sağlandı | `components/`, `layouts/`, `pages/`, `app.vue`, `error.vue` |
 | 17 | Form doğrulaması | 4 form | **6 form** (`AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal`) | ✅ Sağlandı | `components/organisms/*.vue` + `composables/useFormValidation.ts` |
 | 18 | Responsive kırılım | 3 | **3** (Mobil `<768px`, Tablet `768–1023px`, Masaüstü `>=1024px`) | ✅ Sağlandı | `assets/css/tokens.css`, `assets/css/main.css` |
 | 19 | Git commit geçmişi | 50 | **43 commit** (`main` dalı) | 🟡 Devam Ediyor | `git rev-list --count HEAD` → `43` (Faz 5.5–6 commitleriyle 50+ olacak) |
 | 20 | `AI-LOG.md` kayıt sayısı | 10 | **11 gerçek kayıt** *(Başlıkta Kayıt 4'ten 6'ya atlanmış, toplam 11 kayıt var)* | ✅ Sağlandı | `AI-LOG.md` |
-| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 48/48 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
+| 21 | Vitest birim/entegrasyon testleri | Bonus | **7 dosya, 50/50 test geçti** | ✅ Sağlandı | `tests/*.spec.ts` (`npm.cmd test`) |
 
 ---
 
@@ -120,7 +120,7 @@ Durum kodları:
 | # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: |
 | C1 | **Mini Sepet Çekmecesi (`MiniCartDrawer`):** Adet artırma/azaltma, silme, ücretsiz kargo barı (hedef: 3000 TL, proje: 1500 TL), sepette çapraz satış ürünleri | Adet/silme/ücretsiz kargo barı/Sepeti Görüntüle/Ödemeye Geç mevcut; sepette önerilen ürünler yok | `components/organisms/MiniCartDrawer.vue` | Tamamlandı | İsteğe bağlı ücretsiz kargo eşiğini (ör. 3000 TL) hedef siteyle hizalama ve önerilen ürünler ekleme | P2 · Faz 5.5.3 |
-| C2 | **Sepet Sayfası & Hediye Paketi / Kupon:** `Hediye Paketi İstiyorum` (Hediye Baş Harfi + Hediye Notu), kupon kodu alanı, çapraz satış | `pages/cart.vue` içinde sepet listesi ve özet var; hediye paketi/notu ve kupon simülasyonu yok | `pages/cart.vue`, `components/organisms/CartList.vue`, `components/organisms/CheckoutSummary.vue` | Kısmen tamamlandı | Sepet sayfasına **Kupon Kodu** (ör. `TANISMA10` %10 indirim simülasyonu) ve **Hediye Paketi / Hediye Notu** seçeneklerinin eklenmesi | P1 · Faz 5.5.3 |
+| C2 | **Sepet Sayfası & Hediye Paketi / Kupon:** `Hediye Paketi İstiyorum` (Hediye Baş Harfi + Hediye Notu), kupon kodu alanı, çapraz satış | `pages/cart.vue`, `stores/cart.ts`, `utils/cartExtras.ts` ve `CheckoutSummary.vue` üzerinde aktif/süresi dolmuş/geçersiz kupon kontrolü (`BOTANICA10`, `TANISMA10`, `ATELIER15`, `YILBASI2025`), hediye paketi (+49,90 TL) ve hediye notu eklendi; ödeme ve sipariş onayına aktarılıyor | `utils/cartExtras.ts`, `stores/cart.ts`, `composables/useCart.ts`, `pages/cart.vue`, `components/organisms/CheckoutSummary.vue` | **Tamamlandı** | Korunacak | Faz 5.5.3 (Tamamlandı) |
 | C3 | **Favoriler:** Kalp ikonuyla ekleme/çıkarma, giriş yapmayan misafiri giriş modalına/sayfasına yönlendirme, `/account/favorites` listesi | Tam çalışıyor (Firestore + Auth) | `composables/useFavorites.ts`, `stores/favorites.ts`, `pages/account/favorites.vue` | Tamamlandı | Korunacak | - |
 
 ---
@@ -138,8 +138,8 @@ Durum kodları:
 
 | # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: |
-| P1 | **Misafir Olarak Ödeme (Guest Checkout):** `/orders/checkout/` ekranında `Giriş Yap` yanında `Misafir Olarak Ödeme` (E-posta + Telefon + KVKK onayı ile üye olmadan devam etme) | `/checkout` sayfasında `middleware: ['auth', 'cart-not-empty']` olduğu için **misafir kullanıcı zorunlu olarak `/login` sayfasına yönlendiriliyor** | `pages/checkout.vue`, `middleware/auth.ts`, `stores/cart.ts` | **Eksik** | **Misafir Ödeme Akışı:** Sepet doluysa misafir kullanıcıların e-posta + telefon + KVKK onayı ile misafir teslimat adresi girerek simüle edilmiş sipariş oluşturabilmesi (sipariş özeti `localStorage`/oturum veya onay ekranında görüntülenir; üye ise Firestore `orders` koleksiyonuna yazılır) | **P0 · Faz 5.5.3** |
-| P2 | **Çok Adımlı Ödeme & Onay:** `1. Adres & Kargo` → `2. Ödeme Seçenekleri` → `3. Onay` | 3 adımlı ödeme (`CheckoutStepper`, `AddressSelector`, kargo seçimi, `PaymentSimulationForm`, `OrderConfirmationCard`) üyeler için tam çalışıyor | `pages/checkout.vue`, `pages/order-confirmation/[id].vue` | Kısmen tamamlandı | Üye + misafir akışlarının tek çatı altında sorunsuz çalışması, hediye/kupon bilgisinin sipariş özetine taşınması | **P0 · Faz 5.5.3** |
+| P1 | **Misafir Olarak Ödeme (Guest Checkout):** `/orders/checkout/` ekranında `Giriş Yap` yanında `Misafir Olarak Ödeme` (E-posta + Telefon + KVKK onayı ile üye olmadan devam etme) | `GuestCheckoutForm.vue`, `pages/checkout.vue` ve `pages/order-confirmation/[id].vue` ile misafir olarak iletişim/adres/KVKK doğrulamalı 3 adımlı ödeme simülasyonu ve güvenli yerel `GuestOrder` modeli tamamlandı (Firestore kuralları gevşetilmedi) | `components/organisms/GuestCheckoutForm.vue`, `components/organisms/OrderConfirmationCard.vue`, `pages/checkout.vue`, `pages/order-confirmation/[id].vue`, `types/order.ts`, `utils/cartExtras.ts` | **Tamamlandı** | Korunacak | Faz 5.5.3 (Tamamlandı) |
+| P2 | **Çok Adımlı Ödeme & Onay:** `1. Adres & Kargo` → `2. Ödeme Seçenekleri` → `3. Onay` | Üye (Firestore `orders`) ve misafir (`GuestOrder`) akışları tek ödeme & onay akışında indirim/hediye paketi/hediye notu desteğiyle birleştirildi | `pages/checkout.vue`, `pages/order-confirmation/[id].vue`, `components/organisms/OrderConfirmationCard.vue` | **Tamamlandı** | Korunacak | Faz 5.5.3 (Tamamlandı) |
 
 ---
 
@@ -147,7 +147,7 @@ Durum kodları:
 
 | # | Hedef Sitedeki İşlev / Kapsam | Mevcut Projedeki Karşılığı | İlgili Kaynak Dosyaları | Durum | Yapılması Gereken Geliştirmeler | Öncelik & Faz |
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: |
-| T1 | **Adres Formu Alanları:** `Adres Başlığı`, `Ad Soyad`, `Telefon Numarası`, `İl`, `İlçe`, `Posta Kodu` / `Açık Adres`, `Fatura Adresi` / `Bireysel-Kurumsal` | `types/user.ts` (`Address`) ve `firestore.rules` içinde **`phone` ve `postalCode` alanları tanımlı**, ancak `AddressModal.vue` formunda **Telefon ve Posta Kodu inputları UI'a eklenmemiş** (boş string kaydediliyor) | `components/organisms/AddressModal.vue`, `types/user.ts`, `firestore.rules` | **Kısmen tamamlandı** | `AddressModal.vue` içine **Telefon Numarası** (doğrulamalı, zorunlu) ve **Posta Kodu** alanlarının eklenmesi; ayrıca teslimat adımında *Fatura Adresi Aynı* seçeneğinin eklenmesi | **P0 · Faz 5.5.3** |
+| T1 | **Adres Formu Alanları:** `Adres Başlığı`, `Ad Soyad`, `Telefon Numarası`, `İl`, `İlçe`, `Posta Kodu` / `Açık Adres`, `Fatura Adresi` / `Bireysel-Kurumsal` | `AddressModal.vue` içine Türkçe doğrulamalı **Telefon Numarası** ve **Posta Kodu** alanları ile ekleme/düzenleme (`initialAddress`) desteği eklendi; `AddressBook.vue` ve `pages/account/addresses.vue` üzerinde ekleme/düzenleme/silme tamamlandı (eski adreslerle geriye dönük uyumlu) | `components/organisms/AddressModal.vue`, `components/organisms/AddressBook.vue`, `pages/account/addresses.vue`, `types/user.ts`, `firestore.rules` | **Tamamlandı** | Korunacak | Faz 5.5.3 (Tamamlandı) |
 | T2 | **Kargo Seçenekleri:** Standart Teslimat (3000 TL üzeri ücretsiz), Aynı Gün Teslimat, Hızlı Teslimat | `Standart Kargo` (1500 TL üzeri ücretsiz) + `Hızlı Kargo` mevcut | `pages/checkout.vue`, `types/order.ts` | Tamamlandı | Teslimat açıklamalarını hedef sitedeki seçeneklerle (Standart / Aynı Gün / Hızlı) uyumlu hale getirme | P2 · Faz 5.5.3 |
 
 ---

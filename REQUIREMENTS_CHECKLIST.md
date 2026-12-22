@@ -16,7 +16,7 @@
 | 2 | Template / Layout (`layouts/`) | 4 | 4 | 4 | ✅ Tamamlandı | `layouts/{default,auth,checkout,account}.vue` | 4 layout geliştirildi; veri çekme yok |
 | 3 | Atom bileşeni | 15 | 16 | 16 | ✅ Tamamlandı | `components/atoms/*.vue` | 16 atom geliştirildi ve test edildi |
 | 4 | Molecule bileşeni | 12 | 14 | 14 | ✅ Tamamlandı | `components/molecules/*.vue` | 14 molecule geliştirildi ve test edildi |
-| 5 | Organism bileşeni | 8 | 33 | 46 | ✅ Asgari Sağlandı | `components/organisms/*.vue` | 46 organism geliştirildi (`FindInStoreModal` dahil) |
+| 5 | Organism bileşeni | 8 | 33 | 47 | ✅ Asgari Sağlandı | `components/organisms/*.vue` | 47 organism geliştirildi (`FindInStoreModal`, `GuestCheckoutForm` dahil) |
 | 6 | Pinia Store | 5 | 5 | 5 | ✅ Tamamlandı | `stores/{auth,cart,favorites,catalog,ui}.ts` | Firestore sync & logout temizliği eklendi |
 | 7 | Composable | 6 | 7 | 8 | ✅ Tamamlandı | `composables/*.ts` | 7 temel + `useFirestoreData.ts` |
 | 8 | Route Middleware | 3 | 3 | 3 | ✅ Tamamlandı | `middleware/{auth,guest,cart-not-empty}.ts` | 3 middleware oluşturuldu ve derlendi |
@@ -27,7 +27,7 @@
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 20 | ✅ Tamamlandı | `types/*.ts` | `StoreLocation` eklendi; `npm run typecheck` hatasız |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 6 form | ✅ Tamamlandı | `AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal` | İstemci doğrulamaları aktif |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 48+ | 🟡 Devam Ediyor | `.git/` | Faz 0–5.5.3 gerçek yerel commitler (`main` dalı) |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 53+ | ✅ Tamamlandı | `.git/` | Faz 0–5.5 gerçek yerel commitler (`main` dalı) |
 
 ---
 
@@ -62,7 +62,7 @@
 | 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Faz 6'da hazırlanacak |
 | 36 | Temiz `npm install` sonrası 1–2 komutla çalışma | ⬜ Bekliyor | `package.json` | Faz 6'da doğrulanacak |
-| 37 | Hedef site kapsam & UX denetimi (`FEATURE_PARITY_CHECKLIST.md`) | ⬜ Bekliyor | `FEATURE_PARITY_CHECKLIST.md` | Faz 5.5'te hazırlanacak |
+| 37 | Hedef site kapsam & UX denetimi (`FEATURE_PARITY_CHECKLIST.md`) | ✅ Tamamlandı | `FEATURE_PARITY_CHECKLIST.md` | Faz 5.5 kapsamında oluşturuldu ve doğrulandı |
 
 ---
 
@@ -70,7 +70,7 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 48/48 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | 🟡 Devam Ediyor | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 50/50 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
 | B2 | Lighthouse performans skoru ≥ 80 | ⬜ Bekliyor | - | Faz 6'da ölçülecek |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import type { Order } from '~/types'
+import type { GuestOrder, Order, OrderExtras } from '~/types'
+import { useAuth } from '~/composables/useAuth'
 import { useFirestoreData } from '~/composables/useFirestoreData'
+import { findGuestOrderById, readOrderExtras } from '~/utils/cartExtras'
 import OrderConfirmationCard from '~/components/organisms/OrderConfirmationCard.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
 
 definePageMeta({
-  layout: false,
-  middleware: ['auth']
+  layout: false
 })
 
 useSeoMeta({
@@ -19,10 +20,12 @@ useSeoMeta({
 })
 
 const route = useRoute()
+const { isAuthenticated } = useAuth()
 const { fetchOrderById } = useFirestoreData()
 
 const orderId = computed(() => String(route.params.id ?? ''))
-const order = ref<Order | null>(null)
+const order = ref<Order | GuestOrder | null>(null)
+const orderExtras = ref<OrderExtras | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
 
@@ -30,7 +33,22 @@ async function loadOrder(): Promise<void> {
   loading.value = true
   error.value = null
   try {
-    order.value = await fetchOrderById(orderId.value)
+    const guestMatch = findGuestOrderById(orderId.value)
+    if (guestMatch) {
+      order.value = guestMatch
+      return
+    }
+
+    if (isAuthenticated.value) {
+      const cloudOrder = await fetchOrderById(orderId.value)
+      if (cloudOrder) {
+        order.value = cloudOrder
+        orderExtras.value = readOrderExtras(cloudOrder.id)
+        return
+      }
+    }
+
+    order.value = null
   } catch (err) {
     error.value = err instanceof Error ? err.message : 'Sipariş bilgisi alınırken bir hata oluştu.'
   } finally {
@@ -55,7 +73,7 @@ onMounted(loadOrder)
       </EmptyState>
     </div>
 
-    <OrderConfirmationCard v-else-if="order" :order="order" />
+    <OrderConfirmationCard v-else-if="order" :order="order" :extras="orderExtras" />
 
     <EmptyState
       v-else
@@ -63,8 +81,8 @@ onMounted(loadOrder)
       description="Bu sipariş numarasına erişim yetkiniz yok veya kayıt bulunamadı."
     >
       <template #action>
-        <NuxtLink to="/account/orders">
-          <AppButton variant="dark">Siparişlerime Git</AppButton>
+        <NuxtLink to="/">
+          <AppButton variant="dark">Ana Sayfaya Dön</AppButton>
         </NuxtLink>
       </template>
     </EmptyState>

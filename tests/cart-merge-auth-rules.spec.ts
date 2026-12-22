@@ -5,6 +5,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import type { CartItem, Product } from '../types'
 import { mergeCartItems } from '../utils/cartMerge'
 import { formatOrderStatus, formatShippingMethod } from '../utils/orderStatus'
+import { computeCartTotals, validateCoupon } from '../utils/cartExtras'
 import { useCartStore } from '../stores/cart'
 import { useFavoritesStore } from '../stores/favorites'
 import { useAuthStore } from '../stores/auth'
@@ -150,5 +151,42 @@ describe('Phase 5 Cart Merge, Auth Reset & Firestore Rules', () => {
     const groups = parsed.indexes.map((i) => i.collectionGroup)
     expect(groups).toContain('orders')
     expect(groups).toContain('reviews')
+  })
+
+  it('validates active, expired, minimum-subtotal and invalid coupons and computes cart totals consistently', () => {
+    const valid = validateCoupon('botanica10', 1000)
+    expect(valid.valid).toBe(true)
+    expect(valid.discountAmount).toBe(100)
+
+    const minFail = validateCoupon('ATELIER15', 1500)
+    expect(minFail.valid).toBe(false)
+
+    const expired = validateCoupon('YILBASI2025', 1500)
+    expect(expired.valid).toBe(false)
+    expect(expired.message).toContain('süresi dolmuştur')
+
+    const invalid = validateCoupon('OLMAYAN99', 1500)
+    expect(invalid.valid).toBe(false)
+
+    const totals = computeCartTotals({
+      subtotal: 1600,
+      couponCode: 'BOTANICA10',
+      giftWrap: true
+    })
+    expect(totals.discountAmount).toBe(160)
+    expect(totals.discountedSubtotal).toBe(1440)
+    expect(totals.giftWrapCost).toBe(49.9)
+    expect(totals.shippingCost).toBe(89.9)
+    expect(totals.total).toBe(1579.8)
+
+    const cart = useCartStore()
+    cart.addItem(sampleProduct, 'v-50', 2)
+    expect(cart.applyCoupon('BOTANICA10').ok).toBe(true)
+    cart.setGiftOptions(true, 'Mutlu yıllar!')
+    expect(cart.discountAmount).toBeGreaterThan(0)
+    expect(cart.giftWrapCost).toBe(49.9)
+    cart.clearCart()
+    expect(cart.couponCode).toBe('')
+    expect(cart.giftWrap).toBe(false)
   })
 })

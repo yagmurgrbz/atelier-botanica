@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import type { Address, ShippingMethod } from '~/types'
+import type { Address, GuestOrder, ShippingMethod } from '~/types'
+import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
 import { useFirestoreData, type AddressInput } from '~/composables/useFirestoreData'
 import { useUiStore } from '~/stores/ui'
+import { saveGuestOrder, saveOrderExtras } from '~/utils/cartExtras'
 import CheckoutStepper from '~/components/organisms/CheckoutStepper.vue'
 import AddressSelector from '~/components/organisms/AddressSelector.vue'
+import GuestCheckoutForm, { type GuestCheckoutPayload } from '~/components/organisms/GuestCheckoutForm.vue'
 import PaymentSimulationForm from '~/components/organisms/PaymentSimulationForm.vue'
 import CheckoutSummary from '~/components/organisms/CheckoutSummary.vue'
 import AddressModal from '~/components/organisms/AddressModal.vue'
@@ -16,7 +19,7 @@ import AppPrice from '~/components/atoms/AppPrice.vue'
 
 definePageMeta({
   layout: false,
-  middleware: ['auth', 'cart-not-empty']
+  middleware: ['cart-not-empty']
 })
 
 useSeoMeta({
@@ -26,25 +29,47 @@ useSeoMeta({
 
 const router = useRouter()
 const uiStore = useUiStore()
-const { items, totalCount, subtotal } = useCart()
+const { isAuthenticated } = useAuth()
+const {
+  items,
+  totalCount,
+  subtotal,
+  couponCode,
+  giftWrap,
+  giftNote,
+  discountAmount,
+  giftWrapCost,
+  clearCart
+} = useCart()
 const { fetchAddresses, addAddress, createOrder, isPlacingOrder } = useFirestoreData()
 
 const step = ref<1 | 2 | 3>(1)
 const addresses = ref<Address[]>([])
-const loadingAddresses = ref(true)
+const loadingAddresses = ref(false)
 const addressError = ref<string | null>(null)
 const selectedAddressId = ref('')
 const shippingMethod = ref<ShippingMethod>('standard')
 const isAddressModalOpen = ref(false)
+const guestCheckoutData = ref<GuestCheckoutPayload | null>(null)
+const isPlacingGuestOrder = ref(false)
+
+const discountedSubtotal = computed(() => Math.max(0, subtotal.value - discountAmount.value))
 
 const effectiveShippingCost = computed(() => {
   if (shippingMethod.value === 'express') return 149.9
-  return subtotal.value >= 1500 ? 0 : 89.9
+  return discountedSubtotal.value >= 1500 ? 0 : 89.9
 })
 
-const grandTotal = computed(() => subtotal.value + effectiveShippingCost.value)
+const grandTotal = computed(
+  () => discountedSubtotal.value + giftWrapCost.value + effectiveShippingCost.value
+)
 
 async function loadAddresses(): Promise<void> {
+  if (!isAuthenticated.value) {
+    addresses.value = []
+    loadingAddresses.value = false
+    return
+  }
   loadingAddresses.value = true
   addressError.value = null
   try {
@@ -61,6 +86,11 @@ async function loadAddresses(): Promise<void> {
 }
 
 onMounted(loadAddresses)
+watch(isAuthenticated, (authed) => {
+  if (authed) {
+    void loadAddresses()
+  }
+})
 
 async function handleSaveAddress(draft: AddressInput): Promise<void> {
   const created = await addAddress(draft)
@@ -79,24 +109,74 @@ function goToShipping(): void {
   step.value = 2
 }
 
-async function handleConfirmOrder(): Promise<void> {
-  if (isPlacingOrder.value) return
-  if (!selectedAddressId.value) {
-    uiStore.addToast('Teslimat adresi seçilmedi.', 'error')
+function handleGuestStepSubmit(payload: GuestCheckoutPayload): void {
+  guestCheckoutData.value = payload
+  step.value = 2
+}
+
+async function handleConfirmOrder(paymentPayload: { paymentLabel: string; note: string }): Promise<void> {
+  if (isPlacingOrder.value || isPlacingGuestOrder.value) return
+
+  const orderExtras = {
+    couponCode: couponCode.value || undefined,
+    discountAmount: discountAmount.value > 0 ? discountAmount.value : undefined,
+    giftWrap: giftWrap.value || undefined,
+    giftWrapCost: giftWrapCost.value > 0 ? giftWrapCost.value : undefined,
+    giftNote: giftNote.value || paymentPayload.note || undefined
+  }
+
+  if (isAuthenticated.value) {
+    if (!selectedAddressId.value) {
+      uiStore.addToast('Teslimat adresi seçilmedi.', 'error')
+      return
+    }
+
+    const order = await createOrder({
+      shippingAddressId: selectedAddressId.value,
+      shippingMethod: shippingMethod.value,
+      items: items.value,
+      subtotal: subtotal.value,
+      shippingCost: effectiveShippingCost.value,
+      total: grandTotal.value
+    })
+
+    if (order) {
+      saveOrderExtras(order.id, orderExtras)
+      await router.push(`/order-confirmation/${order.id}`)
+    }
     return
   }
 
-  const order = await createOrder({
-    shippingAddressId: selectedAddressId.value,
-    shippingMethod: shippingMethod.value,
-    items: items.value,
-    subtotal: subtotal.value,
-    shippingCost: effectiveShippingCost.value,
-    total: grandTotal.value
-  })
+  if (!guestCheckoutData.value) {
+    uiStore.addToast('Lütfen misafir iletişim ve teslimat bilgilerini doldurun.', 'warning')
+    step.value = 1
+    return
+  }
 
-  if (order) {
-    await router.push(`/order-confirmation/${order.id}`)
+  isPlacingGuestOrder.value = true
+  try {
+    const id = `GST-${Date.now().toString().slice(-6)}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`
+    const guestOrder: GuestOrder = {
+      id,
+      isGuest: true,
+      guestEmail: guestCheckoutData.value.email,
+      guestPhone: guestCheckoutData.value.phone,
+      shippingAddress: { ...guestCheckoutData.value.address },
+      items: items.value.map((item) => ({ ...item })),
+      shippingMethod: shippingMethod.value,
+      subtotal: subtotal.value,
+      shippingCost: effectiveShippingCost.value,
+      total: grandTotal.value,
+      status: 'confirmed',
+      createdAt: new Date().toISOString(),
+      ...orderExtras
+    }
+    saveGuestOrder(guestOrder)
+    clearCart()
+    uiStore.addToast('Misafir siparişiniz başarıyla oluşturuldu.', 'success')
+    await router.push(`/order-confirmation/${guestOrder.id}`)
+  } finally {
+    isPlacingGuestOrder.value = false
   }
 }
 </script>
@@ -108,26 +188,35 @@ async function handleConfirmOrder(): Promise<void> {
     <div class="checkout-page__grid">
       <div class="checkout-page__main">
         <template v-if="step === 1">
-          <div v-if="addressError" role="alert">
-            <EmptyState title="Teslimat adresleri yüklenemedi" :description="addressError">
-              <template #action>
-                <AppButton variant="outline" @click="loadAddresses">Tekrar Dene</AppButton>
-              </template>
-            </EmptyState>
-          </div>
-          <AddressSelector
+          <template v-if="isAuthenticated">
+            <div v-if="addressError" role="alert">
+              <EmptyState title="Teslimat adresleri yüklenemedi" :description="addressError">
+                <template #action>
+                  <AppButton variant="outline" @click="loadAddresses">Tekrar Dene</AppButton>
+                </template>
+              </EmptyState>
+            </div>
+            <AddressSelector
+              v-else
+              v-model:selected-id="selectedAddressId"
+              :addresses="addresses"
+              :loading="loadingAddresses"
+              @add-new="isAddressModalOpen = true"
+            />
+            <div class="checkout-page__nav">
+              <NuxtLink to="/cart">
+                <AppButton variant="outline">Sepete Dön</AppButton>
+              </NuxtLink>
+              <AppButton variant="dark" @click="goToShipping">Kargo Adımına Geç</AppButton>
+            </div>
+          </template>
+
+          <GuestCheckoutForm
             v-else
-            v-model:selected-id="selectedAddressId"
-            :addresses="addresses"
-            :loading="loadingAddresses"
-            @add-new="isAddressModalOpen = true"
+            @submit="handleGuestStepSubmit"
+            @open-login="uiStore.openAuthModal()"
+            @back-to-cart="router.push('/cart')"
           />
-          <div class="checkout-page__nav">
-            <NuxtLink to="/cart">
-              <AppButton variant="outline">Sepete Dön</AppButton>
-            </NuxtLink>
-            <AppButton variant="dark" @click="goToShipping">Kargo Adımına Geç</AppButton>
-          </div>
         </template>
 
         <template v-else-if="step === 2">
@@ -140,7 +229,7 @@ async function handleConfirmOrder(): Promise<void> {
                 <strong>Standart Kargo (1–3 İş Günü)</strong>
                 <span>1.500 TL üzeri siparişlerde ücretsiz</span>
               </div>
-              <AppPrice :amount="subtotal >= 1500 ? 0 : 89.9" size="sm" />
+              <AppPrice :amount="discountedSubtotal >= 1500 ? 0 : 89.9" size="sm" />
             </label>
 
             <label class="shipping-option" :class="{ 'is-selected': shippingMethod === 'express' }">
@@ -153,7 +242,7 @@ async function handleConfirmOrder(): Promise<void> {
             </label>
 
             <div class="checkout-page__nav">
-              <AppButton variant="outline" @click="step = 1">Adres Seçimine Dön</AppButton>
+              <AppButton variant="outline" @click="step = 1">Adres Bilgilerine Dön</AppButton>
               <AppButton variant="dark" @click="step = 3">Ödeme Adımına Geç</AppButton>
             </div>
           </section>
@@ -161,7 +250,7 @@ async function handleConfirmOrder(): Promise<void> {
 
         <template v-else>
           <PaymentSimulationForm
-            :submitting="isPlacingOrder"
+            :submitting="isPlacingOrder || isPlacingGuestOrder"
             @back="step = 2"
             @confirm-order="handleConfirmOrder"
           />
@@ -170,6 +259,10 @@ async function handleConfirmOrder(): Promise<void> {
 
       <CheckoutSummary
         :subtotal="subtotal"
+        :coupon-code="couponCode"
+        :discount-amount="discountAmount"
+        :gift-wrap="giftWrap"
+        :gift-wrap-cost="giftWrapCost"
         :shipping-cost="effectiveShippingCost"
         :item-count="totalCount"
       />

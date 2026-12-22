@@ -14,6 +14,9 @@ import ProductDetailInfo from '../components/organisms/ProductDetailInfo.vue'
 import FindInStoreModal from '../components/organisms/FindInStoreModal.vue'
 import MobileMenuDrawer from '../components/organisms/MobileMenuDrawer.vue'
 import FilterSidebar from '../components/organisms/FilterSidebar.vue'
+import AddressModal from '../components/organisms/AddressModal.vue'
+import GuestCheckoutForm from '../components/organisms/GuestCheckoutForm.vue'
+import OrderConfirmationCard from '../components/organisms/OrderConfirmationCard.vue'
 import AppHeader from '../components/organisms/AppHeader.vue'
 import ProductReviews from '../components/organisms/ProductReviews.vue'
 
@@ -300,5 +303,104 @@ describe('UI & Review Regressions', () => {
     expect(storeModal.findAll('.store-modal__item').length).toBe(2)
     await storeModal.find('input[type="search"]').setValue('Ankara')
     expect(storeModal.findAll('.store-modal__item').length).toBe(1)
+  })
+
+  it('validates AddressModal phone/postalCode, supports edit mode, GuestCheckoutForm, and OrderConfirmationCard', async () => {
+    const addrModal = mount(AddressModal, {
+      props: {
+        isOpen: true,
+        initialAddress: {
+          id: 'addr-1',
+          userId: 'u-1',
+          title: 'Ev',
+          fullName: 'Ayşe Yılmaz',
+          phone: '',
+          city: 'İstanbul',
+          district: 'Şişli',
+          addressLine: 'Abdi İpekçi Cad. No: 10 D: 4',
+          postalCode: '',
+          isDefault: true
+        }
+      },
+      global: { stubs: { Teleport: true } }
+    })
+
+    // Submitting without phone shows Turkish validation error
+    await addrModal.find('form').trigger('submit.prevent')
+    expect(addrModal.text()).toContain('Geçerli bir telefon numarası girin')
+
+    await addrModal.find('#addr-phone').setValue('05321234567')
+    await addrModal.find('#addr-postal').setValue('34367')
+    await addrModal.find('form').trigger('submit.prevent')
+    expect(addrModal.emitted('save')?.[0]?.[0]).toMatchObject({
+      title: 'Ev',
+      phone: '05321234567',
+      postalCode: '34367'
+    })
+
+    const guestForm = mount(GuestCheckoutForm)
+    await guestForm.find('#guest-email').setValue('misafir@ornek.com')
+    await guestForm.find('#guest-phone').setValue('05321234567')
+    await guestForm.find('#guest-name').setValue('Mehmet Demir')
+    await guestForm.find('#guest-city').setValue('İstanbul')
+    await guestForm.find('#guest-district').setValue('Beşiktaş')
+    await guestForm.find('#guest-postal').setValue('34353')
+    await guestForm.find('#guest-address').setValue('Barbaros Bulvarı No: 22 Daire 5')
+    await guestForm.find('input[type="checkbox"]').setValue(true)
+    await guestForm.find('form').trigger('submit.prevent')
+    expect(guestForm.emitted('submit')?.[0]?.[0]).toMatchObject({
+      email: 'misafir@ornek.com',
+      phone: '05321234567'
+    })
+
+    const confirmCard = mount(OrderConfirmationCard, {
+      props: {
+        order: {
+          id: 'GST-123456-ABC',
+          isGuest: true,
+          guestEmail: 'misafir@ornek.com',
+          guestPhone: '05321234567',
+          shippingAddress: {
+            fullName: 'Mehmet Demir',
+            phone: '05321234567',
+            city: 'İstanbul',
+            district: 'Beşiktaş',
+            postalCode: '34353',
+            addressLine: 'Barbaros Bulvarı No: 22 Daire 5'
+          },
+          items: [
+            {
+              productId: 'prod-001',
+              variantId: 'prod-001-v1',
+              title: 'İstanbul EDP',
+              variantLabel: '50 ml',
+              price: 1650,
+              quantity: 1,
+              image: '/images/products/perfume-1.jpg',
+              slug: 'istanbul-parfum-1'
+            }
+          ],
+          couponCode: 'BOTANICA10',
+          discountAmount: 165,
+          giftWrap: true,
+          giftWrapCost: 49.9,
+          giftNote: 'İyi günlerde kullanın',
+          shippingMethod: 'standard',
+          subtotal: 1650,
+          shippingCost: 89.9,
+          total: 1624.8,
+          status: 'confirmed',
+          createdAt: '2026-12-22T19:00:00.000Z'
+        }
+      },
+      global: {
+        stubs: {
+          NuxtLink: { props: ['to'], template: '<a :href="to"><slot /></a>' }
+        }
+      }
+    })
+    expect(confirmCard.text()).toContain('Misafir Sipariş Onayı')
+    expect(confirmCard.text()).toContain('BOTANICA10')
+    expect(confirmCard.text()).toContain('İyi günlerde kullanın')
   })
 })

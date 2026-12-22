@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — Atelier Rebul E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
 **Gereksinim Belgesi:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` *(Bölüm 3 görsel benzerlik beklentisi güncellendi)*  
-**Mevcut Aşama:** Faz 0–5 ve **Faz 5.5.1–5.5.2** tamamlandı; **Faz 5.5.3** büyük ölçüde tamamlandı (masaüstü mega menüler, mobil akordeon menü, gelişmiş filtre/arama, ürün detay akordeonları ve Mağazada Bul modalı eklendi). **Sıradaki paket:** misafir ödeme akışı, adres formu (telefon/posta kodu) ve kupon/hediye paketi.
+**Mevcut Aşama:** Faz 0–5 ve **Faz 5.5 KAPATILDI** (355 ürün / 765 varyant / 30 kategori / 26 koleksiyon, mega/mobil menüler, gelişmiş filtre/arama, PDP akordeonları & Mağazada Bul, adres telefon/posta kodu/düzenleme, kupon/hediye paketi ve üye/misafir ödeme akışı tamamlandı). **Sıradaki aşama Faz 6'dır.**
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
@@ -40,7 +40,7 @@
 | Template / Layout (`layouts/`) | 4 | **4/4 Tamamlandı** (`default`, `auth`, `checkout`, `account`) |
 | Atom (`components/atoms/`) | 15 | **16/16 Tamamlandı** |
 | Molecule (`components/molecules/`) | 12 | **14/14 Tamamlandı** (`MegaMenuPanel` dahil) |
-| Organism (`components/organisms/`) | 8 | **46/46 Tamamlandı** (`FindInStoreModal` dahil) |
+| Organism (`components/organisms/`) | 8 | **47/47 Tamamlandı** (`FindInStoreModal`, `GuestCheckoutForm` dahil) |
 | Pinia Store (`stores/`) | 5 | **5/5 Tamamlandı** (`auth`, `cart`, `favorites`, `catalog`, `ui`) |
 | Composable (`composables/`) | 6 | **8/8 Tamamlandı** (`useProducts`, `useCart`, `useAuth`, `useFavorites`, `useDebounce`, `useFormValidation`, `useToast`, `useFirestoreData`) |
 | Route Middleware (`middleware/`) | 3 | **3/3 Tamamlandı** (`auth`, `guest`, `cart-not-empty`) |
@@ -98,7 +98,7 @@ npm.cmd run generate
 
 ## 5. Gerçek Test Sonuçları (Faz 5 Kapanışı)
 
-- **`npm.cmd test` (Vitest):** **7 dosya, 48/48 test geçti** (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) ✅
+- **`npm.cmd test` (Vitest):** **7 dosya, 50/50 test geçti** (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) ✅
 - **`npm.cmd run typecheck`:** `nuxt typecheck && tsc --noEmit -p server-api/tsconfig.json` — **0 hata** ✅
 - **`npm.cmd run build` & `npm.cmd run generate`:** Her ikisi de **exit code 0** ✅
 - **Yapılmamış Güvenlik Testi Notu:** Yerel makinede Java / Firebase CLI bulunmadığından **kapsamlı Firebase Emulator güvenlik kuralı testi çalıştırılmamıştır** (yalnızca Rules Playground ve iki test hesabıyla manuel UI doğrulaması yapılmıştır).
