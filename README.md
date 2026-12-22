@@ -103,4 +103,4 @@ npm run generate
 
 ## Sayfa – Render Modu Tablosu
 
-*Faz 5 ile birlikte **8 SSR**, **6 SSG** ve **12 CSR** sayfasının tamamı (`/cart`, `/checkout`, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account/*`) oluşturulmuştur (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır).*
+*Faz 5 kapanışı ile birlikte **8 SSR**, **6 SSG** ve **12 CSR** sayfasının tamamı (`/cart`, `/checkout`, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account/*`) oluşturulup doğrulanmıştır (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır).*

@@ -47,7 +47,7 @@
 | 26 | Firestore güvenlik kuralları (yalnızca kendi verisine erişim) | ✅ Canlı Manuel Doğrulandı | `firestore.rules`, `firestore.indexes.json` | Console Rules Playground + 2 kullanıcı ile doğrulandı (Emulator yok) |
 | 27 | Gizli anahtarlar repoda ve AI bağlamında yok (`.env.example` mevcut) | ✅ Tamamlandı | `.env.example`, `.gitignore` | `.gitignore` `.env*` hariç tutuyor; `.env.example` oluşturuldu |
 | 28 | Tüm açık sayfalarda `useSeoMeta` / `useHead` + loading/error/empty state | ✅ Tamamlandı (Faz 4) | `pages/*.vue` | Tüm 14 SSR/SSG sayfasında `useSeoMeta` + Open Graph ve loading/error/empty ekranları mevcut |
-| 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ✅ Tamamlandı (Faz 4) | `nuxt.config.ts` | `.nuxt-build` izolasyonu ile `build` ve `generate` hatasız tamamlandı |
+| 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ✅ Tamamlandı (Faz 5) | `nuxt.config.ts`, `plugins/firebase.client.ts` | `build`/`generate` hatasız; hidrasyon, görsel ve rota geçişleri canlı tarayıcıda doğrulandı |
 | 30 | Telifli logo/fotoğraf/metin ve scraping yok *(Öğretim üyesi güncellemesi: Referans site görselleri eğitim amaçlı kullanılabilir)* | ✅ Güncellendi | `AGENTS.md`, `public/`, `server-api/data/` | Faz 6'da orijinal görsellerle değiştirilecek |
 
 ---

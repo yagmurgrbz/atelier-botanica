@@ -227,7 +227,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **4.3** `nuxt.config.ts` `routeRules` ve `buildDir` (`.nuxt-build`) yapılandırması; 24 eksik katalog görsel referansının düzeltilmesi ve modal/drawer focus trap eklenmesi.
 - [x] **4.4 Faz 4 Doğrulama:** Store/Composable/Görsel bütünlüğü Vitest testleri (5 dosya, 28 test), `nuxi typecheck`, **`nuxt build` ve `nuxt generate`** doğrulandı.
 
-### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware *(TAMAMLANDI — Canlı Manuel Testler + Kapanış Düzeltmeleri Yapıldı)*
+### Faz 5: Firebase Auth/Firestore, Kullanıcı Akışları & Middleware *(KAPATILDI — Canlı Tarayıcı Testleri Doğrulandı)*
 - [x] **5.1** `plugins/firebase.client.ts` (`authReady` mekanizması dahil) ve Firestore güvenlik kuralları (`firestore.rules` — kullanıcı yalnızca kendi verisine erişir, sahiplik değişimi engelli).
 - [x] **5.2** Giriş, kayıt ve şifre sıfırlama akışları (`Firebase Authentication`: e-posta/şifre).
 - [x] **5.3** `localStorage` misafir sepeti → giriş sonrası Firestore `carts/{uid}` idempotent sepet birleştirme akışı; çıkışta tüm özel store durumlarının temizlenmesi; kullanıcı profili (`users`), adresler (`addresses`), favoriler (`favorites`), siparişler (`orders`) ve yorumlar (`reviews`).
@@ -246,10 +246,11 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [ ] **6.2** Fonksiyonel testler, responsive (mobil/tablet/masaüstü) kontrolleri, erişilebilirlik, Lighthouse performans ≥ 80, SSR/SSG/CSR davranışları ve temiz `npm install` kurulum doğrulaması.
 - [ ] **6.3** Final teslim paketi: En az 50 anlamlı Git commit, en az 10 anlamlı `AI-LOG.md` kaydı, güncel `README.md` ve `AGENTS.md`, en çok 2 sayfalık kısa rapor, 3–5 dk demo videosu, gizli anahtar sızıntısı kontrolü ve GitHub private repository'ye yükleme.
 
-### Faz 7: Opsiyonel Bonus Özellikler *(Zaman Kalırsa)*
+### Faz 7: Opsiyonel Bonus Özellikler & Ek İyileştirmeler *(Zaman Kalırsa)*
 - [ ] **7.1** Çoklu dil desteği (`@nuxtjs/i18n` — TR/EN).
 - [ ] **7.2** Karanlık tema (Dark Mode CSS token varyantı).
 - [ ] **7.3** Canlı yayın (Deploy).
+- [ ] **7.4** Performans incelemesi ve optimizasyonu *(Faz 5 manuel testlerinde bazı sayfalarda gözlemlenen geç yüklenmenin analizi)*.
 
 ---
 
@@ -270,3 +271,4 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-21 23:55 | Faz 5 kapanış düzeltmeleri tamamlandı: Yenilemede sepet/favori sayacı 0'a düşme sorunu önbellek + `<ClientOnly>` + `markAuthReady` sıralamasıyla giderildi; `firestore.indexes.json` (3 composite index) eklendi; tüm Firestore sayfalarında loading/error/empty ayrıştırıldı; sipariş durumları Türkçeleştirildi (`utils/orderStatus.ts`); yorum güncelleme (`updateReview` + inline düzenleme) eklendi; Faz 5.5 eksikleri kaydedildi. | `stores/cart.ts`, `stores/favorites.ts`, `plugins/firebase.client.ts`, `components/organisms/AppHeader.vue`, `DefaultPageShell.vue`, `AccountPageShell.vue`, `OrderHistoryList.vue`, `OrderDetailCard.vue`, `UserReviewsList.vue`, `composables/useFirestoreData.ts`, `utils/orderStatus.ts`, `firestore.indexes.json`, `pages/**`, `tests/**`, `README.md` |
 | 2026-12-22 20:10 | Faz 5 canlı test regresyon düzeltmeleri tamamlandı: `AppImage` SSR tamamlanmış görsel kontrolü (`img.complete`), `firebase.client.ts` `app:mounted` sonrası hidrasyon uyumu (`AppIcon` fill mismatch giderildi), demo + Firebase yorum birleştirme, dinamik ortalama puan/yorum sayısı, `utils/dateFormat.ts` Türkçe tarih biçimlendirme ve güncel Bölüm 3 görsel benzerlik notu işlendi. | `components/atoms/AppImage.vue`, `components/organisms/ProductDetailGallery.vue`, `ProductDetailInfo.vue`, `ProductReviews.vue`, `UserReviewsList.vue`, `plugins/firebase.client.ts`, `pages/product/[id].vue`, `types/user.ts`, `utils/dateFormat.ts`, `tests/ui-regressions.spec.ts`, `README.md`, `PROJE_YOL_HARITASI.md`, `PROJECT_HANDOFF.md`, `REQUIREMENTS_CHECKLIST.md`, `AI-LOG.md` |
 | 2026-12-22 20:39 | Deadlock & hidrasyon kök neden düzeltmesi: `plugins/firebase.client.ts` içindeki `appMountedPromise` kilidi kaldırıldı (`/account*` beyaz ekran düzeltildi), `ProductCard` & `ProductDetailInfo` `isClientMounted` ile `AppIcon` `fill` hidrasyon uyuşmazlığı giderildi, `uid` bazlı önbellek izolasyonu eklendi. | `plugins/firebase.client.ts`, `components/organisms/ProductCard.vue`, `ProductDetailInfo.vue`, `stores/cart.ts`, `stores/favorites.ts`, `pages/account/favorites.vue`, `tests/ui-regressions.spec.ts` |
+| 2026-12-22 21:15 | Faz 5 kapatıldı: Dinamik rota parametre temizlenme yarış durumu (`[id].vue` & `[slug].vue`) giderildi; kullanıcının gerçek tarayıcı testleriyle tüm Faz 5 akışları doğrulandı (Emulator güvenlik testi yapılmadı; geç yüklenme incelemesi Faz 7'ye not edildi). | `pages/**`, `components/organisms/ProductDetailGallery.vue`, `tests/ui-regressions.spec.ts`, `README.md`, `PROJE_YOL_HARITASI.md`, `PROJECT_HANDOFF.md`, `REQUIREMENTS_CHECKLIST.md`, `AI-LOG.md` |

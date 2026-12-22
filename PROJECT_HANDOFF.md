@@ -3,7 +3,7 @@
 **Hazırlanma Tarihi:** 2026-12-20  
 **Proje:** Web Programlama Dönem Projesi — Atelier Rebul E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
-**Mevcut Aşama:** Faz 0, Faz 1, Faz 2, Faz 3 (revizyon dahil), Faz 4 ve **Faz 5 TAMAMLANDI**. **Sıradaki Adım: Faz 5.5** (Kapsam, Katalog ve Kullanıcı Denetimi).
+**Mevcut Aşama:** Faz 0, Faz 1, Faz 2, Faz 3 (revizyon dahil), Faz 4 ve **Faz 5 KAPATILDI** (tüm canlı tarayıcı testleri doğrulandı). **Sıradaki Adım: Faz 5.5** (Güncel gereksinim belgesi esas alınarak Kapsam, Katalog ve Kullanıcı Denetimi).
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
@@ -144,7 +144,7 @@
 - **Faz 5 (SIRADAKİ ADIM):** Firebase Auth + Firestore (`plugins/firebase.client.ts`, `authReady` Promise'i, `firestore.rules`), `localStorage` misafir sepeti → Firestore merge, 3 Route Middleware (`auth`, `guest`, `cart-not-empty`), Kimlik/Sepet/Çok Adımlı Ödeme/Sipariş Onayı/İç İçe Hesap sayfaları (12 CSR sayfa) + 4+ form doğrulama.
 - **Faz 5.5 (Kapsam, Katalog ve UX Denetimi):** Güncellenmiş gereksinim belgesi Bölüm 3 doğrultusunda artırılan görsel benzerlik beklentisi esas alınarak Atelier Rebul sistematik incelemesi, kategori/ürün/varyant/koku notası/fiyat filtresi kapsamının hedef siteye eşdeğer genişletilmesi, hover alt menüler/dropdown/modal/drawer/galeri tamamlama, **misafir alışveriş/ödeme akışı**, **adres formunda telefon ve posta kodu alanları**, üye/misafir ödeme akışı karşılaştırması ve `FEATURE_PARITY_CHECKLIST.md` oluşturulması.
 - **Faz 6 (Görsel Kalite & Final Testleri):** Tekrarlanan görsellerin özgün fotorealistik AI görselleriyle değiştirilmesi, çok açılı ürün galerileri, banner/kategori görselleri, tüm görsel yollarının testi, fonksiyonel/responsive/erişilebilirlik/Lighthouse ≥ 80/SSR-SSG-CSR/temiz `npm install` doğrulamaları, 50+ commit, `AI-LOG.md` (≥10), `README.md`, `AGENTS.md`, 2 sayfa rapor, 3–5 dk demo videosu, GitHub private repo yüklemesi.
-- **Faz 7 (Opsiyonel Bonus):** Çoklu dil (`i18n`), karanlık tema, canlı yayın (deploy).
+- **Faz 7 (Opsiyonel Bonus):** Çoklu dil (`i18n`), karanlık tema, canlı yayın (deploy), **bazı sayfalarda gözlemlenen geç yüklenme için performans incelemesi**.
 
 ---
 
