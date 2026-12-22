@@ -108,3 +108,12 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   - `components/organisms/BrandPillarsSection.vue` (4 tanıtım kartı) ve `components/organisms/ScentFinderModal.vue` (`İmza Kokunu Bul` 3 adımlı etkileşimli test) oluşturularak `pages/index.vue` içine eklendi.
   - Yeni üretilen `public/images/products/hair-mist.jpg` ve `public/images/products/perfume-4.jpg` görselleri sıkıştırılarak `products.json` içinde 39 ürüne atandı (ek görsel üretimleri API kota sınırı HTTP 429 nedeniyle durduruldu).
 - **Doğrulama:** `npm.cmd run typecheck` (exit 0), `npm.cmd test` (50/50), `npm.cmd run build` (exit 0), `npm.cmd run generate` (11 rota / 20 çıktı prerender edildi). Tarayıcıda masaüstü (`1440x900`), tablet (`768x1024`) ve mobil (`375x812`) testlerinde konsol/hidrasyon hatası ve yatay taşma gözlenmedi; önceden açık olan Express API (`localhost:3001`) yeniden başlatılmadığı için `/stores` ve `/category/sac-vucut-misti` güncel JSON verisi için sunucu yeniden başlatma gerektirir.
+
+---
+
+### 2026-12-23 — Ürün Açıklamaları Temizliği, Yılbaşı Teması ve Galeri Büyütme
+- **Kapsam:**
+  - `server-api/data/products.json` içindeki 355 ürünün tamamında yer alan şablon ifadeler (`örnek ürün`, `eğitim amaçlı katalog ürünü`) kaldırılarak doğal botanik ve parfümeri açıklamalarıyla değiştirildi (`0` şablon ifade kaldı).
+  - `server-api/data/banners.json` ve `campaigns.json` dosyalarına `Yılbaşı Özel Hediye Seçkisi` bannerı (`ban-0`) ve Yılbaşı kampanyaları (`camp-0`, `camp-1`) eklendi; `pages/index.vue` üzerinde `Yılbaşı Özel & Sezon Seçkisi` ve `Yılbaşı hediyeleri` sekmesi güncellendi.
+  - `components/organisms/ProductDetailGallery.vue` bileşenine önceki/sonraki görsel okları, `1 / 3` görsel sayacı ve tıklayarak tam ekran büyütme (lightbox) modalı eklendi.
+- **Doğrulama:** `typecheck`, `vitest run` (50/50), `nuxt build`, `nuxt generate` ve tarayıcı doğrulaması (`1440x900` ve `375x812`) hatasız geçti.

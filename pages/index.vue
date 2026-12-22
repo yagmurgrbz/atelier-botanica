@@ -166,7 +166,7 @@ const scentFinderOpen = ref(false)
 
     <section class="container home-reco" aria-label="Öne Çıkan Ürünler">
       <div class="home-reco__head">
-        <h2 class="home-reco__title">Sezon Seçkisi</h2>
+        <h2 class="home-reco__title">Yılbaşı Özel & Sezon Seçkisi</h2>
         <div class="home-reco__tabs" role="tablist" aria-label="Ürün Kategorileri">
           <button
             type="button"
@@ -196,7 +196,7 @@ const scentFinderOpen = ref(false)
             :class="{ 'is-active': activeTab === 'gifts' }"
             @click="activeTab = 'gifts'"
           >
-            Hediye setleri
+            Yılbaşı hediyeleri
           </button>
         </div>
       </div>

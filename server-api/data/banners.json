@@ -1,5 +1,15 @@
 [
   {
+    "id": "ban-0",
+    "title": "Yılbaşı Özel Hediye Seçkisi",
+    "subtitle": "Yeni yıl akşamlarına zarafet katan özel tasarım hediye kutuları ve imza kokular.",
+    "ctaLabel": "Yılbaşı Hediyelerini Keşfet",
+    "ctaLink": "/category/hediye-setleri",
+    "imageDesktop": "/images/banners/hero-4.jpg",
+    "imageMobile": "/images/banners/hero-4.jpg",
+    "order": 1
+  },
+  {
     "id": "ban-1",
     "title": "1895’ten Bugüne Koku Sanatı",
     "subtitle": "Asırlık eczacılık mirası modern imza kokularla buluşuyor.",
@@ -7,7 +17,7 @@
     "ctaLink": "/collections/1895",
     "imageDesktop": "/images/banners/hero-1.jpg",
     "imageMobile": "/images/banners/hero-1.jpg",
-    "order": 1
+    "order": 2
   },
   {
     "id": "ban-2",
@@ -17,7 +27,7 @@
     "ctaLink": "/collections/istanbul",
     "imageDesktop": "/images/banners/hero-2.jpg",
     "imageMobile": "/images/banners/hero-2.jpg",
-    "order": 2
+    "order": 3
   },
   {
     "id": "ban-3",
@@ -27,16 +37,6 @@
     "ctaLink": "/category/ev-kokulari",
     "imageDesktop": "/images/banners/hero-3.jpg",
     "imageMobile": "/images/banners/hero-3.jpg",
-    "order": 3
-  },
-  {
-    "id": "ban-4",
-    "title": "Özel Hediye Setleri",
-    "subtitle": "Sevdikleriniz için özenle hazırlanan koku ritüelleri.",
-    "ctaLabel": "Hediye Setleri",
-    "ctaLink": "/category/hediye-setleri",
-    "imageDesktop": "/images/banners/hero-4.jpg",
-    "imageMobile": "/images/banners/hero-4.jpg",
     "order": 4
   }
 ]
