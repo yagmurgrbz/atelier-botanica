@@ -10,24 +10,29 @@ import banners from '../server-api/data/banners.json'
 import stores from '../server-api/data/stores.json'
 
 describe('Catalog JSON Data Integrity', () => {
-  it('meets minimum counts for products, categories, brands, collections, campaigns, banners and stores', () => {
-    expect(products.length).toBeGreaterThanOrEqual(100)
-    expect(categories.length).toBeGreaterThanOrEqual(10)
+  it('meets target catalog scope and minimum counts for products, categories, brands, collections, campaigns, banners and stores', () => {
+    expect(products.length).toBeGreaterThanOrEqual(353)
+    expect(categories.length).toBeGreaterThanOrEqual(30)
     expect(brands.length).toBeGreaterThanOrEqual(8)
-    expect(collections.length).toBeGreaterThanOrEqual(8)
+    expect(collections.length).toBeGreaterThanOrEqual(26)
     expect(campaigns.length).toBeGreaterThanOrEqual(4)
     expect(banners.length).toBeGreaterThanOrEqual(4)
     expect(stores.length).toBeGreaterThanOrEqual(4)
   })
 
-  it('has unique product ids, slugs and variant SKUs', () => {
+  it('has unique product ids, slugs, titles, variant ids and variant SKUs', () => {
     const ids = new Set(products.map((p) => p.id))
     const slugs = new Set(products.map((p) => p.slug))
+    const titles = new Set(products.map((p) => p.title))
+    const variantIds = new Set(products.flatMap((p) => p.variants.map((v) => v.id)))
     const skus = new Set(products.flatMap((p) => p.variants.map((v) => v.sku)))
 
     expect(ids.size).toBe(products.length)
     expect(slugs.size).toBe(products.length)
-    expect(skus.size).toBe(products.reduce((acc, p) => acc + p.variants.length, 0))
+    expect(titles.size).toBe(products.length)
+    const totalVariants = products.reduce((acc, p) => acc + p.variants.length, 0)
+    expect(variantIds.size).toBe(totalVariants)
+    expect(skus.size).toBe(totalVariants)
   })
 
   it('has valid foreign-key references from products to categories, brands and collections', () => {
@@ -87,11 +92,20 @@ describe('Catalog JSON Data Integrity', () => {
     }
   })
 
-  it('has unique collection ids and slugs covering signature, collection and creation groups', () => {
+  it('has unique collection ids and slugs covering signature, collection and creation groups, and products in every category and collection', () => {
     const colIds = new Set(collections.map((c) => c.id))
     const colSlugs = new Set(collections.map((c) => c.slug))
     expect(colIds.size).toBe(collections.length)
     expect(colSlugs.size).toBe(collections.length)
     expect(collections.length).toBeGreaterThanOrEqual(20)
+
+    const usedCatSlugs = new Set(products.map((p) => p.categorySlug))
+    const usedColSlugs = new Set(products.map((p) => p.collectionSlug))
+    for (const cat of categories) {
+      expect(usedCatSlugs.has(cat.slug), `Category has 0 products: ${cat.slug}`).toBe(true)
+    }
+    for (const col of collections) {
+      expect(usedColSlugs.has(col.slug), `Collection has 0 products: ${col.slug}`).toBe(true)
+    }
   })
 })
