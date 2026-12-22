@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import AppDivider from '../atoms/AppDivider.vue'
 import AppButton from '../atoms/AppButton.vue'
+import AppCheckbox from '../atoms/AppCheckbox.vue'
 import FilterChip from '../molecules/FilterChip.vue'
+import { PRICE_RANGE_OPTIONS, VOLUME_FILTER_OPTIONS } from '~/utils/filterOptions'
 
 interface FilterOption {
   label: string
@@ -13,13 +15,28 @@ interface Props {
   scentFamilies: FilterOption[]
   selectedCategory: string
   selectedScentFamily: string
+  collections?: FilterOption[]
+  selectedCollection?: string
+  selectedPriceRange?: string
+  selectedVolume?: string
+  inStockOnly?: boolean
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), {
+  collections: () => [],
+  selectedCollection: '',
+  selectedPriceRange: '',
+  selectedVolume: '',
+  inStockOnly: false
+})
 
 const emit = defineEmits<{
   'update:selectedCategory': [value: string]
   'update:selectedScentFamily': [value: string]
+  'update:selectedCollection': [value: string]
+  'update:selectedPriceRange': [value: string]
+  'update:selectedVolume': [value: string]
+  'update:inStockOnly': [value: boolean]
   reset: []
 }>()
 </script>
@@ -48,6 +65,24 @@ const emit = defineEmits<{
       </div>
     </div>
 
+    <template v-if="collections.length > 0">
+      <AppDivider />
+      <div class="filter-sidebar__group">
+        <label class="filter-sidebar__group-title" for="filter-collection-select">Koleksiyon</label>
+        <select
+          id="filter-collection-select"
+          :value="selectedCollection"
+          class="filter-sidebar__select"
+          @change="emit('update:selectedCollection', ($event.target as HTMLSelectElement).value)"
+        >
+          <option value="">Tüm Koleksiyonlar</option>
+          <option v-for="col in collections" :key="col.value" :value="col.value">
+            {{ col.label }}
+          </option>
+        </select>
+      </div>
+    </template>
+
     <AppDivider />
 
     <div class="filter-sidebar__group">
@@ -63,6 +98,51 @@ const emit = defineEmits<{
           @remove="emit('update:selectedScentFamily', '')"
         />
       </div>
+    </div>
+
+    <AppDivider />
+
+    <div class="filter-sidebar__group">
+      <h3 class="filter-sidebar__group-title">Fiyat Aralığı</h3>
+      <div class="filter-sidebar__chips">
+        <FilterChip
+          v-for="range in PRICE_RANGE_OPTIONS"
+          :key="range.value"
+          :label="range.label"
+          :value="range.value"
+          :active="selectedPriceRange === range.value"
+          @toggle="emit('update:selectedPriceRange', selectedPriceRange === $event ? '' : $event)"
+          @remove="emit('update:selectedPriceRange', '')"
+        />
+      </div>
+    </div>
+
+    <AppDivider />
+
+    <div class="filter-sidebar__group">
+      <h3 class="filter-sidebar__group-title">Hacim</h3>
+      <div class="filter-sidebar__chips">
+        <FilterChip
+          v-for="vol in VOLUME_FILTER_OPTIONS"
+          :key="vol.value"
+          :label="vol.label"
+          :value="vol.value"
+          :active="selectedVolume === vol.value"
+          @toggle="emit('update:selectedVolume', selectedVolume === $event ? '' : $event)"
+          @remove="emit('update:selectedVolume', '')"
+        />
+      </div>
+    </div>
+
+    <AppDivider />
+
+    <div class="filter-sidebar__group">
+      <h3 class="filter-sidebar__group-title">Stok Durumu</h3>
+      <AppCheckbox
+        :model-value="inStockOnly"
+        label="Yalnızca stokta olanlar"
+        @update:model-value="emit('update:inStockOnly', $event)"
+      />
     </div>
   </aside>
 </template>
@@ -85,6 +165,7 @@ const emit = defineEmits<{
 }
 
 .filter-sidebar__group-title {
+  display: block;
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -97,5 +178,15 @@ const emit = defineEmits<{
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.filter-sidebar__select {
+  width: 100%;
+  height: 38px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
 }
 </style>

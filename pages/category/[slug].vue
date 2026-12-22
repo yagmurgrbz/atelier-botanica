@@ -4,10 +4,12 @@ import { useRoute, useRouter } from 'vue-router'
 import type {
   ApiResponse,
   Category,
+  Collection,
   PaginatedResponse,
   Product,
   ProductSortOption
 } from '~/types'
+import { parsePriceRange, SCENT_FAMILY_OPTIONS } from '~/utils/filterOptions'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
@@ -62,6 +64,10 @@ function readSortOption(val: unknown): ProductSortOption {
 
 const selectedCategory = ref(slug.value)
 const selectedScentFamily = ref(readQueryString(route.query.scentFamily))
+const selectedCollection = ref(readQueryString(route.query.collection))
+const selectedPriceRange = ref(readQueryString(route.query.priceRange))
+const selectedVolume = ref(readQueryString(route.query.volume))
+const inStockOnly = ref(route.query.inStock === 'true')
 const sort = ref<ProductSortOption>(readSortOption(route.query.sort))
 const page = ref(readPageNumber(route.query.page))
 const isMobileFilterOpen = ref(false)
@@ -80,6 +86,10 @@ watch(
   () => route.query,
   (q) => {
     selectedScentFamily.value = readQueryString(q.scentFamily)
+    selectedCollection.value = readQueryString(q.collection)
+    selectedPriceRange.value = readQueryString(q.priceRange)
+    selectedVolume.value = readQueryString(q.volume)
+    inStockOnly.value = q.inStock === 'true'
     sort.value = readSortOption(q.sort)
     page.value = readPageNumber(q.page)
   }
@@ -88,6 +98,10 @@ watch(
 function syncQuery(): void {
   const nextQuery: Record<string, string> = {}
   if (selectedScentFamily.value) nextQuery.scentFamily = selectedScentFamily.value
+  if (selectedCollection.value) nextQuery.collection = selectedCollection.value
+  if (selectedPriceRange.value) nextQuery.priceRange = selectedPriceRange.value
+  if (selectedVolume.value) nextQuery.volume = selectedVolume.value
+  if (inStockOnly.value) nextQuery.inStock = 'true'
   if (sort.value !== 'featured') nextQuery.sort = sort.value
   if (page.value > 1) nextQuery.page = String(page.value)
 
@@ -99,6 +113,10 @@ function syncQuery(): void {
 
 const { data: categoriesRes } = await useAsyncData('all-categories-nav', () =>
   $fetch<ApiResponse<Category[]>>(`${apiBase}/categories`)
+)
+
+const { data: collectionsRes } = await useAsyncData('all-collections-filter', () =>
+  $fetch<ApiResponse<Collection[]>>(`${apiBase}/collections`)
 )
 
 const { data: categoryRes, error: categoryError } = await useAsyncData(
@@ -127,18 +145,36 @@ const {
   refresh: refreshProducts
 } = await useAsyncData(
   () =>
-    `category-products-${slug.value}-${selectedScentFamily.value}-${sort.value}-${page.value}`,
-  () =>
-    $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
+    `category-products-${slug.value}-${selectedScentFamily.value}-${selectedCollection.value}-${selectedPriceRange.value}-${selectedVolume.value}-${inStockOnly.value}-${sort.value}-${page.value}`,
+  () => {
+    const { minPrice, maxPrice } = parsePriceRange(selectedPriceRange.value)
+    return $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
       query: {
         category: slug.value,
         scentFamily: selectedScentFamily.value || undefined,
+        collection: selectedCollection.value || undefined,
+        minPrice,
+        maxPrice,
+        volume: selectedVolume.value ? Number(selectedVolume.value) : undefined,
+        inStock: inStockOnly.value ? 'true' : undefined,
         sort: sort.value,
         page: page.value,
         limit: 12
       }
-    }),
-  { watch: [slug, selectedScentFamily, sort, page] }
+    })
+  },
+  {
+    watch: [
+      slug,
+      selectedScentFamily,
+      selectedCollection,
+      selectedPriceRange,
+      selectedVolume,
+      inStockOnly,
+      sort,
+      page
+    ]
+  }
 )
 
 const products = computed(() => productsRes.value?.data ?? [])
@@ -147,15 +183,10 @@ const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 12, tot
 const categoryOptions = computed(() =>
   (categoriesRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))
 )
-
-const scentFamilyOptions = [
-  { label: 'Oryantal', value: 'Oryantal' },
-  { label: 'Çiçeksi', value: 'Çiçeksi' },
-  { label: 'Turunçgil', value: 'Turunçgil' },
-  { label: 'Odunsu', value: 'Odunsu' },
-  { label: 'Aromatik', value: 'Aromatik' },
-  { label: 'Ferah', value: 'Ferah' }
-]
+const collectionOptions = computed(() =>
+  (collectionsRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))
+)
+const scentFamilyOptions = SCENT_FAMILY_OPTIONS
 
 function handleCategorySwitch(nextSlug: string): void {
   if (!nextSlug || nextSlug === slug.value) return
@@ -164,6 +195,30 @@ function handleCategorySwitch(nextSlug: string): void {
 
 function handleScentChange(nextScent: string): void {
   selectedScentFamily.value = nextScent
+  page.value = 1
+  syncQuery()
+}
+
+function handleCollectionChange(nextCol: string): void {
+  selectedCollection.value = nextCol
+  page.value = 1
+  syncQuery()
+}
+
+function handlePriceRangeChange(nextRange: string): void {
+  selectedPriceRange.value = nextRange
+  page.value = 1
+  syncQuery()
+}
+
+function handleVolumeChange(nextVol: string): void {
+  selectedVolume.value = nextVol
+  page.value = 1
+  syncQuery()
+}
+
+function handleInStockChange(nextStock: boolean): void {
+  inStockOnly.value = nextStock
   page.value = 1
   syncQuery()
 }
@@ -182,6 +237,10 @@ function handlePageChange(nextPage: number): void {
 
 function handleResetFilters(): void {
   selectedScentFamily.value = ''
+  selectedCollection.value = ''
+  selectedPriceRange.value = ''
+  selectedVolume.value = ''
+  inStockOnly.value = false
   sort.value = 'featured'
   page.value = 1
   syncQuery()
@@ -254,11 +313,20 @@ useSeoMeta({
         <div class="catalog-page__sidebar">
           <FilterSidebar
             :categories="categoryOptions"
+            :collections="collectionOptions"
             :scent-families="scentFamilyOptions"
             :selected-category="selectedCategory"
+            :selected-collection="selectedCollection"
             :selected-scent-family="selectedScentFamily"
+            :selected-price-range="selectedPriceRange"
+            :selected-volume="selectedVolume"
+            :in-stock-only="inStockOnly"
             @update:selected-category="handleCategorySwitch"
+            @update:selected-collection="handleCollectionChange"
             @update:selected-scent-family="handleScentChange"
+            @update:selected-price-range="handlePriceRangeChange"
+            @update:selected-volume="handleVolumeChange"
+            @update:in-stock-only="handleInStockChange"
             @reset="handleResetFilters"
           />
         </div>
@@ -310,11 +378,20 @@ useSeoMeta({
     <FilterDrawer :is-open="isMobileFilterOpen" @close="isMobileFilterOpen = false">
       <FilterSidebar
         :categories="categoryOptions"
+        :collections="collectionOptions"
         :scent-families="scentFamilyOptions"
         :selected-category="selectedCategory"
+        :selected-collection="selectedCollection"
         :selected-scent-family="selectedScentFamily"
+        :selected-price-range="selectedPriceRange"
+        :selected-volume="selectedVolume"
+        :in-stock-only="inStockOnly"
         @update:selected-category="handleCategorySwitch"
+        @update:selected-collection="handleCollectionChange"
         @update:selected-scent-family="handleScentChange"
+        @update:selected-price-range="handlePriceRangeChange"
+        @update:selected-volume="handleVolumeChange"
+        @update:in-stock-only="handleInStockChange"
         @reset="handleResetFilters"
       />
     </FilterDrawer>

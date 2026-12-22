@@ -46,10 +46,12 @@ export function useProducts() {
 
   async function fetchSearchSuggestions(query: string): Promise<string[]> {
     if (query.trim().length < 2) return []
-    const res = await $fetch<ApiResponse<string[]>>(`${apiBase}/search/suggestions`, {
+    const res = await $fetch<
+      ApiResponse<Array<{ id: string; slug: string; title: string; categorySlug: string }>>
+    >(`${apiBase}/search/suggestions`, {
       query: { q: query.trim() }
     })
-    return res.data
+    return Array.from(new Set(res.data.map((item) => item.title)))
   }
 
   return {

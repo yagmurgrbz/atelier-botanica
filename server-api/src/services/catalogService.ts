@@ -100,6 +100,12 @@ export function queryProducts(params: ProductQueryParams): {
     const basePrice = getBasePrice(product)
     if (params.minPrice !== undefined && basePrice < params.minPrice) return false
     if (params.maxPrice !== undefined && basePrice > params.maxPrice) return false
+    if (params.volume !== undefined && !product.variants.some((v) => v.volumeMl === params.volume)) {
+      return false
+    }
+    if (params.inStock === true && !product.variants.some((v) => v.inStock)) {
+      return false
+    }
 
     if (params.q) {
       const searchableText = [
@@ -265,10 +271,24 @@ export function getAllStores(): StoreLocation[] {
 export function getSearchSuggestions(query: string): Array<{ id: string; slug: string; title: string; categorySlug: string }> {
   const trimmed = query.trim()
   const matched = trimmed
-    ? products.filter((p) => matchesTurkishSearch(`${p.title} ${p.subtitle} ${p.scentFamily}`, trimmed))
+    ? products.filter((p) =>
+        matchesTurkishSearch(
+          [
+            p.title,
+            p.subtitle,
+            p.scentFamily,
+            p.collectionSlug,
+            p.categorySlug,
+            ...p.scentNotes.top,
+            ...p.scentNotes.heart,
+            ...p.scentNotes.base
+          ].join(' '),
+          trimmed
+        )
+      )
     : products.filter((p) => p.isFeatured)
 
-  return matched.slice(0, 6).map((p) => ({
+  return matched.slice(0, 8).map((p) => ({
     id: p.id,
     slug: p.slug,
     title: p.title,

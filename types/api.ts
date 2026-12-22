@@ -40,6 +40,8 @@ export interface ProductQueryParams {
   scentFamily?: string
   minPrice?: number
   maxPrice?: number
+  volume?: number
+  inStock?: boolean
   q?: string
   sort?: ProductSortOption
 }

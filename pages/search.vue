@@ -4,10 +4,12 @@ import { useRoute, useRouter } from 'vue-router'
 import type {
   ApiResponse,
   Category,
+  Collection,
   PaginatedResponse,
   Product,
   ProductSortOption
 } from '~/types'
+import { parsePriceRange, SCENT_FAMILY_OPTIONS } from '~/utils/filterOptions'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
@@ -64,10 +66,18 @@ function readSort(val: unknown): ProductSortOption {
 const searchInput = ref(readString(route.query.q))
 const selectedCategory = ref(readString(route.query.category))
 const selectedScentFamily = ref(readString(route.query.scentFamily))
+const selectedCollection = ref(readQueryString(route.query.collection))
+const selectedPriceRange = ref(readQueryString(route.query.priceRange))
+const selectedVolume = ref(readQueryString(route.query.volume))
+const inStockOnly = ref(route.query.inStock === 'true')
 const sort = ref<ProductSortOption>(readSort(route.query.sort))
 const page = ref(readPage(route.query.page))
 const isMobileFilterOpen = ref(false)
 const suggestions = ref<string[]>([])
+
+function readQueryString(val: unknown): string {
+  return readString(val)
+}
 
 const debouncedInput = useDebounce(searchInput, 250)
 
@@ -89,6 +99,10 @@ watch(
     searchInput.value = readString(q.q)
     selectedCategory.value = readString(q.category)
     selectedScentFamily.value = readString(q.scentFamily)
+    selectedCollection.value = readString(q.collection)
+    selectedPriceRange.value = readString(q.priceRange)
+    selectedVolume.value = readString(q.volume)
+    inStockOnly.value = q.inStock === 'true'
     sort.value = readSort(q.sort)
     page.value = readPage(q.page)
   }
@@ -99,6 +113,10 @@ function syncQuery(): void {
   if (searchInput.value.trim()) nextQuery.q = searchInput.value.trim()
   if (selectedCategory.value) nextQuery.category = selectedCategory.value
   if (selectedScentFamily.value) nextQuery.scentFamily = selectedScentFamily.value
+  if (selectedCollection.value) nextQuery.collection = selectedCollection.value
+  if (selectedPriceRange.value) nextQuery.priceRange = selectedPriceRange.value
+  if (selectedVolume.value) nextQuery.volume = selectedVolume.value
+  if (inStockOnly.value) nextQuery.inStock = 'true'
   if (sort.value !== 'featured') nextQuery.sort = sort.value
   if (page.value > 1) nextQuery.page = String(page.value)
 
@@ -111,6 +129,10 @@ const { data: categoriesRes } = await useAsyncData('search-categories-nav', () =
   $fetch<ApiResponse<Category[]>>(`${apiBase}/categories`)
 )
 
+const { data: collectionsRes } = await useAsyncData('search-collections-nav', () =>
+  $fetch<ApiResponse<Collection[]>>(`${apiBase}/collections`)
+)
+
 const {
   data: searchRes,
   pending: searchLoading,
@@ -118,19 +140,39 @@ const {
   refresh: refreshSearch
 } = await useAsyncData(
   () =>
-    `search-results-${activeQueryTerm.value}-${selectedCategory.value}-${selectedScentFamily.value}-${sort.value}-${page.value}`,
-  () =>
-    $fetch<PaginatedResponse<Product>>(`${apiBase}/search`, {
+    `search-results-${activeQueryTerm.value}-${selectedCategory.value}-${selectedScentFamily.value}-${selectedCollection.value}-${selectedPriceRange.value}-${selectedVolume.value}-${inStockOnly.value}-${sort.value}-${page.value}`,
+  () => {
+    const { minPrice, maxPrice } = parsePriceRange(selectedPriceRange.value)
+    const endpoint = activeQueryTerm.value.trim() ? `${apiBase}/search` : `${apiBase}/products`
+    return $fetch<PaginatedResponse<Product>>(endpoint, {
       query: {
-        q: activeQueryTerm.value || undefined,
+        q: activeQueryTerm.value.trim() || undefined,
         category: selectedCategory.value || undefined,
         scentFamily: selectedScentFamily.value || undefined,
+        collection: selectedCollection.value || undefined,
+        minPrice,
+        maxPrice,
+        volume: selectedVolume.value ? Number(selectedVolume.value) : undefined,
+        inStock: inStockOnly.value ? 'true' : undefined,
         sort: sort.value,
         page: page.value,
         limit: 12
       }
-    }),
-  { watch: [activeQueryTerm, selectedCategory, selectedScentFamily, sort, page] }
+    })
+  },
+  {
+    watch: [
+      activeQueryTerm,
+      selectedCategory,
+      selectedScentFamily,
+      selectedCollection,
+      selectedPriceRange,
+      selectedVolume,
+      inStockOnly,
+      sort,
+      page
+    ]
+  }
 )
 
 const products = computed(() => searchRes.value?.data ?? [])
@@ -139,15 +181,10 @@ const meta = computed(() => searchRes.value?.meta ?? { page: 1, limit: 12, total
 const categoryOptions = computed(() =>
   (categoriesRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))
 )
-
-const scentFamilyOptions = [
-  { label: 'Oryantal', value: 'Oryantal' },
-  { label: 'Çiçeksi', value: 'Çiçeksi' },
-  { label: 'Turunçgil', value: 'Turunçgil' },
-  { label: 'Odunsu', value: 'Odunsu' },
-  { label: 'Aromatik', value: 'Aromatik' },
-  { label: 'Ferah', value: 'Ferah' }
-]
+const collectionOptions = computed(() =>
+  (collectionsRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))
+)
+const scentFamilyOptions = SCENT_FAMILY_OPTIONS
 
 function handleSearchSubmit(queryText: string): void {
   searchInput.value = queryText
@@ -168,6 +205,30 @@ function handleScentChange(nextScent: string): void {
   syncQuery()
 }
 
+function handleCollectionChange(nextCol: string): void {
+  selectedCollection.value = nextCol
+  page.value = 1
+  syncQuery()
+}
+
+function handlePriceRangeChange(nextRange: string): void {
+  selectedPriceRange.value = nextRange
+  page.value = 1
+  syncQuery()
+}
+
+function handleVolumeChange(nextVol: string): void {
+  selectedVolume.value = nextVol
+  page.value = 1
+  syncQuery()
+}
+
+function handleInStockChange(nextStock: boolean): void {
+  inStockOnly.value = nextStock
+  page.value = 1
+  syncQuery()
+}
+
 function handleSortChange(event: Event): void {
   const target = event.target as HTMLSelectElement
   sort.value = readSort(target.value)
@@ -183,6 +244,10 @@ function handlePageChange(nextPage: number): void {
 function handleResetFilters(): void {
   selectedCategory.value = ''
   selectedScentFamily.value = ''
+  selectedCollection.value = ''
+  selectedPriceRange.value = ''
+  selectedVolume.value = ''
+  inStockOnly.value = false
   sort.value = 'featured'
   page.value = 1
   syncQuery()
@@ -256,11 +321,20 @@ useSeoMeta({
         <div class="search-page__sidebar">
           <FilterSidebar
             :categories="categoryOptions"
+            :collections="collectionOptions"
             :scent-families="scentFamilyOptions"
             :selected-category="selectedCategory"
+            :selected-collection="selectedCollection"
             :selected-scent-family="selectedScentFamily"
+            :selected-price-range="selectedPriceRange"
+            :selected-volume="selectedVolume"
+            :in-stock-only="inStockOnly"
             @update:selected-category="handleCategoryChange"
+            @update:selected-collection="handleCollectionChange"
             @update:selected-scent-family="handleScentChange"
+            @update:selected-price-range="handlePriceRangeChange"
+            @update:selected-volume="handleVolumeChange"
+            @update:in-stock-only="handleInStockChange"
             @reset="handleResetFilters"
           />
         </div>
@@ -312,11 +386,20 @@ useSeoMeta({
     <FilterDrawer :is-open="isMobileFilterOpen" @close="isMobileFilterOpen = false">
       <FilterSidebar
         :categories="categoryOptions"
+        :collections="collectionOptions"
         :scent-families="scentFamilyOptions"
         :selected-category="selectedCategory"
+        :selected-collection="selectedCollection"
         :selected-scent-family="selectedScentFamily"
+        :selected-price-range="selectedPriceRange"
+        :selected-volume="selectedVolume"
+        :in-stock-only="inStockOnly"
         @update:selected-category="handleCategoryChange"
+        @update:selected-collection="handleCollectionChange"
         @update:selected-scent-family="handleScentChange"
+        @update:selected-price-range="handlePriceRangeChange"
+        @update:selected-volume="handleVolumeChange"
+        @update:in-stock-only="handleInStockChange"
         @reset="handleResetFilters"
       />
     </FilterDrawer>

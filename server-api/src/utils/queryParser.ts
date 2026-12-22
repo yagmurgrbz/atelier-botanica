@@ -44,11 +44,23 @@ function parseNonNegativeNumber(raw: string | undefined, field: string): number 
   return parsed
 }
 
+function parseOptionalBoolean(raw: string | undefined, field: string): boolean | undefined {
+  if (raw === undefined) return undefined
+  if (raw === 'true' || raw === '1') return true
+  if (raw === 'false' || raw === '0') return false
+  throw new HttpError(400, 'INVALID_QUERY_PARAM', `Geçersiz '${field}' parametresi.`, {
+    [field]: 'true veya false olmalıdır.'
+  })
+}
+
 export function parseProductQuery(query: Record<string, unknown>): ProductQueryParams {
   const page = parsePositiveInt(getSingleString(query.page), 'page', 1)
   const limit = parsePositiveInt(getSingleString(query.limit), 'limit', 12, 50)
   const minPrice = parseNonNegativeNumber(getSingleString(query.minPrice), 'minPrice')
   const maxPrice = parseNonNegativeNumber(getSingleString(query.maxPrice), 'maxPrice')
+  const rawVolume = getSingleString(query.volume)
+  const volume = rawVolume !== undefined ? parsePositiveInt(rawVolume, 'volume', 1) : undefined
+  const inStock = parseOptionalBoolean(getSingleString(query.inStock), 'inStock')
 
   if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
     throw new HttpError(400, 'INVALID_PRICE_RANGE', 'Minimum fiyat maksimum fiyattan büyük olamaz.', {
@@ -76,6 +88,8 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
     scentFamily: getSingleString(query.scentFamily),
     minPrice,
     maxPrice,
+    volume,
+    inStock,
     q: getSingleString(query.q),
     sort
   }

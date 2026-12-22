@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, onMounted, onUnmounted } from 'vue'
+import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { DESKTOP_NAV_ITEMS, type NavMenuItem } from '~/utils/navigationData'
+import { useDebounce } from '~/composables/useDebounce'
+import { useProducts } from '~/composables/useProducts'
 import AppIcon from '../atoms/AppIcon.vue'
 import MegaMenuPanel from '../molecules/MegaMenuPanel.vue'
 import SearchBar from '../molecules/SearchBar.vue'
@@ -32,6 +34,21 @@ const headerRef = ref<HTMLElement | null>(null)
 const activeMegaMenu = ref<string | null>(null)
 const isSearchOpen = ref(false)
 const searchQuery = ref('')
+const headerSuggestions = ref<string[]>([])
+const debouncedHeaderSearch = useDebounce(searchQuery, 220)
+const { fetchSearchSuggestions } = useProducts()
+
+watch(debouncedHeaderSearch, async (next) => {
+  if (next.trim().length < 2) {
+    headerSuggestions.value = []
+    return
+  }
+  try {
+    headerSuggestions.value = await fetchSearchSuggestions(next)
+  } catch {
+    headerSuggestions.value = []
+  }
+})
 
 const activeNavItem = computed<NavMenuItem | null>(
   () => navItems.find((n) => n.label === activeMegaMenu.value) ?? null
@@ -71,6 +88,7 @@ async function handleNavKeyDown(event: KeyboardEvent, item: NavMenuItem): Promis
 
 function handleSearchSubmit(query: string): void {
   emit('search', query)
+  headerSuggestions.value = []
   isSearchOpen.value = false
 }
 
@@ -209,7 +227,12 @@ onUnmounted(() => {
 
     <div v-if="isSearchOpen" class="site-header__search-panel">
       <div class="container site-header__search-inner">
-        <SearchBar v-model="searchQuery" @submit="handleSearchSubmit" />
+        <SearchBar
+          v-model="searchQuery"
+          :suggestions="headerSuggestions"
+          @submit="handleSearchSubmit"
+          @select-suggestion="handleSearchSubmit"
+        />
         <button
           type="button"
           class="site-header__close-search"
