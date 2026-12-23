@@ -61,6 +61,10 @@ function readSort(val: unknown): ProductSortOption {
 
 const columns = ref<3 | 4>(3)
 const filters = ref(emptyListingFilters())
+// Bağlantıyla gelen boy filtresi (ör. seyahat boyları: ?volume=10).
+if (typeof route.query.volume === 'string' && /^\d+$/.test(route.query.volume)) {
+  filters.value.volume = route.query.volume
+}
 const isFilterOpen = ref(false)
 const sort = ref<ProductSortOption>(readSort(route.query.sort))
 const page = ref(readPage(route.query.page))
@@ -77,6 +81,7 @@ function syncQuery(): void {
   const nextQuery: Record<string, string> = {}
   if (sort.value !== 'featured') nextQuery.sort = sort.value
   if (page.value > 1) nextQuery.page = String(page.value)
+  if (filters.value.volume) nextQuery.volume = filters.value.volume
   router.replace({ path: `/collections/${slug.value}`, query: nextQuery })
 }
 

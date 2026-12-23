@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const artisanalCards = [
-  { num: 'No.1', to: '/category/parfum' },
-  { num: 'No.2', to: '/category/parfum' },
-  { num: 'No.3', to: '/category/parfum' },
-  { num: 'No.4', to: '/category/parfum' },
-  { num: 'No.5', to: '/category/parfum' },
-  { num: 'No.6', to: '/category/parfum' },
-  { num: 'No.7', to: '/category/parfum' }
+  { num: 'No.1', to: '/product/prod-465' },
+  { num: 'No.2', to: '/product/prod-467' },
+  { num: 'No.3', to: '/product/prod-380' },
+  { num: 'No.4', to: '/product/prod-382' },
+  { num: 'No.5', to: '/product/prod-384' },
+  { num: 'No.6', to: '/product/prod-386' },
+  { num: 'No.7', to: '/product/prod-388' }
 ]
 </script>
 
@@ -22,10 +22,10 @@ const artisanalCards = [
           Yüksek esans konsantrasyonuna sahip niş parfüm formülleriyle zamansız ve kişisel bir koku imzası.
         </p>
         <div class="artisanal-showcase__actions">
-          <NuxtLink to="/collections/1895" class="artisanal-btn artisanal-btn--solid">
+          <NuxtLink to="/collections/parfum-artisanal" class="artisanal-btn artisanal-btn--solid">
             Koleksiyonu Keşfedin
           </NuxtLink>
-          <NuxtLink to="/category/seyahat-boylari" class="artisanal-btn artisanal-btn--outline">
+          <NuxtLink to="/collections/parfum-artisanal?volume=10&sort=price_asc" class="artisanal-btn artisanal-btn--outline">
             Seyahat Boylarını Keşfedin
           </NuxtLink>
         </div>
@@ -41,7 +41,7 @@ const artisanalCards = [
           <span class="artisanal-card__num">{{ card.num }}</span>
           <span class="artisanal-card__meta">100 ml · 10 ml</span>
         </NuxtLink>
-        <NuxtLink to="/category/seyahat-boylari" class="artisanal-card artisanal-card--travel">
+        <NuxtLink to="/product/prod-453" class="artisanal-card artisanal-card--travel">
           <span class="artisanal-card__eyebrow">SEYAHAT</span>
           <span class="artisanal-card__travel-title">Travel Case</span>
           <span class="artisanal-card__meta">Tümünü taşıyın →</span>
