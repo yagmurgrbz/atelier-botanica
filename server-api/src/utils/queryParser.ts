@@ -1,6 +1,5 @@
+import { readSelection } from '../../../utils/listingQuery'
 import type {
-  ProductConcentration,
-  ProductGender,
   ProductQueryParams,
   ProductSortOption
 } from '../../../types'
@@ -14,8 +13,11 @@ const VALID_SORT_OPTIONS: readonly ProductSortOption[] = [
   'rating_desc'
 ]
 
-const VALID_GENDERS: readonly ProductGender[] = ['kadin', 'erkek', 'unisex']
-const VALID_CONCENTRATIONS: readonly ProductConcentration[] = ['extrait', 'edp', 'kolonya']
+const VALID_FACET_VALUES = {
+  gender: ['kadin', 'erkek', 'unisex'],
+  concentration: ['extrait', 'edp', 'kolonya'],
+  isNew: ['true', 'false']
+} as const
 
 function parseEnum<T extends string>(raw: string | undefined, field: string, valid: readonly T[]): T | undefined {
   if (raw === undefined) return undefined
@@ -77,15 +79,16 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
   const limit = parsePositiveInt(getSingleString(query.limit), 'limit', 12, 50)
   const minPrice = parseNonNegativeNumber(getSingleString(query.minPrice), 'minPrice')
   const maxPrice = parseNonNegativeNumber(getSingleString(query.maxPrice), 'maxPrice')
-  const rawVolume = getSingleString(query.volume)
-  const volume = rawVolume !== undefined ? parsePositiveInt(rawVolume, 'volume', 1) : undefined
   const inStock = parseOptionalBoolean(getSingleString(query.inStock), 'inStock')
 
-  const gender = parseEnum(getSingleString(query.gender), 'gender', VALID_GENDERS)
-  const concentration = parseEnum(getSingleString(query.concentration), 'concentration', VALID_CONCENTRATIONS)
-  const rawLongevity = getSingleString(query.longevity)
-  const longevity = rawLongevity !== undefined ? parsePositiveInt(rawLongevity, 'longevity', 1, 5) : undefined
-  const isNew = parseOptionalBoolean(getSingleString(query.isNew), 'isNew')
+  const facets = readSelection(query)
+  for (const [key, valid] of Object.entries(VALID_FACET_VALUES)) {
+    for (const value of facets[key as keyof typeof VALID_FACET_VALUES] ?? []) {
+      parseEnum<string>(value, key, valid)
+    }
+  }
+  for (const value of facets.longevity ?? []) parsePositiveInt(value, 'longevity', 1, 5)
+  for (const value of facets.volume ?? []) parsePositiveInt(value, 'volume', 1)
 
   if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
     throw new HttpError(400, 'INVALID_PRICE_RANGE', 'Minimum fiyat maksimum fiyattan büyük olamaz.', {
@@ -109,17 +112,11 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
     limit,
     category: getSingleString(query.category),
     brand: getSingleString(query.brand),
-    collection: getSingleString(query.collection),
     collectionKind: parseEnum(getSingleString(query.collectionKind), 'collectionKind', ['all', 'creation'] as const),
-    scentFamily: getSingleString(query.scentFamily),
     minPrice,
     maxPrice,
-    volume,
     inStock,
-    gender,
-    concentration,
-    longevity,
-    isNew,
+    facets,
     q: getSingleString(query.q),
     sort
   }

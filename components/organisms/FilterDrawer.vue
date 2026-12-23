@@ -6,12 +6,15 @@ import { useFocusTrap } from '~/utils/focusTrap'
 
 interface Props {
   isOpen: boolean
+  actionLabel?: string
+  clearLabel?: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { actionLabel: 'Sonuçları Göster', clearLabel: '' })
 
 const emit = defineEmits<{
   close: []
+  clear: []
 }>()
 
 const dialogRef = ref<HTMLElement | null>(null)
@@ -36,7 +39,8 @@ useFocusTrap(
           <slot />
         </div>
         <footer class="filter-drawer__footer">
-          <AppButton variant="dark" block @click="emit('close')">Sonuçları Göster</AppButton>
+          <AppButton variant="dark" block @click="emit('close')">{{ actionLabel }}</AppButton>
+          <AppButton v-if="clearLabel" variant="outline" block @click="emit('clear')">{{ clearLabel }}</AppButton>
         </footer>
       </aside>
     </div>
@@ -86,6 +90,9 @@ useFocusTrap(
 }
 
 .filter-drawer__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
   padding: var(--space-4);
   border-top: 1px solid var(--color-border);
 }

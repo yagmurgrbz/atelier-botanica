@@ -11,6 +11,7 @@ export interface ApiResponse<T> {
 }
 
 export interface PaginationMeta {
+  facets?: FacetGroup[]
   page: number
   limit: number
   total: number
@@ -34,22 +35,38 @@ export type ProductSortOption =
 export type ProductGender = 'kadin' | 'erkek' | 'unisex'
 export type ProductConcentration = 'extrait' | 'edp' | 'kolonya'
 
+export type FacetKey =
+  | 'longevity'
+  | 'collection'
+  | 'usage'
+  | 'isNew'
+  | 'nature'
+  | 'scentFamily'
+  | 'giftStyle'
+  | 'concentration'
+  | 'gender'
+  | 'sillage'
+  | 'priceRange'
+  | 'volume'
+
+export type FacetSelection = Partial<Record<FacetKey, string[]>>
+
+export interface FacetGroup {
+  key: FacetKey
+  title: string
+  options: Array<{ value: string; label: string; count: number }>
+}
+
 export interface ProductQueryParams {
   page?: number
   limit?: number
   category?: string
   brand?: string
-  collection?: string
   collectionKind?: 'all' | 'creation'
-  scentFamily?: string
   minPrice?: number
   maxPrice?: number
-  volume?: number
   inStock?: boolean
-  gender?: ProductGender
-  concentration?: ProductConcentration
-  longevity?: number
-  isNew?: boolean
+  facets?: FacetSelection
   q?: string
   sort?: ProductSortOption
 }

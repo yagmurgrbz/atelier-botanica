@@ -6,7 +6,6 @@ import campaignsData from '../../data/campaigns.json'
 import bannersData from '../../data/banners.json'
 import storesData from '../../data/stores.json'
 import type {
-  ProductConcentration,
   Banner,
   Brand,
   Campaign,
@@ -20,7 +19,7 @@ import type {
   StoreLocation
 } from '../../../types'
 import { getDefaultVariant } from '../../../utils/productVariant'
-import { getScentPerformance } from '../../../utils/productDetails'
+import { buildFacetGroups, matchesFacets } from '../../../utils/facets'
 import { HttpError } from '../utils/httpError'
 import { matchesTurkishSearch } from '../utils/turkishText'
 
@@ -77,12 +76,6 @@ function isInCategories(product: Product, scope: Set<string>): boolean {
   )
 }
 
-const CONCENTRATION_PATTERNS: Record<ProductConcentration, RegExp> = {
-  extrait: /extrait/i,
-  edp: /eau de parfum|\bedp\b/i,
-  kolonya: /kolonya(?!lı)|cologne(?! absolue)/i
-}
-
 function sortByDisplayOrder<T extends { displayOrder?: number }>(list: T[]): T[] {
   return [...list].sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999))
 }
@@ -97,31 +90,23 @@ export function queryProducts(params: ProductQueryParams): {
   if (params.brand && !brands.some((b) => b.slug === params.brand)) {
     throw new HttpError(400, 'INVALID_BRAND', `Geçersiz marka: '${params.brand}'.`)
   }
-  if (params.collection && !collections.some((c) => c.slug === params.collection)) {
-    throw new HttpError(400, 'INVALID_COLLECTION', `Geçersiz koleksiyon: '${params.collection}'.`)
+  const facets = params.facets ?? {}
+  for (const slug of facets.collection ?? []) {
+    if (!collections.some((c) => c.slug === slug)) {
+      throw new HttpError(400, 'INVALID_COLLECTION', `Geçersiz koleksiyon: '${slug}'.`)
+    }
   }
 
   const categoryScope = params.category ? getCategoryAndDescendantSlugs(params.category) : null
 
-  let filtered = products.filter((product) => {
+  const scope = products.filter((product) => {
     if (categoryScope && !isInCategories(product, categoryScope)) return false
-    if (params.gender && !isInCategories(product, new Set([`${params.gender}-parfum`]))) return false
-    if (params.concentration && !CONCENTRATION_PATTERNS[params.concentration].test(product.title)) return false
-    if (params.longevity && getScentPerformance(product)?.longevityLevel !== params.longevity) return false
-    if (params.isNew !== undefined && product.isNew !== params.isNew) return false
     if (params.brand && product.brandSlug !== params.brand) return false
-    if (params.collection && product.collectionSlug !== params.collection) return false
     if (params.collectionKind && !collectionSlugsOfKind(params.collectionKind).has(product.collectionSlug ?? '')) return false
-    if (params.scentFamily && !matchesTurkishSearch(product.scentFamily, params.scentFamily)) {
-      return false
-    }
 
     const basePrice = getBasePrice(product)
     if (params.minPrice !== undefined && basePrice < params.minPrice) return false
     if (params.maxPrice !== undefined && basePrice > params.maxPrice) return false
-    if (params.volume !== undefined && !product.variants.some((v) => v.volumeMl === params.volume)) {
-      return false
-    }
     if (params.inStock === true && !product.variants.some((v) => v.inStock)) {
       return false
     }
@@ -142,7 +127,7 @@ export function queryProducts(params: ProductQueryParams): {
     return true
   })
 
-  filtered = [...filtered].sort((a, b) => {
+  const filtered = scope.filter((product) => matchesFacets(product, facets)).sort((a, b) => {
     switch (params.sort) {
       case 'price_asc':
         return getBasePrice(a) - getBasePrice(b)
@@ -167,7 +152,13 @@ export function queryProducts(params: ProductQueryParams): {
 
   return {
     items,
-    meta: { page, limit, total, totalPages }
+    meta: {
+      page,
+      limit,
+      total,
+      totalPages,
+      facets: buildFacetGroups(scope, facets, new Map(sortByDisplayOrder(collections).map((c) => [c.slug, c.name])))
+    }
   }
 }
 

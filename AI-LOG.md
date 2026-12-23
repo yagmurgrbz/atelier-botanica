@@ -300,3 +300,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Fiyatlar "₺ 3.500,00" biçiminde; ürün detayında referanstaki gibi "3.500,00 ₺". İki testteki beklenen metin yeni biçime güncellendi.
 - Ödeme adımlarında koyu şerit ve altın/yeşil vurgular kaldırıldı.
 - Tanımsız `--color-bg-muted` kullanımı `--color-bg-subtle` ile değiştirildi (giriş ve ödeme sekmeleri).
+
+## 2026-12-24 — Filtre paneli ve sıralama
+
+- Kategori, koleksiyon ve arama sayfaları tek filtre panelini kullanıyor; başlıklar referanstaki sırayla. Seçenek yanında sonuç sayısı var, sıfır sonuçlu seçenek listelenmiyor; grup içinde çoklu seçim yapılabiliyor.
+- Sıralama menüsü: Yeni Gelenler, Varsayılan, Artan Fiyat, Azalan Fiyat.
+- "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" örnek veridir: koku ailesi ve fiyattan türetilir (`utils/facets.ts`).
+- `tests/facets.spec.ts`: tüm kategori ve koleksiyonlarda seçenek sayıları ve sıralama denetleniyor.

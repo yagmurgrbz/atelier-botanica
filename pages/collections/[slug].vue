@@ -8,8 +8,8 @@ import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import ListingToolbar from '~/components/molecules/ListingToolbar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
-import ListingFilterDrawer from '~/components/organisms/ListingFilterDrawer.vue'
-import { emptyListingFilters, listingFilterQuery } from '~/utils/listingFilters'
+import FacetDrawer from '~/components/organisms/FacetDrawer.vue'
+import { useListingQuery } from '~/composables/useListingQuery'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import PaginationControls from '~/components/molecules/PaginationControls.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
@@ -35,55 +35,13 @@ watch(
   (nextSlug) => {
     if (typeof nextSlug === 'string' && nextSlug.trim().length > 0) {
       slug.value = nextSlug
-      filters.value = emptyListingFilters()
     }
   }
 )
 
-const validSorts: ProductSortOption[] = [
-  'featured',
-  'newest',
-  'price_asc',
-  'price_desc',
-  'rating_desc'
-]
-
-function readPage(val: unknown): number {
-  const num = Number(val)
-  return Number.isInteger(num) && num >= 1 ? num : 1
-}
-
-function readSort(val: unknown): ProductSortOption {
-  return typeof val === 'string' && validSorts.includes(val as ProductSortOption)
-    ? (val as ProductSortOption)
-    : 'featured'
-}
-
 const columns = ref<3 | 4>(3)
-const filters = ref(emptyListingFilters())
-// Bağlantıyla gelen boy filtresi (ör. seyahat boyları: ?volume=10).
-if (typeof route.query.volume === 'string' && /^\d+$/.test(route.query.volume)) {
-  filters.value.volume = route.query.volume
-}
 const isFilterOpen = ref(false)
-const sort = ref<ProductSortOption>(readSort(route.query.sort))
-const page = ref(readPage(route.query.page))
-
-watch(
-  () => route.query,
-  (q) => {
-    sort.value = readSort(q.sort)
-    page.value = readPage(q.page)
-  }
-)
-
-function syncQuery(): void {
-  const nextQuery: Record<string, string> = {}
-  if (sort.value !== 'featured') nextQuery.sort = sort.value
-  if (page.value > 1) nextQuery.page = String(page.value)
-  if (filters.value.volume) nextQuery.volume = filters.value.volume
-  router.replace({ path: `/collections/${slug.value}`, query: nextQuery })
-}
+const { selection, sort, page, apiQuery, queryKey, toggle, reset, setSort, setPage } = useListingQuery()
 
 const { data: collectionRes, error: collectionError } = await useAsyncData(
   () => `collection-detail-${slug.value}`,
@@ -110,34 +68,16 @@ const {
   error: productsError,
   refresh: refreshProducts
 } = await useAsyncData(
-  () => `collection-products-${slug.value}-${sort.value}-${page.value}-${Object.values(filters.value).join('-')}`,
+  () => `collection-products-${slug.value}-${queryKey.value}`,
   () =>
     $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
-      query: {
-        collection: slug.value,
-        sort: sort.value,
-        page: page.value,
-        ...listingFilterQuery(filters.value),
-        limit: 12
-      }
+      query: { ...apiQuery.value, collection: slug.value }
     }),
-  { watch: [slug, sort, page, filters] }
+  { watch: [slug, queryKey] }
 )
 
 const products = computed(() => productsRes.value?.data ?? [])
 const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 12, total: 0, totalPages: 1 })
-
-function handleSortChange(event: Event): void {
-  const target = event.target as HTMLSelectElement
-  sort.value = readSort(target.value)
-  page.value = 1
-  syncQuery()
-}
-
-function handlePageChange(nextPage: number): void {
-  page.value = nextPage
-  syncQuery()
-}
 
 const seoTitle = computed(() =>
   collection.value ? `${collection.value.name} | Atelier Botanica` : 'Koleksiyon | Atelier Botanica'
@@ -145,11 +85,6 @@ const seoTitle = computed(() =>
 const seoDescription = computed(
   () => collection.value?.description ?? 'Atelier Botanica özel koku koleksiyonları.'
 )
-
-function applyFilters(next: ReturnType<typeof emptyListingFilters>): void {
-  filters.value = next
-  page.value = 1
-}
 
 useSeoMeta({
   title: seoTitle,
@@ -178,7 +113,7 @@ useSeoMeta({
         :columns="columns"
         show-filter
         @filter="isFilterOpen = true"
-        @sort="handleSortChange"
+        @sort="setSort"
         @columns="columns = $event"
       />
 
@@ -213,16 +148,20 @@ useSeoMeta({
           v-if="meta.totalPages > 1"
           :page="meta.page"
           :total-pages="meta.totalPages"
-          @change="handlePageChange"
+          @change="setPage"
         />
       </template>
     </div>
 
-    <ListingFilterDrawer
+    <FacetDrawer
       :is-open="isFilterOpen"
-      :model-value="filters"
+      :total="meta.total"
+      :groups="meta.facets ?? []"
+      :selection="selection"
+      :hidden-keys="['collection']"
       @close="isFilterOpen = false"
-      @update:model-value="applyFilters"
+      @toggle="toggle"
+      @reset="reset"
     />
   </DefaultPageShell>
 </template>
