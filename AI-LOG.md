@@ -194,3 +194,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **Yapılanlar:** Ürünlerde çoklu kategori (`extraCategorySlugs`); Yılbaşı Özel ve 12 yeni alt kategori, 4 yeni koleksiyon; katalog 355'ten 440 ürüne; menü ve footer güncellemesi; kalıp adların temizlenmesi ve açıklamaların yenilenmesi; cinsiyet, koku konsantresi, kalıcılık ve "yeni" filtreleri. Mevcut ürün ve varyant ID'leri korundu; bir kısım eski ürünün adı, koleksiyonu, görseli ve fiyatı güncellendi.
 - **Doğrulama:** Vitest 63/63, `typecheck`, `build`, `generate`; masaüstü ve 375 px mobil tarayıcı kontrolü. Menü eşleştirmesi: `docs/menu-eslestirme.md`.
 - **Açık Kalanlar:** Kreasyonlar ve koleksiyon dizin sayfaları, hediye bulucu sayfası, blog ve bazı kurumsal sayfalar; görseller (Paket 4).
+
+---
+
+### 2026-12-23 — Claude Code, Paket 4 Öncesi Kontroller
+- **Yapılanlar:** Paket 2'de farklı ürüne dönüştürülen eski ürün ID'leri özgün ürünlerine döndürüldü (test eklendi). Eksik menü hedefleri (koleksiyon dizini, hediye bulucu, blog, bilgi sayfaları, 515 ml kategorisi) eklendi. 11 alt kategorinin ürünleri referans listeleriyle eşitlendi (`docs/kategori-kapsami.md`). 768 px'de üç yerleşim hatası düzeltildi.
+- **Doğrulama:** Vitest 65/65, `typecheck`; 768 ve 1024 px tarayıcı kontrolü, 20 rotada yatay taşma yok. `firestore.rules` yayınlanmadı.

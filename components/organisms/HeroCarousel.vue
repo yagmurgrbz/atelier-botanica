@@ -188,7 +188,7 @@ function prev(): void {
   right: 12px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .hero-carousel__arrow {
     top: auto;
     bottom: 4px;

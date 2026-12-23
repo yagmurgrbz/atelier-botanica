@@ -170,6 +170,17 @@ const activeImage = computed(() => {
   border: 1px solid var(--color-border-strong);
 }
 
+/* Dar kartlarda indirimli fiyat bölünmesin: eski fiyat üste alınır. */
+.product-card__price-box :deep(*) {
+  white-space: nowrap;
+}
+
+.product-card__price-box > :deep(*) {
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.2;
+}
+
 @media (min-width: 768px) {
   .product-card__footer {
     height: 46px;

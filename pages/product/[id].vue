@@ -321,6 +321,14 @@ useSeoMeta({
   margin-bottom: var(--space-12);
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .product-page__grid > :first-child {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
 @media (min-width: 1024px) {
   .product-page__skeleton,
   .product-page__grid {
