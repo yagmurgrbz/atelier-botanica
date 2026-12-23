@@ -121,8 +121,20 @@ service cloud.firestore {
           'shippingCost',
           'total',
           'status',
-          'createdAt'
+          'createdAt',
+          'couponCode',
+          'discountAmount',
+          'giftWrap',
+          'giftWrapCost',
+          'giftNote'
         ])
+        && (!('couponCode' in data) || (data.couponCode is string && data.couponCode.size() <= 30))
+        && (!('discountAmount' in data)
+          || (data.discountAmount is number && data.discountAmount >= 0 && data.discountAmount <= data.subtotal))
+        && (!('giftWrap' in data) || data.giftWrap is bool)
+        && (!('giftWrapCost' in data)
+          || (data.giftWrapCost is number && data.giftWrapCost >= 0 && data.giftWrapCost <= 100))
+        && (!('giftNote' in data) || (data.giftNote is string && data.giftNote.size() <= 500))
         && data.id is string
         && data.userId == request.auth.uid
         && data.items is list

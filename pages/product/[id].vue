@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import type { ApiResponse, Product, Review, StoreLocation } from '~/types'
+import type { ApiResponse, Product, Review, StoreLocation, Brand, Category } from '~/types'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
@@ -97,6 +97,23 @@ function handleOpenFindInStore(variantLabel: string): void {
   storeModalVariantLabel.value = variantLabel
   isStoreModalOpen.value = true
 }
+
+const { data: categoriesRes } = await useAsyncData('pdp-categories', () =>
+  $fetch<ApiResponse<Category[]>>(`${apiBase}/categories`)
+)
+const categoryName = computed(
+  () =>
+    categoriesRes.value?.data.find((c) => c.slug === product.value?.categorySlug)?.name ??
+    product.value?.categorySlug ??
+    ''
+)
+
+const { data: brandsRes } = await useAsyncData('pdp-brands', () =>
+  $fetch<ApiResponse<Brand[]>>(`${apiBase}/brands`)
+)
+const brand = computed(
+  () => brandsRes.value?.data.find((b) => b.slug === product.value?.brandSlug) ?? null
+)
 
 const demoReviews = computed<Review[]>(() => {
   if (!product.value) return []
@@ -200,7 +217,7 @@ useSeoMeta({
         <Breadcrumb
           :items="[
             { label: 'Ana Sayfa', to: '/' },
-            { label: product.categorySlug, to: `/category/${product.categorySlug}` },
+            { label: categoryName, to: `/category/${product.categorySlug}` },
             { label: product.title }
           ]"
         />
@@ -224,6 +241,11 @@ useSeoMeta({
             @open-find-in-store="handleOpenFindInStore"
           />
         </div>
+
+        <p v-if="brand" class="product-page__brand">
+          Marka:
+          <NuxtLink :to="`/brands/${brand.slug}`">{{ brand.name }}</NuxtLink>
+        </p>
 
         <FindInStoreModal
           :is-open="isStoreModalOpen"
@@ -304,6 +326,17 @@ useSeoMeta({
   .product-page__grid {
     grid-template-columns: 1.05fr 1fr;
   }
+}
+
+.product-page__brand {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.product-page__brand a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .product-page__related {

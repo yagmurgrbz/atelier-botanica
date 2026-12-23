@@ -68,39 +68,86 @@ npm run generate
 
 ---
 
-## Klasör Yapısı (Faz 4 Sonu)
+## Klasör Yapısı
 
 ```text
 .
-├── assets/css/         # tokens.css, main.css (doğrulanmış tasarım sistemi)
 ├── components/
-│   ├── atoms/          # 16 Atom bileşeni (store/API erişimi yok)
-│   ├── molecules/      # 13 Molecule bileşeni (yalnızca props/emit)
-│   └── organisms/      # 31 Organism bileşeni (Header, Footer, ProductCard, Drawers, Modals, Sayfa Bölümleri)
-├── layouts/            # 4 Sayfa iskeleti (default, auth, checkout, account)
-├── pages/              # 14 aktif kullanıcı sayfası (8 SSR + 6 SSG) + ui-preview.vue (dev)
-├── public/images/      # Üretilmiş fotorealistik ürün/banner görselleri ve SVG yer tutucular
-├── scripts/            # ensure-port.mjs (3000/3001 port kilidi)
-├── stores/             # 5 Pinia store (ui, catalog, cart, favorites, auth)
-├── composables/        # 7 Composable (useProducts, useCart, useFavorites, useAuth, useDebounce, useFormValidation, useToast)
-├── middleware/         # Route middleware'leri (Faz 5)
-├── types/              # Merkezi TypeScript arayüzleri (20 tip/arayüz, strict)
-├── utils/              # Yardımcı saf fonksiyonlar (focusTrap.ts vb.)
-├── plugins/            # Nuxt eklentileri (Faz 5: firebase.client.ts)
-├── server-api/         # Express + yerel JSON API (15 katalog ucu + /api/health)
-├── tests/              # Vitest birim ve Supertest entegrasyon testleri (28 test)
-├── error.vue           # Özel 404 / hata ekranı
-├── AGENTS.md           # Ajan ve mimari kuralları
-├── AI-LOG.md           # Yapay zeka kullanım günlüğü
-├── PROJECT_HANDOFF.md  # Conversation geçiş / devir belgesi
-├── PROJE_YOL_HARITASI.md
-├── REQUIREMENTS_CHECKLIST.md
-├── nuxt.config.ts
-└── tsconfig.json
+│   ├── atoms/        # store/API erişimi olmayan en küçük parçalar
+│   ├── molecules/    # yalnızca props/emit
+│   └── organisms/    # header, footer, kartlar, çekmeceler, modallar, sayfa bölümleri
+├── layouts/          # default, auth, checkout, account
+├── pages/            # 29 sayfa + ui-preview.vue (geliştirme önizlemesi)
+├── stores/           # ui, catalog, cart, favorites, auth
+├── composables/      # useAuth, useCart, useProducts, useFavorites, ...
+├── middleware/       # auth, guest, cart-not-empty
+├── types/            # merkezi TypeScript tipleri
+├── utils/            # saf yardımcı fonksiyonlar
+├── plugins/          # firebase.client.ts
+├── server-api/       # Express + data/*.json
+├── tests/            # Vitest birim ve Supertest entegrasyon testleri
+├── public/images/    # görsel varlıklar
+├── firestore.rules, firestore.indexes.json
+└── AGENTS.md, AI-LOG.md
 ```
 
 ---
 
-## Sayfa – Render Modu Tablosu
+## Sayfalar ve Render Modları
 
-*Faz 5 kapanışı ile birlikte **8 SSR**, **6 SSG** ve **12 CSR** sayfasının tamamı (`/cart`, `/checkout`, `/order-confirmation/[id]`, `/login`, `/register`, `/forgot-password`, `/account/*`) oluşturulup doğrulanmıştır (`pages/ui-preview.vue` geliştirme önizleme sayfasıdır).*
+Modlar `nuxt.config.ts` içindeki `routeRules` ile tanımlanır. SEO gerektiren ve sık değişen katalog sayfaları **SSR**, nadiren değişen bilgi sayfaları **SSG (prerender)**, kullanıcıya özel sayfalar **CSR** (`ssr: false`) çalışır.
+
+| Sayfa | Rota | Mod |
+| :--- | :--- | :---: |
+| Ana sayfa | `/` | SSR |
+| Kategori listeleme | `/category/[slug]` | SSR |
+| Ürün detayı | `/product/[id]` | SSR |
+| Arama sonuçları | `/search` | SSR |
+| Koleksiyon | `/collections/[slug]` | SSR |
+| Marka | `/brands/[slug]` | SSR |
+| Kampanyalar | `/campaigns` | SSR |
+| Mağaza bulucu | `/stores` | SSR |
+| Hikayemiz | `/about` | SSG |
+| Sürdürülebilirlik | `/sustainability` | SSG |
+| Teslimat ve kargo | `/shipping` | SSG |
+| Kurumsal satış | `/corporate` | SSG |
+| Sıkça sorulan sorular | `/faq` | SSG |
+| İletişim | `/contact` | SSG |
+| Gizlilik politikası | `/privacy-policy` | SSG |
+| İade ve değişim | `/return-policy` | SSG |
+| Kullanım koşulları | `/terms` | SSG |
+| Sepet | `/cart` | CSR |
+| Ödeme | `/checkout` | CSR |
+| Sipariş onayı | `/order-confirmation/[id]` | CSR |
+| Giriş | `/login` | CSR |
+| Kayıt | `/register` | CSR |
+| Şifre sıfırlama | `/forgot-password` | CSR |
+| Profilim | `/account` | CSR |
+| Siparişlerim | `/account/orders` | CSR |
+| Sipariş detayı | `/account/orders/[id]` | CSR |
+| Adreslerim | `/account/addresses` | CSR |
+| Favorilerim | `/account/favorites` | CSR |
+| Yorumlarım | `/account/reviews` | CSR |
+
+Toplam: **8 SSR + 9 SSG + 12 CSR = 29 sayfa**. Ayrıca `error.vue` (404 ve genel hata).
+
+---
+
+## Test Kullanıcısı ve Örnek Sipariş
+
+Depoda hazır şifre tutulmaz. Kendi Firebase projenizde:
+1. `/register` sayfasından bir test hesabı açın.
+2. Sepete ürün ekleyip `BOTANICA10` kuponunu uygulayın.
+3. Ödeme adımlarını tamamlayın; örnek sipariş `/account/orders` altında görünür. Ödeme simülasyondur, kart bilgisi istenmez.
+
+Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depodaki güncel `firestore.rules` yayınlanmalıdır. Yayınlanmadıysa sipariş yine oluşur, ek bilgiler yalnızca o tarayıcıda saklanır.
+
+---
+
+## Bilinen Eksikler
+
+- Katalog ve menü kapsamı referans siteyle henüz tam eşleşmiyor.
+- Ürünler az sayıda görseli paylaşıyor; bazı bannerlar geçici çizim.
+- Mobil Lighthouse performansı son ölçümde 75 (hedef 80).
+- Firebase Emulator güvenlik testleri çalıştırılmadı.
+- Demo videosu ve kısa rapor hazırlanmadı.

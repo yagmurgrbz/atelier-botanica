@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { Product } from '~/types'
+import { getDefaultVariant } from '../../utils/productVariant'
 import { useFocusTrap } from '~/utils/focusTrap'
 import AppButton from '../atoms/AppButton.vue'
 import AppIcon from '../atoms/AppIcon.vue'
@@ -26,7 +27,7 @@ const selectedVariantId = ref('')
 watch(
   () => props.product,
   (next) => {
-    selectedVariantId.value = next?.variants[0]?.id ?? ''
+    selectedVariantId.value = (next ? getDefaultVariant(next)?.id : undefined) ?? ''
   },
   { immediate: true }
 )

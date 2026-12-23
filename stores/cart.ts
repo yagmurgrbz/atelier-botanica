@@ -1,3 +1,4 @@
+import { getDefaultVariant } from '../utils/productVariant'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore'
@@ -235,7 +236,7 @@ export const useCartStore = defineStore('cart', () => {
     const variant =
       variantId !== undefined
         ? product.variants.find((v) => v.id === variantId)
-        : product.variants[0]
+        : getDefaultVariant(product)
 
     if (!variant) {
       return {

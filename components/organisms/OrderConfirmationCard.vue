@@ -18,19 +18,19 @@ const isGuestOrder = computed(() => 'isGuest' in props.order && props.order.isGu
 const guestOrder = computed(() => (isGuestOrder.value ? (props.order as GuestOrder) : null))
 
 const effectiveCoupon = computed(
-  () => guestOrder.value?.couponCode ?? props.extras?.couponCode ?? ''
+  () => props.order.couponCode ?? props.extras?.couponCode ?? ''
 )
 const effectiveDiscount = computed(
-  () => guestOrder.value?.discountAmount ?? props.extras?.discountAmount ?? 0
+  () => props.order.discountAmount ?? props.extras?.discountAmount ?? 0
 )
 const effectiveGiftWrap = computed(
-  () => guestOrder.value?.giftWrap ?? props.extras?.giftWrap ?? false
+  () => props.order.giftWrap ?? props.extras?.giftWrap ?? false
 )
 const effectiveGiftWrapCost = computed(
-  () => guestOrder.value?.giftWrapCost ?? props.extras?.giftWrapCost ?? 0
+  () => props.order.giftWrapCost ?? props.extras?.giftWrapCost ?? 0
 )
 const effectiveGiftNote = computed(
-  () => guestOrder.value?.giftNote ?? props.extras?.giftNote ?? ''
+  () => props.order.giftNote ?? props.extras?.giftNote ?? ''
 )
 </script>
 

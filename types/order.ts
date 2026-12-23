@@ -19,7 +19,7 @@ export type OrderStatus =
   | 'delivered'
   | 'cancelled'
 
-export interface Order {
+export interface Order extends OrderExtras {
   id: string
   userId: string
   items: CartItem[]
@@ -49,7 +49,7 @@ export interface GuestShippingAddress {
   addressLine: string
 }
 
-export interface GuestOrder extends Omit<Order, 'userId' | 'shippingAddressId'>, OrderExtras {
+export interface GuestOrder extends Omit<Order, 'userId' | 'shippingAddressId'> {
   isGuest: true
   guestEmail: string
   guestPhone: string

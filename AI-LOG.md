@@ -177,3 +177,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **Amaç:** Projeyi Claude Code'a devretmeden önce `proje_gereksinimleri.pdf` temel gereksinim kaynağını doğrulamak, tüm belgeleri gerçek kaynak kodu ve katalog sayımlarıyla (`355` ürün / `742` varyant / `33` kategori / `27` koleksiyon / `12` mağaza / `29` sayfa / `51/51` Vitest / `68` commit) senkronize etmek, çözülmüş kritik hataları ve açık kalan tüm teknik/görsel/katalog sorunlarını ayrıntılı biçimde devretmek.
 - **Devredilen Açık Kalemler:** `Kolonya 80°` ve `Parfüm` dışındaki mega menü ve alt kategorilerin referans siteyle tek tek hizalanması, `Parfüm` altındaki 9 tekil PDP'nin (`HUB_WINDOW_REQUIRED`) doğrulanması, 355 ürünün 16 temel stüdyo görseli + 4 detay kırpması paylaşmasının azaltılması, `newyear-hero.svg` ve `pillars/*.svg` geçici görsellerinin fotoğraflarla değiştirilmesi (`HTTP 429` / `HTTP 503` görsel üretim engelleri), Firebase Emulator güvenlik testleri, Mobil Lighthouse (`75` -> `>= 80`) iyileştirmesi ve teslim paketleri (kısa rapor, demo videosu, GitHub push).
 - **Kısıt Uyumu:** Uygulama kodu, ürün/varyant ID'leri, görseller ve geçmiş `AI-LOG.md` kayıtları değiştirilmedi; yalnızca devir dokümantasyonu güncellendi.
+
+---
+
+### 2026-12-23 — Claude Code, Paket 1: Sipariş Ekleri, Varsayılan Varyant ve Mobil Düzeltmeler
+- **Kullanılan Araç:** Claude Code
+- **İstem Özeti:** Bağımsız değerlendirme ve onaylanan 7 paketlik planın ilk paketi: tespit edilen hataların ve README eksiklerinin giderilmesi.
+- **Yapılanlar:** Üye siparişine kupon/hediye paketi/not alanları (kurallar yayınlanmadıysa temel siparişe geri dönüş), başlıktaki hacimle uyumlu varsayılan varyant, ürün sayfasında kategori adı ve marka bağlantısı, mobil slider okları ve duyuru barı, README render tablosu ve sayfa listesi.
+- **Doğrulama:** Vitest 58/58, `typecheck` 0 hata, mobil ve masaüstü tarayıcı kontrolü. `firestore.rules` yayınlanmadı; canlı Firestore yazımı denenmedi.

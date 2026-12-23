@@ -137,7 +137,8 @@ async function handleConfirmOrder(paymentPayload: { paymentLabel: string; note: 
       items: items.value,
       subtotal: subtotal.value,
       shippingCost: effectiveShippingCost.value,
-      total: grandTotal.value
+      total: grandTotal.value,
+      extras: orderExtras
     })
 
     if (order) {

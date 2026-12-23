@@ -1,3 +1,4 @@
+import { getDefaultVariant } from '~/utils/productVariant'
 import { storeToRefs } from 'pinia'
 import type { Product } from '~/types'
 import { useCartStore } from '~/stores/cart'
@@ -31,7 +32,7 @@ export function useCart() {
     const chosenVariant =
       variantId !== undefined
         ? product.variants.find((v) => v.id === variantId)
-        : product.variants[0]
+        : getDefaultVariant(product)
 
     uiStore.addToast(
       `${product.title}${chosenVariant ? ` (${chosenVariant.label})` : ''} sepete eklendi.`,

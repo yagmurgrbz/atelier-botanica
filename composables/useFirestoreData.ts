@@ -11,10 +11,11 @@ import {
   updateDoc,
   where
 } from 'firebase/firestore'
-import type { Address, CartItem, Order, Review, ShippingMethod } from '~/types'
+import type { Address, CartItem, Order, OrderExtras, Review, ShippingMethod } from '~/types'
 import { useAuthStore } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
 import { useUiStore } from '~/stores/ui'
+import { writeOrderWithExtras } from '~/utils/orderExtras'
 
 export interface AddressInput {
   title: string
@@ -99,6 +100,7 @@ export function useFirestoreData() {
     subtotal: number
     shippingCost: number
     total: number
+    extras?: OrderExtras
   }): Promise<Order | null> {
     if (isPlacingOrder.value) return null
     const db = getDb()
@@ -129,10 +131,14 @@ export function useFirestoreData() {
       }
 
       // Önce Firestore'a yaz; başarılı olduktan sonra sepeti temizle
-      await setDoc(doc(db, 'orders', id), order)
+      const saved = await writeOrderWithExtras(
+        (data) => setDoc(doc(db, 'orders', id), data),
+        order,
+        payload.extras ?? {}
+      )
       cartStore.clearCart()
       uiStore.addToast('Siparişiniz başarıyla oluşturuldu.', 'success')
-      return order
+      return saved
     } catch {
       uiStore.addToast('Sipariş oluşturulurken bir hata oluştu. Sepetiniz korundu.', 'error')
       return null

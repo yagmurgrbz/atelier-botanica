@@ -339,6 +339,31 @@ onUnmounted(() => {
   color: #ffffff;
 }
 
+@media (max-width: 639px) {
+  .site-header__announcement-inner {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .site-header__countdown-wrap {
+    flex-wrap: nowrap;
+    gap: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .site-header__time-box {
+    height: 20px;
+    min-width: 28px;
+    padding: 0 3px;
+    font-size: 11px;
+  }
+
+  .site-header__announcement-code {
+    font-size: 11px;
+  }
+}
+
 .site-header__top {
   height: 56px;
   display: grid;

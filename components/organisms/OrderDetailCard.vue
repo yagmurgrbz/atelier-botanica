@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { Order } from '~/types'
+import { onMounted, ref } from 'vue'
+import type { Order, OrderExtras } from '~/types'
+import { readOrderExtras } from '~/utils/cartExtras'
 import { formatOrderStatus, formatShippingMethod } from '~/utils/orderStatus'
 import AppBadge from '../atoms/AppBadge.vue'
 import AppPrice from '../atoms/AppPrice.vue'
@@ -9,7 +11,12 @@ interface Props {
   order: Order
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+const localExtras = ref<OrderExtras | null>(null)
+
+onMounted(() => {
+  localExtras.value = readOrderExtras(props.order.id)
+})
 </script>
 
 <template>
@@ -43,6 +50,18 @@ defineProps<Props>()
       <div>
         <span>Ara Toplam</span>
         <AppPrice :amount="order.subtotal" />
+      </div>
+      <div v-if="(order.discountAmount ?? localExtras?.discountAmount ?? 0) > 0">
+        <span>İndirim ({{ order.couponCode ?? localExtras?.couponCode }})</span>
+        <span>-<AppPrice :amount="order.discountAmount ?? localExtras?.discountAmount ?? 0" /></span>
+      </div>
+      <div v-if="(order.giftWrapCost ?? localExtras?.giftWrapCost ?? 0) > 0">
+        <span>Hediye Paketi</span>
+        <AppPrice :amount="order.giftWrapCost ?? localExtras?.giftWrapCost ?? 0" />
+      </div>
+      <div v-if="order.giftNote ?? localExtras?.giftNote">
+        <span>Not</span>
+        <span>{{ order.giftNote ?? localExtras?.giftNote }}</span>
       </div>
       <div>
         <span>Kargo ({{ formatShippingMethod(order.shippingMethod) }})</span>

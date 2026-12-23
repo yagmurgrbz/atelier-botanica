@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { Product } from '~/types'
+import { getDefaultVariant } from '../../utils/productVariant'
 import AppImage from '../atoms/AppImage.vue'
 import AppBadge from '../atoms/AppBadge.vue'
 import AppIcon from '../atoms/AppIcon.vue'
@@ -30,7 +31,7 @@ onMounted(() => {
 
 const effectiveFavorite = computed(() => isClientMounted.value && props.isFavorite)
 
-const primaryVariant = computed(() => props.product.variants[0])
+const primaryVariant = computed(() => getDefaultVariant(props.product))
 const activeImage = computed(() => {
   if (isHovered.value && props.product.images[1]) {
     return props.product.images[1]

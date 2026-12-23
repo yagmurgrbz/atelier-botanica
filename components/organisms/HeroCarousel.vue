@@ -116,15 +116,8 @@ function prev(): void {
 .hero-carousel__content {
   position: relative;
   z-index: 2;
-  padding-left: 52px;
-  padding-right: 52px;
-}
-
-@media (min-width: 1024px) {
-  .hero-carousel__content {
-    padding-left: var(--container-padding);
-    padding-right: var(--container-padding);
-  }
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
 }
 
 .hero-carousel__title {
@@ -193,6 +186,14 @@ function prev(): void {
 
 .hero-carousel__arrow--next {
   right: 12px;
+}
+
+@media (max-width: 767px) {
+  .hero-carousel__arrow {
+    top: auto;
+    bottom: 4px;
+    transform: none;
+  }
 }
 
 .hero-carousel__dots {

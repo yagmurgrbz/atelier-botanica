@@ -18,6 +18,7 @@ import type {
   ProductQueryParams,
   StoreLocation
 } from '../../../types'
+import { getDefaultVariant } from '../../../utils/productVariant'
 import { HttpError } from '../utils/httpError'
 import { matchesTurkishSearch } from '../utils/turkishText'
 
@@ -39,9 +40,7 @@ const banners: Banner[] = bannersData
 const stores: StoreLocation[] = storesData
 
 function getBasePrice(product: Product): number {
-  const first = product.variants[0]
-  if (!first) return 0
-  return product.variants.reduce((min, v) => (v.price < min ? v.price : min), first.price)
+  return getDefaultVariant(product)?.price ?? 0
 }
 
 function getCategoryAndDescendantSlugs(rootSlug: string): Set<string> {

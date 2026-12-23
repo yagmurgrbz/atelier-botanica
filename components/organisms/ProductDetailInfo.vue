@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getDefaultVariant } from '../../utils/productVariant'
 import { computed, onMounted, ref, watch } from 'vue'
 import type { Product, ProductVariant } from '~/types'
 import {
@@ -56,8 +57,9 @@ const effectiveFavorite = computed(() => isClientMounted.value && props.isFavori
 watch(
   () => props.product,
   (next) => {
-    const inStockVariant = next.variants.find((v) => v.inStock)
-    selectedVariantId.value = inStockVariant?.id ?? next.variants[0]?.id ?? ''
+    const preferred = getDefaultVariant(next)
+    const initial = preferred?.inStock ? preferred : (next.variants.find((v) => v.inStock) ?? preferred)
+    selectedVariantId.value = initial?.id ?? ''
     quantity.value = 1
     openAccordion.value = 'description'
   },
