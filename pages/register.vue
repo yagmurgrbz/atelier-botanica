@@ -38,6 +38,6 @@ async function handleRegister(payload: {
 
 <template>
   <DefaultPageShell>
-    <AuthPanels :loading="loading" @login="handleLogin" @register="handleRegister" />
+    <AuthPanels initial-tab="register" :loading="loading" @login="handleLogin" @register="handleRegister" />
   </DefaultPageShell>
 </template>

@@ -277,3 +277,7 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 
 - Yerel Emulator'da 375px ekranda denendi: kayıt, giriş, adres, simüle üye siparişi; şifre sıfırlama (eski şifre reddedildi, yenisiyle giriş yapıldı); misafir siparişi. Hepsi çalıştı.
 - Düzeltme: ödeme adım kutularında etiket dar ekranda taşıyordu.
+
+## 2026-12-24 — Telefonda giriş/kayıt sekmeleri
+
+- Referansta 375px'de "Giriş Yap" / "Kayıt Ol" sekmeleri var; aynısı eklendi. `/register` kayıt sekmesiyle açılıyor. Masaüstünde iki sütun aynı kaldı.

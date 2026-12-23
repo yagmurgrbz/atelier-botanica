@@ -9,9 +9,12 @@ import AppCheckbox from '../atoms/AppCheckbox.vue'
 /** Tek sayfada yan yana kayıt ve giriş formları. */
 interface Props {
   loading?: boolean
+  /** Küçük ekranda açık gelen sekme. */
+  initialTab?: 'login' | 'register'
 }
 
-withDefaults(defineProps<Props>(), { loading: false })
+const props = withDefaults(defineProps<Props>(), { loading: false, initialTab: 'login' })
+const tab = ref(props.initialTab)
 
 const emit = defineEmits<{
   login: [payload: { email: string; password: string }]
@@ -64,7 +67,12 @@ function handleLogin(): void {
 
 <template>
   <div class="container auth-panels">
-    <form class="auth-panels__col" novalidate aria-label="Kayıt formu" @submit.prevent="handleRegister">
+    <div class="auth-panels__tabs">
+      <button type="button" :aria-pressed="tab === 'login'" @click="tab = 'login'">Giriş Yap</button>
+      <button type="button" :aria-pressed="tab === 'register'" @click="tab = 'register'">Kayıt Ol</button>
+    </div>
+
+    <form class="auth-panels__col" :class="{ 'is-hidden': tab !== 'register' }" novalidate aria-label="Kayıt formu" @submit.prevent="handleRegister">
       <h1 class="auth-panels__title">Kayıt Ol</h1>
 
       <div class="auth-panels__row">
@@ -124,7 +132,7 @@ function handleLogin(): void {
       </AppButton>
     </form>
 
-    <form class="auth-panels__col" novalidate aria-label="Giriş formu" @submit.prevent="handleLogin">
+    <form class="auth-panels__col" :class="{ 'is-hidden': tab !== 'login' }" novalidate aria-label="Giriş formu" @submit.prevent="handleLogin">
       <h2 class="auth-panels__title">E-posta ile Giriş Yap</h2>
 
       <FormField label="E-posta Adresiniz" for-id="signin-email" :error="signinErrors.email">
@@ -166,6 +174,38 @@ function handleLogin(): void {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 126px;
+  }
+}
+
+.auth-panels__tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: calc(-1 * var(--space-8));
+}
+
+.auth-panels__tabs button {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-muted);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.auth-panels__tabs button[aria-pressed='true'] {
+  background: #ffffff;
+}
+
+@media (max-width: 899px) {
+  .auth-panels__col.is-hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .auth-panels__tabs {
+    display: none;
   }
 }
 
