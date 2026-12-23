@@ -13,7 +13,8 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck && tsc --noEmit -p server-api/tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:rules": "npx --yes firebase-tools@15.40.0 emulators:exec --only firestore --project demo-rules-current \"vitest run --config vitest.rules.config.ts\""
   },
   "dependencies": {
     "@pinia/nuxt": "^0.10.1",
@@ -27,6 +28,7 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",

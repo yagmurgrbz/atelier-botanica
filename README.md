@@ -59,6 +59,10 @@ npm run typecheck
 # Vitest birim testleri
 npm test
 
+# Firestore güvenlik kuralı testleri (yerel Emulator; Java 21+ gerekir,
+# ilk çalıştırmada firebase-tools indirilir; gerçek projeye bağlanmaz)
+npm run test:rules
+
 # SSR üretim derlemesi (.output/server)
 npm run build
 

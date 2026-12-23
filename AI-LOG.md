@@ -200,3 +200,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 ### 2026-12-23 — Claude Code, Paket 4 Öncesi Kontroller
 - **Yapılanlar:** Paket 2'de farklı ürüne dönüştürülen eski ürün ID'leri özgün ürünlerine döndürüldü (test eklendi). Eksik menü hedefleri (koleksiyon dizini, hediye bulucu, blog, bilgi sayfaları, 515 ml kategorisi) eklendi. 14 kategorinin ürünleri referans listeleriyle eşitlendi (`docs/kategori-kapsami.md`). 768 px'de üç yerleşim hatası düzeltildi.
 - **Doğrulama:** Vitest 65/65, `typecheck`; 768 ve 1024 px tarayıcı kontrolü, 20 rotada yatay taşma yok. `firestore.rules` yayınlanmadı.
+
+---
+
+### 2026-12-23 — Claude Code, Firestore Kural Testleri
+- **Yapılanlar:** Firestore Emulator ile otomatik kural testleri (`tests/rules/`, `npm run test:rules`); güncel ve Paket 1 öncesi kurallar aynı senaryolarla çalıştırıldı. `firestore.rules` değiştirilmedi ve yayınlanmadı.
+- **Doğrulama:** Kural testleri 102/102, Vitest 65/65, `typecheck`. Kurallar geçici olarak bozulduğunda testlerin düştüğü kontrol edildi.
+- **Bilinen sınırlar:** Sipariş tutarları ve indirim-kupon uyumu kurallarda doğrulanmıyor (önceki sürümde de tutar doğrulaması yoktu).
