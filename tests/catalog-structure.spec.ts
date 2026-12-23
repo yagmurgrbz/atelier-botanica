@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import categories from '../server-api/data/categories.json'
 import collections from '../server-api/data/collections.json'
 import products from '../server-api/data/products.json'
+import legacy from './fixtures/legacy-products.json'
 import { queryProducts } from '../server-api/src/services/catalogService'
 import { parseProductQuery } from '../server-api/src/utils/queryParser'
 import { DESKTOP_NAV_ITEMS } from '../utils/navigationData'
@@ -49,5 +50,24 @@ describe('Çoklu kategori ve yeni filtreler', () => {
   it('şablon sözcüklü ürün adı kalmaz', () => {
     const filler = /(İmza Özü|Gece İksiri|Botanik Seçki|Altın Seri|Klasik Formül|Zarif Esinti|Kadife Doku)/
     expect(products.filter((p) => filler.test(p.title)).map((p) => p.title)).toEqual([])
+  })
+})
+
+describe('Eski ürün kimlikleri (favori ve sipariş bütünlüğü)', () => {
+  it('ilk 355 ürünün kategorisi, koleksiyonu, adresi ve varyantları değişmez', () => {
+    const current = new Map(products.map((p) => [p.id, p]))
+    for (const old of legacy) {
+      const product = current.get(old.id)
+      expect(
+        product && {
+          id: product.id,
+          slug: product.slug,
+          categorySlug: product.categorySlug,
+          collectionSlug: product.collectionSlug,
+          variants: product.variants.map((v) => [v.id, v.volumeMl, v.price, v.sku])
+        },
+        old.id
+      ).toEqual(old)
+    }
   })
 })

@@ -35,23 +35,23 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
         title: 'Apple Cinnamon',
         links: [
           { label: 'Apple Cinnamon Koleksiyonu', to: '/collections/apple-cinnamon' },
-          { label: 'Çubuklu Oda Kokusu', to: '/product/prod-199' },
-          { label: 'Mum 210 gr', to: '/product/prod-047' },
+          { label: 'Çubuklu Oda Kokusu', to: '/product/prod-483' },
+          { label: 'Mum 210 gr', to: '/product/prod-444' },
           { label: 'Mum 950 gr', to: '/product/prod-356' },
           { label: 'Miniature Kit', to: '/product/prod-359' },
-          { label: 'İkili Ev Hediye Seti', to: '/product/prod-349' }
+          { label: 'İkili Ev Hediye Seti', to: '/product/prod-520' }
         ]
       },
       {
         title: 'Chestnut Caramel',
         links: [
           { label: 'Chestnut Caramel Koleksiyonu', to: '/collections/chestnut-caramel' },
-          { label: 'Çubuklu Oda Kokusu', to: '/product/prod-197' },
-          { label: 'Mum 210 gr', to: '/product/prod-046' },
+          { label: 'Çubuklu Oda Kokusu', to: '/product/prod-482' },
+          { label: 'Mum 210 gr', to: '/product/prod-443' },
           { label: 'Mum 950 gr', to: '/product/prod-357' },
           { label: 'Miniature Kit', to: '/product/prod-358' },
-          { label: 'Saç ve Vücut Misti', to: '/product/prod-298' },
-          { label: 'Yılbaşı Tanışma Seti', to: '/product/prod-353' }
+          { label: 'Saç ve Vücut Misti', to: '/product/prod-506' },
+          { label: 'Yılbaşı Tanışma Seti', to: '/product/prod-521' }
         ]
       },
       {
@@ -61,7 +61,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Advent Calendar', to: '/product/prod-360' },
           { label: 'Wish Kit Palo Santo', to: '/product/prod-361' },
           { label: 'Bereket Koleksiyonu', to: '/collections/bereket' },
-          { label: 'Bereket Çubuklu Oda Kokusu', to: '/product/prod-202' },
+          { label: 'Bereket Çubuklu Oda Kokusu', to: '/product/prod-486' },
           { label: 'Bereket Mum 210 gr', to: '/product/prod-220' },
           { label: 'Bereket Miniature Kit', to: '/product/prod-436' }
         ]
@@ -120,8 +120,8 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
       {
         title: 'Extrait 100 ml',
         links: [
-          { label: 'No:1', to: '/product/prod-146' },
-          { label: 'No:2', to: '/product/prod-148' },
+          { label: 'No:1', to: '/product/prod-465' },
+          { label: 'No:2', to: '/product/prod-467' },
           { label: 'No:3', to: '/product/prod-380' },
           { label: 'No:4', to: '/product/prod-382' },
           { label: 'No:5', to: '/product/prod-384' },
@@ -132,8 +132,8 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
       {
         title: 'Extrait 10 ml',
         links: [
-          { label: 'No:1', to: '/product/prod-147' },
-          { label: 'No:2', to: '/product/prod-150' },
+          { label: 'No:1', to: '/product/prod-466' },
+          { label: 'No:2', to: '/product/prod-468' },
           { label: 'No:3', to: '/product/prod-381' },
           { label: 'No:4', to: '/product/prod-383' },
           { label: 'No:5', to: '/product/prod-385' },
@@ -157,7 +157,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
         title: 'Koleksiyon',
         links: [
           { label: 'Tüm Parfum Artisanal', to: '/collections/parfum-artisanal' },
-          { label: 'Travel Case', to: '/product/prod-100' },
+          { label: 'Travel Case', to: '/product/prod-453' },
           { label: 'Niş Parfümler', to: '/category/nis-parfum' }
         ]
       }
@@ -199,7 +199,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
       {
         title: 'Collection Atelier',
         links: [
-          { label: 'L\'Atelier Eau de Parfum', to: '/product/prod-019' },
+          { label: 'L\'Atelier Eau de Parfum', to: '/product/prod-441' },
           { label: 'Majesté Eau de Parfum', to: '/product/prod-112' },
           { label: 'No.94 Eau de Parfum', to: '/product/prod-129' },
           { label: 'J.C. Reboul Eau de Parfum', to: '/product/prod-135' },
