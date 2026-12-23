@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `44b5118` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `840f413` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -43,28 +43,28 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 | Express ucu | 16 katalog + `/api/health` |
 | Dışa aktarılan TypeScript tip/arayüz | 32 |
 | Firestore koleksiyonu | 6 |
-| Görsel dosyası | 223 (162'si ürün galerilerinde) |
+| Görsel dosyası | 385 (162'si ürün galerilerinde, 162'si bunların 400 piksellik kopyası) |
 
 ## Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `44b5118`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `840f413`) |
 | :--- | :--- |
-| `npm test` | 12 dosya, 78/78 geçti |
+| `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
 | `npm run generate` | exit 0, 22 çıktı prerender |
 | Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24, `d518ed1`; sonraki arayüz değişikliğinden sonra yinelenmedi):
+Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413`. Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ana sayfa | 76 | 5,2 sn | 97 | 94 | 100 / 100 |
-| `/category/parfum` | 69 | 5,7 sn | 97 | 100 | 100 / 100 |
-| `/product/prod-453` | 71 | 4,4 sn | 92 | 94 | 100 / 100 |
+| Ana sayfa | 84 | 4,3 sn | 99 | 93 | 100 / 100 |
+| `/category/parfum` | 94 | 2,9 sn | 99 | 100 | 100 / 100 |
+| `/product/prod-453` | 81 | 3,3 sn | 93 | 94 | 100 / 100 |
 
-**Mobil performans hedefi (≥ 80) sağlanmıyor.**
+**Mobil performans hedefi (≥ 80) bu üç sayfada sağlanıyor.** Diğer sayfalar ölçülmedi; yayındaki sunucuda sonuç değişebilir.
 
 ## Görseller
 

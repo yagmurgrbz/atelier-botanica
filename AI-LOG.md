@@ -321,3 +321,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Tablet ve telefonda ana sayfa şeridi ve ürün sayfası kontrol edildi.
 - `npm test` 78/78, `test:rules` 102/102, typecheck, build, generate exit 0 (commit `44b5118`). Lighthouse yinelenmedi.
 - Referansta çerez penceresinde "Hepsini Reddet" seçildi; giriş yapılmadı, veri girilmedi.
+
+## 2026-12-24 — Paket 6: mobil açılış hızı
+
+- Ürün görsellerinin 400 piksellik kopyaları üretildi (Windows System.Drawing, kurulum yok); kartlar `srcset` kullanıyor. Yeni ürün görseli eklenince kopyası da eklenmeli (test denetliyor).
+- Sunucu HTML'i gzip ile gönderiliyor, `/images/**` 7 gün önbellekte, bileşen stilleri satır içi, ızgaradaki ilk iki görsel beklemeden yükleniyor.
+- Firebase oturumu `initializeAuth` ile açılır pencere desteği olmadan başlatılıyor (yalnızca e-posta/şifre kullanılıyor). Sosyal giriş eklenirse `popupRedirectResolver` gerekir.
+- Firebase Emulator'da deneme: kayıt, yenilemede oturumun korunması, çıkışta sepetin boşalması, yeniden girişte geri gelmesi. Gerçek Firebase'e dokunulmadı.
+- `npm test` 80/80, `test:rules` 102/102, typecheck, build, generate exit 0 (`840f413`). Lighthouse mobil ortanca: ana sayfa 84, kategori 94, ürün 81.
