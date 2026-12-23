@@ -6,6 +6,9 @@ import legacy from './fixtures/legacy-products.json'
 import { queryProducts } from '../server-api/src/services/catalogService'
 import { parseProductQuery } from '../server-api/src/utils/queryParser'
 import { DESKTOP_NAV_ITEMS } from '../utils/navigationData'
+import { BLOG_POSTS } from '../utils/blogPosts'
+import { INFO_PAGES } from '../utils/infoPages'
+import footerSource from '../components/organisms/AppFooter.vue?raw'
 
 const links = DESKTOP_NAV_ITEMS.flatMap((item) => [
   item.to,
@@ -17,6 +20,8 @@ describe('Menü bağlantıları', () => {
   it('her bağlantı katalogda var olan bir hedefe gider', () => {
     const targets = new Set([
       '/campaigns',
+      '/collections',
+      '/gift-finder',
       ...categories.map((c) => `/category/${c.slug}`),
       ...collections.map((c) => `/collections/${c.slug}`),
       ...products.map((p) => `/product/${p.id}`)
@@ -24,6 +29,19 @@ describe('Menü bağlantıları', () => {
     for (const link of links) {
       expect(targets.has(link.split('?')[0] ?? ''), link).toBe(true)
     }
+  })
+})
+
+describe('Alt bilgi ve içerik bağlantıları', () => {
+  it('footer içindeki içerik bağlantılarının sayfası vardır', () => {
+    const known = new Set([
+      '/blog',
+      ...INFO_PAGES.map((p) => `/info/${p.slug}`),
+      ...BLOG_POSTS.map((p) => `/blog/${p.slug}`)
+    ])
+    const used = [...footerSource.matchAll(/to: '(\/(?:info|blog)[^']*)'/g)].map((m) => m[1] ?? '')
+    expect(used.length).toBeGreaterThan(8)
+    for (const link of used) expect(known.has(link), link).toBe(true)
   })
 })
 

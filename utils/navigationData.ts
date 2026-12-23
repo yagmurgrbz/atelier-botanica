@@ -79,6 +79,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
       {
         title: 'Hediye Setleri',
         links: [
+          { label: 'Hediye Bulucu', to: '/gift-finder' },
           { label: 'Tüm Hediye Setleri', to: '/category/hediye-setleri' },
           { label: 'Parfüm Hediye Setleri', to: '/category/parfum-hediye-setleri' },
           { label: 'Ev Hediye Setleri', to: '/category/ev-kokusu-setleri' },
@@ -214,7 +215,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
   },
   {
     label: 'Koleksiyonlar',
-    to: '/collections/istanbul',
+    to: '/collections',
     promoLabel: 'Koleksiyonlar',
     promoTitle: 'İstanbul İmza Koleksiyonu',
     promoLink: '/collections/istanbul',
@@ -222,6 +223,8 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
       {
         title: 'İmza Koleksiyonlar',
         links: [
+          { label: 'Tüm Koleksiyonlar', to: '/collections' },
+          { label: 'Kreasyonlar', to: '/collections?kind=creation' },
           { label: 'İstanbul İmza', to: '/collections/istanbul' },
           { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
           { label: 'İstanbul Bosphorus', to: '/collections/istanbul-bosphorus' },
@@ -309,6 +312,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Kokulu Mumlar', to: '/category/mumlar' },
           { label: 'Dev Mumlar', to: '/category/dev-mumlar' },
           { label: 'Ev Aksesuarları', to: '/category/ev-aksesuarlari' },
+          { label: 'Çubuklu Oda Kokusu 515 ml', to: '/category/cubuklu-oda-kokusu-515' },
           { label: 'Büyük Mumlar', to: '/category/buyuk-mumlar' },
           { label: 'Şamdan', to: '/category/samdan' },
           { label: 'Araba Kokusu', to: '/category/araba-kokusu' }

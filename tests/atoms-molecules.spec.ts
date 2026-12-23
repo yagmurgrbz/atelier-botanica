@@ -174,7 +174,9 @@ describe('Molecule Components', () => {
       ]
       for (const link of urls) {
         const [url = '', query] = link.split('?')
-        if (query) {
+        if (query === 'kind=creation') {
+          expect(url).toBe('/collections')
+        } else if (query) {
           const priceRange = new URLSearchParams(query).get('priceRange') ?? ''
           expect(parsePriceRange(priceRange), `Unknown nav filter: ${link}`).not.toEqual({})
         }

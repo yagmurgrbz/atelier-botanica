@@ -62,7 +62,7 @@ const recommendation = computed<Recommendation>(() => {
       title: 'Ferah Turunçgil & Yeşil Notalar',
       subtitle: 'Mandarin & Verbena Koleksiyonu',
       description: 'Enerjik bergamot, mandalina ve beyaz çay notalarıyla taze bir imza.',
-      to: '/collections/yesil-cay',
+      to: '/collections/green-tea',
       cta: 'Koleksiyona Git'
     },
     floral: {

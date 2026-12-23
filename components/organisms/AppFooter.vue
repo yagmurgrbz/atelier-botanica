@@ -13,7 +13,10 @@ const columns = [
       { label: 'Mağazalarımız', to: '/stores' },
       { label: 'Sürdürülebilirlik', to: '/sustainability' },
       { label: 'Kampanyalar', to: '/campaigns' },
-      { label: 'Kurumsal Satış', to: '/corporate' }
+      { label: 'Kurumsal Satış', to: '/corporate' },
+      { label: 'Heritage Store', to: '/info/heritage-store' },
+      { label: 'Blog Atelier', to: '/blog' },
+      { label: 'Bosphorus Talks', to: '/info/bosphorus-talks' }
     ]
   },
   {
@@ -33,7 +36,9 @@ const columns = [
       { label: 'İletişim', to: '/contact' },
       { label: 'Sıkça Sorulan Sorular', to: '/faq' },
       { label: 'Teslimat ve Kargo', to: '/shipping' },
-      { label: 'İade ve Değişim Koşulları', to: '/return-policy' }
+      { label: 'İade ve Değişim Koşulları', to: '/return-policy' },
+      { label: 'Havale Bilgileri', to: '/info/havale-bilgileri' },
+      { label: 'Bilgi Toplumu Hizmetleri', to: '/info/bilgi-toplumu-hizmetleri' }
     ]
   },
   {
@@ -44,7 +49,12 @@ const columns = [
       { label: 'İstanbul Koleksiyonu', to: '/collections/istanbul' },
       { label: '1895 Koleksiyonu', to: '/collections/1895' },
       { label: 'Gizlilik Politikası', to: '/privacy-policy' },
-      { label: 'Kullanım Koşulları', to: '/terms' }
+      { label: 'Kullanım Koşulları', to: '/terms' },
+      { label: 'Çerez Politikası', to: '/info/cerez-politikasi' },
+      { label: 'Kalite Politikası', to: '/info/kalite-politikasi' },
+      { label: 'Kimyasal Yönetimi', to: '/info/kimyasal-yonetimi' },
+      { label: 'Yönetim Sistemi', to: '/info/yonetim-sistemi' },
+      { label: 'Sevgililer Günü', to: '/info/sevgililer-gunu' }
     ]
   }
 ]

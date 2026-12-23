@@ -499,5 +499,16 @@
     "displayOrder": 58,
     "isNavVisible": true,
     "productCount": 0
+  },
+  {
+    "id": "cat-cubuklu-oda-kokusu-515",
+    "slug": "cubuklu-oda-kokusu-515",
+    "name": "Çubuklu Oda Kokusu 515 ml",
+    "description": "Geniş alanlar için orta boy çubuklu oda kokuları.",
+    "image": "/images/products/diffuser-2.jpg",
+    "parentSlug": "cubuklu-oda-kokusu",
+    "displayOrder": 59,
+    "isNavVisible": true,
+    "productCount": 0
   }
 ]

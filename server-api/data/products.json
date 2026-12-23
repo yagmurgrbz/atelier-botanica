@@ -28185,5 +28185,195 @@
       "avantajli-hediye-setleri",
       "ev-kokusu-setleri"
     ]
+  },
+  {
+    "id": "prod-524",
+    "slug": "istanbul-medium-cubuklu-oda-kokusu-515-ml",
+    "title": "İstanbul Medium Çubuklu Oda Kokusu 515 ml",
+    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "description": "İstanbul Medium Çubuklu Oda Kokusu 515 ml; kakule ve ardıç notalarıyla açılır. Çubuklar kokuyu geniş odalara dengeli biçimde yayar.",
+    "categorySlug": "cubuklu-oda-kokusu-515",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç"
+      ],
+      "heart": [
+        "İris",
+        "Tütsü"
+      ],
+      "base": [
+        "Paçuli",
+        "Meşe Yosunu",
+        "Ud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-524-v1",
+        "label": "515 ml",
+        "volumeMl": 515,
+        "price": 5200,
+        "sku": "AR-524-A",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/products/diffuser-2.jpg",
+      "/images/products/diffuser-1.jpg",
+      "/images/products/diffuser-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-525",
+    "slug": "istanbul-golden-hour-medium-cubuklu-oda-kokusu-515-ml",
+    "title": "İstanbul Golden Hour Medium Çubuklu Oda Kokusu 515 ml",
+    "subtitle": "Signature Collection · Sıcak Çiçeksi",
+    "description": "İstanbul Golden Hour Medium Çubuklu Oda Kokusu 515 ml; lavanta ve biberiye ve okaliptüs notalarıyla açılır. Çubuklar kokuyu geniş odalara dengeli biçimde yayar.",
+    "categorySlug": "cubuklu-oda-kokusu-515",
+    "brandSlug": "nordic-mist",
+    "collectionSlug": "istanbul-golden-hour",
+    "scentFamily": "Aromatik",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Biberiye",
+        "Okaliptüs"
+      ],
+      "heart": [
+        "Adaçayı",
+        "Papatya",
+        "Nane"
+      ],
+      "base": [
+        "Vetiver",
+        "Tonka Fasulyesi",
+        "Misk"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-525-v1",
+        "label": "515 ml",
+        "volumeMl": 515,
+        "price": 5200,
+        "sku": "AR-525-A",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/products/diffuser-2.jpg",
+      "/images/products/diffuser-1.jpg",
+      "/images/products/diffuser-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-526",
+    "slug": "istanbul-bosphorus-medium-cubuklu-oda-kokusu-515-ml",
+    "title": "İstanbul Bosphorus Medium Çubuklu Oda Kokusu 515 ml",
+    "subtitle": "İstanbul Bosphorus · Turunçgil",
+    "description": "İstanbul Bosphorus Medium Çubuklu Oda Kokusu 515 ml; bodrum mandalinası ve limon kabuğu ve misket limonu notalarıyla açılır. Çubuklar kokuyu geniş odalara dengeli biçimde yayar.",
+    "categorySlug": "cubuklu-oda-kokusu-515",
+    "brandSlug": "velvet-hearth",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Bodrum Mandalinası",
+        "Limon Kabuğu",
+        "Misket Limonu"
+      ],
+      "heart": [
+        "Portakal Çiçeği",
+        "Yeşil Çay",
+        "Zencefil"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Hafif Amber",
+        "Sedir"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-526-v1",
+        "label": "515 ml",
+        "volumeMl": 515,
+        "price": 5200,
+        "sku": "AR-526-A",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/products/diffuser-2.jpg",
+      "/images/products/diffuser-1.jpg",
+      "/images/products/diffuser-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-527",
+    "slug": "j-c-r-cubuklu-oda-kokusu-515-ml",
+    "title": "J.C.R. Çubuklu Oda Kokusu 515 ml",
+    "subtitle": "Signature Collection · Odunsu Baharatlı",
+    "description": "J.C.R. Çubuklu Oda Kokusu 515 ml; kakule ve ardıç ve greyfurt notalarıyla açılır. Çubuklar kokuyu geniş odalara dengeli biçimde yayar.",
+    "categorySlug": "cubuklu-oda-kokusu-515",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "jcr-koleksiyonu",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Kakule",
+        "Ardıç",
+        "Greyfurt"
+      ],
+      "heart": [
+        "Sedir Yaprağı",
+        "İris",
+        "Vetiver"
+      ],
+      "base": [
+        "Sedir Ağacı",
+        "Meşe Yosunu",
+        "Oud"
+      ]
+    },
+    "variants": [
+      {
+        "id": "prod-527-v1",
+        "label": "515 ml",
+        "volumeMl": 515,
+        "price": 5200,
+        "sku": "AR-527-A",
+        "inStock": true
+      }
+    ],
+    "images": [
+      "/images/products/diffuser-2.jpg",
+      "/images/products/diffuser-1.jpg",
+      "/images/products/diffuser-2.jpg"
+    ],
+    "rating": 4.5,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": true,
+    "createdAt": "2026-12-01T00:00:00.000Z"
   }
 ]
