@@ -39,6 +39,8 @@ const columns = [
   {
     title: 'Özel Sayfalar',
     links: [
+      { label: 'Yılbaşı Özel', to: '/campaigns' },
+      { label: 'Parfum Artisanal', to: '/collections/parfum-artisanal' },
       { label: 'İstanbul Koleksiyonu', to: '/collections/istanbul' },
       { label: '1895 Koleksiyonu', to: '/collections/1895' },
       { label: 'Gizlilik Politikası', to: '/privacy-policy' },
@@ -70,10 +72,10 @@ const columns = [
           <p class="site-footer__logo">ATELIER BOTANICA</p>
           <p class="site-footer__logo-sub">DEPUIS 1895</p>
           <p class="site-footer__about">
-            1895 yılından bu yana eczacılık mirasını doğal bitkisel özler ve modern koku sanatıyla buluşturan eğitim amaçlı ön yüz klonu.
+            1895 yılında kurulan eczane laboratuvarından günümüze uzanan köklü mirasımızla doğal bitkisel özleri, imza parfümleri ve yaşam alanı kokularını modern zanaatkârlıkla buluşturuyoruz.
           </p>
           <div class="site-footer__badges">
-            <span class="site-footer__cert">Botanical Heritage</span>
+            <span class="site-footer__cert">Botanical Lab 1895</span>
             <span class="site-footer__cert">Cruelty Free</span>
           </div>
         </div>
@@ -92,9 +94,12 @@ const columns = [
 
       <div class="container site-footer__legal">
         <span>© 2026 Atelier Botanica. Tüm hakları saklıdır. (Eğitim Amaçlıdır)</span>
-        <div class="site-footer__payments">
-          <span>MASTERCARD</span>
-          <span>VISA</span>
+        <div class="site-footer__payments" aria-label="Ödeme yöntemleri">
+          <svg width="36" height="22" viewBox="0 0 36 22" role="img" aria-label="Mastercard">
+            <circle cx="13" cy="11" r="8" fill="#eb001b" />
+            <circle cx="23" cy="11" r="8" fill="#f79e1b" fill-opacity="0.88" />
+          </svg>
+          <span class="site-footer__visa">VISA</span>
         </div>
       </div>
     </div>
@@ -249,10 +254,18 @@ const columns = [
 
 .site-footer__payments {
   display: flex;
+  align-items: center;
   gap: var(--space-3);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--color-text-primary);
+}
+
+.site-footer__visa {
+  font-style: italic;
+  color: #1a1f71;
+  font-size: 13px;
+  letter-spacing: 0.04em;
 }
 </style>

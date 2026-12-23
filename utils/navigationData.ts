@@ -14,6 +14,7 @@ export interface NavMenuItem {
   promoLabel?: string
   promoTitle?: string
   promoLink?: string
+  promoImage?: string
   columns?: MegaMenuColumn[]
 }
 
@@ -23,28 +24,38 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     to: '/category/indirimli-hediye-setleri'
   },
   {
-    label: 'Sezon Özel',
+    label: 'Yılbaşı Özel',
     to: '/campaigns',
-    promoLabel: 'Sezon Seçkisi',
-    promoTitle: 'Avantajlı Hediye Setleri',
-    promoLink: '/category/indirimli-hediye-setleri',
+    promoLabel: 'Yılbaşı Seçkisi',
+    promoTitle: 'Özel Tasarım Hediye Kutuları',
+    promoLink: '/category/hediye-setleri',
+    promoImage: '/images/products/gift-set.jpg',
     columns: [
       {
-        title: 'Öne Çıkan Koleksiyonlar',
-        links: [
-          { label: 'Bereket Koleksiyonu', to: '/collections/bereket' },
-          { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
-          { label: 'Leopard Koleksiyonu', to: '/collections/leopard' },
-          { label: 'Tüm Kampanyalar', to: '/campaigns' }
-        ]
-      },
-      {
-        title: 'Sezon Favorileri',
+        title: 'Kış & Tarçın Seçkisi',
         links: [
           { label: 'Çubuklu Oda Kokusu', to: '/category/cubuklu-oda-kokusu' },
           { label: 'Kokulu Mumlar', to: '/category/mumlar' },
           { label: 'Dev Mumlar & Şamdan', to: '/category/dev-mumlar' },
+          { label: 'Ev Aksesuarları', to: '/category/ev-aksesuarlari' }
+        ]
+      },
+      {
+        title: 'Bereket Koleksiyonu',
+        links: [
+          { label: 'Bereket Koleksiyonu', to: '/collections/bereket' },
+          { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
+          { label: 'Leopard Koleksiyonu', to: '/collections/leopard' },
           { label: 'Saç & Vücut Misti', to: '/category/sac-vucut-misti' }
+        ]
+      },
+      {
+        title: 'Sınırlı Sayıda & Fırsatlar',
+        links: [
+          { label: 'Tüm Kampanyalar', to: '/campaigns' },
+          { label: 'İndirimli Hediye Setleri', to: '/category/indirimli-hediye-setleri' },
+          { label: 'Parfüm Hediye Setleri', to: '/category/parfum-hediye-setleri' },
+          { label: 'Ev Kokusu Setleri', to: '/category/ev-kokusu-setleri' }
         ]
       }
     ]
@@ -55,6 +66,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoLabel: 'Hediye Sanatı',
     promoTitle: 'Özel Tasarım Hediye Kutuları',
     promoLink: '/category/hediye-setleri',
+    promoImage: '/images/products/gift-set-detail.jpg',
     columns: [
       {
         title: 'Hediye Setleri',
@@ -68,12 +80,20 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
         ]
       },
       {
-        title: 'Kişiye & Tarza Göre',
+        title: 'Kişiye Özel Hediyeler',
         links: [
-          { label: 'Kadınlar İçin Parfüm', to: '/category/kadin-parfum' },
-          { label: 'Erkekler İçin Parfüm', to: '/category/erkek-parfum' },
+          { label: 'Kadınlar İçin Hediye', to: '/category/kadin-parfum' },
+          { label: 'Erkekler İçin Hediye', to: '/category/erkek-parfum' },
           { label: 'Lüks Niş Hediyeler', to: '/category/nis-parfum' },
           { label: 'Seyahat Boyu Hediyeler', to: '/category/seyahat-boylari' }
+        ]
+      },
+      {
+        title: 'Özel Seçkiler',
+        links: [
+          { label: 'Mini Hediyeler', to: '/category/seyahat-boylari' },
+          { label: 'Avantajlı Hediyeler', to: '/category/indirimli-hediye-setleri' },
+          { label: 'Lüks Parfüm Hediyeleri', to: '/category/parfum-hediye-setleri' }
         ]
       }
     ]
@@ -84,6 +104,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoLabel: 'Nadir Özler',
     promoTitle: 'Parfum Artisanal Extrait Serisi',
     promoLink: '/collections/parfum-artisanal',
+    promoImage: '/images/products/perfume-4.jpg',
     columns: [
       {
         title: 'Artisanal Koleksiyon',
@@ -109,6 +130,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoLabel: 'İmza Seçki',
     promoTitle: '1895 İmza Parfümleri',
     promoLink: '/collections/1895',
+    promoImage: '/images/products/perfume-1.jpg',
     columns: [
       {
         title: 'Kategoriler',
@@ -194,6 +216,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoLabel: '1895 Mirası',
     promoTitle: 'Asırlık Eczacılık Formülleri',
     promoLink: '/collections/original-formula',
+    promoImage: '/images/products/cologne-1.jpg',
     columns: [
       {
         title: 'Kolonya Çeşitleri',
@@ -223,6 +246,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoLabel: 'Ev Atmosferi',
     promoTitle: 'Leopard Ev Koleksiyonu',
     promoLink: '/collections/leopard',
+    promoImage: '/images/products/candle-2.jpg',
     columns: [
       {
         title: 'Ev Kokuları & Mumlar',
@@ -253,6 +277,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoLabel: 'Günlük Ritüel',
     promoTitle: 'Botanik Banyo & Vücut Bakımı',
     promoLink: '/category/banyo-vucut',
+    promoImage: '/images/products/liquid-soap.jpg',
     columns: [
       {
         title: 'Banyo & Temizlik',

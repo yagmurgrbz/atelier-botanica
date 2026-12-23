@@ -159,3 +159,14 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   - `AGENTS.md`, `README.md`, `PROJECT_HANDOFF.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` ve `FEATURE_PARITY_CHECKLIST.md` içindeki gereksinim belgesi referansı yeniden `proje_gereksinimleri.pdf` olarak güncellendi.
   - Referans sitenin orijinal logo, ürün fotoğrafları ve metinlerinin doğrudan kopyalanmaması; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görsellerin kullanılması kuralı yeniden yürürlüğe konuldu (`proje_gereksinimleri.pdf` Bölüm 3).
   - Mevcut uygulama kodu, `server-api/data/*.json` verileri, `public/images/**` varlıkları ve çalışan özellikler üzerinde hiçbir kod değişikliği yapılmadı.
+
+---
+
+### 2026-12-23 — Kapsamlı Son Arayüz Revizyonu (Beyaz Mega Menüler, Duyuru Barı, Footer, Koku Danışmanı ve Tam Tarayıcı Doğrulaması)
+- **Kapsam:**
+  - `components/molecules/MegaMenuPanel.vue` ve `utils/navigationData.ts`: Mega menü panelleri beyaz (`#ffffff`) arka plan, dikey sütun ayırıcıları ve sağ promo görselleriyle referans ekran görüntülerine göre yeniden tasarlandı; `Yılbaşı Özel`, `Hediyeler`, `Parfum Artisanal`, `Parfüm`, `Koleksiyonlar`, `Kolonya 80°`, `Ev Dekorasyonu` ve `Banyo ve Vücut` menüleri güncellendi.
+  - `components/organisms/AppHeader.vue`: Duyuru barına `Yardım` (`/faq`) bağlantısı, navigasyonda `Yılbaşı Özel` vurgusu eklendi.
+  - `components/organisms/AppFooter.vue`: Marka özeti güncellendi, `Özel Sayfalar` sütununa `Yılbaşı Özel` ve `Parfum Artisanal` eklendi, Mastercard SVG ve VISA ödeme işaretleri eklendi.
+  - `pages/index.vue`: Kapatılabilir (`×`) sağ kenar `İmza Kokunu Bul` sekmesi eklendi ve hero ok düğmesiyle çakışmaması için `top: 68%` konumuna alındı.
+- **Görsel Kota Durumu:** `image-generator` servisi `HTTP 503 UNAVAILABLE (No capacity available for model gemini-nano-banana-3)` döndürdüğü için ek fotorealistik görsel üretilemedi; mevcut 16 özgün stüdyo ürün görseli, 4 detay kırpması, 1 Yılbaşı SVG hero ve 4 tanıtım kartı SVG görseli korundu.
+- **Doğrulama:** `typecheck` (0 hata), `vitest run` (51/51), `nuxt build`, `nuxt generate` ve `1440px` / `768px` / `375px` tarayıcı testleri (14 ana/alt rota, mega menü hover, ürün zoom modalı, mobil çekmece, 12 mağaza) hatasız geçti.

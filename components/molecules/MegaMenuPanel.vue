@@ -33,13 +33,21 @@ const emit = defineEmits<{
         </ul>
       </div>
 
-      <div v-if="item.promoTitle && item.promoLink" class="mega-panel__promo">
-        <p class="mega-panel__promo-label">{{ item.promoLabel || 'Öne Çıkan' }}</p>
-        <p class="mega-panel__promo-title">{{ item.promoTitle }}</p>
-        <NuxtLink :to="item.promoLink" class="mega-panel__promo-cta" @click="emit('navigate')">
-          Keşfet
-        </NuxtLink>
-      </div>
+      <NuxtLink
+        v-if="item.promoTitle && item.promoLink"
+        :to="item.promoLink"
+        class="mega-panel__promo"
+        @click="emit('navigate')"
+      >
+        <div v-if="item.promoImage" class="mega-panel__promo-media">
+          <img :src="item.promoImage" :alt="item.promoTitle" class="mega-panel__promo-img" />
+        </div>
+        <div class="mega-panel__promo-body">
+          <p class="mega-panel__promo-label">{{ item.promoLabel || 'Öne Çıkan' }}</p>
+          <p class="mega-panel__promo-title">{{ item.promoTitle }}</p>
+          <span class="mega-panel__promo-cta">Keşfet →</span>
+        </div>
+      </NuxtLink>
     </div>
   </div>
 </template>
@@ -49,32 +57,33 @@ const emit = defineEmits<{
   position: absolute;
   left: 0;
   right: 0;
-  background-color: var(--color-bg-header);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   padding: var(--space-8) 0;
   z-index: var(--z-dropdown);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 14px 34px rgba(31, 27, 31, 0.1);
 }
 
 .mega-panel__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: var(--space-6);
+  align-items: start;
 }
 
 .mega-panel__col {
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-border);
+  padding-right: var(--space-5);
 }
 
 .mega-panel__title {
   font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-accent-gold);
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
   margin-bottom: var(--space-3);
 }
 
@@ -89,23 +98,49 @@ const emit = defineEmits<{
 
 .mega-panel__link {
   font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-text-secondary);
   transition: color var(--transition-fast);
 }
 
 .mega-panel__link:hover,
 .mega-panel__link:focus-visible {
-  color: var(--color-text-inverse);
+  color: var(--color-accent-hover);
   text-decoration: underline;
   outline: none;
 }
 
 .mega-panel__promo {
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.mega-panel__promo:hover {
+  border-color: var(--color-text-primary);
+}
+
+.mega-panel__promo-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-bg-product);
+}
+
+.mega-panel__promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.mega-panel__promo:hover .mega-panel__promo-img {
+  transform: scale(1.04);
+}
+
+.mega-panel__promo-body {
+  padding: var(--space-4);
 }
 
 .mega-panel__promo-label {
@@ -118,25 +153,16 @@ const emit = defineEmits<{
 
 .mega-panel__promo-title {
   font-family: var(--font-heading);
-  font-size: 22px;
-  margin: var(--space-2) 0 var(--space-4);
+  font-size: 20px;
+  color: var(--color-text-primary);
+  margin: var(--space-1) 0 var(--space-2);
 }
 
 .mega-panel__promo-cta {
-  align-self: flex-start;
-  padding: 8px 18px;
-  border: 1px solid var(--color-text-inverse);
   font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--color-text-inverse);
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.mega-panel__promo-cta:hover,
-.mega-panel__promo-cta:focus-visible {
-  background-color: var(--color-text-inverse);
-  color: var(--color-bg-header);
-  outline: none;
+  letter-spacing: 0.12em;
+  color: var(--color-text-primary);
 }
 </style>

@@ -140,6 +140,8 @@ onUnmounted(() => {
         </div>
         <span class="site-header__announcement-code">
           İlk siparişe %10 · Kod: <strong>BOTANICA10</strong>
+          <span aria-hidden="true"> · </span>
+          <NuxtLink to="/faq" class="site-header__announcement-help">Yardım</NuxtLink>
         </span>
       </div>
     </div>
@@ -212,7 +214,10 @@ onUnmounted(() => {
             <NuxtLink
               :to="item.to"
               class="site-header__nav-link"
-              :class="{ 'is-active': activeMegaMenu === item.label }"
+              :class="{
+                'is-active': activeMegaMenu === item.label,
+                'is-seasonal': item.label === 'Yılbaşı Özel'
+              }"
               :aria-haspopup="item.columns?.length ? 'true' : undefined"
               :aria-expanded="item.columns?.length ? activeMegaMenu === item.label : undefined"
               @click="closeMenus"
@@ -322,6 +327,16 @@ onUnmounted(() => {
 .site-header__announcement-code strong {
   border-bottom: 1px dashed rgba(255, 255, 255, 0.7);
   font-weight: 600;
+}
+
+.site-header__announcement-help {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-header__announcement-help:hover {
+  color: #ffffff;
 }
 
 .site-header__top {
@@ -463,6 +478,11 @@ onUnmounted(() => {
   white-space: nowrap;
   color: var(--color-text-inverse);
   transition: color var(--transition-fast);
+}
+
+.site-header__nav-link.is-seasonal {
+  color: #f3b2ba;
+  font-weight: 500;
 }
 
 .site-header__nav-link:hover,

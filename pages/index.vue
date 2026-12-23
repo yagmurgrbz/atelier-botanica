@@ -129,6 +129,7 @@ function handleToggleFavorite(product: Product): void {
 }
 
 const scentFinderOpen = ref(false)
+const floatingTabDismissed = ref(false)
 </script>
 
 <template>
@@ -262,14 +263,24 @@ const scentFinderOpen = ref(false)
 
     <ScentFinderModal :open="scentFinderOpen" @close="scentFinderOpen = false" />
 
-    <button
-      type="button"
-      class="floating-scent-tab"
-      aria-label="İmza Kokunu Bul"
-      @click="scentFinderOpen = true"
-    >
-      İmza Kokunu Bul
-    </button>
+    <div v-if="!floatingTabDismissed" class="floating-scent-wrap">
+      <button
+        type="button"
+        class="floating-scent-close"
+        aria-label="Koku danışmanı sekmesini gizle"
+        @click="floatingTabDismissed = true"
+      >
+        ×
+      </button>
+      <button
+        type="button"
+        class="floating-scent-tab"
+        aria-label="İmza Kokunu Bul"
+        @click="scentFinderOpen = true"
+      >
+        İmza Kokunu Bul
+      </button>
+    </div>
   </DefaultPageShell>
 </template>
 
@@ -378,23 +389,40 @@ const scentFinderOpen = ref(false)
   max-width: 560px;
 }
 
-.floating-scent-tab {
+.floating-scent-wrap {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .floating-scent-tab {
+  .floating-scent-wrap {
     position: fixed;
     right: 0;
-    top: 50%;
+    top: 68%;
     transform: translateY(-50%);
     z-index: var(--z-dropdown);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .floating-scent-close {
+    background-color: var(--color-accent-hover);
+    color: var(--color-text-inverse);
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 13px;
+    line-height: 1;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+
+  .floating-scent-tab {
     writing-mode: vertical-rl;
     text-orientation: mixed;
     background-color: var(--color-accent-hover);
     color: var(--color-text-inverse);
     border: 0;
-    padding: 16px 10px;
+    padding: 14px 10px;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.14em;
@@ -403,7 +431,8 @@ const scentFinderOpen = ref(false)
     transition: background-color var(--transition-fast);
   }
 
-  .floating-scent-tab:hover {
+  .floating-scent-tab:hover,
+  .floating-scent-close:hover {
     background-color: var(--color-text-primary);
   }
 }
