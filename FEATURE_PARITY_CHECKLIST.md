@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `d518ed1` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `44b5118` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -10,13 +10,13 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 | :--- | :--- | :---: | :--- |
 | Duyuru barı, teslimat sayacı, kupon kodu | `AppHeader` | Tamamlandı | TR/EN yok |
 | 9 başlıklı menü ve mega menüler, mobil menü | `navigationData.ts`, `MegaMenuPanel` | Tamamlandı | `docs/menu-eslestirme.md` |
-| Ana sayfa bölümleri | `pages/index.vue` | Kısmen | Son yan yana denetim yapılmadı |
+| Ana sayfa bölümleri | `pages/index.vue` | Tamamlandı | 2026-12-24 yan yana karşılaştırma (masaüstü) |
 | Kategori ve alt kategoriler | 47 kategori | Tamamlandı | `docs/kategori-kapsami.md` |
 | Koleksiyonlar ve kreasyonlar | 31 koleksiyon | Tamamlandı | |
 | Filtre paneli (12 başlık, sonuç sayıları, çoklu seçim) | `FacetDrawer` | Tamamlandı | Seçenek adları sade; üç grup örnek veri |
 | Sıralama (Yeni Gelenler, Varsayılan, Artan, Azalan) | `ListingToolbar` | Tamamlandı | |
-| Arama ve canlı öneriler | `/search` | Kısmen | Ortak filtre paneline geçti; arama düzeni referansla yeniden karşılaştırılmadı |
-| Ürün detayı: galeri, varyant, koku notaları, akordeonlar, mağazada bul | `/product/[id]` | Kısmen | Ürün başına benzersiz fotoğraf yok |
+| Arama ve canlı öneriler | `/search` | Tamamlandı | Sonuç sayfası referans düzeninde; adı eşleşen ürünler önde |
+| Ürün detayı: galeri, varyant, koku notaları, akordeonlar, mağazada bul | `/product/[id]` | Kısmen | Puan satırı eklendi; soru-cevap sayısı ve ürün başına benzersiz fotoğraf yok |
 | Sepet sayfası, mini sepet, kupon, hediye paketi | `/cart`, `MiniCartDrawer` | Tamamlandı | |
 | Çıkarma onayı ve "sepette ürün unuttun" kartı | `CartPrompts` | Tamamlandı | |
 | İndirim penceresi, çerez şeridi | organism'ler | Tamamlandı | |
@@ -47,7 +47,7 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 
 ## Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `d518ed1`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `44b5118`) |
 | :--- | :--- |
 | `npm test` | 12 dosya, 78/78 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
@@ -56,7 +56,7 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 | `npm run generate` | exit 0, 22 çıktı prerender |
 | Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24):
+Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24, `d518ed1`; sonraki arayüz değişikliğinden sonra yinelenmedi):
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |

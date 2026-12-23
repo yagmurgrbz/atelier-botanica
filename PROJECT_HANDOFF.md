@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `d518ed1` (96. commit); bu doküman güncellemesiyle 97. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `44b5118` (98. commit); bu doküman güncellemesiyle 99. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,7 +36,7 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `d518ed1`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `44b5118`) |
 | :--- | :--- |
 | `npm test` | 12 dosya, 78/78 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
@@ -45,7 +45,7 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 | `npm run generate` | exit 0, 22 çıktı prerender |
 | Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24):
+Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24, `d518ed1`; sonraki arayüz değişikliğinden sonra yinelenmedi):
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -65,7 +65,7 @@ Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek öl�
 - Firestore güvenlik kuralı testleri, typecheck, build, generate.
 
 ### Kısmen Tamamlanan
-- **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; son bir yan yana denetim yapılmadı.
+- **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
 - **Mobil Lighthouse:** 69–76, hedef 80.
 - **Canlı Firebase:** güncel `firestore.rules` yalnızca Emulator'da doğrulandı; canlıda yayınlanıp yayınlanmadığı bilinmiyor. Canlı manuel testler 2026-12-21/22 tarihlidir.
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.

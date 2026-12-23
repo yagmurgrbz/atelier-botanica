@@ -314,3 +314,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Sayılar kaynak dosyalardan betikle sayıldı. `npm test` 78/78, `test:rules` 102/102, typecheck, build ve generate exit 0.
 - Lighthouse 13.9.1 (yerel): mobil 76/69/71, masaüstü 97/97/92 (ana sayfa, parfüm kategorisi, ürün). Mobil hedef 80 sağlanmadı.
 - Temiz `npm install` tekrarlanmadı; canlı Firebase'e dokunulmadı, kurallar yayınlanmadı, push yapılmadı.
+
+## 2026-12-24 — Referansla yan yana kontrol (ana sayfa, ürün, arama)
+
+- Düzeltilen farklar: ana sayfa ürün şeridinde çerçeveli fiyat ve düğme; arama sayfasında fazladan başlık ve arama kutusu kaldırıldı, adı eşleşen ürünler öne alındı; ürün adının altına puan ve değerlendirme satırı.
+- Tablet ve telefonda ana sayfa şeridi ve ürün sayfası kontrol edildi.
+- `npm test` 78/78, `test:rules` 102/102, typecheck, build, generate exit 0 (commit `44b5118`). Lighthouse yinelenmedi.
+- Referansta çerez penceresinde "Hepsini Reddet" seçildi; giriş yapılmadı, veri girilmedi.

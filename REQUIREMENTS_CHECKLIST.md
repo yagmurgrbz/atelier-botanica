@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `d518ed1` (96. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `44b5118` (98. commit)
 
 Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
 
@@ -23,7 +23,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
 | 14 | Responsive kırılım | 3 | 3 | ✅ |
 | 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
-| 16 | Git commit | 50 | 97 (bu güncellemeyle) | ✅ |
+| 16 | Git commit | 50 | 99 (bu güncellemeyle) | ✅ |
 | 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
 
 ## 2. Mimari, Teknoloji ve Veri Kuralları
@@ -69,7 +69,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 
 ## 5. Ölçüm Ayrıntıları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `d518ed1`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `44b5118`) |
 | :--- | :--- |
 | `npm test` | 12 dosya, 78/78 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
@@ -78,7 +78,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | `npm run generate` | exit 0, 22 çıktı prerender |
 | Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24):
+Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24, `d518ed1`; sonraki arayüz değişikliğinden sonra yinelenmedi):
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
