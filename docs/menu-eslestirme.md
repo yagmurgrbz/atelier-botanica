@@ -113,7 +113,7 @@ Referans ana sayfadaki menü ve alt bilgi bağlantıları elle incelendi. 167 ba
 | Kolonyalı Mendil | `/kolonyali-mendil/` | /category/kolonyali-mendil |
 | İkonik Lavanta Kolonyası | `/alcoolat-de-lavande-185-ml-ikonik-lavanta-kolonyasi/` | /product/prod-029 (Alcoolat de Lavande 185 ml (İkonik Lavanta Kolonyası)) |
 | Yeşil Çay Kolonyası 200 ml | `/yesil-cay-kolonya-200-ml-80deg/` | /product/prod-031 (Yeşil Çay Kolonya 200 ml - 80°) |
-| Mandalina Kolonyası 200 ml | `/mandalina-kolonya-200-ml-80deg/` | /product/prod-032 (Mandalina Kolonya 200 ml - 80°) |
+| Mandalina Kolonyası 200 ml | `/mandalina-kolonya-200-ml-80deg/` | /product/prod-569 (Mandalina Kolonya 200 ml - Sınırlı Sayıda) |
 | Amber Kolonyası 200 ml | `/amber-kolonya-200-ml-80deg/` | /product/prod-181 (Amber Kolonya 200 ml - 80°) |
 | Ev Dekorasyonu | `/ev-icin/` | /category/ev-kokulari |
 | Çubuklu Oda Kokusu | `/cubuklu-oda-kokusu/` | /category/cubuklu-oda-kokusu |
@@ -178,25 +178,25 @@ Referans ana sayfadaki menü ve alt bilgi bağlantıları elle incelendi. 167 ba
 
 | Kategori | Referans | Yerel |
 |---|---|---|
-| Tüm ürünler | 353 | 527 |
-| Parfüm | 71 | 116 |
-| Kadın parfüm | 45 | 46 |
-| Erkek parfüm | 27 | 47 |
-| Unisex | 46 | 33 |
-| Ev için | 107 | 110 |
-| Banyo & vücut | 88 | 150 |
-| Duş jeli | 19 | 24 |
-| Saç bakım | 11 | 27 |
-| Sıvı sabun | 24 | 24 |
-| Katı sabun | 2 | 2 |
-| El kremi | 10 | 12 |
-| Refill | 6 | 15 |
-| Hediye setleri | 101 | 125 |
-| Kolonyalar | 48 | 59 |
+| Tüm ürünler | 353 | 594 |
+| Parfüm | 71 | 147 |
+| Kadın parfüm | 45 | 62 |
+| Erkek parfüm | 27 | 42 |
+| Unisex | 46 | 57 |
+| Ev için | 107 | 113 |
+| Banyo & vücut | 88 | 175 |
+| Duş jeli | 19 | 30 |
+| Saç bakım | 11 | 26 |
+| Sıvı sabun | 24 | 38 |
+| Katı sabun | 2 | 3 |
+| El kremi | 10 | 20 |
+| Refill | 6 | 16 |
+| Hediye setleri | 101 | 172 |
+| Kolonyalar | 48 | 73 |
 | Yılbaşı | 18 | 19 |
-| Saç & vücut misti | 15 | 22 |
+| Saç & vücut misti | 15 | 26 |
 | Büyük mum | 9 | 9 |
 | Dev mum | 13 | 21 |
 | Şamdan | 2 | 2 |
-| Mini hediyeler | 61 | 23 |
+| Mini hediyeler | 61 | 62 |
 | Araba kokusu | 8 | 8 |

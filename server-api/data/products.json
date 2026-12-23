@@ -115,7 +115,6 @@
     "createdAt": "2026-11-03T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
       "unisex-parfum",
       "orijinal-boy-parfumler"
     ]
@@ -175,7 +174,6 @@
     "createdAt": "2026-11-04T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
       "unisex-parfum",
       "orijinal-boy-parfumler"
     ]
@@ -1705,7 +1703,8 @@
     "isNew": false,
     "createdAt": "2026-11-04T00:00:00.000Z",
     "extraCategorySlugs": [
-      "klasik-kolonya"
+      "klasik-kolonya",
+      "mini-hediyeler"
     ]
   },
   {
@@ -1761,7 +1760,8 @@
     "isNew": false,
     "createdAt": "2026-11-05T00:00:00.000Z",
     "extraCategorySlugs": [
-      "klasik-kolonya"
+      "klasik-kolonya",
+      "mini-hediyeler"
     ]
   },
   {
@@ -5964,9 +5964,7 @@
     "isNew": false,
     "createdAt": "2026-11-26T00:00:00.000Z",
     "extraCategorySlugs": [
-      "kadin-parfum",
       "erkek-parfum",
-      "unisex-parfum",
       "orijinal-boy-parfumler"
     ]
   },
@@ -6099,7 +6097,6 @@
     "createdAt": "2026-02-28T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
       "unisex-parfum",
       "orijinal-boy-parfumler"
     ]
@@ -6153,10 +6150,9 @@
     "isNew": true,
     "createdAt": "2026-03-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "kadin-parfum",
-      "erkek-parfum",
       "unisex-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -6415,7 +6411,8 @@
     "isNew": true,
     "createdAt": "2026-07-05T00:00:00.000Z",
     "extraCategorySlugs": [
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -7026,7 +7023,10 @@
     "isNew": false,
     "createdAt": "2026-06-15T00:00:00.000Z",
     "extraCategorySlugs": [
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum"
     ]
   },
   {
@@ -7191,9 +7191,9 @@
     "createdAt": "2026-09-18T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
       "unisex-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -7314,11 +7314,7 @@
     "reviewCount": 13,
     "isFeatured": false,
     "isNew": false,
-    "createdAt": "2026-11-20T00:00:00.000Z",
-    "extraCategorySlugs": [
-      "kadin-parfum",
-      "erkek-parfum"
-    ]
+    "createdAt": "2026-11-20T00:00:00.000Z"
   },
   {
     "id": "prod-132",
@@ -7512,8 +7508,6 @@
     "isNew": false,
     "createdAt": "2026-03-23T00:00:00.000Z",
     "extraCategorySlugs": [
-      "kadin-parfum",
-      "erkek-parfum",
       "orijinal-boy-parfumler"
     ]
   },
@@ -7566,10 +7560,10 @@
     "isNew": false,
     "createdAt": "2026-04-24T00:00:00.000Z",
     "extraCategorySlugs": [
-      "kadin-parfum",
       "erkek-parfum",
       "unisex-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -7698,11 +7692,7 @@
     "reviewCount": 15,
     "isFeatured": false,
     "isNew": false,
-    "createdAt": "2026-06-26T00:00:00.000Z",
-    "extraCategorySlugs": [
-      "kadin-parfum",
-      "erkek-parfum"
-    ]
+    "createdAt": "2026-06-26T00:00:00.000Z"
   },
   {
     "id": "prod-138",
@@ -7894,11 +7884,7 @@
     "reviewCount": 2,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-09-01T00:00:00.000Z",
-    "extraCategorySlugs": [
-      "kadin-parfum",
-      "erkek-parfum"
-    ]
+    "createdAt": "2026-09-01T00:00:00.000Z"
   },
   {
     "id": "prod-141",
@@ -8005,7 +7991,9 @@
     "isNew": false,
     "createdAt": "2026-11-03T00:00:00.000Z",
     "extraCategorySlugs": [
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum",
+      "unisex-parfum"
     ]
   },
   {
@@ -8058,8 +8046,8 @@
     "createdAt": "2026-01-04T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -8111,7 +8099,8 @@
     "isNew": true,
     "createdAt": "2026-02-05T00:00:00.000Z",
     "extraCategorySlugs": [
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -8164,8 +8153,8 @@
     "createdAt": "2026-03-06T00:00:00.000Z",
     "extraCategorySlugs": [
       "unisex-parfum",
-      "kadin-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -8389,9 +8378,9 @@
     "createdAt": "2026-07-10T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
       "unisex-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -9936,7 +9925,10 @@
     "reviewCount": 9,
     "isFeatured": false,
     "isNew": false,
-    "createdAt": "2026-11-08T00:00:00.000Z"
+    "createdAt": "2026-11-08T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-176",
@@ -10309,7 +10301,10 @@
     "reviewCount": 11,
     "isFeatured": false,
     "isNew": false,
-    "createdAt": "2026-06-14T00:00:00.000Z"
+    "createdAt": "2026-06-14T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-182",
@@ -20535,10 +20530,7 @@
     "reviewCount": 20,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z",
-    "extraCategorySlugs": [
-      "sac-bakim"
-    ]
+    "createdAt": "2026-12-01T00:00:00.000Z"
   },
   {
     "id": "prod-363",
@@ -20946,7 +20938,10 @@
     "reviewCount": 6,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sac-vucut-misti"
+    ]
   },
   {
     "id": "prod-372",
@@ -20990,7 +20985,10 @@
     "reviewCount": 7,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sac-vucut-misti"
+    ]
   },
   {
     "id": "prod-373",
@@ -21035,7 +21033,10 @@
     "reviewCount": 8,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-374",
@@ -21078,7 +21079,10 @@
     "reviewCount": 9,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-375",
@@ -21122,7 +21126,10 @@
     "reviewCount": 10,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-376",
@@ -21166,7 +21173,10 @@
     "reviewCount": 11,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-377",
@@ -21210,7 +21220,10 @@
     "reviewCount": 12,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-378",
@@ -21254,7 +21267,10 @@
     "reviewCount": 13,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-379",
@@ -21299,7 +21315,10 @@
     "reviewCount": 14,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-380",
@@ -21392,7 +21411,13 @@
     "reviewCount": 16,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-382",
@@ -21485,7 +21510,13 @@
     "reviewCount": 18,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-384",
@@ -21578,7 +21609,13 @@
     "reviewCount": 20,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-386",
@@ -21671,7 +21708,13 @@
     "reviewCount": 22,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-388",
@@ -21764,7 +21807,13 @@
     "reviewCount": 24,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-390",
@@ -22164,8 +22213,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -22216,8 +22265,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -22267,9 +22316,7 @@
     "extraCategorySlugs": [
       "mini-boy-parfumler",
       "mini-hediyeler",
-      "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "parfum"
     ]
   },
   {
@@ -24157,7 +24204,11 @@
     "isNew": true,
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "arkadasa-hediye"
+      "arkadasa-hediye",
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
     ]
   },
   {
@@ -24253,7 +24304,9 @@
     "isNew": true,
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "arkadasa-hediye"
+      "arkadasa-hediye",
+      "dus-jelleri",
+      "sac-bakim"
     ]
   },
   {
@@ -24302,7 +24355,9 @@
     "isNew": true,
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum",
+      "unisex-parfum"
     ]
   },
   {
@@ -24349,7 +24404,12 @@
     "reviewCount": 8,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum"
+    ]
   },
   {
     "id": "prod-443",
@@ -24762,7 +24822,10 @@
     "reviewCount": 17,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
   },
   {
     "id": "prod-452",
@@ -24856,7 +24919,10 @@
     "isNew": true,
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "mini-hediyeler"
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
     ]
   },
   {
@@ -24902,10 +24968,7 @@
     "reviewCount": 20,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z",
-    "extraCategorySlugs": [
-      "mini-hediyeler"
-    ]
+    "createdAt": "2026-12-01T00:00:00.000Z"
   },
   {
     "id": "prod-455",
@@ -24952,7 +25015,11 @@
     "isNew": true,
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "mini-hediyeler"
+      "mini-hediyeler",
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
     ]
   },
   {
@@ -25004,7 +25071,8 @@
       "mini-hediyeler",
       "kadin-parfum",
       "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -25055,8 +25123,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -25108,8 +25176,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -25160,8 +25228,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -25212,8 +25280,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -25265,8 +25333,8 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "unisex-parfum",
+      "parfum"
     ]
   },
   {
@@ -25316,8 +25384,8 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -25367,8 +25435,8 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -25418,8 +25486,8 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
       "kadin-parfum",
-      "erkek-parfum",
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -25467,7 +25535,8 @@
     "isNew": true,
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
-      "orijinal-boy-parfumler"
+      "orijinal-boy-parfumler",
+      "parfum"
     ]
   },
   {
@@ -25513,7 +25582,13 @@
     "reviewCount": 9,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-467",
@@ -25606,7 +25681,13 @@
     "reviewCount": 11,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
   },
   {
     "id": "prod-469",
@@ -25656,8 +25737,7 @@
       "mini-boy-parfumler",
       "mini-hediyeler",
       "kadin-parfum",
-      "erkek-parfum",
-      "unisex-parfum"
+      "parfum"
     ]
   },
   {
@@ -25703,7 +25783,10 @@
     "reviewCount": 13,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-471",
@@ -25748,7 +25831,10 @@
     "reviewCount": 14,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-472",
@@ -25793,7 +25879,10 @@
     "reviewCount": 15,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-473",
@@ -25838,7 +25927,10 @@
     "reviewCount": 16,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-474",
@@ -25883,7 +25975,10 @@
     "reviewCount": 17,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-475",
@@ -25928,7 +26023,10 @@
     "reviewCount": 18,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-476",
@@ -25973,7 +26071,10 @@
     "reviewCount": 19,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
   },
   {
     "id": "prod-477",
@@ -26809,7 +26910,10 @@
     "reviewCount": 14,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-495",
@@ -26853,7 +26957,10 @@
     "reviewCount": 15,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-496",
@@ -26898,7 +27005,10 @@
     "reviewCount": 16,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-497",
@@ -26942,7 +27052,10 @@
     "reviewCount": 17,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-498",
@@ -26987,7 +27100,10 @@
     "reviewCount": 18,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z"
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
   },
   {
     "id": "prod-499",
@@ -27401,10 +27517,7 @@
     "reviewCount": 4,
     "isFeatured": false,
     "isNew": true,
-    "createdAt": "2026-12-01T00:00:00.000Z",
-    "extraCategorySlugs": [
-      "sac-bakim"
-    ]
+    "createdAt": "2026-12-01T00:00:00.000Z"
   },
   {
     "id": "prod-508",
@@ -27785,7 +27898,9 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
       "erkekler-icin-hediye",
-      "kadinlar-icin-hediye"
+      "kadinlar-icin-hediye",
+      "parfum",
+      "erkek-parfum"
     ]
   },
   {
@@ -27885,7 +28000,9 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
       "erkekler-icin-hediye",
-      "kadinlar-icin-hediye"
+      "kadinlar-icin-hediye",
+      "parfum",
+      "erkek-parfum"
     ]
   },
   {
@@ -28133,7 +28250,8 @@
     "createdAt": "2026-12-01T00:00:00.000Z",
     "extraCategorySlugs": [
       "yilbasi-ozel",
-      "avantajli-hediye-setleri"
+      "avantajli-hediye-setleri",
+      "sac-vucut-misti"
     ]
   },
   {
@@ -28374,6 +28492,3172 @@
     "reviewCount": 4,
     "isFeatured": false,
     "isNew": true,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-528",
+    "slug": "istanbul-eau-de-parfum-50-ml",
+    "title": "İstanbul Eau de Parfum 50 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Eau de Parfum 50 ml; bergamot ve pembe biber ile açılır, safran ve gül ile derinleşir ve amber ve sedir ile kalıcılaşır. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-528-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
+        "sku": "AR-528-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
+  },
+  {
+    "id": "prod-529",
+    "slug": "istanbul-bosphorus-eau-de-parfum-50-ml",
+    "title": "İstanbul Bosphorus Eau de Parfum 50 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Eau de Parfum 50 ml koku yolculuğuna deniz esintisi ve bergamot notalarıyla başlar; merkezde lavanta ve adaçayı, dipte vetiver ve misk hissedilir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-529-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
+        "sku": "AR-529-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 3,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
+  },
+  {
+    "id": "prod-530",
+    "slug": "j-c-r-eau-de-parfum-50-ml",
+    "title": "J.C.R. Eau de Parfum 50 ml",
+    "subtitle": "J.C.R. · Odunsu",
+    "description": "J.C.R. Eau de Parfum 50 ml içinde sardunya ve lavanta notaları öne çıkar; greyfurt ve karabiber tazelik, vetiver ve deri ise sıcak bir bitiş verir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "jcr-koleksiyonu",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Greyfurt",
+        "Karabiber"
+      ],
+      "heart": [
+        "Sardunya",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-530-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
+        "sku": "AR-530-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
+  },
+  {
+    "id": "prod-531",
+    "slug": "istanbul-extrait-de-parfum-50-ml",
+    "title": "İstanbul Extrait De Parfum 50 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Extrait De Parfum 50 ml; bergamot ve pembe biber ile açılır, safran ve gül ile derinleşir ve amber ve sedir ile kalıcılaşır. Extrait de Parfum yoğunluğunda hazırlanmıştır; birkaç damla uzun süreli bir iz bırakır.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-4.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-531-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 4500,
+        "sku": "AR-531-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 5,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum",
+      "erkek-parfum"
+    ]
+  },
+  {
+    "id": "prod-532",
+    "slug": "rose-oud-eau-de-parfum-50-ml",
+    "title": "Rose Oud Eau de Parfum 50 ml",
+    "subtitle": "Gül · Ferah",
+    "description": "Rose Oud Eau de Parfum 50 ml koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "gul",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-532-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
+        "sku": "AR-532-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 6,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-533",
+    "slug": "cologne-absolue-cardamom-oud-100-ml",
+    "title": "Cologne Absolue Cardamom Oud 100 ml",
+    "subtitle": "Cologne Absolue · Ferah",
+    "description": "Cologne Absolue Cardamom Oud 100 ml içinde biberiye ve lavanta notaları öne çıkar; fesleğen ve limon tazelik, vetiver ise sıcak bir bitiş verir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "cologne-absolue",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-533-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 4200,
+        "sku": "AR-533-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-534",
+    "slug": "white-orchid-eau-de-parfum-50-ml",
+    "title": "White Orchid Eau de Parfum 50 ml",
+    "subtitle": "Gül · Ferah",
+    "description": "White Orchid Eau de Parfum 50 ml; fesleğen ve limon ile açılır, biberiye ve lavanta ile derinleşir ve vetiver ile kalıcılaşır. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "gul",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-534-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
+        "sku": "AR-534-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 8,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-535",
+    "slug": "pera-eau-de-parfum-12-ml",
+    "title": "Pera Eau de Parfum 12 ml",
+    "subtitle": "Pera · Çiçeksi",
+    "description": "Pera Eau de Parfum 12 ml koku yolculuğuna kırmızı meyveler ve bergamot notalarıyla başlar; merkezde gül ve yasemin, dipte misk ve sandal ağacı hissedilir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "pera",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Kırmızı Meyveler",
+        "Bergamot"
+      ],
+      "heart": [
+        "Gül",
+        "Yasemin"
+      ],
+      "base": [
+        "Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-535-v1",
+        "label": "12 ml",
+        "volumeMl": 12,
+        "price": 1300,
+        "sku": "AR-535-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 9,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum",
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-536",
+    "slug": "istanbul-fragrance-trio-set",
+    "title": "İstanbul Fragrance Trio Set",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Fragrance Trio Set içinde safran ve gül notaları öne çıkar; bergamot ve pembe biber tazelik, amber ve sedir ise sıcak bir bitiş verir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-536-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-536-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-537",
+    "slug": "cologne-absolue-incense-vetiver-100-ml",
+    "title": "Cologne Absolue Incense Vetiver 100 ml",
+    "subtitle": "Cologne Absolue · Ferah",
+    "description": "Cologne Absolue Incense Vetiver 100 ml; fesleğen ve limon ile açılır, biberiye ve lavanta ile derinleşir ve vetiver ile kalıcılaşır. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "cologne-absolue",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-537-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 4200,
+        "sku": "AR-537-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 11,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-538",
+    "slug": "cologne-absolue-oud-noir-100-ml",
+    "title": "Cologne Absolue Oud Noir 100 ml",
+    "subtitle": "Cologne Absolue · Ferah",
+    "description": "Cologne Absolue Oud Noir 100 ml koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "cologne-absolue",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-538-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 4200,
+        "sku": "AR-538-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 12,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-539",
+    "slug": "cologne-absolue-patchouli-d-or-100-ml",
+    "title": "Cologne Absolue Patchouli D'Or 100 ml",
+    "subtitle": "Cologne Absolue · Ferah",
+    "description": "Cologne Absolue Patchouli D'Or 100 ml içinde biberiye ve lavanta notaları öne çıkar; fesleğen ve limon tazelik, vetiver ise sıcak bir bitiş verir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "cologne-absolue",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-539-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 4200,
+        "sku": "AR-539-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-540",
+    "slug": "j-c-r-eau-de-parfum-12-ml",
+    "title": "J.C.R. Eau de Parfum 12 ml",
+    "subtitle": "J.C.R. · Odunsu",
+    "description": "J.C.R. Eau de Parfum 12 ml; greyfurt ve karabiber ile açılır, sardunya ve lavanta ile derinleşir ve vetiver ve deri ile kalıcılaşır. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "jcr-koleksiyonu",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Greyfurt",
+        "Karabiber"
+      ],
+      "heart": [
+        "Sardunya",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-540-v1",
+        "label": "12 ml",
+        "volumeMl": 12,
+        "price": 1300,
+        "sku": "AR-540-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 14,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-541",
+    "slug": "istanbul-golden-hour-eau-de-parfum-50-ml",
+    "title": "İstanbul Golden Hour Eau de Parfum 50 ml",
+    "subtitle": "İstanbul Golden Hour · Oryantal",
+    "description": "İstanbul Golden Hour Eau de Parfum 50 ml koku yolculuğuna mandalina ve kakule notalarıyla başlar; merkezde yasemin ve iris, dipte amber ve vanilya hissedilir. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "unisex-parfum",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-golden-hour",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Kakule"
+      ],
+      "heart": [
+        "Yasemin",
+        "İris"
+      ],
+      "base": [
+        "Amber",
+        "Vanilya"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-541-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
+        "sku": "AR-541-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 15,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-542",
+    "slug": "istanbul-ev-parfumu-125-ml",
+    "title": "İstanbul Ev Parfümü 125 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Ev Parfümü 125 ml içinde safran ve gül notaları öne çıkar; bergamot ve pembe biber tazelik, amber ve sedir ise sıcak bir bitiş verir. Perdelere ve havaya birkaç kez sıkmak ortamı anında tazeler.",
+    "categorySlug": "oda-spreyi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/room-spray.jpg",
+      "/images/products/diffuser-2.jpg",
+      "/images/products/room-spray.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-542-v1",
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 1900,
+        "sku": "AR-542-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-543",
+    "slug": "istanbul-golden-hour-eau-de-parfum-12-ml",
+    "title": "İstanbul Golden Hour Eau de Parfum 12 ml",
+    "subtitle": "İstanbul Golden Hour · Oryantal",
+    "description": "İstanbul Golden Hour Eau de Parfum 12 ml; mandalina ve kakule ile açılır, yasemin ve iris ile derinleşir ve amber ve vanilya ile kalıcılaşır. Eau de Parfum yoğunluğuyla gün boyu eşlik eder; nabız noktalarına sıkılması önerilir.",
+    "categorySlug": "seyahat-boylari",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-golden-hour",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Kakule"
+      ],
+      "heart": [
+        "Yasemin",
+        "İris"
+      ],
+      "base": [
+        "Amber",
+        "Vanilya"
+      ]
+    },
+    "images": [
+      "/images/products/perfume-1.jpg",
+      "/images/products/perfume-2.jpg",
+      "/images/products/perfume-3.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-543-v1",
+        "label": "12 ml",
+        "volumeMl": 12,
+        "price": 1300,
+        "sku": "AR-543-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 17,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "unisex-parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-544",
+    "slug": "bereket-ev-parfumu-125-ml",
+    "title": "Bereket Ev Parfümü 125 ml",
+    "subtitle": "Bereket · Oryantal",
+    "description": "Bereket Ev Parfümü 125 ml koku yolculuğuna nar ve bergamot notalarıyla başlar; merkezde tarçın ve gül, dipte paçuli ve amber hissedilir. Perdelere ve havaya birkaç kez sıkmak ortamı anında tazeler.",
+    "categorySlug": "oda-spreyi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "bereket",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Nar",
+        "Bergamot"
+      ],
+      "heart": [
+        "Tarçın",
+        "Gül"
+      ],
+      "base": [
+        "Paçuli",
+        "Amber"
+      ]
+    },
+    "images": [
+      "/images/products/room-spray.jpg",
+      "/images/products/diffuser-2.jpg",
+      "/images/products/room-spray.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-544-v1",
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 1900,
+        "sku": "AR-544-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 18,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-545",
+    "slug": "istanbul-bosphorus-ev-parfumu-125-ml",
+    "title": "İstanbul Bosphorus Ev Parfümü 125 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Ev Parfümü 125 ml içinde lavanta ve adaçayı notaları öne çıkar; deniz esintisi ve bergamot tazelik, vetiver ve misk ise sıcak bir bitiş verir. Perdelere ve havaya birkaç kez sıkmak ortamı anında tazeler.",
+    "categorySlug": "oda-spreyi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/room-spray.jpg",
+      "/images/products/diffuser-2.jpg",
+      "/images/products/room-spray.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-545-v1",
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 1900,
+        "sku": "AR-545-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-546",
+    "slug": "istanbul-golden-hour-isiltili-vucut-yagi-125-ml",
+    "title": "İstanbul Golden Hour Işıltılı Vücut Yağı 125 ml",
+    "subtitle": "İstanbul Golden Hour · Oryantal",
+    "description": "İstanbul Golden Hour Işıltılı Vücut Yağı 125 ml; mandalina ve kakule ile açılır, yasemin ve iris ile derinleşir ve amber ve vanilya ile kalıcılaşır. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-golden-hour",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Kakule"
+      ],
+      "heart": [
+        "Yasemin",
+        "İris"
+      ],
+      "base": [
+        "Amber",
+        "Vanilya"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-546-v1",
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 1800,
+        "sku": "AR-546-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 20,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-547",
+    "slug": "imza-koleksiyonu-parfum-kesif-seti",
+    "title": "İmza Koleksiyonu Parfüm Keşif Seti",
+    "subtitle": "Signature Collection · Odunsu",
+    "description": "İmza Koleksiyonu Parfüm Keşif Seti koku yolculuğuna bergamot notalarıyla başlar; merkezde sedir, dipte misk hissedilir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "signature-collection",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Bergamot"
+      ],
+      "heart": [
+        "Sedir"
+      ],
+      "base": [
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-547-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-547-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 21,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-548",
+    "slug": "istanbul-isiltili-vucut-yagi-125-ml",
+    "title": "İstanbul Işıltılı Vücut Yağı 125 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Işıltılı Vücut Yağı 125 ml içinde safran ve gül notaları öne çıkar; bergamot ve pembe biber tazelik, amber ve sedir ise sıcak bir bitiş verir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-vucut-bakimi",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-548-v1",
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 1800,
+        "sku": "AR-548-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-549",
+    "slug": "oud-royal-parfum-hediye-seti",
+    "title": "Oud Royal Parfüm Hediye Seti",
+    "subtitle": "Collection Atelier · Oryantal",
+    "description": "Oud Royal Parfüm Hediye Seti; safran ve bergamot ile açılır, ud ve gül ile derinleşir ve amber ve deri ile kalıcılaşır. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "collection-atelier",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Safran",
+        "Bergamot"
+      ],
+      "heart": [
+        "Ud",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-549-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-549-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 23,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "erkek-parfum"
+    ]
+  },
+  {
+    "id": "prod-550",
+    "slug": "l-atelier-parfum-hediye-seti",
+    "title": "L'atelier Parfüm Hediye Seti",
+    "subtitle": "Collection Atelier · Oryantal",
+    "description": "L'atelier Parfüm Hediye Seti koku yolculuğuna safran ve bergamot notalarıyla başlar; merkezde ud ve gül, dipte amber ve deri hissedilir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "collection-atelier",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Safran",
+        "Bergamot"
+      ],
+      "heart": [
+        "Ud",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-550-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-550-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 24,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "erkek-parfum"
+    ]
+  },
+  {
+    "id": "prod-551",
+    "slug": "bal-d-orient-parfum-hediye-seti",
+    "title": "Bal d'Orient Parfüm Hediye Seti",
+    "subtitle": "Collection Atelier · Oryantal",
+    "description": "Bal d'Orient Parfüm Hediye Seti içinde ud ve gül notaları öne çıkar; safran ve bergamot tazelik, amber ve deri ise sıcak bir bitiş verir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "collection-atelier",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Safran",
+        "Bergamot"
+      ],
+      "heart": [
+        "Ud",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-551-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-551-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum"
+    ]
+  },
+  {
+    "id": "prod-552",
+    "slug": "bisous-parfum-hediye-seti",
+    "title": "Bisous Parfüm Hediye Seti",
+    "subtitle": "Collection Atelier · Oryantal",
+    "description": "Bisous Parfüm Hediye Seti; safran ve bergamot ile açılır, ud ve gül ile derinleşir ve amber ve deri ile kalıcılaşır. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "collection-atelier",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Safran",
+        "Bergamot"
+      ],
+      "heart": [
+        "Ud",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-552-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-552-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 3,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-553",
+    "slug": "jardin-imperial-parfum-hediye-seti",
+    "title": "Jardin Imperial Parfüm Hediye Seti",
+    "subtitle": "Collection Atelier · Oryantal",
+    "description": "Jardin Imperial Parfüm Hediye Seti koku yolculuğuna safran ve bergamot notalarıyla başlar; merkezde ud ve gül, dipte amber ve deri hissedilir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "collection-atelier",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Safran",
+        "Bergamot"
+      ],
+      "heart": [
+        "Ud",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-553-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-553-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-554",
+    "slug": "eau-mystique-parfum-hediye-seti",
+    "title": "Eau Mystique Parfüm Hediye Seti",
+    "subtitle": "Collection Atelier · Oryantal",
+    "description": "Eau Mystique Parfüm Hediye Seti içinde ud ve gül notaları öne çıkar; safran ve bergamot tazelik, amber ve deri ise sıcak bir bitiş verir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "parfum-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "collection-atelier",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Safran",
+        "Bergamot"
+      ],
+      "heart": [
+        "Ud",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-554-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6500,
+        "sku": "AR-554-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 5,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "parfum",
+      "kadin-parfum"
+    ]
+  },
+  {
+    "id": "prod-555",
+    "slug": "istanbul-bosphorus-kolonya-25-ml",
+    "title": "İstanbul Bosphorus Kolonya 25 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Kolonya 25 ml; deniz esintisi ve bergamot ile açılır, lavanta ve adaçayı ile derinleşir ve vetiver ve misk ile kalıcılaşır. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-555-v1",
+        "label": "25 ml",
+        "volumeMl": 25,
+        "price": 750,
+        "sku": "AR-555-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 6,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-556",
+    "slug": "1895-kolonya-25-ml",
+    "title": "1895 Kolonya 25 ml",
+    "subtitle": "1895 · Odunsu",
+    "description": "1895 Kolonya 25 ml koku yolculuğuna lavanta ve limon notalarıyla başlar; merkezde sardunya ve ada çayı, dipte meşe yosunu ve misk hissedilir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "1895",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Limon"
+      ],
+      "heart": [
+        "Sardunya",
+        "Ada Çayı"
+      ],
+      "base": [
+        "Meşe Yosunu",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-556-v1",
+        "label": "25 ml",
+        "volumeMl": 25,
+        "price": 750,
+        "sku": "AR-556-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-557",
+    "slug": "erguvan-kolonya-50-ml",
+    "title": "Erguvan Kolonya 50 ml",
+    "subtitle": "Botanical · Ferah",
+    "description": "Erguvan Kolonya 50 ml içinde biberiye ve lavanta notaları öne çıkar; fesleğen ve limon tazelik, vetiver ise sıcak bir bitiş verir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-557-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-557-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 8,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-558",
+    "slug": "yesil-cay-kolonya-50-ml",
+    "title": "Yeşil Çay Kolonya 50 ml",
+    "subtitle": "Green Tea · Ferah",
+    "description": "Yeşil Çay Kolonya 50 ml; yeşil çay ve limon ile açılır, yasemin ve nane ile derinleşir ve misk ile kalıcılaşır. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Yeşil Çay",
+        "Limon"
+      ],
+      "heart": [
+        "Yasemin",
+        "Nane"
+      ],
+      "base": [
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-558-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-558-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 9,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-559",
+    "slug": "ice-kolonya-50-ml",
+    "title": "Ice Kolonya 50 ml",
+    "subtitle": "Ice · Ferah",
+    "description": "Ice Kolonya 50 ml koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "ice",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-559-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-559-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-560",
+    "slug": "mandalina-kolonya-50-ml",
+    "title": "Mandalina Kolonya 50 ml",
+    "subtitle": "Mandarin · Turunçgil",
+    "description": "Mandalina Kolonya 50 ml içinde neroli notaları öne çıkar; mandalina ve portakal tazelik, misk ve sedir ise sıcak bir bitiş verir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Portakal"
+      ],
+      "heart": [
+        "Neroli"
+      ],
+      "base": [
+        "Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-560-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-560-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 11,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-561",
+    "slug": "bambu-kolonya-50-ml",
+    "title": "Bambu Kolonya 50 ml",
+    "subtitle": "Botanical · Ferah",
+    "description": "Bambu Kolonya 50 ml; fesleğen ve limon ile açılır, biberiye ve lavanta ile derinleşir ve vetiver ile kalıcılaşır. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-561-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-561-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 12,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-562",
+    "slug": "istanbul-bosphorus-miniature-home-kit",
+    "title": "İstanbul Bosphorus Miniature Home Kit",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Miniature Home Kit koku yolculuğuna deniz esintisi ve bergamot notalarıyla başlar; merkezde lavanta ve adaçayı, dipte vetiver ve misk hissedilir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "mini-hediyeler",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-562-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 2950,
+        "sku": "AR-562-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-563",
+    "slug": "istanbul-kolonya-25-ml",
+    "title": "İstanbul Kolonya 25 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Kolonya 25 ml içinde safran ve gül notaları öne çıkar; bergamot ve pembe biber tazelik, amber ve sedir ise sıcak bir bitiş verir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-563-v1",
+        "label": "25 ml",
+        "volumeMl": 25,
+        "price": 750,
+        "sku": "AR-563-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 14,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-564",
+    "slug": "yesil-cay-el-kremi-30-ml",
+    "title": "Yeşil Çay El Kremi 30 ml",
+    "subtitle": "Green Tea · Ferah",
+    "description": "Yeşil Çay El Kremi 30 ml; yeşil çay ve limon ile açılır, yasemin ve nane ile derinleşir ve misk ile kalıcılaşır. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "green-tea",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Yeşil Çay",
+        "Limon"
+      ],
+      "heart": [
+        "Yasemin",
+        "Nane"
+      ],
+      "base": [
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-564-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-564-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 15,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-565",
+    "slug": "limon-otu-bal-el-kremi-30-ml",
+    "title": "Limon Otu & Bal El Kremi 30 ml",
+    "subtitle": "Botanical · Ferah",
+    "description": "Limon Otu & Bal El Kremi 30 ml koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-565-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-565-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-566",
+    "slug": "mandalina-el-kremi-30-ml",
+    "title": "Mandalina El Kremi 30 ml",
+    "subtitle": "Mandarin · Turunçgil",
+    "description": "Mandalina El Kremi 30 ml içinde neroli notaları öne çıkar; mandalina ve portakal tazelik, misk ve sedir ise sıcak bir bitiş verir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Portakal"
+      ],
+      "heart": [
+        "Neroli"
+      ],
+      "base": [
+        "Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-566-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-566-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 17,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-567",
+    "slug": "istanbul-bosphorus-kolonya-hediye-seti",
+    "title": "İstanbul Bosphorus Kolonya Hediye Seti",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Kolonya Hediye Seti; deniz esintisi ve bergamot ile açılır, lavanta ve adaçayı ile derinleşir ve vetiver ve misk ile kalıcılaşır. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "kolonya-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-567-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 1750,
+        "sku": "AR-567-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 18,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-568",
+    "slug": "yasemin-kolonya-50-ml",
+    "title": "Yasemin Kolonya 50 ml",
+    "subtitle": "Yasemin · Ferah",
+    "description": "Yasemin Kolonya 50 ml koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "yasemin",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-568-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-568-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-569",
+    "slug": "mandalina-kolonya-200-ml-sinirli-sayida",
+    "title": "Mandalina Kolonya 200 ml - Sınırlı Sayıda",
+    "subtitle": "Mandarin · Turunçgil",
+    "description": "Mandalina Kolonya 200 ml - Sınırlı Sayıda içinde neroli notaları öne çıkar; mandalina ve portakal tazelik, misk ve sedir ise sıcak bir bitiş verir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Portakal"
+      ],
+      "heart": [
+        "Neroli"
+      ],
+      "base": [
+        "Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-569-v1",
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1300,
+        "sku": "AR-569-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 20,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-570",
+    "slug": "pera-kolonya-250-ml",
+    "title": "Pera Kolonya 250 ml",
+    "subtitle": "Pera · Çiçeksi",
+    "description": "Pera Kolonya 250 ml; kırmızı meyveler ve bergamot ile açılır, gül ve yasemin ile derinleşir ve misk ve sandal ağacı ile kalıcılaşır. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "pera",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Kırmızı Meyveler",
+        "Bergamot"
+      ],
+      "heart": [
+        "Gül",
+        "Yasemin"
+      ],
+      "base": [
+        "Misk",
+        "Sandal Ağacı"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-570-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 1900,
+        "sku": "AR-570-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 21,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-571",
+    "slug": "turkish-rose-el-kremi-30-ml",
+    "title": "Turkish Rose El Kremi 30 ml",
+    "subtitle": "Japon · Çiçeksi",
+    "description": "Turkish Rose El Kremi 30 ml koku yolculuğuna armut ve yuzu notalarıyla başlar; merkezde şakayık ve gül, dipte beyaz misk ve sedir hissedilir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "japon-koleksiyonu",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Yuzu"
+      ],
+      "heart": [
+        "Şakayık",
+        "Gül"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-571-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-571-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-572",
+    "slug": "citrus-tea-el-kremi-30-ml",
+    "title": "Citrus Tea El Kremi 30 ml",
+    "subtitle": "Japon · Çiçeksi",
+    "description": "Citrus Tea El Kremi 30 ml içinde şakayık ve gül notaları öne çıkar; armut ve yuzu tazelik, beyaz misk ve sedir ise sıcak bir bitiş verir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "japon-koleksiyonu",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Yuzu"
+      ],
+      "heart": [
+        "Şakayık",
+        "Gül"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-572-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-572-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 23,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-573",
+    "slug": "istanbul-bosphorus-kolonya-250-ml",
+    "title": "İstanbul Bosphorus Kolonya 250 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Kolonya 250 ml; deniz esintisi ve bergamot ile açılır, lavanta ve adaçayı ile derinleşir ve vetiver ve misk ile kalıcılaşır. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-573-v1",
+        "label": "250 ml",
+        "volumeMl": 250,
+        "price": 1900,
+        "sku": "AR-573-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 24,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-574",
+    "slug": "mandalina-80-kolonya-hediye-seti",
+    "title": "Mandalina 80° Kolonya Hediye Seti",
+    "subtitle": "Mandarin · Turunçgil",
+    "description": "Mandalina 80° Kolonya Hediye Seti koku yolculuğuna mandalina ve portakal notalarıyla başlar; merkezde neroli, dipte misk ve sedir hissedilir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "kolonya-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "mandarin",
+    "scentFamily": "Turunçgil",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Portakal"
+      ],
+      "heart": [
+        "Neroli"
+      ],
+      "base": [
+        "Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-574-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 1750,
+        "sku": "AR-574-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 25,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-575",
+    "slug": "1895-kolonya-hediye-seti",
+    "title": "1895 Kolonya Hediye Seti",
+    "subtitle": "1895 · Odunsu",
+    "description": "1895 Kolonya Hediye Seti içinde sardunya ve ada çayı notaları öne çıkar; lavanta ve limon tazelik, meşe yosunu ve misk ise sıcak bir bitiş verir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "kolonya-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "1895",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Lavanta",
+        "Limon"
+      ],
+      "heart": [
+        "Sardunya",
+        "Ada Çayı"
+      ],
+      "base": [
+        "Meşe Yosunu",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-575-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 1750,
+        "sku": "AR-575-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 3,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-576",
+    "slug": "japonya-ozel-koleksiyonu-sakura-rain-kolonya-50-ml",
+    "title": "Japonya Özel Koleksiyonu Sakura Rain Kolonya 50 ml",
+    "subtitle": "Botanical · Ferah",
+    "description": "Japonya Özel Koleksiyonu Sakura Rain Kolonya 50 ml; fesleğen ve limon ile açılır, biberiye ve lavanta ile derinleşir ve vetiver ile kalıcılaşır. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-576-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-576-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 4,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-577",
+    "slug": "mini-kolonya-seti",
+    "title": "Mini Kolonya Seti",
+    "subtitle": "Botanical · Ferah",
+    "description": "Mini Kolonya Seti koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "kolonya-hediye-setleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-577-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 1750,
+        "sku": "AR-577-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 5,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-578",
+    "slug": "amber-kolonya-50-ml",
+    "title": "Amber Kolonya 50 ml",
+    "subtitle": "Amber · Oryantal",
+    "description": "Amber Kolonya 50 ml içinde amber ve tarçın notaları öne çıkar; portakal çiçeği tazelik, vanilya ve paçuli ise sıcak bir bitiş verir. 80 derece kolonya; ellerde ve ensede anında ferahlık verir.",
+    "categorySlug": "klasik-kolonya",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "amber",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Portakal Çiçeği"
+      ],
+      "heart": [
+        "Amber",
+        "Tarçın"
+      ],
+      "base": [
+        "Vanilya",
+        "Paçuli"
+      ]
+    },
+    "images": [
+      "/images/products/cologne-1.jpg",
+      "/images/products/cologne-2.jpg",
+      "/images/products/cologne-1.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-578-v1",
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
+        "sku": "AR-578-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 6,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "mini-hediyeler"
+    ]
+  },
+  {
+    "id": "prod-579",
+    "slug": "istanbul-sivi-sabun-100-ml",
+    "title": "İstanbul Sıvı Sabun 100 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Sıvı Sabun 100 ml; bergamot ve pembe biber ile açılır, safran ve gül ile derinleşir ve amber ve sedir ile kalıcılaşır. Ellerde nem hissi bırakarak nazikçe temizler.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-579-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 550,
+        "sku": "AR-579-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 7,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-580",
+    "slug": "istanbul-bosphorus-sivi-sabun-100-ml",
+    "title": "İstanbul Bosphorus Sıvı Sabun 100 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Sıvı Sabun 100 ml koku yolculuğuna deniz esintisi ve bergamot notalarıyla başlar; merkezde lavanta ve adaçayı, dipte vetiver ve misk hissedilir. Ellerde nem hissi bırakarak nazikçe temizler.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-580-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 550,
+        "sku": "AR-580-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 8,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-581",
+    "slug": "j-c-r-sivi-sabun-100-ml",
+    "title": "J.C.R. Sıvı Sabun 100 ml",
+    "subtitle": "J.C.R. · Odunsu",
+    "description": "J.C.R. Sıvı Sabun 100 ml içinde sardunya ve lavanta notaları öne çıkar; greyfurt ve karabiber tazelik, vetiver ve deri ise sıcak bir bitiş verir. Ellerde nem hissi bırakarak nazikçe temizler.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "jcr-koleksiyonu",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Greyfurt",
+        "Karabiber"
+      ],
+      "heart": [
+        "Sardunya",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-581-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 550,
+        "sku": "AR-581-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 9,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-582",
+    "slug": "istanbul-sivi-sabun-400-ml",
+    "title": "İstanbul Sıvı Sabun 400 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Sıvı Sabun 400 ml; bergamot ve pembe biber ile açılır, safran ve gül ile derinleşir ve amber ve sedir ile kalıcılaşır. Ellerde nem hissi bırakarak nazikçe temizler.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-582-v1",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1500,
+        "sku": "AR-582-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 10,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-583",
+    "slug": "istanbul-bosphorus-sivi-sabun-400-ml",
+    "title": "İstanbul Bosphorus Sıvı Sabun 400 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Sıvı Sabun 400 ml koku yolculuğuna deniz esintisi ve bergamot notalarıyla başlar; merkezde lavanta ve adaçayı, dipte vetiver ve misk hissedilir. Ellerde nem hissi bırakarak nazikçe temizler.",
+    "categorySlug": "sivi-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-583-v1",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1500,
+        "sku": "AR-583-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 11,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-584",
+    "slug": "fleur-mediterraneenne-geleneksel-sabun-300-ml",
+    "title": "Fleur Mediterraneenne Geleneksel Sabun 300 ml",
+    "subtitle": "Botanical · Ferah",
+    "description": "Fleur Mediterraneenne Geleneksel Sabun 300 ml içinde biberiye ve lavanta notaları öne çıkar; fesleğen ve limon tazelik, vetiver ise sıcak bir bitiş verir. Geleneksel kalıp sabun yoğun köpük verir ve banyoda koku bırakır.",
+    "categorySlug": "kati-sabun",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-584-v1",
+        "label": "300 ml",
+        "volumeMl": 300,
+        "price": 1800,
+        "sku": "AR-584-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 12,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
+  },
+  {
+    "id": "prod-585",
+    "slug": "limon-otu-bal-sivi-sabun-500-ml-refill",
+    "title": "Limon Otu & Bal Sıvı Sabun 500 ml Refill",
+    "subtitle": "Botanical · Ferah",
+    "description": "Limon Otu & Bal Sıvı Sabun 500 ml Refill; fesleğen ve limon ile açılır, biberiye ve lavanta ile derinleşir ve vetiver ile kalıcılaşır. Ellerde nem hissi bırakarak nazikçe temizler.",
+    "categorySlug": "sivi-sabun-refill",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-585-v1",
+        "label": "500 ml",
+        "volumeMl": 500,
+        "price": 890,
+        "sku": "AR-585-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 13,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z",
+    "extraCategorySlugs": [
+      "sivi-sabun"
+    ]
+  },
+  {
+    "id": "prod-586",
+    "slug": "istanbul-dus-jeli-100-ml",
+    "title": "İstanbul Duş Jeli 100 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Duş Jeli 100 ml koku yolculuğuna bergamot ve pembe biber notalarıyla başlar; merkezde safran ve gül, dipte amber ve sedir hissedilir. Duşta yumuşak köpürür, ciltte hafif bir koku bırakır.",
+    "categorySlug": "dus-jelleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-586-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 550,
+        "sku": "AR-586-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 14,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-587",
+    "slug": "istanbul-bosphorus-dus-jeli-100-ml",
+    "title": "İstanbul Bosphorus Duş Jeli 100 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Duş Jeli 100 ml içinde lavanta ve adaçayı notaları öne çıkar; deniz esintisi ve bergamot tazelik, vetiver ve misk ise sıcak bir bitiş verir. Duşta yumuşak köpürür, ciltte hafif bir koku bırakır.",
+    "categorySlug": "dus-jelleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-587-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 550,
+        "sku": "AR-587-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 15,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-588",
+    "slug": "istanbul-bosphorus-dus-jeli-400-ml",
+    "title": "İstanbul Bosphorus Duş Jeli 400 ml",
+    "subtitle": "İstanbul Bosphorus · Ferah",
+    "description": "İstanbul Bosphorus Duş Jeli 400 ml; deniz esintisi ve bergamot ile açılır, lavanta ve adaçayı ile derinleşir ve vetiver ve misk ile kalıcılaşır. Duşta yumuşak köpürür, ciltte hafif bir koku bırakır.",
+    "categorySlug": "dus-jelleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-bosphorus",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Deniz Esintisi",
+        "Bergamot"
+      ],
+      "heart": [
+        "Lavanta",
+        "Adaçayı"
+      ],
+      "base": [
+        "Vetiver",
+        "Misk"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-588-v1",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1500,
+        "sku": "AR-588-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.3,
+    "reviewCount": 16,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-589",
+    "slug": "j-c-r-dus-jeli-100-ml",
+    "title": "J.C.R. Duş Jeli 100 ml",
+    "subtitle": "J.C.R. · Odunsu",
+    "description": "J.C.R. Duş Jeli 100 ml koku yolculuğuna greyfurt ve karabiber notalarıyla başlar; merkezde sardunya ve lavanta, dipte vetiver ve deri hissedilir. Duşta yumuşak köpürür, ciltte hafif bir koku bırakır.",
+    "categorySlug": "dus-jelleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "jcr-koleksiyonu",
+    "scentFamily": "Odunsu",
+    "scentNotes": {
+      "top": [
+        "Greyfurt",
+        "Karabiber"
+      ],
+      "heart": [
+        "Sardunya",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver",
+        "Deri"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-589-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 550,
+        "sku": "AR-589-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.4,
+    "reviewCount": 17,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-590",
+    "slug": "istanbul-dus-jeli-400-ml",
+    "title": "İstanbul Duş Jeli 400 ml",
+    "subtitle": "İstanbul · Oryantal",
+    "description": "İstanbul Duş Jeli 400 ml içinde safran ve gül notaları öne çıkar; bergamot ve pembe biber tazelik, amber ve sedir ise sıcak bir bitiş verir. Duşta yumuşak köpürür, ciltte hafif bir koku bırakır.",
+    "categorySlug": "dus-jelleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Bergamot",
+        "Pembe Biber"
+      ],
+      "heart": [
+        "Safran",
+        "Gül"
+      ],
+      "base": [
+        "Amber",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/liquid-soap.jpg",
+      "/images/products/liquid-soap-detail.jpg",
+      "/images/products/liquid-soap.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-590-v1",
+        "label": "400 ml",
+        "volumeMl": 400,
+        "price": 1500,
+        "sku": "AR-590-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.5,
+    "reviewCount": 18,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-591",
+    "slug": "istanbul-golden-hour-el-kremi-30-ml",
+    "title": "İstanbul Golden Hour El Kremi 30 ml",
+    "subtitle": "İstanbul Golden Hour · Oryantal",
+    "description": "İstanbul Golden Hour El Kremi 30 ml; mandalina ve kakule ile açılır, yasemin ve iris ile derinleşir ve amber ve vanilya ile kalıcılaşır. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "istanbul-golden-hour",
+    "scentFamily": "Oryantal",
+    "scentNotes": {
+      "top": [
+        "Mandalina",
+        "Kakule"
+      ],
+      "heart": [
+        "Yasemin",
+        "İris"
+      ],
+      "base": [
+        "Amber",
+        "Vanilya"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-591-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-591-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.6,
+    "reviewCount": 19,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-592",
+    "slug": "derma-cream-original-formula-100-ml",
+    "title": "Derma Cream Original Formula 100 ml",
+    "subtitle": "Original Formula · Ferah",
+    "description": "Derma Cream Original Formula 100 ml koku yolculuğuna fesleğen ve limon notalarıyla başlar; merkezde biberiye ve lavanta, dipte vetiver hissedilir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "original-formula",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-592-v1",
+        "label": "100 ml",
+        "volumeMl": 100,
+        "price": 650,
+        "sku": "AR-592-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.7,
+    "reviewCount": 20,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-593",
+    "slug": "pear-peony-el-kremi-30-ml",
+    "title": "Pear & Peony El Kremi 30 ml",
+    "subtitle": "Japon · Çiçeksi",
+    "description": "Pear & Peony El Kremi 30 ml içinde şakayık ve gül notaları öne çıkar; armut ve yuzu tazelik, beyaz misk ve sedir ise sıcak bir bitiş verir. Çabuk emilir, yağlı his bırakmadan yumuşatır.",
+    "categorySlug": "el-kremleri",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "japon-koleksiyonu",
+    "scentFamily": "Çiçeksi",
+    "scentNotes": {
+      "top": [
+        "Armut",
+        "Yuzu"
+      ],
+      "heart": [
+        "Şakayık",
+        "Gül"
+      ],
+      "base": [
+        "Beyaz Misk",
+        "Sedir"
+      ]
+    },
+    "images": [
+      "/images/products/hand-cream.jpg",
+      "/images/products/hand-cream-detail.jpg",
+      "/images/products/hand-cream.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-593-v1",
+        "label": "30 ml",
+        "volumeMl": 30,
+        "price": 420,
+        "sku": "AR-593-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.8,
+    "reviewCount": 21,
+    "isFeatured": false,
+    "isNew": false,
+    "createdAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "id": "prod-594",
+    "slug": "sac-ve-vucut-misti-seti",
+    "title": "Saç ve Vücut Misti Seti",
+    "subtitle": "Botanical · Ferah",
+    "description": "Saç ve Vücut Misti Seti; fesleğen ve limon ile açılır, biberiye ve lavanta ile derinleşir ve vetiver ile kalıcılaşır. Hediye kutusunda, vermeye hazır olarak sunulur.",
+    "categorySlug": "sac-vucut-misti",
+    "brandSlug": "maison-rebul",
+    "collectionSlug": "botanical",
+    "scentFamily": "Ferah",
+    "scentNotes": {
+      "top": [
+        "Fesleğen",
+        "Limon"
+      ],
+      "heart": [
+        "Biberiye",
+        "Lavanta"
+      ],
+      "base": [
+        "Vetiver"
+      ]
+    },
+    "images": [
+      "/images/products/gift-set.jpg",
+      "/images/products/gift-set-detail.jpg",
+      "/images/products/gift-set.jpg"
+    ],
+    "variants": [
+      {
+        "id": "prod-594-v1",
+        "label": "Standart",
+        "volumeMl": 0,
+        "price": 6000,
+        "sku": "AR-594-A",
+        "inStock": true
+      }
+    ],
+    "rating": 4.9,
+    "reviewCount": 22,
+    "isFeatured": false,
+    "isNew": false,
     "createdAt": "2026-12-01T00:00:00.000Z"
   }
 ]
