@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import type { Product } from '~/types'
 import { getDefaultVariant } from '../../utils/productVariant'
+import { productSrcset } from '../../utils/imageSrcset'
 import AppImage from '../atoms/AppImage.vue'
 import AppBadge from '../atoms/AppBadge.vue'
 import AppIcon from '../atoms/AppIcon.vue'
@@ -13,12 +14,15 @@ interface Props {
   compact?: boolean
   /** Ana sayfa şeridi: çerçeveli fiyat ve düğme. */
   boxed?: boolean
+  /** İlk ekranda görünen kartın görseli beklemeden yüklenir. */
+  priority?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   isFavorite: false,
   compact: false,
-  boxed: false
+  boxed: false,
+  priority: false
 })
 
 const emit = defineEmits<{
@@ -54,7 +58,10 @@ const activeImage = computed(() => {
   >
     <div class="product-card__media">
       <NuxtLink :to="`/product/${product.id}`" class="product-card__link" :aria-label="product.title">
-        <AppImage :src="activeImage" :alt="product.title" aspect-ratio="1 / 1" />
+        <AppImage :src="activeImage" :alt="product.title" aspect-ratio="1 / 1" :loading="priority ? 'eager' : 'lazy'"
+          :srcset="productSrcset(activeImage)"
+          sizes="(min-width: 1024px) 25vw, 50vw"
+        />
       </NuxtLink>
 
       <div v-if="product.badge" class="product-card__badges">

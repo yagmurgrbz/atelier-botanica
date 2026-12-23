@@ -42,9 +42,10 @@ const emit = defineEmits<{
 
     <div v-else class="product-grid" :class="`product-grid--${columns}`">
       <ProductCard
-        v-for="product in products"
+        v-for="(product, index) in products"
         :key="product.id"
         :product="product"
+        :priority="index < 2"
         :is-favorite="favoriteIds.includes(product.id)"
         @add-to-cart="emit('addToCart', $event)"
         @quick-view="emit('quickView', $event)"

@@ -1,5 +1,12 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app'
-import { connectAuthEmulator, getAuth, onAuthStateChanged, type Auth } from 'firebase/auth'
+import {
+  browserLocalPersistence,
+  connectAuthEmulator,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  onAuthStateChanged,
+  type Auth
+} from 'firebase/auth'
 import { connectFirestoreEmulator, getFirestore, doc, getDoc, type Firestore } from 'firebase/firestore'
 import type { UserProfile } from '~/types'
 import { useAuthStore } from '~/stores/auth'
@@ -53,7 +60,9 @@ export default defineNuxtPlugin(() => {
   }
 
   const app = getApps()[0] ?? initializeApp(firebaseConfig)
-  const auth = getAuth(app)
+  // Yalnızca e-posta/şifre girişi kullanılır. getAuth'un açılır pencere desteği her sayfada
+  // fazladan iframe ve betik indirdiği için oturum bu bağımlılık olmadan başlatılır.
+  const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] })
   const db = getFirestore(app)
 
   // 'demo-' projeleri gerçek Firebase'e bağlanamaz; emulator yalnızca bu durumda açılır.

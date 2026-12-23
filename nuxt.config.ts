@@ -12,6 +12,11 @@ export default defineNuxtConfig({
 
   modules: ['@pinia/nuxt'],
 
+  features: {
+    // Bileşen stilleri HTML içine yazılır; ilk boyamayı bekleten ek CSS istekleri kalkar.
+    inlineStyles: true
+  },
+
   css: ['~/assets/css/tokens.css', '~/assets/css/main.css'],
 
   app: {
@@ -49,6 +54,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    '/images/**': { headers: { 'cache-control': 'public, max-age=604800' } },
     '/': { ssr: true },
     '/category/**': { ssr: true },
     '/product/**': { ssr: true },

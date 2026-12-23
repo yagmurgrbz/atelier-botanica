@@ -7,6 +7,8 @@ interface Props {
   fallbackSrc?: string
   aspectRatio?: string
   loading?: 'lazy' | 'eager'
+  srcset?: string
+  sizes?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -61,6 +63,8 @@ function onError(): void {
     <div v-if="!isLoaded" class="app-image__placeholder" aria-hidden="true" />
     <img
       ref="imgRef"
+      :srcset="currentSrc === src ? srcset : undefined"
+      :sizes="srcset ? sizes : undefined"
       :src="currentSrc"
       :alt="alt"
       :loading="loading"
