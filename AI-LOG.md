@@ -213,3 +213,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 ### 2026-12-23 — Claude Code, Paket 4: Ürün Görselleri
 - **Yapılanlar:** Kullanıcının Gemini ile ürettiği 38 ürün ve 4 marka kartı görseli eklendi (800 px / 1200x900 JPEG; istemler `docs/gorsel-uretim-istemleri.md`). Ürün galerileri ürün türüne göre yeniden dağıtıldı; SVG çizimler kaldırıldı. Görsel testindeki izinli dosya listesi yeni parfüm, el kremi ve sıvı sabun dosyaları için genişletildi.
 - **Açık Kalanlar:** Yeni banner görselleri, mum şamdanı ve aksesuar görselleri.
+
+---
+
+### 2026-12-23 — Claude Code, Paket 4 Sonrası Görsel Denetimi
+- **Yapılanlar:** 694 ürün için otomatik görsel denetimi (`tests/catalog-images.spec.ts`); 70 tür uyumsuzluğu giderildi. Her galeri tek fotoğrafın tam, yakın ve detay görünümü oldu. Hacim seçiminin galeriyi başka kareye atlatması kaldırıldı. Eksik görsel istemleri `docs/eksik-gorsel-istemleri.md`. Görsel testindeki dosya adı desenleri kırpım dosyalarını kapsayacak şekilde genişletildi.
+- **Doğrulama:** 14 sayfada 375/768/1280 px kırık görsel ve yatay taşma yok. Üye favorileri sayfası tarayıcıda denenmedi.

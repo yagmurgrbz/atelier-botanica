@@ -34,7 +34,6 @@ const { fetchProductReviews, addReview } = useFirestoreData()
 const cloudReviews = ref<Review[]>([])
 const reviewsLoading = ref(false)
 const reviewsError = ref<string | null>(null)
-const activeVariantSlideIndex = ref(0)
 const isStoreModalOpen = ref(false)
 const storeModalVariantLabel = ref('')
 
@@ -227,7 +226,6 @@ useSeoMeta({
             :images="product.images"
             :title="product.title"
             :badge="product.badge"
-            :active-slide-index="activeVariantSlideIndex"
           />
 
           <ProductDetailInfo
@@ -237,7 +235,6 @@ useSeoMeta({
             :review-count-override="dynamicReviewCount"
             @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
             @toggle-favorite="toggleFavorite($event.id, $event.title)"
-            @variant-change="activeVariantSlideIndex = $event.index"
             @open-find-in-store="handleOpenFindInStore"
           />
         </div>
