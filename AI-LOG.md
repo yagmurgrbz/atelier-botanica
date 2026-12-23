@@ -242,3 +242,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **Yapılanlar:** Sabit genişlikte mega menü sütunları; Filtrele/Sıralama satırlı üçlü ürün listesi; `/koleksiyonlar` yerine geçen koleksiyon ürün listesi (`collectionKind` parametresi); yeni ürün kartı; sekmeli ürün detayı, Benzer Ürünler ve Beraber Alınanlar şeritleri.
 - **Doğrulama:** Vitest, `typecheck`, `build`; 1440 ve 375 px tarayıcı kontrolü.
 - **Açık Kalanlar:** Hikayemiz, Mağazalar, Yılbaşı ve ana sayfa düzeni; fiyatların "₺ 0,00" biçimi.
+
+## 2026-12-24 — Alt bilgi sayfalarının düzeni
+
+- İstek: alt bilgiden açılan her sayfanın referans siteyle aynı düzen ve bölüm sırasında olması.
+- Yapılan: Hikayemiz, Heritage Store, Yeni Yıl 2027, Leopar, Sevgililer Günü, Golden Hour, Bosphorus Talks ve JCR için ortak blok şablonu (`LandingBlocks`, `utils/landingPages.ts`); Mağazalar, İletişim, SSS, Teslimat, politika, Kurumsal Satış ve Blog sayfaları yeniden dizildi.
+- Metin ve görseller özgündür; referanstan kopyalanmadı. Videolar yerine sabit görsel, harita yerine boş yer tutucu kullanıldı.

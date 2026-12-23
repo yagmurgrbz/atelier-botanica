@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import FormField from '~/components/molecules/FormField.vue'
 import AppInput from '~/components/atoms/AppInput.vue'
@@ -62,15 +61,16 @@ function handleSubmit(): void {
 
 <template>
   <DefaultPageShell>
-    <CollectionHero
-      eyebrow="Kurumsal Çözümler"
-      title="Kurumsal Satış"
-      description="1895’ten gelen eczacılık ve parfümeri mirasını kurumunuza özel hediye ritüellerine dönüştürün."
-      image="/images/banners/hero-4.jpg"
-    />
+    <section class="corp-hero">
+      <img src="/images/banners/hero-4.jpg" alt="" class="corp-hero__image" />
+      <div class="corp-hero__text">
+        <p>Together &amp; Brighter</p>
+        <h1>Kurumsal Satış</h1>
+      </div>
+    </section>
 
     <div class="container corp-page">
-      <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Kurumsal Satış' }]" />
+      <h2 class="corp-page__lead">Hediye Verme Sanatı: Kurumunuza Özel Çözümler</h2>
 
       <div class="corp-page__grid">
         <section class="corp-page__info" aria-label="Kurumsal Hediye Çözümleri">
@@ -124,6 +124,48 @@ function handleSubmit(): void {
 </template>
 
 <style scoped>
+.corp-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(280px, 36vw, 520px);
+}
+
+.corp-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.corp-hero__text {
+  position: relative;
+  margin-left: clamp(16px, 8vw, 130px);
+  padding: var(--space-6) var(--space-8);
+  background-color: rgba(20, 12, 14, 0.62);
+  color: #ffffff;
+  text-align: center;
+}
+
+.corp-hero__text p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-style: italic;
+}
+
+.corp-hero__text h1 {
+  color: #ffffff;
+  font-size: clamp(24px, 3vw, 36px);
+  text-transform: uppercase;
+}
+
+.corp-page__lead {
+  margin: var(--space-4) 0 var(--space-8);
+  text-align: center;
+}
+
 .corp-page {
   padding-top: var(--space-6);
   padding-bottom: var(--space-12);

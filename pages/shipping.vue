@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
+import LegalContentSection from '~/components/organisms/LegalContentSection.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 
 definePageMeta({
@@ -47,24 +47,13 @@ const tiers = [
 
 <template>
   <DefaultPageShell>
-    <CollectionHero
-      eyebrow="Müşteri Hizmetleri"
-      title="Teslimat ve Kargo"
-      description="Siparişlerinizi en hızlı ve güvenli şekilde ulaştırmak için sunduğumuz teslimat seçenekleri."
-      image="/images/banners/hero-3.jpg"
-    />
-
     <div class="container shipping-page">
       <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Teslimat ve Kargo' }]" />
-
-      <div class="shipping-page__grid">
-        <article v-for="tier in tiers" :key="tier.name" class="shipping-card">
-          <p class="shipping-card__carrier">{{ tier.carrier }}</p>
-          <h2 class="shipping-card__title">{{ tier.name }}</h2>
-          <p class="shipping-card__fee">{{ tier.fee }}</p>
-          <p class="shipping-card__desc">{{ tier.details }}</p>
-        </article>
-      </div>
+      <LegalContentSection
+        title="Teslimat ve Kargo"
+        updated-at="24 Aralık 2026"
+        :sections="tiers.map((tier) => ({ heading: tier.name, body: `${tier.carrier}. ${tier.fee}. ${tier.details}` }))"
+      />
     </div>
   </DefaultPageShell>
 </template>
@@ -73,53 +62,5 @@ const tiers = [
 .shipping-page {
   padding-top: var(--space-6);
   padding-bottom: var(--space-12);
-}
-
-.shipping-page__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
-}
-
-@media (min-width: 768px) {
-  .shipping-page__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.shipping-card {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-surface);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.shipping-card__carrier {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-accent-gold);
-  margin: 0;
-}
-
-.shipping-card__title {
-  font-size: var(--text-xl);
-}
-
-.shipping-card__fee {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-accent-primary);
-  margin: 0;
-}
-
-.shipping-card__desc {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin: 0;
 }
 </style>

@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import type { ApiResponse, StoreLocation } from '~/types'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
 import StoreLocatorList from '~/components/organisms/StoreLocatorList.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
@@ -37,14 +36,9 @@ const stores = computed(() => storesRes.value?.data ?? [])
 
 <template>
   <DefaultPageShell>
-    <CollectionHero
-      eyebrow="Butiklerimiz"
-      title="Mağazalarımız"
-      description="Koku danışmanlarımızla tanışmak ve koleksiyonlarımızı deneyimlemek için en yakın mağazamızı ziyaret edin."
-    />
-
     <div class="container stores-page">
       <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Mağazalarımız' }]" />
+      <h1 class="sr-only">Mağazalarımız</h1>
 
       <div class="stores-page__content">
         <div v-if="storesLoading" class="stores-page__skeleton">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
+import AppIcon from '~/components/atoms/AppIcon.vue'
 import FaqAccordion, { type FaqItem } from '~/components/organisms/FaqAccordion.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 
@@ -129,131 +129,76 @@ const filteredFaqItems = computed(() => {
 
 <template>
   <DefaultPageShell>
-    <CollectionHero
-      eyebrow="Yardım Merkezi"
-      title="Sıkça Sorulan Sorular"
-      description="Sipariş, teslimat, iade, refill ve ürün bakımı hakkında merak edilenler."
-    />
+    <div class="container faq-page">
+      <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Sıkça Sorulan Sorular' }]" />
+      <h1 class="sr-only">Sıkça Sorulan Sorular</h1>
 
-    <div class="container static-page">
-      <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'SSS' }]" />
+      <ul class="support-row">
+        <li>
+          <AppIcon name="map-pin" :size="30" />
+          <p>Müşteri Hizmetleri</p>
+          <p><strong>0850 000 18 95</strong></p>
+        </li>
+        <li>
+          <AppIcon name="user" :size="30" />
+          <p>Whatsapp Danışma Hattı</p>
+          <p><strong>0530 000 18 95</strong></p>
+        </li>
+        <li>
+          <AppIcon name="bag" :size="30" />
+          <p>Bize Yazın</p>
+          <p><strong>destek@atelierbotanica.example</strong></p>
+        </li>
+      </ul>
 
-      <div class="faq-contact-grid">
-        <div class="faq-contact-card">
-          <p class="faq-contact-card__label">Müşteri Hizmetleri</p>
-          <p class="faq-contact-card__value">0850 555 18 95</p>
-          <p class="faq-contact-card__sub">Hafta içi 09:00 - 18:00</p>
-        </div>
-        <div class="faq-contact-card">
-          <p class="faq-contact-card__label">Hızlı Destek</p>
-          <p class="faq-contact-card__value">Canlı Destek & WhatsApp</p>
-          <p class="faq-contact-card__sub">Sipariş ve teslimat takibi</p>
-        </div>
-        <div class="faq-contact-card">
-          <p class="faq-contact-card__label">E-posta</p>
-          <p class="faq-contact-card__value">destek@atelierbotanica.edu</p>
-          <p class="faq-contact-card__sub">24 saat içinde dönüş</p>
-        </div>
-      </div>
+      <input
+        v-model="searchQuery"
+        type="search"
+        class="faq-search-bar__input"
+        placeholder="Sıkça Sorulan Sorularda Ara"
+        aria-label="Sıkça sorulan sorularda ara"
+      />
 
-      <div class="faq-search-bar">
-        <input
-          v-model="searchQuery"
-          type="search"
-          class="faq-search-bar__input"
-          placeholder="Sıkça sorulan sorularda ara (örn: kargo, iade, refill)..."
-          aria-label="Sıkça sorulan sorularda ara"
-        />
-      </div>
-
-      <div class="static-page__content">
-        <FaqAccordion :items="filteredFaqItems" />
-        <p v-if="filteredFaqItems.length === 0" class="faq-empty">
-          Aramanızla eşleşen soru bulunamadı.
-        </p>
-      </div>
+      <FaqAccordion :items="filteredFaqItems" />
+      <p v-if="filteredFaqItems.length === 0" class="faq-empty">Aramanızla eşleşen soru bulunamadı.</p>
     </div>
   </DefaultPageShell>
 </template>
 
 <style scoped>
-.static-page {
+.faq-page {
   padding-top: var(--space-6);
   padding-bottom: var(--space-12);
 }
 
-.faq-contact-grid {
+.support-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: var(--space-4);
-  margin-top: var(--space-6);
-  max-width: 820px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (min-width: 768px) {
-  .faq-contact-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.faq-contact-card {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-surface);
-  padding: var(--space-5);
+  margin: var(--space-8) 0;
+  padding: 0 0 var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  list-style: none;
   text-align: center;
-}
-
-.faq-contact-card__label {
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-accent-gold);
-  margin-bottom: var(--space-2);
-}
-
-.faq-contact-card__value {
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
 }
 
-.faq-contact-card__sub {
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-
-.faq-search-bar {
-  max-width: 820px;
-  margin: var(--space-6) auto 0;
+.support-row p {
+  margin: var(--space-2) 0 0;
 }
 
 .faq-search-bar__input {
   width: 100%;
-  padding: var(--space-3) var(--space-1);
+  padding: var(--space-3) 0;
+  margin-bottom: var(--space-4);
   border: 0;
   border-bottom: 1px solid var(--color-text-primary);
-  background-color: transparent;
-  font-family: var(--font-body);
   font-size: var(--text-sm);
-  color: var(--color-text-primary);
-}
-
-.faq-search-bar__input:focus {
-  outline: none;
-  border-color: var(--color-text-primary);
-}
-
-.static-page__content {
-  margin-top: var(--space-6);
 }
 
 .faq-empty {
+  padding: var(--space-6) 0;
   text-align: center;
-  padding: var(--space-8) 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
 }
 </style>

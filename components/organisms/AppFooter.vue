@@ -46,14 +46,14 @@ const columns = [
   {
     title: 'Özel Sayfalar',
     links: [
-      { label: 'Yeni Yıl 2027', to: '/category/yilbasi-ozel' },
-      { label: 'Yeni Leopard Koleksiyonu', to: '/collections/leopard' },
+      { label: 'Yeni Yıl 2027', to: '/info/yeni-yil-2027' },
+      { label: 'Yeni Leopard Koleksiyonu', to: '/info/leopar-koleksiyonu' },
       { label: 'Sevgililer Günü\'ne Özel', to: '/info/sevgililer-gunu' },
-      { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
+      { label: 'İstanbul Golden Hour', to: '/info/golden-hour' },
       { label: 'Bosphorus Talks', to: '/info/bosphorus-talks' },
       { label: '21 Mart Dünya Parfüm Günü', to: '/blog/dunya-parfum-gunu' },
       { label: '8 Mart Dünya Kadınlar Günü', to: '/blog/kadinlar-gunu-hediyeleri' },
-      { label: 'Yeni JCR Koleksiyonu', to: '/collections/jcr-koleksiyonu' }
+      { label: 'Yeni JCR Koleksiyonu', to: '/info/jcr-koleksiyonu' }
     ]
   }
 ]

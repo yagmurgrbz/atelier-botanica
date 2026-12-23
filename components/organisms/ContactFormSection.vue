@@ -42,18 +42,6 @@ function handleSubmit(): void {
 
 <template>
   <section class="contact-sec" aria-label="İletişim Formu">
-    <div class="contact-sec__info">
-      <h2 class="contact-sec__title">Bize Ulaşın</h2>
-      <p class="contact-sec__desc">
-        Siparişleriniz, mağaza deneyimlerimiz veya kurumsal hediye talepleriniz için bizimle iletişime geçebilirsiniz.
-      </p>
-      <ul class="contact-sec__details">
-        <li><strong>Müşteri Hizmetleri:</strong> 0850 000 18 95</li>
-        <li><strong>E-Posta:</strong> destek@atelierbotanica.example</li>
-        <li><strong>Çalışma Saatleri:</strong> Hafta içi 09:00 – 18:00</li>
-      </ul>
-    </div>
-
     <form class="contact-sec__form" novalidate @submit.prevent="handleSubmit">
       <p v-if="submitted" class="contact-sec__success" role="status">
         Talebiniz başarıyla kaydedildi.
@@ -99,33 +87,46 @@ function handleSubmit(): void {
 
       <AppButton type="submit" variant="dark" size="lg">Mesaj Gönder</AppButton>
     </form>
+
+    <div class="contact-sec__info">
+      <h2 class="contact-sec__title">Merkez Ofis</h2>
+      <p class="contact-sec__desc">Örnek Mahallesi, Atölye Sokak No: 12, İstanbul (örnek adres)</p>
+      <h2 class="contact-sec__title">Müşteri Hizmetleri Çalışma Saatleri</h2>
+      <p class="contact-sec__desc">Pazartesi – Cuma: 09:00 – 18:00</p>
+      <NuxtLink to="/stores" class="contact-sec__link">Mağaza Bul</NuxtLink>
+    </div>
   </section>
 </template>
 
 <style scoped>
 .contact-sec {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 640px) {
   .contact-sec {
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1.4fr 1fr;
   }
 }
 
 .contact-sec__title {
-  font-size: var(--text-2xl);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .contact-sec__desc {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
-  line-height: 1.7;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
+}
+
+.contact-sec__link {
+  font-size: var(--text-sm);
+  text-decoration: underline;
 }
 
 .contact-sec__details {
@@ -139,9 +140,6 @@ function handleSubmit(): void {
 }
 
 .contact-sec__form {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-surface);
-  padding: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

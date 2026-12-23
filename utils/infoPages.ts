@@ -9,6 +9,10 @@ export interface InfoPage {
 }
 
 export const INFO_PAGES: InfoPage[] = [
+  { slug: 'yeni-yil-2027', title: 'Yeni Yıl 2027', description: 'Yılbaşına özel koleksiyonlar.', sections: [] },
+  { slug: 'leopar-koleksiyonu', title: 'Leopar Koleksiyonu', description: 'Sınırlı sayıda Leopard ev koleksiyonu.', sections: [] },
+  { slug: 'golden-hour', title: 'İstanbul Golden Hour', description: 'Gün batımından ilham alan koku serisi.', sections: [] },
+  { slug: 'jcr-koleksiyonu', title: 'Yeni JCR Koleksiyonu', description: 'J.C.R. imza serisi.', sections: [] },
   {
     slug: 'heritage-store',
     title: 'Heritage Store',
