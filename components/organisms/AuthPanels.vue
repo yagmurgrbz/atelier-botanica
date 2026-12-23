@@ -187,7 +187,7 @@ function handleLogin(): void {
 .auth-panels__tabs button {
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
-  background: var(--color-bg-muted);
+  background: var(--color-bg-subtle);
   font-size: var(--text-lg);
   font-weight: 300;
   cursor: pointer;

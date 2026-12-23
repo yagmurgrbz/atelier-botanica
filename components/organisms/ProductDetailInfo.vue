@@ -158,7 +158,7 @@ function handleAdd(): void {
         </div>
 
         <div v-if="activeVariant" class="pd-info__price">
-          <ProductPrice :price="activeVariant.price" :compare-at-price="activeVariant.compareAtPrice" />
+          <ProductPrice :price="activeVariant.price" :compare-at-price="activeVariant.compareAtPrice" symbol-after />
           <AppBadge v-if="!activeVariant.inStock" variant="outline">Stokta Yok</AppBadge>
         </div>
 

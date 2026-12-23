@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useCart } from '~/composables/useCart'
 import { GIFT_WRAP_COST, validateCoupon } from '~/utils/cartExtras'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
+import { formatLira } from '~/utils/formatPrice'
 import CartList from '~/components/organisms/CartList.vue'
 import CheckoutSummary from '~/components/organisms/CheckoutSummary.vue'
 import ProductCard from '~/components/organisms/ProductCard.vue'
@@ -147,7 +148,7 @@ if (import.meta.client) {
           <NuxtLink to="/" class="cart-page__continue">Alışverişe Devam Et</NuxtLink>
           <AppCheckbox
             v-model="localGiftWrap"
-            :label="`Hediye Paketi İstiyorum (+${GIFT_WRAP_COST.toFixed(2).replace('.', ',')} TL)`"
+            :label="`Hediye Paketi İstiyorum (+${formatLira(GIFT_WRAP_COST)})`"
             @update:model-value="handleGiftChange"
           />
           <div v-if="localGiftWrap" class="cart-page__gift-note">

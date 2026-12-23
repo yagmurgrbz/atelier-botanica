@@ -1,25 +1,24 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { formatLira } from '../../utils/formatPrice'
 
 interface Props {
   amount: number
   compareAtPrice?: number
   size?: 'sm' | 'md' | 'lg'
+  symbolAfter?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   compareAtPrice: undefined,
-  size: 'md'
+  size: 'md',
+  symbolAfter: false
 })
 
-function formatPrice(val: number): string {
-  return `${new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(val)} TL`
-}
-
-const formattedAmount = computed(() => formatPrice(props.amount))
+const formattedAmount = computed(() => formatLira(props.amount, props.symbolAfter))
 const formattedCompare = computed(() =>
   props.compareAtPrice && props.compareAtPrice > props.amount
-    ? formatPrice(props.compareAtPrice)
+    ? formatLira(props.compareAtPrice, props.symbolAfter)
     : null
 )
 </script>

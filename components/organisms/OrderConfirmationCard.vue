@@ -121,7 +121,7 @@ const effectiveGiftNote = computed(
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--color-accent-gold);
+  color: var(--color-text-secondary);
 }
 
 .order-confirm__title {
@@ -165,7 +165,7 @@ const effectiveGiftNote = computed(
 }
 
 .order-confirm__discount {
-  color: var(--color-accent-primary);
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 

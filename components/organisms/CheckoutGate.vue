@@ -128,7 +128,7 @@ function handleGuest(): void {
 .checkout-gate__tabs button {
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
-  background: var(--color-bg-muted);
+  background: var(--color-bg-subtle);
   font-size: var(--text-base, 16px);
   font-weight: 300;
   cursor: pointer;

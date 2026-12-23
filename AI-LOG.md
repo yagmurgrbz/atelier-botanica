@@ -294,3 +294,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstek: orijinaldeki "sepetinde ürün unuttun" kartı ve ürün çıkarırken açılan pencere.
 - Referansta görülen: "emin misiniz?" penceresi (sil / sil ve favorilere ekle); sonrasında ayrı bir öneri ekranı çıkmadı.
 - Yapılan: `CartPrompts` (onay penceresi sepet sayfası ve mini sepette; hatırlatma kartı oturumda bir kez, 6 sn sonra, sepet/ödeme/giriş dışında). Metinler özgün.
+
+## 2026-12-24 — Fiyat yazımı ve ödeme renkleri
+
+- Fiyatlar "₺ 3.500,00" biçiminde; ürün detayında referanstaki gibi "3.500,00 ₺". İki testteki beklenen metin yeni biçime güncellendi.
+- Ödeme adımlarında koyu şerit ve altın/yeşil vurgular kaldırıldı.
+- Tanımsız `--color-bg-muted` kullanımı `--color-bg-subtle` ile değiştirildi (giriş ve ödeme sekmeleri).

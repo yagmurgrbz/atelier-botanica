@@ -121,7 +121,7 @@ function handleSubmit(): void {
 
 .pay-sim__notice {
   padding: var(--space-3);
-  border: 1px solid var(--color-accent-gold);
+  border: 1px solid var(--color-border-strong);
   background-color: var(--color-bg-subtle);
   font-size: var(--text-xs);
   color: var(--color-text-primary);

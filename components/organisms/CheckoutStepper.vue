@@ -63,8 +63,8 @@ const steps = [
 }
 
 .checkout-stepper__item.is-done {
-  border-color: var(--color-accent-primary);
-  color: var(--color-accent-primary);
+  border-color: var(--color-text-primary);
+  color: var(--color-text-primary);
 }
 
 .checkout-stepper__num {

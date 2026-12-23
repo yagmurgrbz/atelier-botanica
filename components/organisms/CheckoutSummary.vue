@@ -78,12 +78,12 @@ const total = computed(
 }
 
 .checkout-summary__discount {
-  color: var(--color-accent-primary);
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
 .checkout-summary__free {
-  color: var(--color-accent-primary);
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 

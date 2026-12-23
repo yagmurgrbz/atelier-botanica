@@ -7,11 +7,13 @@ interface Props {
   price: number
   compareAtPrice?: number
   size?: 'sm' | 'md' | 'lg'
+  symbolAfter?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   compareAtPrice: undefined,
-  size: 'md'
+  size: 'md',
+  symbolAfter: false
 })
 
 const discountPercent = computed(() => {
@@ -22,7 +24,7 @@ const discountPercent = computed(() => {
 
 <template>
   <div class="product-price">
-    <AppPrice :amount="price" :compare-at-price="compareAtPrice" :size="size" />
+    <AppPrice :amount="price" :compare-at-price="compareAtPrice" :size="size" :symbol-after="symbolAfter" />
     <AppBadge v-if="discountPercent" variant="gold">-%{{ discountPercent }}</AppBadge>
   </div>
 </template>

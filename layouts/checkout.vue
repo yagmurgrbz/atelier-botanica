@@ -36,12 +36,13 @@ const steps = ['Adres', 'Kargo', 'Ödeme']
 <style scoped>
 .layout-checkout {
   min-height: 100vh;
-  background-color: var(--color-bg-subtle);
+  background-color: #ffffff;
 }
 
 .layout-checkout__header {
-  background-color: var(--color-bg-header);
-  color: var(--color-text-inverse);
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
   padding: var(--space-4) 0;
 }
 
@@ -73,7 +74,7 @@ const steps = ['Adres', 'Kargo', 'Ödeme']
 
 .layout-checkout__step.is-active {
   opacity: 1;
-  color: var(--color-accent-gold);
+  font-weight: 700;
 }
 
 .layout-checkout__main {

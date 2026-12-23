@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatLira } from '../../utils/formatPrice'
 import { computed, ref } from 'vue'
 import type { CartItem } from '~/types'
 import { useFocusTrap } from '~/utils/focusTrap'
@@ -63,7 +64,7 @@ useFocusTrap(
 
         <div class="mini-cart__shipping">
           <p v-if="remainingForFreeShipping > 0" class="mini-cart__shipping-text">
-            Ücretsiz kargo için <strong>{{ remainingForFreeShipping }} TL</strong> daha ekleyin.
+            Ücretsiz kargo için <strong>{{ formatLira(remainingForFreeShipping) }}</strong> daha ekleyin.
           </p>
           <p v-else class="mini-cart__shipping-text is-unlocked">
             Tebrikler! Ücretsiz kargo hakkı kazandınız.

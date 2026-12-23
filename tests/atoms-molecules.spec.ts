@@ -74,8 +74,8 @@ describe('Atom Components', () => {
     const wrapper = mount(AppPrice, {
       props: { amount: 1850, compareAtPrice: 2200 }
     })
-    expect(wrapper.text()).toContain('1.850 TL')
-    expect(wrapper.find('.app-price__old').text()).toContain('2.200 TL')
+    expect(wrapper.text()).toContain('₺ 1.850,00')
+    expect(wrapper.find('.app-price__old').text()).toContain('₺ 2.200,00')
   })
 
   it('AppBadge and AppCheckbox render and toggle properly', async () => {
