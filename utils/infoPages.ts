@@ -5,6 +5,7 @@ export interface InfoPage {
   title: string
   description: string
   sections: LegalSection[]
+  documentNo?: string
   cta?: { label: string; to: string }
 }
 
@@ -34,6 +35,7 @@ export const INFO_PAGES: InfoPage[] = [
   },
   {
     slug: 'kalite-politikasi',
+    documentNo: 'AB-PL-01',
     title: 'Entegre Kalite Politikası',
     description: 'Ürün ve hizmet kalitesine ilişkin örnek ilkeler.',
     sections: [
@@ -43,6 +45,7 @@ export const INFO_PAGES: InfoPage[] = [
   },
   {
     slug: 'kimyasal-yonetimi',
+    documentNo: 'AB-PL-02',
     title: 'Kimyasal Yönetim Politikası',
     description: 'İçerik ve ambalaj güvenliğine ilişkin örnek ilkeler.',
     sections: [

@@ -31,7 +31,7 @@ if (!page.value) {
 const { data: productsRes } = await useAsyncData(`landing-products-${slug}`, async () =>
   landing?.collection
     ? await $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
-        query: { collection: landing.collection, limit: 10 }
+        query: { collection: landing.collection, limit: 48 }
       })
     : null
 )
@@ -46,7 +46,16 @@ useSeoMeta({
 <template>
   <DefaultPageShell>
     <template v-if="page && landing">
-      <LandingBlocks :title="page.title" :blocks="landing.blocks" />
+      <LandingBlocks
+        :title="page.title"
+        :blocks="landing.blocks"
+        :tone="landing.tone"
+        :products="products"
+        :favorite-ids="favoriteIds"
+        @add-to-cart="addToCart($event)"
+        @quick-view="uiStore.openQuickView($event)"
+        @toggle-favorite="toggleFavorite($event.id, $event.title)"
+      />
       <div v-if="products.length" class="container">
         <ProductCarousel
           title="Koleksiyon Ürünleri"

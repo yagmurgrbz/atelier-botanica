@@ -17,7 +17,7 @@ defineProps<Props>()
       :items="[{ label: 'Ana Sayfa', to: '/' }, ...(parent ? [parent] : []), { label: page.title }]"
     />
     <div class="info-article__content">
-      <LegalContentSection :title="page.title" updated-at="23 Aralık 2026" :sections="page.sections" />
+      <LegalContentSection :title="page.title" updated-at="23 Aralık 2026" :sections="page.sections" :document-no="page.documentNo" />
       <NuxtLink v-if="page.cta" :to="page.cta.to" class="info-article__cta">{{ page.cta.label }} →</NuxtLink>
     </div>
   </div>

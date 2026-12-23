@@ -62,7 +62,7 @@ function handleSubmit(): void {
 <template>
   <DefaultPageShell>
     <section class="corp-hero">
-      <img src="/images/banners/hero-4.jpg" alt="" class="corp-hero__image" />
+      <img src="/images/pages/kurumsal-hero.svg" alt="" class="corp-hero__image" />
       <div class="corp-hero__text">
         <p>Together &amp; Brighter</p>
         <h1>Kurumsal Satış</h1>
@@ -172,26 +172,26 @@ function handleSubmit(): void {
 }
 
 .corp-page__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-  margin-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-@media (min-width: 1024px) {
-  .corp-page__grid {
-    grid-template-columns: 1fr 1.2fr;
-    align-items: start;
-  }
+.corp-page__info {
+  text-align: center;
 }
 
 .corp-page__subtitle {
-  font-size: var(--text-2xl);
+  font-size: var(--text-lg);
   margin-bottom: var(--space-4);
+  text-align: center;
 }
 
 .corp-page__list {
   padding-left: var(--space-5);
+  text-align: left;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -207,9 +207,14 @@ function handleSubmit(): void {
 }
 
 .corp-page__form {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-surface);
-  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.corp-page__form :deep(button[type='submit']) {
+  background-color: #a3203c;
+  border-color: #a3203c;
 }
 
 .corp-page__select {

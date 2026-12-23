@@ -248,3 +248,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstek: alt bilgiden açılan her sayfanın referans siteyle aynı düzen ve bölüm sırasında olması.
 - Yapılan: Hikayemiz, Heritage Store, Yeni Yıl 2027, Leopar, Sevgililer Günü, Golden Hour, Bosphorus Talks ve JCR için ortak blok şablonu (`LandingBlocks`, `utils/landingPages.ts`); Mağazalar, İletişim, SSS, Teslimat, politika, Kurumsal Satış ve Blog sayfaları yeniden dizildi.
 - Metin ve görseller özgündür; referanstan kopyalanmadı. Videolar yerine sabit görsel, harita yerine boş yer tutucu kullanıldı.
+
+## 2026-12-24 — Alt bilgi sayfaları: karşılaştırma ve görseller
+
+- İstek: her sayfanın referansla yan yana karşılaştırılması ve başlığa uymayan görsellerin düzeltilmesi.
+- Yapılan: tam genişlik ikili görsel, çerçeveli kutu, koku notaları bandı, ürün vitrini ve mozaik blokları; Kurumsal Satış tek sütun; politika doküman künyesi.
+- Görseller: `public/images/pages` altında betikle üretilen özgün vektör çizimler (fotoğraf değil).

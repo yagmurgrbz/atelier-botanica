@@ -8,6 +8,8 @@ interface Props {
   title: string
   updatedAt: string
   sections: LegalSection[]
+  /** Politika metinlerinin üstündeki örnek doküman künyesi. */
+  documentNo?: string
 }
 
 defineProps<Props>()
@@ -19,6 +21,18 @@ defineProps<Props>()
       <h1 class="legal-doc__title">{{ title }}</h1>
       <p class="legal-doc__date">Son Güncelleme: {{ updatedAt }}</p>
     </header>
+
+    <table v-if="documentNo" class="legal-doc__meta">
+      <tbody>
+        <tr>
+          <th rowspan="3" scope="rowgroup">ATELIER BOTANICA</th>
+          <td rowspan="3">{{ title }}</td>
+          <td>Doküman No: {{ documentNo }}</td>
+        </tr>
+        <tr><td>Revizyon No: 01</td></tr>
+        <tr><td>Örnek doküman (ders projesi)</td></tr>
+      </tbody>
+    </table>
 
     <section v-for="(sec, idx) in sections" :key="idx" class="legal-doc__section">
       <h2 class="legal-doc__heading">{{ sec.heading }}</h2>
@@ -48,6 +62,20 @@ defineProps<Props>()
 
 .legal-doc__date {
   display: none;
+}
+
+.legal-doc__meta {
+  width: 100%;
+  margin-bottom: var(--space-4);
+  border-collapse: collapse;
+  text-align: center;
+  font-size: var(--text-xs);
+}
+
+.legal-doc__meta th,
+.legal-doc__meta td {
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-strong);
 }
 
 .legal-doc__section {
