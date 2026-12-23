@@ -40,6 +40,7 @@ export interface ProductQueryParams {
   category?: string
   brand?: string
   collection?: string
+  collectionKind?: 'all' | 'creation'
   scentFamily?: string
   minPrice?: number
   maxPrice?: number

@@ -12,8 +12,9 @@ import ProductDetailGallery from '~/components/organisms/ProductDetailGallery.vu
 import ProductDetailInfo from '~/components/organisms/ProductDetailInfo.vue'
 import FindInStoreModal from '~/components/organisms/FindInStoreModal.vue'
 import ProductReviews from '~/components/organisms/ProductReviews.vue'
-import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import ProductCarousel from '~/components/organisms/ProductCarousel.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
+import type { PaginatedResponse } from '~/types'
 import AppSkeleton from '~/components/atoms/AppSkeleton.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
@@ -87,6 +88,19 @@ const {
 
 const relatedProducts = computed(() => relatedRes.value?.data ?? [])
 
+// Aynı koleksiyonun diğer ürünleri "Beraber Alınanlar" şeridini besler.
+const { data: togetherRes } = await useAsyncData(
+  () => `product-together-${productIdOrSlug.value}`,
+  () =>
+    $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
+      query: { collection: product.value?.collectionSlug || undefined, limit: 11 }
+    }),
+  { watch: [productIdOrSlug] }
+)
+const boughtTogether = computed(() =>
+  (togetherRes.value?.data ?? []).filter((item) => item.id !== product.value?.id).slice(0, 10)
+)
+
 const { data: storesRes } = await useAsyncData('pdp-stores-list', () =>
   $fetch<ApiResponse<StoreLocation[]>>(`${apiBase}/stores`)
 )
@@ -106,6 +120,12 @@ const categoryName = computed(
     product.value?.categorySlug ??
     ''
 )
+
+const parentCategory = computed(() => {
+  const all = categoriesRes.value?.data ?? []
+  const parentSlug = all.find((c) => c.slug === product.value?.categorySlug)?.parentSlug
+  return all.find((c) => c.slug === parentSlug) ?? null
+})
 
 const { data: brandsRes } = await useAsyncData('pdp-brands', () =>
   $fetch<ApiResponse<Brand[]>>(`${apiBase}/brands`)
@@ -214,35 +234,47 @@ useSeoMeta({
 
       <template v-else-if="product">
         <Breadcrumb
+          class="product-page__breadcrumb"
           :items="[
             { label: 'Ana Sayfa', to: '/' },
+            ...(parentCategory ? [{ label: parentCategory.name, to: `/category/${parentCategory.slug}` }] : []),
             { label: categoryName, to: `/category/${product.categorySlug}` },
             { label: product.title }
           ]"
         />
 
-        <div class="product-page__grid">
-          <ProductDetailGallery
-            :images="product.images"
-            :title="product.title"
-            :badge="product.badge"
-          />
-
-          <ProductDetailInfo
-            :product="product"
-            :is-favorite="isFavorite(product.id)"
-            :rating-override="dynamicAverageRating"
-            :review-count-override="dynamicReviewCount"
-            @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
-            @toggle-favorite="toggleFavorite($event.id, $event.title)"
-            @open-find-in-store="handleOpenFindInStore"
-          />
-        </div>
-
-        <p v-if="brand" class="product-page__brand">
-          Marka:
-          <NuxtLink :to="`/brands/${brand.slug}`">{{ brand.name }}</NuxtLink>
-        </p>
+        <ProductDetailInfo
+          :product="product"
+          :is-favorite="isFavorite(product.id)"
+          @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
+          @toggle-favorite="toggleFavorite($event.id, $event.title)"
+          @open-find-in-store="handleOpenFindInStore"
+        >
+          <template #gallery>
+            <ProductDetailGallery :images="product.images" :title="product.title" :badge="product.badge" />
+          </template>
+          <template #reviews>
+            <p v-if="brand" class="product-page__brand">
+              Marka:
+              <NuxtLink :to="`/brands/${brand.slug}`">{{ brand.name }}</NuxtLink>
+            </p>
+            <div v-if="reviewsError" role="alert">
+              <EmptyState title="Ürün yorumları yüklenemedi" :description="reviewsError">
+                <template #action>
+                  <AppButton variant="outline" @click="loadProductReviews">Tekrar Dene</AppButton>
+                </template>
+              </EmptyState>
+            </div>
+            <ProductReviews
+              v-else
+              :rating="dynamicAverageRating"
+              :review-count="dynamicReviewCount"
+              :reviews="mergedReviews"
+              :can-review="isAuthenticated"
+              @submit-review="handleReviewSubmit"
+            />
+          </template>
+        </ProductDetailInfo>
 
         <FindInStoreModal
           :is-open="isStoreModalOpen"
@@ -252,47 +284,32 @@ useSeoMeta({
           @close="isStoreModalOpen = false"
         />
 
-        <div v-if="reviewsError" role="alert">
-          <EmptyState title="Ürün yorumları yüklenemedi" :description="reviewsError">
+        <div v-if="relatedError" role="alert">
+          <EmptyState title="Benzer ürünler yüklenemedi" description="Sunucudan öneriler alınırken bir sorun oluştu.">
             <template #action>
-              <AppButton variant="outline" @click="loadProductReviews">Tekrar Dene</AppButton>
+              <AppButton variant="outline" @click="refreshRelated()">Tekrar Dene</AppButton>
             </template>
           </EmptyState>
         </div>
-        <ProductReviews
-          v-else
-          :rating="dynamicAverageRating"
-          :review-count="dynamicReviewCount"
-          :reviews="mergedReviews"
-          :can-review="isAuthenticated"
-          @submit-review="handleReviewSubmit"
+        <ProductCarousel
+          v-else-if="!relatedLoading && relatedProducts.length"
+          title="Benzer Ürünler"
+          :products="relatedProducts"
+          :favorite-ids="favoriteIds"
+          @add-to-cart="addToCart($event)"
+          @quick-view="uiStore.openQuickView($event)"
+          @toggle-favorite="toggleFavorite($event.id, $event.title)"
         />
 
-        <section class="product-page__related" aria-label="Benzer Ürünler">
-          <h2 class="product-page__related-title">Benzer Ürünler</h2>
-
-          <div v-if="relatedError" role="alert">
-            <EmptyState
-              title="Benzer ürünler yüklenemedi"
-              description="Sunucudan öneriler alınırken bir sorun oluştu."
-            >
-              <template #action>
-                <AppButton variant="outline" @click="refreshRelated()">Tekrar Dene</AppButton>
-              </template>
-            </EmptyState>
-          </div>
-
-          <ProductGrid
-            v-else
-            :products="relatedProducts"
-            :loading="relatedLoading"
-            :columns="4"
-            :favorite-ids="favoriteIds"
-            @add-to-cart="addToCart($event)"
-            @quick-view="uiStore.openQuickView($event)"
-            @toggle-favorite="toggleFavorite($event.id, $event.title)"
-          />
-        </section>
+        <ProductCarousel
+          v-if="product.collectionSlug && boughtTogether.length"
+          title="Beraber Alınanlar"
+          :products="boughtTogether"
+          :favorite-ids="favoriteIds"
+          @add-to-cart="addToCart($event)"
+          @quick-view="uiStore.openQuickView($event)"
+          @toggle-favorite="toggleFavorite($event.id, $event.title)"
+        />
       </template>
     </div>
   </DefaultPageShell>
@@ -310,48 +327,22 @@ useSeoMeta({
   gap: var(--space-8);
 }
 
-.product-page__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-12);
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .product-page__grid > :first-child {
-    width: 100%;
-    max-width: 520px;
-    margin-inline: auto;
-  }
-}
-
 @media (min-width: 1024px) {
-  .product-page__skeleton,
-  .product-page__grid {
+  .product-page__skeleton {
     grid-template-columns: 1.05fr 1fr;
   }
 }
 
+.product-page__breadcrumb {
+  text-transform: uppercase;
+}
+
 .product-page__brand {
-  margin-bottom: var(--space-6);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
 }
 
 .product-page__brand a {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.product-page__related {
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--color-border);
-}
-
-.product-page__related-title {
-  font-size: var(--text-2xl);
-  color: var(--color-text-primary);
-  margin-bottom: var(--space-6);
 }
 </style>

@@ -234,3 +234,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **Yapılanlar:** Beyaz başlık, referanstaki sütun/sıra ile mega menüler ve dört sütunlu alt bilgi; önceki turdaki özgün renk denemesi geri alındı. Metin ve görseller özgün kaldı.
 - **Doğrulama:** Vitest, `typecheck`, `build`; 159 menü/alt bilgi adresi açıldı.
 - **Açık Kalanlar:** Sayfa içi düzenler (kategori, ürün detayı, Hikayemiz, Mağazalar, kampanya sayfaları).
+
+---
+
+### 2026-12-24 — Claude Code, Liste ve ürün detayı düzeni
+- **İstek:** Koleksiyon, kategori ve ürün sayfalarının referansla aynı düzende olması; metinler özgün kalacak.
+- **Yapılanlar:** Sabit genişlikte mega menü sütunları; Filtrele/Sıralama satırlı üçlü ürün listesi; `/koleksiyonlar` yerine geçen koleksiyon ürün listesi (`collectionKind` parametresi); yeni ürün kartı; sekmeli ürün detayı, Benzer Ürünler ve Beraber Alınanlar şeritleri.
+- **Doğrulama:** Vitest, `typecheck`, `build`; 1440 ve 375 px tarayıcı kontrolü.
+- **Açık Kalanlar:** Hikayemiz, Mağazalar, Yılbaşı ve ana sayfa düzeni; fiyatların "₺ 0,00" biçimi.

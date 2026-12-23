@@ -111,6 +111,7 @@ export function queryProducts(params: ProductQueryParams): {
     if (params.isNew !== undefined && product.isNew !== params.isNew) return false
     if (params.brand && product.brandSlug !== params.brand) return false
     if (params.collection && product.collectionSlug !== params.collection) return false
+    if (params.collectionKind && !collectionSlugsOfKind(params.collectionKind).has(product.collectionSlug ?? '')) return false
     if (params.scentFamily && !matchesTurkishSearch(product.scentFamily, params.scentFamily)) {
       return false
     }
@@ -251,6 +252,10 @@ export function getBrandBySlug(slug: string): { brand: Brand; products: Product[
     brand,
     products: products.filter((p) => p.brandSlug === slug)
   }
+}
+
+function collectionSlugsOfKind(kind: 'all' | 'creation'): Set<string> {
+  return new Set(collections.filter((c) => kind === 'all' || c.kind === kind).map((c) => c.slug))
 }
 
 function withComputedCollectionCount(collection: Collection): Collection {

@@ -71,7 +71,7 @@ const emit = defineEmits<{
 }
 
 .mega-panel__col {
-  flex: 1;
+  flex: 0 1 260px;
   min-width: 0;
   padding: 0 var(--space-6);
   border-right: 1px solid var(--color-border);
@@ -115,7 +115,7 @@ const emit = defineEmits<{
 .mega-panel__promo {
   flex: 0 0 280px;
   align-self: flex-start;
-  margin-left: var(--space-6);
+  margin-left: auto;
 }
 
 .mega-panel__promo-img {

@@ -110,6 +110,7 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
     category: getSingleString(query.category),
     brand: getSingleString(query.brand),
     collection: getSingleString(query.collection),
+    collectionKind: parseEnum(getSingleString(query.collectionKind), 'collectionKind', ['all', 'creation'] as const),
     scentFamily: getSingleString(query.scentFamily),
     minPrice,
     maxPrice,

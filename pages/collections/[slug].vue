@@ -6,8 +6,10 @@ import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
+import ListingToolbar from '~/components/molecules/ListingToolbar.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import ListingFilterDrawer from '~/components/organisms/ListingFilterDrawer.vue'
+import { emptyListingFilters, listingFilterQuery } from '~/utils/listingFilters'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import PaginationControls from '~/components/molecules/PaginationControls.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
@@ -33,6 +35,7 @@ watch(
   (nextSlug) => {
     if (typeof nextSlug === 'string' && nextSlug.trim().length > 0) {
       slug.value = nextSlug
+      filters.value = emptyListingFilters()
     }
   }
 )
@@ -56,6 +59,9 @@ function readSort(val: unknown): ProductSortOption {
     : 'featured'
 }
 
+const columns = ref<3 | 4>(3)
+const filters = ref(emptyListingFilters())
+const isFilterOpen = ref(false)
 const sort = ref<ProductSortOption>(readSort(route.query.sort))
 const page = ref(readPage(route.query.page))
 
@@ -99,17 +105,18 @@ const {
   error: productsError,
   refresh: refreshProducts
 } = await useAsyncData(
-  () => `collection-products-${slug.value}-${sort.value}-${page.value}`,
+  () => `collection-products-${slug.value}-${sort.value}-${page.value}-${Object.values(filters.value).join('-')}`,
   () =>
     $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
       query: {
         collection: slug.value,
         sort: sort.value,
         page: page.value,
+        ...listingFilterQuery(filters.value),
         limit: 12
       }
     }),
-  { watch: [slug, sort, page] }
+  { watch: [slug, sort, page, filters] }
 )
 
 const products = computed(() => productsRes.value?.data ?? [])
@@ -134,6 +141,11 @@ const seoDescription = computed(
   () => collection.value?.description ?? 'Atelier Botanica özel koku koleksiyonları.'
 )
 
+function applyFilters(next: ReturnType<typeof emptyListingFilters>): void {
+  filters.value = next
+  page.value = 1
+}
+
 useSeoMeta({
   title: seoTitle,
   description: seoDescription,
@@ -146,41 +158,29 @@ useSeoMeta({
 
 <template>
   <DefaultPageShell>
-    <CollectionHero
-      v-if="collection"
-      :eyebrow="collection.scentProfile"
-      :title="collection.name"
-      :subtitle="collection.tagline"
-      :description="collection.description"
-      :image="collection.heroImage"
-    />
+    <div class="container catalog-page">
+      <Breadcrumb
+        :items="[
+          { label: 'Ana Sayfa', to: '/' },
+          { label: 'Koleksiyonlar', to: '/collections' },
+          { label: collection?.name ?? 'Koleksiyon' }
+        ]"
+      />
+      <h1 class="sr-only">{{ collection?.name }}</h1>
 
-    <div class="container collection-page">
-      <div class="collection-page__bar">
-        <Breadcrumb
-          :items="[
-            { label: 'Ana Sayfa', to: '/' },
-            { label: collection?.name ?? 'Koleksiyon' }
-          ]"
-        />
+      <ListingToolbar
+        :sort="sort"
+        :columns="columns"
+        show-filter
+        @filter="isFilterOpen = true"
+        @sort="handleSortChange"
+        @columns="columns = $event"
+      />
 
-        <label>
-          <span class="sr-only">Sıralama</span>
-          <select :value="sort" class="collection-page__sort" @change="handleSortChange">
-            <option value="featured">Öne Çıkanlar</option>
-            <option value="newest">En Yeniler</option>
-            <option value="price_asc">Fiyat: Artan</option>
-            <option value="price_desc">Fiyat: Azalan</option>
-            <option value="rating_desc">En Çok Beğenilen</option>
-          </select>
-        </label>
-      </div>
+      <p v-if="collection?.description" class="catalog-page__intro">{{ collection.description }}</p>
 
       <div v-if="productsError" role="alert">
-        <EmptyState
-          title="Koleksiyon ürünleri yüklenemedi"
-          description="Sunucu ile bağlantı kurulamadı."
-        >
+        <EmptyState title="Koleksiyon ürünleri yüklenemedi" description="Sunucu ile bağlantı kurulamadı.">
           <template #action>
             <AppButton variant="outline" @click="refreshProducts()">Tekrar Dene</AppButton>
           </template>
@@ -197,7 +197,7 @@ useSeoMeta({
         <ProductGrid
           :products="products"
           :loading="productsLoading"
-          :columns="4"
+          :columns="columns"
           :favorite-ids="favoriteIds"
           @add-to-cart="addToCart($event)"
           @quick-view="uiStore.openQuickView($event)"
@@ -212,32 +212,25 @@ useSeoMeta({
         />
       </template>
     </div>
+
+    <ListingFilterDrawer
+      :is-open="isFilterOpen"
+      :model-value="filters"
+      @close="isFilterOpen = false"
+      @update:model-value="applyFilters"
+    />
   </DefaultPageShell>
 </template>
 
 <style scoped>
-.collection-page {
-  padding-top: var(--space-6);
+.catalog-page {
+  padding-top: var(--space-5);
   padding-bottom: var(--space-12);
 }
 
-.collection-page__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.collection-page__sort {
-  height: 38px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-  font-size: var(--text-sm);
+.catalog-page__intro {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 </style>

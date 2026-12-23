@@ -10,10 +10,12 @@ import AppPrice from '../atoms/AppPrice.vue'
 interface Props {
   product: Product
   isFavorite?: boolean
+  compact?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  isFavorite: false
+  isFavorite: false,
+  compact: false
 })
 
 const emit = defineEmits<{
@@ -43,6 +45,7 @@ const activeImage = computed(() => {
 <template>
   <article
     class="product-card"
+    :class="{ 'product-card--compact': compact }"
     @mouseenter="isHovered = true"
     @mouseleave="isHovered = false"
   >
@@ -105,34 +108,61 @@ const activeImage = computed(() => {
 .product-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   background-color: var(--color-bg-surface);
-  transition: border-color var(--transition-fast);
 }
 
 .product-card__media {
   position: relative;
-  background-color: var(--color-bg-product);
 }
 
 .product-card__badges {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 16px;
+  left: 16px;
+}
+
+.product-card__badges :deep(*) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border-radius: 50%;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .product-card__actions {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 16px;
+  right: 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+@media (hover: hover) {
+  .product-card__actions {
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .product-card:hover .product-card__actions,
+  .product-card:focus-within .product-card__actions {
+    opacity: 1;
+  }
+}
+
 .product-card__icon-action {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--color-border);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.92);
   color: var(--color-text-primary);
   display: inline-flex;
@@ -142,7 +172,7 @@ const activeImage = computed(() => {
 }
 
 .product-card__body {
-  padding: 12px 4px;
+  padding: var(--space-6) var(--space-2) var(--space-4);
   flex: 1;
 }
 
@@ -152,79 +182,69 @@ const activeImage = computed(() => {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-family: var(--font-heading);
-  font-size: 17px;
-  line-height: 1.3;
+  font-size: 16px;
+  line-height: 1.35;
   color: var(--color-text-primary);
 }
 
 @media (min-width: 768px) {
   .product-card__title {
-    font-size: 20px;
+    font-size: 19px;
   }
 }
 
 .product-card__footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  height: 42px;
-  border: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) var(--space-8);
 }
 
-/* Dar kartlarda indirimli fiyat bölünmesin: eski fiyat üste alınır. */
 .product-card__price-box :deep(*) {
   white-space: nowrap;
 }
 
-.product-card__price-box > :deep(*) {
-  flex-direction: column;
-  gap: 0;
-  line-height: 1.2;
-}
-
-@media (min-width: 768px) {
-  .product-card__footer {
-    height: 46px;
-  }
-}
-
-.product-card__price-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 4px;
-  border-right: 1px solid var(--color-border-strong);
-  min-width: 0;
-}
-
 .product-card__add-btn {
+  height: 38px;
+  min-width: 124px;
+  padding: 0 var(--space-4);
   border: 0;
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0 4px;
+  background-color: var(--color-btn-dark);
+  color: var(--color-text-inverse);
+  font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-@media (min-width: 768px) {
-  .product-card__add-btn {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    padding: 0 8px;
-  }
 }
 
 .product-card__add-btn:hover:not(:disabled) {
-  background-color: var(--color-text-primary);
-  color: var(--color-text-inverse);
+  opacity: 0.85;
 }
 
 .product-card__add-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Ürün sayfasındaki öneri şeritleri: ortalı metin, tam genişlik bordo düğme. */
+.product-card--compact .product-card__body,
+.product-card--compact .product-card__footer {
+  flex-direction: column;
+  text-align: center;
+  padding: var(--space-2) 0;
+}
+
+.product-card--compact .product-card__title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.product-card--compact .product-card__add-btn {
+  width: 100%;
+  background-color: var(--color-accent-hover);
+  text-transform: uppercase;
+  font-weight: 600;
 }
 </style>

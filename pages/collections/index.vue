@@ -1,26 +1,76 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import type { ApiResponse, Collection } from '~/types'
+import type { PaginatedResponse, Product, ProductSortOption } from '~/types'
+import { useUiStore } from '~/stores/ui'
+import { useCart } from '~/composables/useCart'
+import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
-import AppImage from '~/components/atoms/AppImage.vue'
-import { collectionCover } from '~/utils/collectionCovers'
+import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import ListingFilterDrawer from '~/components/organisms/ListingFilterDrawer.vue'
+import { emptyListingFilters, listingFilterQuery } from '~/utils/listingFilters'
+import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
+import ListingToolbar from '~/components/molecules/ListingToolbar.vue'
+import PaginationControls from '~/components/molecules/PaginationControls.vue'
+import EmptyState from '~/components/molecules/EmptyState.vue'
+import AppButton from '~/components/atoms/AppButton.vue'
 
 definePageMeta({ layout: false })
 
 const route = useRoute()
 const apiBase = useRuntimeConfig().public.apiBaseUrl
-
-const { data } = await useAsyncData('collections-index', () =>
-  $fetch<ApiResponse<Collection[]>>(`${apiBase}/collections`)
-)
+const uiStore = useUiStore()
+const { addToCart } = useCart()
+const { favoriteIds, toggleFavorite } = useFavorites()
 
 const creationsOnly = computed(() => route.query.kind === 'creation')
-const collections = computed(() =>
-  (data.value?.data ?? []).filter((item) => !creationsOnly.value || item.kind === 'creation')
-)
 const title = computed(() => (creationsOnly.value ? 'Kreasyonlar' : 'Koleksiyonlar'))
+const columns = ref<3 | 4>(3)
+const filters = ref(emptyListingFilters())
+const isFilterOpen = ref(false)
+const sort = ref<ProductSortOption>('featured')
+const page = ref(1)
+
+watch(creationsOnly, () => {
+  page.value = 1
+})
+
+const {
+  data: productsRes,
+  pending: productsLoading,
+  error: productsError,
+  refresh: refreshProducts
+} = await useAsyncData(
+  'collections-products',
+  () =>
+    $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
+      query: {
+        collectionKind: creationsOnly.value ? 'creation' : 'all',
+        sort: sort.value,
+        page: page.value,
+        ...listingFilterQuery(filters.value),
+        limit: 12
+      }
+    }),
+  { watch: [creationsOnly, sort, page, filters] }
+)
+
+const products = computed(() => productsRes.value?.data ?? [])
+const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 12, total: 0, totalPages: 1 })
+
+function handleSortChange(event: Event): void {
+  sort.value = (event.target as HTMLSelectElement).value as ProductSortOption
+  page.value = 1
+}
+
+function handlePageChange(nextPage: number): void {
+  page.value = nextPage
+}
+
+function applyFilters(next: ReturnType<typeof emptyListingFilters>): void {
+  filters.value = next
+  page.value = 1
+}
 
 useSeoMeta({
   title: () => `${title.value} | Atelier Botanica`,
@@ -30,68 +80,65 @@ useSeoMeta({
 
 <template>
   <DefaultPageShell>
-    <CollectionHero eyebrow="Atelier" :title="title" description="Her serinin kendi koku hikâyesi." />
-    <ul class="container collection-index">
-      <li v-for="(item, index) in collections" :key="item.slug" class="collection-index__item">
-        <NuxtLink :to="`/collections/${item.slug}`" class="collection-index__link">
-          <div class="collection-index__media">
-            <AppImage :src="collectionCover(index)" alt="" aspect-ratio="4 / 3" />
-          </div>
-          <h2 class="collection-index__name">{{ item.name }}</h2>
-          <p class="collection-index__tagline">{{ item.tagline }}</p>
-        </NuxtLink>
-      </li>
-    </ul>
+    <div class="container catalog-page">
+      <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: title }]" />
+      <h1 class="sr-only">{{ title }}</h1>
+
+      <ListingToolbar
+        :sort="sort"
+        :columns="columns"
+        show-filter
+        @filter="isFilterOpen = true"
+        @sort="handleSortChange"
+        @columns="columns = $event"
+      />
+
+      <div v-if="productsError" role="alert">
+        <EmptyState title="Ürünler yüklenemedi" description="Sunucu ile bağlantı kurulamadı.">
+          <template #action>
+            <AppButton variant="outline" @click="refreshProducts()">Tekrar Dene</AppButton>
+          </template>
+        </EmptyState>
+      </div>
+
+      <EmptyState
+        v-else-if="!productsLoading && products.length === 0"
+        title="Bu koleksiyonda ürün bulunamadı"
+        description="Diğer koleksiyonlarımızı keşfedebilirsiniz."
+      />
+
+      <template v-else>
+        <ProductGrid
+          :products="products"
+          :loading="productsLoading"
+          :columns="columns"
+          :favorite-ids="favoriteIds"
+          @add-to-cart="addToCart($event)"
+          @quick-view="uiStore.openQuickView($event)"
+          @toggle-favorite="toggleFavorite($event.id, $event.title)"
+        />
+
+        <PaginationControls
+          v-if="meta.totalPages > 1"
+          :page="meta.page"
+          :total-pages="meta.totalPages"
+          @change="handlePageChange"
+        />
+      </template>
+    </div>
+
+    <ListingFilterDrawer
+      :is-open="isFilterOpen"
+      :model-value="filters"
+      @close="isFilterOpen = false"
+      @update:model-value="applyFilters"
+    />
   </DefaultPageShell>
 </template>
 
 <style scoped>
-.collection-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--space-6);
-  padding-top: var(--space-8);
+.catalog-page {
+  padding-top: var(--space-5);
   padding-bottom: var(--space-12);
-  list-style: none;
-}
-
-.collection-index__item {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-subtle);
-  text-align: center;
-  transition: border-color var(--transition-fast);
-}
-
-.collection-index__item:hover {
-  border-color: var(--color-accent-gold);
-}
-
-.collection-index__link {
-  display: block;
-  padding-bottom: var(--space-5);
-}
-
-.collection-index__media {
-  overflow: hidden;
-  margin-bottom: var(--space-5);
-}
-
-.collection-index__media :deep(img) {
-  transition: transform var(--transition-base);
-}
-
-.collection-index__item:hover .collection-index__media :deep(img) {
-  transform: scale(1.04);
-}
-
-.collection-index__name {
-  font-size: var(--text-xl);
-  margin: 0 var(--space-4) var(--space-2);
-}
-
-.collection-index__tagline {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  margin: 0 var(--space-4);
 }
 </style>

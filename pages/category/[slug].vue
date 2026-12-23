@@ -20,7 +20,7 @@ import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
-import CollectionHero from '~/components/organisms/CollectionHero.vue'
+import ListingToolbar from '~/components/molecules/ListingToolbar.vue'
 import FilterSidebar from '~/components/organisms/FilterSidebar.vue'
 import FilterDrawer from '~/components/organisms/FilterDrawer.vue'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
@@ -28,7 +28,6 @@ import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import PaginationControls from '~/components/molecules/PaginationControls.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
 import AppButton from '~/components/atoms/AppButton.vue'
-import AppIcon from '~/components/atoms/AppIcon.vue'
 
 definePageMeta({
   layout: false
@@ -83,6 +82,7 @@ const extraFilterKey = computed(() => extraKeys.map((key) => extraFilters.value[
 const sort = ref<ProductSortOption>(readSortOption(route.query.sort))
 const page = ref(readPageNumber(route.query.page))
 const isMobileFilterOpen = ref(false)
+const columns = ref<3 | 4>(3)
 
 watch(
   () => route.params.slug,
@@ -306,13 +306,6 @@ useSeoMeta({
 
 <template>
   <DefaultPageShell>
-    <CollectionHero
-      v-if="category"
-      eyebrow="Kategori"
-      :title="category.name"
-      :description="category.description"
-    />
-
     <div class="container catalog-page">
       <Breadcrumb
         :items="[
@@ -320,100 +313,56 @@ useSeoMeta({
           { label: category?.name ?? 'Kategori' }
         ]"
       />
+      <h1 class="sr-only">{{ category?.name }}</h1>
 
-      <div class="catalog-page__toolbar">
-        <p class="catalog-page__count">{{ meta.total }} ürün listeleniyor</p>
+      <ListingToolbar
+        :sort="sort"
+        :columns="columns"
+        show-filter
+        @filter="isMobileFilterOpen = true"
+        @sort="handleSortChange"
+        @columns="columns = $event"
+      />
 
-        <div class="catalog-page__controls">
-          <AppButton
-            variant="outline"
-            size="sm"
-            class="catalog-page__mobile-filter-btn"
-            @click="isMobileFilterOpen = true"
-          >
-            <AppIcon name="menu" :size="16" />
-            <span>Filtrele</span>
-          </AppButton>
+      <p class="sr-only" aria-live="polite">{{ meta.total }} ürün listeleniyor</p>
+      <p v-if="category?.description" class="catalog-page__intro">{{ category.description }}</p>
 
-          <label class="catalog-page__sort-label">
-            <span class="sr-only">Sıralama</span>
-            <select :value="sort" class="catalog-page__sort" @change="handleSortChange">
-              <option value="featured">Öne Çıkanlar</option>
-              <option value="newest">En Yeniler</option>
-              <option value="price_asc">Fiyat: Artan</option>
-              <option value="price_desc">Fiyat: Azalan</option>
-              <option value="rating_desc">En Çok Beğenilen</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <div class="catalog-page__layout">
-        <div class="catalog-page__sidebar">
-          <FilterSidebar
-            :categories="categoryOptions"
-            :collections="collectionOptions"
-            :scent-families="scentFamilyOptions"
-            :selected-category="selectedCategory"
-            :selected-collection="selectedCollection"
-            :selected-scent-family="selectedScentFamily"
-            :selected-price-range="selectedPriceRange"
-            :selected-volume="selectedVolume"
-            :in-stock-only="inStockOnly"
-            :extra-groups="extraGroups"
-            @update:selected-category="handleCategorySwitch"
-            @update:selected-collection="handleCollectionChange"
-            @update:selected-scent-family="handleScentChange"
-            @update:selected-price-range="handlePriceRangeChange"
-            @update:selected-volume="handleVolumeChange"
-            @update:in-stock-only="handleInStockChange"
-            @update:extra="handleExtraChange"
-            @reset="handleResetFilters"
-          />
-        </div>
-
-        <div class="catalog-page__main">
-          <div v-if="productsError" role="alert">
-            <EmptyState
-              title="Ürünler yüklenemedi"
-              description="Katalog sunucusuna bağlanılırken bir hata oluştu."
-            >
-              <template #action>
-                <AppButton variant="outline" @click="refreshProducts()">Tekrar Dene</AppButton>
-              </template>
-            </EmptyState>
-          </div>
-
-          <EmptyState
-            v-else-if="!productsLoading && products.length === 0"
-            title="Filtrelere uygun ürün bulunamadı"
-            description="Seçili filtreleri temizleyerek tüm ürünleri görüntüleyebilirsiniz."
-          >
-            <template #action>
-              <AppButton variant="dark" @click="handleResetFilters">Filtreleri Temizle</AppButton>
-            </template>
-          </EmptyState>
-
-          <template v-else>
-            <ProductGrid
-              :products="products"
-              :loading="productsLoading"
-              :columns="3"
-              :favorite-ids="favoriteIds"
-              @add-to-cart="addToCart($event)"
-              @quick-view="uiStore.openQuickView($event)"
-              @toggle-favorite="toggleFavorite($event.id, $event.title)"
-            />
-
-            <PaginationControls
-              v-if="meta.totalPages > 1"
-              :page="meta.page"
-              :total-pages="meta.totalPages"
-              @change="handlePageChange"
-            />
+      <div v-if="productsError" role="alert">
+        <EmptyState title="Ürünler yüklenemedi" description="Katalog sunucusuna bağlanılırken bir hata oluştu.">
+          <template #action>
+            <AppButton variant="outline" @click="refreshProducts()">Tekrar Dene</AppButton>
           </template>
-        </div>
+        </EmptyState>
       </div>
+
+      <EmptyState
+        v-else-if="!productsLoading && products.length === 0"
+        title="Filtrelere uygun ürün bulunamadı"
+        description="Seçili filtreleri temizleyerek tüm ürünleri görüntüleyebilirsiniz."
+      >
+        <template #action>
+          <AppButton variant="dark" @click="handleResetFilters">Filtreleri Temizle</AppButton>
+        </template>
+      </EmptyState>
+
+      <template v-else>
+        <ProductGrid
+          :products="products"
+          :loading="productsLoading"
+          :columns="columns"
+          :favorite-ids="favoriteIds"
+          @add-to-cart="addToCart($event)"
+          @quick-view="uiStore.openQuickView($event)"
+          @toggle-favorite="toggleFavorite($event.id, $event.title)"
+        />
+
+        <PaginationControls
+          v-if="meta.totalPages > 1"
+          :page="meta.page"
+          :total-pages="meta.totalPages"
+          @change="handlePageChange"
+        />
+      </template>
     </div>
 
     <FilterDrawer :is-open="isMobileFilterOpen" @close="isMobileFilterOpen = false">
@@ -443,63 +392,13 @@ useSeoMeta({
 
 <style scoped>
 .catalog-page {
-  padding-top: var(--space-6);
+  padding-top: var(--space-5);
   padding-bottom: var(--space-12);
 }
 
-.catalog-page__toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: var(--space-4) 0 var(--space-6);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.catalog-page__count {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.catalog-page__controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.catalog-page__sort {
-  height: 36px;
-  line-height: 1.2;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-  font-size: var(--text-sm);
-}
-
-.catalog-page__layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-}
-
-.catalog-page__sidebar {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .catalog-page__mobile-filter-btn {
-    display: none;
-  }
-
-  .catalog-page__layout {
-    grid-template-columns: 260px 1fr;
-  }
-
-  .catalog-page__sidebar {
-    display: block;
-  }
+.catalog-page__intro {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 </style>

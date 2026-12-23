@@ -4,9 +4,10 @@ import type { ProductVariant } from '~/types'
 interface Props {
   variants: ProductVariant[]
   modelValue: string
+  image?: string
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), { image: '' })
 
 const emit = defineEmits<{
   'update:modelValue': [variantId: string]
@@ -26,7 +27,8 @@ const emit = defineEmits<{
       :class="{ 'is-selected': modelValue === variant.id }"
       @click="emit('update:modelValue', variant.id)"
     >
-      {{ variant.label }}
+      <img v-if="image" :src="image" alt="" class="variant-selector__thumb" />
+      <span>{{ variant.label }}</span>
     </button>
   </div>
 </template>
@@ -60,5 +62,28 @@ const emit = defineEmits<{
   opacity: 0.4;
   text-decoration: line-through;
   cursor: not-allowed;
+}
+
+.variant-selector__item:has(.variant-selector__thumb) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 76px;
+  height: auto;
+  padding: 4px 4px 6px;
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.variant-selector__item.is-selected:has(.variant-selector__thumb) {
+  border-color: var(--color-text-primary);
+  border-width: 2px;
+}
+
+.variant-selector__thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 </style>

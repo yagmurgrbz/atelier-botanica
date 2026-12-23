@@ -85,9 +85,6 @@ watch(
         >
           <AppIcon name="chevron-right" :size="18" />
         </button>
-        <span class="pd-gallery__counter" aria-live="polite">
-          {{ activeIndex + 1 }} / {{ images.length }}
-        </span>
       </template>
     </div>
 
@@ -114,18 +111,17 @@ watch(
       </div>
     </Teleport>
 
-    <div v-if="(images?.length ?? 0) > 1" class="pd-gallery__thumbs" role="list" aria-label="Ürün görselleri">
+    <div v-if="(images?.length ?? 0) > 1" class="pd-gallery__dots" role="group" aria-label="Ürün görselleri">
       <button
         v-for="(img, idx) in images"
         :key="`${img}-${idx}`"
         type="button"
-        class="pd-gallery__thumb"
+        class="pd-gallery__dot"
         :class="{ 'is-active': idx === activeIndex }"
         :aria-label="`${title} görsel ${idx + 1}`"
+        :aria-pressed="idx === activeIndex"
         @click="activeIndex = idx"
-      >
-        <AppImage :src="img" :alt="`${title} küçük görsel ${idx + 1}`" aspect-ratio="1 / 1" />
-      </button>
+      />
     </div>
   </div>
 </template>
@@ -139,8 +135,9 @@ watch(
 
 .pd-gallery__main {
   position: relative;
-  background-color: var(--color-bg-subtle);
-  border: 1px solid var(--color-border);
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
 }
 
 .pd-gallery__badge {
@@ -150,25 +147,24 @@ watch(
   z-index: 2;
 }
 
-.pd-gallery__thumbs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
+.pd-gallery__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 
-.pd-gallery__thumb {
+.pd-gallery__dot {
+  width: 9px;
+  height: 9px;
   padding: 0;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-text-muted);
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
-  opacity: 0.72;
-  transition: opacity var(--transition-fast), border-color var(--transition-fast);
 }
 
-.pd-gallery__thumb.is-active,
-.pd-gallery__thumb:hover {
-  opacity: 1;
-  border-color: var(--color-text-primary);
+.pd-gallery__dot.is-active {
+  background-color: var(--color-text-muted);
 }
 
 .pd-gallery__zoom-trigger {
@@ -190,15 +186,11 @@ watch(
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-border);
-  background-color: rgba(255, 255, 255, 0.9);
+  border: 0;
+  background: transparent;
   color: var(--color-text-primary);
   cursor: pointer;
   transition: background-color var(--transition-fast);
-}
-
-.pd-gallery__nav:hover {
-  background-color: var(--color-bg-surface);
 }
 
 .pd-gallery__nav--prev {
@@ -207,17 +199,6 @@ watch(
 
 .pd-gallery__nav--next {
   right: var(--space-3);
-}
-
-.pd-gallery__counter {
-  position: absolute;
-  right: var(--space-3);
-  bottom: var(--space-3);
-  z-index: 2;
-  padding: 2px 8px;
-  font-size: var(--text-xs);
-  background-color: rgba(20, 20, 19, 0.72);
-  color: #ffffff;
 }
 
 .pd-lightbox {

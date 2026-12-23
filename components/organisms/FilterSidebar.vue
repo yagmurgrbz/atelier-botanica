@@ -60,7 +60,7 @@ const emit = defineEmits<{
 
     <AppDivider />
 
-    <div class="filter-sidebar__group">
+    <div v-if="categories.length > 0" class="filter-sidebar__group">
       <h3 class="filter-sidebar__group-title">Kategori</h3>
       <div class="filter-sidebar__chips">
         <FilterChip
