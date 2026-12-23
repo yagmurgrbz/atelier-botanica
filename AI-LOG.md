@@ -198,5 +198,5 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 ---
 
 ### 2026-12-23 — Claude Code, Paket 4 Öncesi Kontroller
-- **Yapılanlar:** Paket 2'de farklı ürüne dönüştürülen eski ürün ID'leri özgün ürünlerine döndürüldü (test eklendi). Eksik menü hedefleri (koleksiyon dizini, hediye bulucu, blog, bilgi sayfaları, 515 ml kategorisi) eklendi. 11 alt kategorinin ürünleri referans listeleriyle eşitlendi (`docs/kategori-kapsami.md`). 768 px'de üç yerleşim hatası düzeltildi.
+- **Yapılanlar:** Paket 2'de farklı ürüne dönüştürülen eski ürün ID'leri özgün ürünlerine döndürüldü (test eklendi). Eksik menü hedefleri (koleksiyon dizini, hediye bulucu, blog, bilgi sayfaları, 515 ml kategorisi) eklendi. 14 kategorinin ürünleri referans listeleriyle eşitlendi (`docs/kategori-kapsami.md`). 768 px'de üç yerleşim hatası düzeltildi.
 - **Doğrulama:** Vitest 65/65, `typecheck`; 768 ve 1024 px tarayıcı kontrolü, 20 rotada yatay taşma yok. `firestore.rules` yayınlanmadı.

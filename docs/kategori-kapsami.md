@@ -17,8 +17,11 @@ Yeni eklenen ürünlerin fiyat ve açıklamaları örnek veridir.
 | Saç Bakım | 11 | 26 | 15 | 0 |
 | El Kremleri | 10 | 20 | 10 | 3 |
 | Saç & Vücut Misti | 15 | 26 | 11 | 1 |
+| Kolonya | 48 | 85 | 37 | 8 |
+| Hediye Setleri | 101 | 218 | 118 | 38 |
+| Ev Kokuları | 107 | 177 | 70 | 54 |
 
-Karşılaştırılmayan kategoriler: hediye setleri ve alt kategorileri, kolonya, ev kokuları ve mumlar (yalnızca toplam sayıları bakıldı; bkz. menu-eslestirme.md).
+Hediye setlerinin ve ev kokularının alt listeleri (ör. kadınlar için hediye, mumlar) ürün ürün ayrıca karşılaştırılmadı; üst kategori listeleri karşılaştırıldı.
 
 ## Referans listesinde olmayan ürünler
 
@@ -234,3 +237,234 @@ Karşılaştırılmayan kategoriler: hediye setleri ve alt kategorileri, kolonya
 - Bereket Işıltılı Mist
 - Menthe & Aloe Vera Saç & Vücut Misti
 - Chestnut Caramel Saç ve Vücut Misti 100 ml
+
+### Kolonya
+- Çırağan Eau de Cologne
+- Botanical Eau de Cologne
+- İstanbul Eau de Cologne
+- Pera Eau de Cologne
+- 1895 Eau de Cologne
+- Çırağan Eau de Cologne – Armut
+- Yasemin Saf 80° Sprey Kolonya
+- İstanbul Eczane Formül Kolonya
+- Original Formula Zarif Büyük Boy Kolonya
+- İstanbul Golden Hour Botanik 80° Sprey Kolonya
+- Collection Atelier Kadife Eczane Formül Kolonya
+- Fleur Méditerranéenne Büyük Boy Kolonya
+- 1895 Botanik 80° Klasik Kolonya
+- Green Tea Kadife Geleneksel Cam Şişe Kolonya
+- J.C.R. Limon & Lavanta Kolonyası
+- Japon 80° Klasik Kolonya
+- My Beautiful Garden Geleneksel Cam Şişe Kolonya
+- Yasemin Saf Limon & Lavanta Kolonyası
+- İstanbul 80° Klasik Kolonya
+- Original Formula Zarif Geleneksel Cam Şişe Kolonya
+- İstanbul Golden Hour Botanik Limon & Lavanta Kolonyası
+- Parfum Artisanal İmza Kolonya 80°
+- De-Stress Özel Seri Sprey Kolonya
+- Cologne Absolue Koleksiyon Kolonyası
+- Pera Altın Özel Seri Sprey Kolonya
+- Botanical Kolonyası
+- İstanbul Bosphorus Gece İmza Kolonya 80°
+- Bereket Sprey Kolonya
+- Menthe & Aloe Vera Kolonyası
+- Amber Kolonyalı Mendil 15li Kutu
+- Limon Otu & Bal Gece Seyahat Tipi Kolonyalı Mendil
+- Çırağan İmza Kokulu Mendil
+- Mandarin Kolonyalı Mendil 15li Kutu
+- Parfum Artisanal Seyahat Tipi Kolonyalı Mendil
+- De-Stress İmza Kokulu Mendil
+- Cologne Absolue Kolonyalı Mendil 15li Kutu
+- Gül Altın Seyahat Tipi Kolonyalı Mendil
+
+### Hediye Setleri
+- Yeşil Çay Kolonya 200 ml - 80°
+- Mandalina Kolonya 200 ml - 80°
+- 1895 Özel Hediye Seti
+- Çırağan Özel Hediye Seti
+- Original Formula Özel Hediye Seti
+- Botanical Özel Hediye Seti
+- Green Tea Özel Hediye Seti
+- Mandarin Özel Hediye Seti
+- İstanbul Özel Hediye Seti
+- Pera Özel Hediye Seti
+- 1895 Özel Hediye Seti – Kakule
+- Gül Kolonya 50 ml - 80°
+- Amber Kolonya 200 ml - 80°
+- Gül Özel Tasarım Hediye Kutusu
+- Pera İmza Keşif Seti
+- Botanical Lüks Hediye Ritüeli
+- İstanbul Bosphorus Özel Tasarım Hediye Kutusu
+- Bereket İmza Keşif Seti
+- 1895 Parfüm & Seyahat Seti
+- Green Tea Zarif EDP & El Kremi Hediye Kutusu
+- J.C.R. Botanik İmza Parfüm Seti
+- Japon Kadife Parfüm & Seyahat Seti
+- My Beautiful Garden EDP & El Kremi Hediye Kutusu
+- Yasemin İmza Parfüm Seti
+- İstanbul Parfüm & Seyahat Seti
+- İstanbul Bosphorus Difüzör & Mum Hediye Seti
+- Bereket Gece Ev Atmosferi İkili Set
+- Menthe & Aloe Vera Oda Spreyi & Mum Kutusu
+- Amber Difüzör & Mum Hediye Seti
+- Limon Otu & Bal Ev Atmosferi İkili Set
+- Çırağan Oda Spreyi & Mum Kutusu
+- Mandarin Difüzör & Mum Hediye Seti
+- Fleur Méditerranéenne Saf Kolonya Keşif Seti
+- Leopard 3lü Kolonya Hediye Kutusu
+- Ice Zarif Klasik & İmza Kolonya Seti
+- 1895 Botanik Kolonya Keşif Seti
+- Green Tea Kadife 3lü Kolonya Hediye Kutusu
+- J.C.R. Klasik & İmza Kolonya Seti
+- Japon Kolonya Keşif Seti
+- Gül Altın Sıvı Sabun & Losyon Seti
+- Pera Duş & Nemlendirme İkilisi
+- Botanical Gece Spa Bakım Kutusu
+- İstanbul Bosphorus Sıvı Sabun & Losyon Seti
+- Bereket Duş & Nemlendirme İkilisi
+- Menthe & Aloe Vera Spa Bakım Kutusu
+- Amber Sıvı Sabun & Losyon Seti
+- Original Formula Avantajlı Sezon Hediye Seti
+- İstanbul Golden Hour Saf Fırsat İkili Bakım Kutusu
+- Collection Atelier Özel İndirimli Keşif Seti
+- Fleur Méditerranéenne Zarif Avantajlı Sezon Hediye Seti
+- Leopard Botanik Fırsat İkili Bakım Kutusu
+- Ice Kadife Özel İndirimli Keşif Seti
+- 1895 Avantajlı Sezon Hediye Seti
+- Green Tea Fırsat İkili Bakım Kutusu
+- J.C.R. Özel İndirimli Keşif Seti
+- Üçlü Saç & Vücut Misti Seti
+- Coco Spritz Yaz İkili Seti
+- Erguvan Kolonya 200 ml
+- Ice Kolonya 200 ml
+- Limon Otu & Bal Kolonya 50 ml
+- Greyfurt Kolonya 50 ml
+- Mine Çiçeği & Zencefil Kolonya 50 ml
+- Amourose Eau de Parfum 12 ml
+- Eau Mystique Eau de Parfum 12 ml
+- Bal d'Orient Eau de Parfum 12 ml
+- İstanbul Lüks Araba Kokusu
+- İstanbul Bosphorus Lüks Araba Kokusu
+- Bereket Lüks Araba Kokusu
+- İstanbul Lüks Araba Kokusu Refill
+- İstanbul Bosphorus Lüks Araba Kokusu Refill
+- Bereket Lüks Araba Kokusu Refill
+- İstanbul Araba Parfümü 25 ml
+- İstanbul Bosphorus Araba Parfümü 25 ml
+- Bereket Miniature Home Kit
+- İstanbul Miniature Home Kit
+- İstanbul Shimmer On The Go Eau de Parfum Kit
+- Fragrance To Go Kit
+- İstanbul Bosphorus Eau de Parfum 12 ml
+- Bisous Eau de Parfum 12 ml
+- İstanbul Eau de Parfum 12 ml
+- Jardin Imperial Eau de Parfum 12 ml
+- 1895 Eau de Parfum 12 ml
+- No.94 Eau de Parfum 12 ml
+- Nuits En Rose Eau de Parfum 12 ml
+- Pear & Peony Kolonya 50 ml
+- Turkish Rose Kolonya 50 ml
+- Pure White Kolonya 50 ml
+- Citrus Tea Kolonya 50 ml
+- İstanbul Kolonya 250 ml
+- 1895 Kolonya 250 ml
+- Çırağan Sarayı Kolonya 250 ml
+- Dekoratif Kadeh
+- İstanbul El Kremi 30 ml
+- Mine Çiçeği & Zencefil El Kremi 30 ml
+- Pera Eau de Parfum 12 ml
+- İstanbul Fragrance Trio Set
+- İstanbul Bosphorus Kolonya 25 ml
+- 1895 Kolonya 25 ml
+- Erguvan Kolonya 50 ml
+- Yeşil Çay Kolonya 50 ml
+- Ice Kolonya 50 ml
+- Mandalina Kolonya 50 ml
+- Bambu Kolonya 50 ml
+- İstanbul Bosphorus Miniature Home Kit
+- İstanbul Kolonya 25 ml
+- Yeşil Çay El Kremi 30 ml
+- Limon Otu & Bal El Kremi 30 ml
+- Mandalina El Kremi 30 ml
+- Yasemin Kolonya 50 ml
+- Mandalina Kolonya 200 ml - Sınırlı Sayıda
+- Pera Kolonya 250 ml
+- Turkish Rose El Kremi 30 ml
+- Citrus Tea El Kremi 30 ml
+- İstanbul Bosphorus Kolonya 250 ml
+- Japonya Özel Koleksiyonu Sakura Rain Kolonya 50 ml
+- Amber Kolonya 50 ml
+- Sakura Rain & Pear Peony İkili Kolonya Hediye Seti
+- Turkish Rose & Pure White İkili Kolonya Hediye Seti
+
+### Ev Kokuları
+- Original Formula Çubuklu Oda Kokusu
+- Botanical Çubuklu Oda Kokusu
+- Green Tea Çubuklu Oda Kokusu
+- Mandarin Çubuklu Oda Kokusu
+- İstanbul Çubuklu Oda Kokusu
+- Pera Çubuklu Oda Kokusu
+- 1895 Çubuklu Oda Kokusu
+- Çırağan Çubuklu Oda Kokusu
+- Original Formula Çubuklu Oda Kokusu – Limon Çiçeği
+- Botanical Kokulu Mum – Bergamot
+- Green Tea Kokulu Mum
+- Mandarin Kokulu Mum
+- İstanbul Kokulu Mum
+- Pera Kokulu Mum
+- 1895 Kokulu Mum
+- Çırağan Kokulu Mum
+- Original Formula Kokulu Mum
+- Botanical Kokulu Mum
+- Çırağan Ev Kokusu Seçkisi
+- Mandarin Ortam Kokulandırma Seti
+- Parfum Artisanal Botanik Ev Parfümü
+- De-Stress Altın Ev Kokusu Seçkisi
+- Cologne Absolue Ortam Kokulandırma Seti
+- Gül Gece Botanik Ev Parfümü
+- İstanbul Bosphorus Altın Çubuklu Oda Kokusu
+- Bereket Rattan Çubuklu Difüzör
+- Menthe & Aloe Vera Gece Salon Tipi Oda Kokusu
+- Amber Çubuklu Oda Kokusu
+- Limon Otu & Bal Rattan Çubuklu Difüzör
+- Çırağan Salon Tipi Oda Kokusu
+- Mandarin Çubuklu Oda Kokusu – Bodrum Mandalinası
+- Parfum Artisanal Rattan Çubuklu Difüzör
+- De-Stress Altın Salon Tipi Oda Kokusu
+- Cologne Absolue Çubuklu Oda Kokusu
+- Gül Gece Rattan Çubuklu Difüzör
+- Pera Salon Tipi Oda Kokusu
+- Amber Oda & Çamaşır Spreyi
+- Limon Otu & Bal Ortam Parfümü
+- Çırağan Altın Yastık & Kumaş Spreyi
+- Mandarin Oda & Çamaşır Spreyi
+- Parfum Artisanal Gece Ortam Parfümü
+- De-Stress Yastık & Kumaş Spreyi
+- Cologne Absolue Oda & Çamaşır Spreyi
+- Gül Ortam Parfümü
+- Pera Yastık & Kumaş Spreyi
+- Botanical Oda & Çamaşır Spreyi
+- Botanical Doğal Balmumu Mum
+- İstanbul Bosphorus Cam Kavanoz Kokulu Mum
+- Menthe & Aloe Vera Doğal Balmumu Mum
+- Amber Cam Kavanoz Kokulu Mum
+- Limon Otu & Bal Altın Mum
+- Çırağan Doğal Balmumu Mum
+- Mandarin Gece Cam Kavanoz Kokulu Mum
+- Bereket 3 Fitilli Dev Mum
+- Menthe & Aloe Vera Altın Seramik Kase Büyük Mum
+- Amber Şamdan Tasarım Mum
+- Limon Otu & Bal Gece 3 Fitilli Dev Mum
+- Çırağan Seramik Kase Büyük Mum
+- Mandarin Şamdan Tasarım Mum
+- Parfum Artisanal 3 Fitilli Dev Mum
+- De-Stress Seramik Kase Büyük Mum
+- Amber Pirinç Mum Söndürücü
+- Limon Otu & Bal Dekoratif Şamdan Tablası
+- Çırağan Yedek Rattan Çubuk Seti
+- Mandarin Pirinç Mum Söndürücü
+- Parfum Artisanal Dekoratif Şamdan Tablası
+- De-Stress Altın Yedek Rattan Çubuk Seti
+- Cologne Absolue Pirinç Mum Söndürücü
+- İstanbul Bosphorus Araba Parfümü 25 ml
+- Bereket Ev Parfümü 125 ml

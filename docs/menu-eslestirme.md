@@ -178,12 +178,12 @@ Referans ana sayfadaki menü ve alt bilgi bağlantıları elle incelendi. 167 ba
 
 | Kategori | Referans | Yerel |
 |---|---|---|
-| Tüm ürünler | 353 | 594 |
+| Tüm ürünler | 353 | 694 |
 | Parfüm | 71 | 147 |
 | Kadın parfüm | 45 | 62 |
 | Erkek parfüm | 27 | 42 |
 | Unisex | 46 | 57 |
-| Ev için | 107 | 113 |
+| Ev için | 107 | 177 |
 | Banyo & vücut | 88 | 175 |
 | Duş jeli | 19 | 30 |
 | Saç bakım | 11 | 26 |
@@ -191,12 +191,12 @@ Referans ana sayfadaki menü ve alt bilgi bağlantıları elle incelendi. 167 ba
 | Katı sabun | 2 | 3 |
 | El kremi | 10 | 20 |
 | Refill | 6 | 16 |
-| Hediye setleri | 101 | 172 |
-| Kolonyalar | 48 | 73 |
+| Hediye setleri | 101 | 218 |
+| Kolonyalar | 48 | 85 |
 | Yılbaşı | 18 | 19 |
 | Saç & vücut misti | 15 | 26 |
-| Büyük mum | 9 | 9 |
-| Dev mum | 13 | 21 |
+| Büyük mum | 9 | 11 |
+| Dev mum | 13 | 25 |
 | Şamdan | 2 | 2 |
 | Mini hediyeler | 61 | 62 |
 | Araba kokusu | 8 | 8 |
