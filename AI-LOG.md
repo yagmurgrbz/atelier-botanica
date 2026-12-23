@@ -266,3 +266,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstek: giriş, sepet ve ana sayfa referansla aynı düzende olsun.
 - Yapılan: `AuthPanels` (tek sayfada kayıt + giriş; `AuthForm` kaldırıldı, telefon profile yazılıyor); hesap simgesi giriş sayfasına gidiyor; sepet iki sütun, öneri sekmeleri ve yan ürün; boş sepet ekranı; ana sayfada ürün kaydırıcısı ve görselsiz 2x2 kutular; mobilde indirim sekmesi gizlendi.
 - Sınır: doğum tarihi, cinsiyet ve izin kutuları kaydedilmiyor (Firestore kuralları değiştirilmedi). Gerçek kayıt/giriş tarayıcıda denenmedi.
+
+## 2026-12-24 — Emulator ile üye akışı denemesi
+
+- İstek: olmayan (sahte) bir hesapla test edilsin.
+- Yapılan: `NUXT_PUBLIC_FIREBASE_USE_EMULATOR=true` ve `demo-` proje kimliğinde Auth/Firestore Emulator bağlantısı eklendi; gerçek Firebase'e yazılmadı.
+- Sonuç (tarayıcıda): kayıt, yanlış giriş uyarısı, iki kullanıcının favori/sepet ayrılığı, tekrar girişte geri gelme, adres ekleme, simüle sipariş ve sipariş listesi çalıştı. Koyu düğmenin üzerine gelince çıkan yeşil renk düzeltildi.

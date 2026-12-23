@@ -97,8 +97,8 @@ const emit = defineEmits<{
 }
 
 .app-btn--dark:hover:not(:disabled) {
-  background-color: var(--color-accent-primary);
-  border-color: var(--color-accent-primary);
+  background-color: var(--color-btn-dark);
+  border-color: var(--color-btn-dark);
 }
 
 .app-btn--outline {

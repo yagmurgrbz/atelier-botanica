@@ -1,6 +1,6 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app'
-import { getAuth, onAuthStateChanged, type Auth } from 'firebase/auth'
-import { getFirestore, doc, getDoc, type Firestore } from 'firebase/firestore'
+import { connectAuthEmulator, getAuth, onAuthStateChanged, type Auth } from 'firebase/auth'
+import { connectFirestoreEmulator, getFirestore, doc, getDoc, type Firestore } from 'firebase/firestore'
 import type { UserProfile } from '~/types'
 import { useAuthStore } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
@@ -55,6 +55,12 @@ export default defineNuxtPlugin(() => {
   const app = getApps()[0] ?? initializeApp(firebaseConfig)
   const auth = getAuth(app)
   const db = getFirestore(app)
+
+  // 'demo-' projeleri gerçek Firebase'e bağlanamaz; emulator yalnızca bu durumda açılır.
+  if (String(pub.firebaseUseEmulator) === 'true' && pub.firebaseProjectId.startsWith('demo-')) {
+    connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+    connectFirestoreEmulator(db, '127.0.0.1', 8085)
+  }
 
   let activeUid: string | null = null
 
