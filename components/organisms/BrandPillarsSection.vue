@@ -20,7 +20,7 @@ const pillars: BrandPillar[] = [
       'Türkiye genelindeki 12 butik ve tarihi konsept mağazamızda kokularımızı yerinde deneyimleyin.',
     to: '/stores',
     cta: 'Mağazaları Gör',
-    image: '/images/pillars/stores.svg'
+    image: '/images/pillars/stores.jpg'
   },
   {
     id: 'heritage',
@@ -30,7 +30,7 @@ const pillars: BrandPillar[] = [
       'Beyoğlu’ndaki ilk eczane laboratuvarından günümüze uzanan 130 yıllık formülasyon mirası.',
     to: '/about',
     cta: 'Mirasımızı Keşfet',
-    image: '/images/pillars/heritage.svg'
+    image: '/images/pillars/heritage.jpg'
   },
   {
     id: 'sustainability',
@@ -40,7 +40,7 @@ const pillars: BrandPillar[] = [
       'Cruelty-free içerikler, mağaza içi refill dolum istasyonları ve %78 daha az plastik yaklaşımı.',
     to: '/sustainability',
     cta: 'Taahhüdümüzü İncele',
-    image: '/images/pillars/sustainability.svg'
+    image: '/images/pillars/sustainability.jpg'
   },
   {
     id: 'faq',
@@ -50,7 +50,7 @@ const pillars: BrandPillar[] = [
       'Kargo, ücretsiz teslimat, iade koşulları ve refill kullanımı hakkında tüm sorularınızın yanıtları.',
     to: '/faq',
     cta: 'Soruları İncele',
-    image: '/images/pillars/faq.svg'
+    image: '/images/pillars/faq.jpg'
   }
 ]
 </script>

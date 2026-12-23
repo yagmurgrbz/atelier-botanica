@@ -207,3 +207,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **Yapılanlar:** Firestore Emulator ile otomatik kural testleri (`tests/rules/`, `npm run test:rules`); güncel ve Paket 1 öncesi kurallar aynı senaryolarla çalıştırıldı. `firestore.rules` değiştirilmedi ve yayınlanmadı.
 - **Doğrulama:** Kural testleri 102/102, Vitest 65/65, `typecheck`. Kurallar geçici olarak bozulduğunda testlerin düştüğü kontrol edildi.
 - **Bilinen sınırlar:** Sipariş tutarları ve indirim-kupon uyumu kurallarda doğrulanmıyor (önceki sürümde de tutar doğrulaması yoktu).
+
+---
+
+### 2026-12-23 — Claude Code, Paket 4: Ürün Görselleri
+- **Yapılanlar:** Kullanıcının Gemini ile ürettiği 38 ürün ve 4 marka kartı görseli eklendi (800 px / 1200x900 JPEG; istemler `docs/gorsel-uretim-istemleri.md`). Ürün galerileri ürün türüne göre yeniden dağıtıldı; SVG çizimler kaldırıldı. Görsel testindeki izinli dosya listesi yeni parfüm, el kremi ve sıvı sabun dosyaları için genişletildi.
+- **Açık Kalanlar:** Yeni banner görselleri, mum şamdanı ve aksesuar görselleri.

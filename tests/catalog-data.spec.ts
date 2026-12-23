@@ -121,17 +121,17 @@ describe('Catalog JSON Data Integrity', () => {
     for (const prod of products) {
       if (perfumeCats.has(prod.categorySlug)) {
         for (const img of prod.images) {
-          expect(img).toMatch(/\/images\/products\/perfume-[1-4]\.jpg$/)
+          expect(img).toMatch(/\/images\/products\/perfume-([1-9]|1[0-2])\.jpg$/)
         }
       }
       if (prod.categorySlug === 'el-kremleri') {
         for (const img of prod.images) {
-          expect(img).toMatch(/\/images\/products\/hand-cream(-detail)?\.jpg$/)
+          expect(img).toMatch(/\/images\/products\/hand-cream(-detail|-2)?\.jpg$/)
         }
       }
       if (prod.categorySlug === 'sivi-sabun' || prod.categorySlug === 'sivi-sabun-refill') {
         for (const img of prod.images) {
-          expect(img).toMatch(/\/images\/products\/liquid-soap(-detail)?\.jpg$/)
+          expect(img).toMatch(/\/images\/products\/liquid-soap(-detail|-2|-3)?\.jpg$/)
         }
       }
     }
