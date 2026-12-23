@@ -259,4 +259,11 @@ onUnmounted(() => {
   color: #000000;
   cursor: pointer;
 }
+
+/* Küçük ekranda sekme fiyatların üstüne biniyor; kod zaten üst şeritte. */
+@media (max-width: 767px) {
+  .promo-tab {
+    display: none;
+  }
+}
 </style>
