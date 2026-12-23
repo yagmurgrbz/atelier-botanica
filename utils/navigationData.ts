@@ -213,29 +213,26 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
   {
     label: 'Kolonya 80°',
     to: '/category/kolonya',
-    promoLabel: '1895 Mirası',
-    promoTitle: 'Asırlık Eczacılık Formülleri',
-    promoLink: '/collections/original-formula',
+    promoLabel: 'Kolonya 80°',
+    promoTitle: 'Asırlık Eczacılık Kolonyaları',
+    promoLink: '/category/kolonya',
     promoImage: '/images/products/cologne-1.jpg',
     columns: [
       {
-        title: 'Kolonya Çeşitleri',
+        title: 'Kolonya',
         links: [
-          { label: 'Tüm Kolonyalar', to: '/category/kolonya' },
-          { label: 'Klasik Kolonyalar', to: '/category/klasik-kolonya' },
-          { label: 'İmza Kolonyalar', to: '/category/imza-kolonya' },
+          { label: 'Kolonya', to: '/category/kolonya' },
           { label: 'Kolonyalı Mendil', to: '/category/kolonyali-mendil' }
         ]
       },
       {
-        title: 'Kreasyon & Seriler',
+        title: 'Kokularına Göre Kolonyalar',
         links: [
-          { label: 'Original Formula', to: '/collections/original-formula' },
-          { label: 'Cologne Absolue', to: '/collections/cologne-absolue' },
-          { label: 'Mandarin', to: '/collections/mandarin' },
-          { label: 'Green Tea', to: '/collections/green-tea' },
-          { label: 'Ice & Limon Otu & Bal', to: '/collections/ice' },
-          { label: 'Yasemin & Gül', to: '/collections/yasemin' }
+          { label: 'İkonik Lavanta Kolonyası', to: '/product/prod-029' },
+          { label: 'Yeşil Çay Kolonyası 200 ml', to: '/product/prod-031' },
+          { label: 'Mandalina Kolonyası 200 ml', to: '/product/prod-032' },
+          { label: 'Amber Kolonyası 200 ml', to: '/product/prod-181' },
+          { label: 'Gül Kolonyası', to: '/collections/gul' }
         ]
       }
     ]

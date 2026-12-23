@@ -1530,42 +1530,34 @@
   {
     "id": "prod-029",
     "slug": "original-formula-kolonya-29",
-    "title": "Original Formula Gece İksiri Eau de Cologne",
-    "subtitle": "Original Formula · Aromatik",
-    "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Eau de Cologne formunda günlük ritüeller için kalıcı koku profili ve doğal esansiyel yağlarla hazırlanmıştır.",
+    "title": "Alcoolat de Lavande 185 ml (İkonik Lavanta Kolonyası)",
+    "subtitle": "Original Formula · 80° İkonik Lavanta",
+    "description": "1938 yılından bu yana uzanan asırlık lavanta kolonyası formülü. Akdeniz lavantası, bergamot ve aromatik bitkisel özlerle 80° ferahlık sunar.",
     "categorySlug": "kolonya",
     "brandSlug": "bosphorus-atelier",
     "collectionSlug": "original-formula",
     "scentFamily": "Aromatik",
     "scentNotes": {
       "top": [
-        "Lavanta",
-        "Biberiye"
+        "Bergamot",
+        "Limon"
       ],
       "heart": [
-        "Adaçayı",
-        "Nane"
+        "Akdeniz Lavantası",
+        "Biberiye"
       ],
       "base": [
-        "Misk",
-        "Tonka Fasulyesi"
+        "Meşe Yosunu",
+        "Misk"
       ]
     },
     "variants": [
       {
         "id": "prod-029-v1",
-        "label": "200 ml",
-        "volumeMl": 200,
-        "price": 465,
+        "label": "185 ml",
+        "volumeMl": 185,
+        "price": 2200,
         "sku": "AR-029-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-029-v2",
-        "label": "400 ml",
-        "volumeMl": 400,
-        "price": 721,
-        "sku": "AR-029-B",
         "inStock": true
       }
     ],
@@ -1639,26 +1631,25 @@
   {
     "id": "prod-031",
     "slug": "green-tea-kolonya-31",
-    "title": "Green Tea Altın Seri Eau de Cologne",
-    "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
-    "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Eau de Cologne formunda günlük ritüeller için kalıcı koku profili ve doğal esansiyel yağlarla hazırlanmıştır.",
+    "title": "Yeşil Çay Kolonya 200 ml - 80°",
+    "subtitle": "Green Tea Koleksiyonu · 80° Kolonya",
+    "description": "Taze yeşil çay yaprakları, bergamot ve beyaz misk notalarının dengeli uyumuyla gün boyu ferahlatan 80° klasik kolonya.",
     "categorySlug": "kolonya",
     "brandSlug": "nordic-mist",
     "collectionSlug": "green-tea",
-    "scentFamily": "Çiçeksi",
+    "scentFamily": "Ferah",
     "scentNotes": {
       "top": [
-        "Armut",
-        "Mandalina"
+        "Bergamot",
+        "Limon"
       ],
       "heart": [
-        "Türk Gülü",
-        "Yasemin",
-        "Şakayık"
+        "Yeşil Çay",
+        "Yasemin"
       ],
       "base": [
         "Beyaz Misk",
-        "Sandal Ağacı"
+        "Sedir"
       ]
     },
     "variants": [
@@ -1666,15 +1657,15 @@
         "id": "prod-031-v1",
         "label": "200 ml",
         "volumeMl": 200,
-        "price": 555,
+        "price": 1300,
         "sku": "AR-031-A",
         "inStock": true
       },
       {
         "id": "prod-031-v2",
-        "label": "400 ml",
-        "volumeMl": 400,
-        "price": 860,
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
         "sku": "AR-031-B",
         "inStock": true
       }
@@ -1693,25 +1684,24 @@
   {
     "id": "prod-032",
     "slug": "mandarin-kolonya-32",
-    "title": "Mandarin Klasik Formül Eau de Cologne",
-    "subtitle": "Mandarin Koleksiyonu · Turunçgil",
-    "description": "Bodrum mandalinası, misket limonu ve beyaz misk. Eau de Cologne formunda günlük ritüeller için kalıcı koku profili ve doğal esansiyel yağlarla hazırlanmıştır.",
+    "title": "Mandalina Kolonya 200 ml - 80°",
+    "subtitle": "Mandarin Koleksiyonu · 80° Kolonya",
+    "description": "Bodrum mandalinası, portakal çiçeği ve canlı turunçgil kabuğu esanslarıyla enerji veren 80° imza kolonya.",
     "categorySlug": "kolonya",
     "brandSlug": "orient-reserve",
     "collectionSlug": "mandarin",
     "scentFamily": "Turunçgil",
     "scentNotes": {
       "top": [
-        "Limon Çiçeği",
-        "Bodrum Mandalinası",
-        "Greyfurt"
+        "Mandalina",
+        "Turunç"
       ],
       "heart": [
-        "Neroli",
-        "Yeşil Çay"
+        "Portakal Çiçeği",
+        "Şakayık"
       ],
       "base": [
-        "Vetiver",
+        "Beyaz Misk",
         "Sedir"
       ]
     },
@@ -1720,16 +1710,15 @@
         "id": "prod-032-v1",
         "label": "200 ml",
         "volumeMl": 200,
-        "price": 600,
-        "compareAtPrice": 690,
+        "price": 1300,
         "sku": "AR-032-A",
         "inStock": true
       },
       {
         "id": "prod-032-v2",
-        "label": "400 ml",
-        "volumeMl": 400,
-        "price": 930,
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
         "sku": "AR-032-B",
         "inStock": true
       }
@@ -9881,27 +9870,24 @@
   {
     "id": "prod-175",
     "slug": "gul-imza-kolonya-175",
-    "title": "Gül Asırlık İmza Kolonya 80°",
-    "subtitle": "Gül Kreasyonu · Turunçgil",
-    "description": "Kadifemsi gül yaprakları ve hafif pembe biber. İmza Kolonyalar kategorisinde turunçgil notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
+    "title": "Gül Kolonya 50 ml - 80°",
+    "subtitle": "Gül Kreasyonu · 80° Kolonya",
+    "description": "Isparta gülü yaprakları ve taze çiçeksi notalarla hazırlanmış, seyahat dostu 50 ml cam şişede 80° kolonya.",
     "categorySlug": "imza-kolonya",
     "brandSlug": "orient-reserve",
     "collectionSlug": "gul",
-    "scentFamily": "Turunçgil",
+    "scentFamily": "Çiçeksi",
     "scentNotes": {
       "top": [
-        "Bodrum Mandalinası",
-        "Limon Kabuğu",
-        "Misket Limonu"
+        "Pembe Biber",
+        "Bergamot"
       ],
       "heart": [
-        "Portakal Çiçeği",
-        "Yeşil Çay",
-        "Zencefil"
+        "Isparta Gülü",
+        "Şakayık"
       ],
       "base": [
         "Beyaz Misk",
-        "Hafif Amber",
         "Sedir"
       ]
     },
@@ -9910,24 +9896,8 @@
         "id": "prod-175-v1",
         "label": "50 ml",
         "volumeMl": 50,
-        "price": 295,
+        "price": 750,
         "sku": "AR-175-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-175-v2",
-        "label": "200 ml",
-        "volumeMl": 200,
-        "price": 570,
-        "sku": "AR-175-B",
-        "inStock": true
-      },
-      {
-        "id": "prod-175-v3",
-        "label": "250 ml",
-        "volumeMl": 250,
-        "price": 700,
-        "sku": "AR-175-C",
         "inStock": true
       }
     ],
@@ -10265,53 +10235,42 @@
   {
     "id": "prod-181",
     "slug": "amber-imza-kolonya-181",
-    "title": "Amber İpek İmza Kolonya 80°",
-    "subtitle": "Amber Kreasyonu · Turunçgil",
-    "description": "Altın amber, labdanum ve yumuşak vanilya notaları. İmza Kolonyalar kategorisinde turunçgil notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
+    "title": "Amber Kolonya 200 ml - 80°",
+    "subtitle": "Amber Kreasyonu · 80° Kolonya",
+    "description": "Sıcak amber, labdanum ve odunsu reçine notalarını ferah 80° kolonya yapısıyla buluşturan sofistike formül.",
     "categorySlug": "imza-kolonya",
     "brandSlug": "botanica-lab",
     "collectionSlug": "amber",
-    "scentFamily": "Turunçgil",
+    "scentFamily": "Oryantal",
     "scentNotes": {
       "top": [
-        "Bodrum Mandalinası",
-        "Limon Kabuğu",
-        "Misket Limonu"
+        "Bergamot",
+        "Tarçın"
       ],
       "heart": [
-        "Portakal Çiçeği",
-        "Yeşil Çay",
-        "Zencefil"
+        "Amber",
+        "Labdanum"
       ],
       "base": [
-        "Beyaz Misk",
-        "Hafif Amber",
-        "Sedir"
+        "Vanilya",
+        "Sandal Ağacı"
       ]
     },
     "variants": [
       {
         "id": "prod-181-v1",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 355,
+        "label": "200 ml",
+        "volumeMl": 200,
+        "price": 1300,
         "sku": "AR-181-A",
         "inStock": true
       },
       {
         "id": "prod-181-v2",
-        "label": "200 ml",
-        "volumeMl": 200,
-        "price": 630,
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 750,
         "sku": "AR-181-B",
-        "inStock": true
-      },
-      {
-        "id": "prod-181-v3",
-        "label": "250 ml",
-        "volumeMl": 250,
-        "price": 655,
-        "sku": "AR-181-C",
         "inStock": true
       }
     ],
@@ -10356,18 +10315,10 @@
     "variants": [
       {
         "id": "prod-182-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 195,
+        "price": 1400,
         "sku": "AR-182-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-182-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 390,
-        "sku": "AR-182-B",
         "inStock": true
       }
     ],
@@ -10412,18 +10363,10 @@
     "variants": [
       {
         "id": "prod-183-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 240,
+        "price": 1400,
         "sku": "AR-183-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-183-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 435,
-        "sku": "AR-183-B",
         "inStock": true
       }
     ],
@@ -10468,18 +10411,10 @@
     "variants": [
       {
         "id": "prod-184-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 285,
+        "price": 1400,
         "sku": "AR-184-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-184-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 375,
-        "sku": "AR-184-B",
         "inStock": true
       }
     ],
@@ -10524,18 +10459,10 @@
     "variants": [
       {
         "id": "prod-185-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 225,
+        "price": 1400,
         "sku": "AR-185-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-185-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 420,
-        "sku": "AR-185-B",
         "inStock": true
       }
     ],
@@ -10580,18 +10507,10 @@
     "variants": [
       {
         "id": "prod-186-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 270,
+        "price": 1400,
         "sku": "AR-186-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-186-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 360,
-        "sku": "AR-186-B",
         "inStock": true
       }
     ],
@@ -10636,18 +10555,10 @@
     "variants": [
       {
         "id": "prod-187-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 210,
+        "price": 1400,
         "sku": "AR-187-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-187-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 405,
-        "sku": "AR-187-B",
         "inStock": true
       }
     ],
@@ -10692,18 +10603,10 @@
     "variants": [
       {
         "id": "prod-188-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 255,
+        "price": 1400,
         "sku": "AR-188-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-188-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 450,
-        "sku": "AR-188-B",
         "inStock": true
       }
     ],
@@ -10748,19 +10651,11 @@
     "variants": [
       {
         "id": "prod-189-v1",
-        "label": "15 Adet",
+        "label": "100'lü Paket",
         "volumeMl": 75,
-        "price": 195,
+        "price": 1400,
         "sku": "AR-189-A",
         "inStock": true
-      },
-      {
-        "id": "prod-189-v2",
-        "label": "30 Adet",
-        "volumeMl": 150,
-        "price": 390,
-        "sku": "AR-189-B",
-        "inStock": false
       }
     ],
     "images": [
