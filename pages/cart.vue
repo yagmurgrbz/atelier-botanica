@@ -38,7 +38,6 @@ const {
   isEmpty,
   addToCart,
   updateCartQuantity,
-  removeFromCart,
   applyCoupon,
   removeCoupon,
   setGiftOptions
@@ -141,7 +140,7 @@ if (import.meta.client) {
         <CartList
           :items="items"
           @update-quantity="updateCartQuantity($event.productId, $event.variantId, $event.quantity)"
-          @remove="removeFromCart($event.productId, $event.variantId)"
+          @remove="uiStore.pendingRemoval = $event"
         />
 
         <div class="cart-page__extras">

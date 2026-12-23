@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import GlobalOverlays from '~/components/organisms/GlobalOverlays.vue'
+import CartPrompts from '~/components/organisms/CartPrompts.vue'
 import PromoOverlays from '~/components/organisms/PromoOverlays.vue'
 </script>
 
@@ -9,4 +10,5 @@ import PromoOverlays from '~/components/organisms/PromoOverlays.vue'
   </NuxtLayout>
   <GlobalOverlays />
   <PromoOverlays />
+  <CartPrompts />
 </template>

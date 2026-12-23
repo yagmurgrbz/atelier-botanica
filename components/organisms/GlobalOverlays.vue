@@ -27,8 +27,7 @@ const {
   freeShippingThreshold,
   hydrateCart,
   addToCart,
-  updateCartQuantity,
-  removeFromCart
+  updateCartQuantity
 } = useCart()
 const { hydrateFavorites } = useFavorites()
 const { login } = useAuth()
@@ -73,7 +72,7 @@ async function handleAuthSubmit(payload: { email: string; password: string }): P
     :free-shipping-threshold="freeShippingThreshold"
     @close="uiStore.closeCart()"
     @update-quantity="updateCartQuantity($event.productId, $event.variantId, $event.quantity)"
-    @remove="removeFromCart($event.productId, $event.variantId)"
+    @remove="uiStore.pendingRemoval = $event"
     @go-to-cart="handleGoToCart"
     @checkout="handleCheckout"
   />

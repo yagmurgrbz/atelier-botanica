@@ -288,3 +288,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Yapılan: `CheckoutGate` (solda giriş + kayıt, sağda "Misafir Olarak Ödeme"; telefonda iki sekme). Misafirin e-posta/telefonu teslimat formuna hazır geliyor.
 - Sınır: referansın adres, kargo ve ödeme adımları kişisel veri girilmeden görülemediği için karşılaştırılmadı; bizdeki sonraki adımlar değişmedi. Pazarlama izinleri kaydedilmiyor.
 - Emulator'da denendi: misafir siparişi; kayıt sonrası ve girişle ödeme adımına dönüş.
+
+## 2026-12-24 — Sepet hatırlatması ve çıkarma onayı
+
+- İstek: orijinaldeki "sepetinde ürün unuttun" kartı ve ürün çıkarırken açılan pencere.
+- Referansta görülen: "emin misiniz?" penceresi (sil / sil ve favorilere ekle); sonrasında ayrı bir öneri ekranı çıkmadı.
+- Yapılan: `CartPrompts` (onay penceresi sepet sayfası ve mini sepette; hatırlatma kartı oturumda bir kez, 6 sn sonra, sepet/ödeme/giriş dışında). Metinler özgün.

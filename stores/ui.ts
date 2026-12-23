@@ -18,6 +18,8 @@ export const useUiStore = defineStore('ui', () => {
   const isAddressModalOpen = ref(false)
   const quickViewProduct = ref<Product | null>(null)
   const toasts = ref<ToastItem[]>([])
+  /** Onay bekleyen sepetten çıkarma isteği. */
+  const pendingRemoval = ref<{ productId: string; variantId: string } | null>(null)
 
   function openCart(): void {
     isCartOpen.value = true
@@ -99,6 +101,7 @@ export const useUiStore = defineStore('ui', () => {
     isAddressModalOpen,
     quickViewProduct,
     toasts,
+    pendingRemoval,
     openCart,
     closeCart,
     openMobileMenu,
