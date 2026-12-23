@@ -254,3 +254,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstek: her sayfanın referansla yan yana karşılaştırılması ve başlığa uymayan görsellerin düzeltilmesi.
 - Yapılan: tam genişlik ikili görsel, çerçeveli kutu, koku notaları bandı, ürün vitrini ve mozaik blokları; Kurumsal Satış tek sütun; politika doküman künyesi.
 - Görseller: `public/images/pages` altında betikle üretilen özgün vektör çizimler (fotoğraf değil).
+
+## 2026-12-24 — İndirim penceresi, çerez şeridi ve teslimat sayacı
+
+- İstek: referanstaki gibi arada açılan pencereler; sayaç her yenilemede 11:02'den başlıyordu.
+- Yapılan: `PromoOverlays` (ilk ziyarette %10 penceresi, yan sekme, çerez bilgilendirmesi); sayaç hafta içi 12:00 (TR) son sipariş saatine göre hesaplanıyor; SSS'deki saat 12:00 ile eşitlendi.
+- Hata ve düzeltme: ilk denemede odak kilidi yanlış yoldan içe aktarıldı ve sayfalar 500 verdi; tip kontrolünde yakalanıp düzeltildi.

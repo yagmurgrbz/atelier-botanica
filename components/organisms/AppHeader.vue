@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { DESKTOP_NAV_ITEMS, titleLang, type NavMenuItem } from '~/utils/navigationData'
 import { useDebounce } from '~/composables/useDebounce'
 import { useProducts } from '~/composables/useProducts'
+import { secondsUntilCutoff, splitCountdown } from '~/utils/deliveryCountdown'
 import AppIcon from '../atoms/AppIcon.vue'
 import MegaMenuPanel from '../molecules/MegaMenuPanel.vue'
 import SearchBar from '../molecules/SearchBar.vue'
@@ -55,7 +56,7 @@ const activeNavItem = computed<NavMenuItem | null>(
 )
 
 // SSR hidrasyon güvenliği için sabit başlangıç, onMounted sonrası geri sayım
-const countdown = ref({ hours: '11', minutes: '02', seconds: '30' })
+const countdown = ref({ hours: '--', minutes: '--', seconds: '--' })
 let timer: ReturnType<typeof setInterval> | null = null
 
 function openMega(label: string): void {
@@ -100,18 +101,11 @@ function onKeyDown(event: KeyboardEvent): void {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeyDown)
-  let totalSeconds = 11 * 3600 + 2 * 60 + 30
-  timer = setInterval(() => {
-    totalSeconds = totalSeconds > 0 ? totalSeconds - 1 : 12 * 3600
-    const h = Math.floor(totalSeconds / 3600)
-    const m = Math.floor((totalSeconds % 3600) / 60)
-    const s = totalSeconds % 60
-    countdown.value = {
-      hours: String(h).padStart(2, '0'),
-      minutes: String(m).padStart(2, '0'),
-      seconds: String(s).padStart(2, '0')
-    }
-  }, 1000)
+  const tick = () => {
+    countdown.value = splitCountdown(secondsUntilCutoff(new Date()))
+  }
+  tick()
+  timer = setInterval(tick, 1000)
 })
 
 onUnmounted(() => {

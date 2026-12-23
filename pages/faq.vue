@@ -41,7 +41,7 @@ const faqItems: FaqItem[] = [
     id: 'faq-3',
     question: 'Aynı gün teslimat seçeneği hangi bölgelerde geçerlidir?',
     answer:
-      'İstanbul içi seçili ilçelerde hafta içi saat 11:00’e kadar verilen siparişlerde Aynı Gün Teslimat seçeneği sunulmaktadır.'
+      'İstanbul içi seçili ilçelerde hafta içi saat 12:00’ye kadar verilen siparişlerde Aynı Gün Teslimat seçeneği sunulmaktadır.'
   },
   {
     id: 'faq-4',
