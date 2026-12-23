@@ -13,15 +13,27 @@ export interface GuestCheckoutPayload {
   address: GuestShippingAddress
 }
 
+/** İlk ekranda alınan bilgiler forma hazır gelir. */
+interface Props {
+  initialEmail?: string
+  initialPhone?: string
+  initialConsent?: boolean
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  initialEmail: '',
+  initialPhone: '',
+  initialConsent: false
+})
+
 const emit = defineEmits<{
   submit: [payload: GuestCheckoutPayload]
-  openLogin: []
   backToCart: []
 }>()
 
 const form = reactive({
-  email: '',
-  phone: '',
+  email: props.initialEmail,
+  phone: props.initialPhone,
   fullName: '',
   city: '',
   district: '',
@@ -29,7 +41,7 @@ const form = reactive({
   addressLine: ''
 })
 
-const kvkkAccepted = ref(false)
+const kvkkAccepted = ref(props.initialConsent)
 const errors = reactive<Record<string, string>>({})
 
 function isValidTurkishPhone(raw: string): boolean {
@@ -90,20 +102,8 @@ function handleSubmit(): void {
 
 <template>
   <div class="guest-checkout">
-    <div class="guest-checkout__gate">
-      <div>
-        <h2 class="guest-checkout__gate-title">Üyeliğiniz var mı?</h2>
-        <p class="guest-checkout__gate-desc">
-          Kayıtlı adresleriniz ve sipariş takibi için giriş yapabilir veya üye olmadan devam edebilirsiniz.
-        </p>
-      </div>
-      <AppButton variant="outline" size="sm" @click="emit('openLogin')">
-        Üye Girişi Yap
-      </AppButton>
-    </div>
-
     <form class="guest-checkout__form" novalidate @submit.prevent="handleSubmit">
-      <h2 class="guest-checkout__title">Misafir Olarak Devam Et</h2>
+      <h2 class="guest-checkout__title">Teslimat Bilgileri</h2>
 
       <div class="guest-checkout__row">
         <FormField label="E-Posta Adresi" for-id="guest-email" :error="errors.email" required>
@@ -196,28 +196,6 @@ function handleSubmit(): void {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-}
-
-.guest-checkout__gate {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg-subtle);
-}
-
-.guest-checkout__gate-title {
-  font-size: var(--text-lg);
-  margin: 0 0 4px;
-}
-
-.guest-checkout__gate-desc {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  margin: 0;
 }
 
 .guest-checkout__form {

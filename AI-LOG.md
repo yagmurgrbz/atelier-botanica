@@ -281,3 +281,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 ## 2026-12-24 — Telefonda giriş/kayıt sekmeleri
 
 - Referansta 375px'de "Giriş Yap" / "Kayıt Ol" sekmeleri var; aynısı eklendi. `/register` kayıt sekmesiyle açılıyor. Masaüstünde iki sütun aynı kaldı.
+
+## 2026-12-24 — Ödeme ilk ekranı
+
+- İstek: ödeme sayfaları referans düzeninde olsun.
+- Yapılan: `CheckoutGate` (solda giriş + kayıt, sağda "Misafir Olarak Ödeme"; telefonda iki sekme). Misafirin e-posta/telefonu teslimat formuna hazır geliyor.
+- Sınır: referansın adres, kargo ve ödeme adımları kişisel veri girilmeden görülemediği için karşılaştırılmadı; bizdeki sonraki adımlar değişmedi. Pazarlama izinleri kaydedilmiyor.
+- Emulator'da denendi: misafir siparişi; kayıt sonrası ve girişle ödeme adımına dönüş.

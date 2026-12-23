@@ -7,6 +7,8 @@ import { useCart } from '~/composables/useCart'
 import { useFirestoreData, type AddressInput } from '~/composables/useFirestoreData'
 import { useUiStore } from '~/stores/ui'
 import { saveGuestOrder, saveOrderExtras } from '~/utils/cartExtras'
+import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
+import CheckoutGate from '~/components/organisms/CheckoutGate.vue'
 import CheckoutStepper from '~/components/organisms/CheckoutStepper.vue'
 import AddressSelector from '~/components/organisms/AddressSelector.vue'
 import GuestCheckoutForm, { type GuestCheckoutPayload } from '~/components/organisms/GuestCheckoutForm.vue'
@@ -29,7 +31,15 @@ useSeoMeta({
 
 const router = useRouter()
 const uiStore = useUiStore()
-const { isAuthenticated } = useAuth()
+const { isAuthenticated, authReady, login, loading: authLoading } = useAuth()
+
+/** Misafirin ilk ekranda verdiği iletişim bilgileri. */
+const guestContact = ref<{ email: string; phone: string } | null>(null)
+const showGate = computed(() => !isAuthenticated.value && !guestContact.value)
+
+async function handleGateLogin(payload: { email: string; password: string }): Promise<void> {
+  await login(payload.email, payload.password)
+}
 const {
   items,
   totalCount,
@@ -183,7 +193,12 @@ async function handleConfirmOrder(paymentPayload: { paymentLabel: string; note: 
 </script>
 
 <template>
-  <NuxtLayout name="checkout" :active-step="step">
+  <DefaultPageShell v-if="showGate">
+    <p v-if="!authReady" class="container checkout-page__wait" role="status">Yükleniyor...</p>
+    <CheckoutGate v-else :loading="authLoading" @login="handleGateLogin" @guest="guestContact = $event" />
+  </DefaultPageShell>
+
+  <NuxtLayout v-else name="checkout" :active-step="step">
     <CheckoutStepper :current-step="step" />
 
     <div class="checkout-page__grid">
@@ -214,8 +229,10 @@ async function handleConfirmOrder(paymentPayload: { paymentLabel: string; note: 
 
           <GuestCheckoutForm
             v-else
+            :initial-email="guestContact?.email"
+            :initial-phone="guestContact?.phone"
+            initial-consent
             @submit="handleGuestStepSubmit"
-            @open-login="uiStore.openAuthModal()"
             @back-to-cart="router.push('/cart')"
           />
         </template>
@@ -278,6 +295,11 @@ async function handleConfirmOrder(paymentPayload: { paymentLabel: string; note: 
 </template>
 
 <style scoped>
+.checkout-page__wait {
+  padding-block: var(--space-12);
+  text-align: center;
+}
+
 .checkout-page__grid {
   display: grid;
   grid-template-columns: 1fr;
