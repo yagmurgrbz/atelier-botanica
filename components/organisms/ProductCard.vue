@@ -111,7 +111,6 @@ const activeImage = computed(() => {
 
 .product-card__media {
   position: relative;
-  overflow: hidden;
   background-color: var(--color-bg-product);
 }
 
@@ -142,20 +141,6 @@ const activeImage = computed(() => {
   cursor: pointer;
 }
 
-.product-card__media :deep(img) {
-  transition: transform var(--transition-base);
-}
-
-.product-card:hover .product-card__media :deep(img) {
-  transform: scale(1.03);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .product-card:hover .product-card__media :deep(img) {
-    transform: none;
-  }
-}
-
 .product-card__body {
   padding: 12px 4px;
   flex: 1;
@@ -182,7 +167,7 @@ const activeImage = computed(() => {
   display: grid;
   grid-template-columns: 1fr 1fr;
   height: 42px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
 }
 
 /* Dar kartlarda indirimli fiyat bölünmesin: eski fiyat üste alınır. */
@@ -207,7 +192,7 @@ const activeImage = computed(() => {
   align-items: center;
   justify-content: center;
   padding: 0 4px;
-  border-right: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border-strong);
   min-width: 0;
 }
 
@@ -234,7 +219,7 @@ const activeImage = computed(() => {
 }
 
 .product-card__add-btn:hover:not(:disabled) {
-  background-color: var(--color-btn-dark);
+  background-color: var(--color-text-primary);
   color: var(--color-text-inverse);
 }
 

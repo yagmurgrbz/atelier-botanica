@@ -433,7 +433,7 @@ const floatingTabDismissed = ref(false)
 
   .floating-scent-tab:hover,
   .floating-scent-close:hover {
-    background-color: var(--color-btn-dark);
+    background-color: var(--color-text-primary);
   }
 }
 </style>

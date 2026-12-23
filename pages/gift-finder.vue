@@ -79,7 +79,7 @@ const target = computed(() => ({
 .gift-finder__cta {
   text-align: center;
   padding: var(--space-3);
-  background-color: var(--color-btn-dark);
+  background-color: var(--color-text-primary);
   color: var(--color-bg-surface);
 }
 </style>

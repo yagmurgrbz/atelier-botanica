@@ -10,33 +10,35 @@ const columns = [
     title: 'Hakkımızda',
     links: [
       { label: 'Hikayemiz', to: '/about' },
-      { label: 'Mağazalarımız', to: '/stores' },
-      { label: 'Sürdürülebilirlik', to: '/sustainability' },
-      { label: 'Kampanyalar', to: '/campaigns' },
-      { label: 'Kurumsal Satış', to: '/corporate' },
+      { label: 'Mağazalar', to: '/stores' },
       { label: 'Heritage Store', to: '/info/heritage-store' },
+      { label: 'Entegre Yönetim Sistemi', to: '/info/yonetim-sistemi' },
       { label: 'Blog Atelier', to: '/blog' },
-      { label: 'Bosphorus Talks', to: '/info/bosphorus-talks' }
+      { label: 'Entegre Kalite Politikası', to: '/info/kalite-politikasi' },
+      { label: 'Kimyasal Yönetim Politikası', to: '/info/kimyasal-yonetimi' }
     ]
   },
   {
     title: 'Popüler Kategoriler',
     links: [
-      { label: 'Parfüm', to: '/category/parfum' },
-      { label: 'Kolonya', to: '/category/kolonya' },
-      { label: 'Ev Kokuları', to: '/category/ev-kokulari' },
-      { label: 'Kokulu Mumlar', to: '/category/mumlar' },
-      { label: 'Banyo & Vücut', to: '/category/banyo-vucut' },
-      { label: 'Hediye Setleri', to: '/category/hediye-setleri' }
+      { label: 'Kolonya 80°', to: '/category/kolonya' },
+      { label: 'Çubuklu Oda Kokusu', to: '/category/cubuklu-oda-kokusu' },
+      { label: 'Erkek Parfüm', to: '/category/erkek-parfum' },
+      { label: 'Kadın Parfüm', to: '/category/kadin-parfum' },
+      { label: 'Mumlar', to: '/category/mumlar' },
+      { label: 'Kolonyalı Mendil', to: '/category/kolonyali-mendil' }
     ]
   },
   {
     title: 'Müşteri Hizmetleri',
     links: [
-      { label: 'İletişim', to: '/contact' },
+      { label: 'Bize Ulaşın', to: '/contact' },
+      { label: 'Kurumsal Satış', to: '/corporate' },
       { label: 'Sıkça Sorulan Sorular', to: '/faq' },
+      { label: 'KVKK', to: '/privacy-policy' },
+      { label: 'Çerez Politikası', to: '/info/cerez-politikasi' },
       { label: 'Teslimat ve Kargo', to: '/shipping' },
-      { label: 'İade ve Değişim Koşulları', to: '/return-policy' },
+      { label: 'Değişim ve İade', to: '/return-policy' },
       { label: 'Havale Bilgileri', to: '/info/havale-bilgileri' },
       { label: 'Bilgi Toplumu Hizmetleri', to: '/info/bilgi-toplumu-hizmetleri' }
     ]
@@ -44,17 +46,14 @@ const columns = [
   {
     title: 'Özel Sayfalar',
     links: [
-      { label: 'Yılbaşı Özel', to: '/category/yilbasi-ozel' },
-      { label: 'Parfum Artisanal', to: '/collections/parfum-artisanal' },
-      { label: 'İstanbul Koleksiyonu', to: '/collections/istanbul' },
-      { label: '1895 Koleksiyonu', to: '/collections/1895' },
-      { label: 'Gizlilik Politikası', to: '/privacy-policy' },
-      { label: 'Kullanım Koşulları', to: '/terms' },
-      { label: 'Çerez Politikası', to: '/info/cerez-politikasi' },
-      { label: 'Kalite Politikası', to: '/info/kalite-politikasi' },
-      { label: 'Kimyasal Yönetimi', to: '/info/kimyasal-yonetimi' },
-      { label: 'Yönetim Sistemi', to: '/info/yonetim-sistemi' },
-      { label: 'Sevgililer Günü', to: '/info/sevgililer-gunu' }
+      { label: 'Yeni Yıl 2027', to: '/category/yilbasi-ozel' },
+      { label: 'Yeni Leopard Koleksiyonu', to: '/collections/leopard' },
+      { label: 'Sevgililer Günü\'ne Özel', to: '/info/sevgililer-gunu' },
+      { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
+      { label: 'Bosphorus Talks', to: '/info/bosphorus-talks' },
+      { label: '21 Mart Dünya Parfüm Günü', to: '/blog/dunya-parfum-gunu' },
+      { label: '8 Mart Dünya Kadınlar Günü', to: '/blog/kadinlar-gunu-hediyeleri' },
+      { label: 'Yeni JCR Koleksiyonu', to: '/collections/jcr-koleksiyonu' }
     ]
   }
 ]
@@ -104,6 +103,11 @@ const columns = [
 
       <div class="container site-footer__legal">
         <span>© 2026 Atelier Botanica. Tüm hakları saklıdır. (Eğitim Amaçlıdır)</span>
+        <nav class="site-footer__extra" aria-label="Diğer sayfalar">
+          <NuxtLink to="/terms" class="site-footer__link">Kullanım Koşulları</NuxtLink>
+          <NuxtLink to="/campaigns" class="site-footer__link">Kampanyalar</NuxtLink>
+          <NuxtLink to="/sustainability" class="site-footer__link">Sürdürülebilirlik</NuxtLink>
+        </nav>
         <div class="site-footer__payments" aria-label="Ödeme yöntemleri">
           <svg width="36" height="22" viewBox="0 0 36 22" role="img" aria-label="Mastercard">
             <circle cx="13" cy="11" r="8" fill="#eb001b" />
@@ -120,7 +124,7 @@ const columns = [
 .site-footer__top {
   background-color: var(--color-bg-footer-top);
   padding: 48px 0 36px;
-  border-top: 1px solid var(--color-accent-gold);
+  border-top: 1px solid var(--color-border);
 }
 
 .site-footer__newsletter {
@@ -223,12 +227,11 @@ const columns = [
 }
 
 .site-footer__col-title {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   margin-bottom: var(--space-3);
 }
 
@@ -260,6 +263,12 @@ const columns = [
   align-items: center;
   gap: var(--space-3);
   font-size: 12px;
+}
+
+.site-footer__extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
 }
 
 .site-footer__payments {

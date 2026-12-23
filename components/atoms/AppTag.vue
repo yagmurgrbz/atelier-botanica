@@ -45,7 +45,7 @@ const emit = defineEmits<{
 
 .app-tag.is-active {
   border-color: var(--color-text-primary);
-  background-color: var(--color-btn-dark);
+  background-color: var(--color-text-primary);
   color: var(--color-text-inverse);
 }
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
-import { DESKTOP_NAV_ITEMS, type NavMenuItem } from '~/utils/navigationData'
+import { DESKTOP_NAV_ITEMS, titleLang, type NavMenuItem } from '~/utils/navigationData'
 import { useDebounce } from '~/composables/useDebounce'
 import { useProducts } from '~/composables/useProducts'
 import AppIcon from '../atoms/AppIcon.vue'
@@ -213,6 +213,7 @@ onUnmounted(() => {
           >
             <NuxtLink
               :to="item.to"
+              :lang="titleLang(item.label)"
               class="site-header__nav-link"
               :class="{
                 'is-active': activeMegaMenu === item.label,
@@ -262,11 +263,12 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background-color: var(--color-bg-header);
-  color: var(--color-text-inverse);
+  background-color: var(--color-bg-surface);
+  color: #000000;
 }
 
 .site-header__announcement {
+  color: var(--color-text-inverse);
   background-color: var(--color-bg-announcement);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 12px;
@@ -404,6 +406,7 @@ onUnmounted(() => {
 
 .site-header__logo {
   font-family: var(--font-heading);
+  font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.08em;
   white-space: nowrap;
@@ -419,14 +422,14 @@ onUnmounted(() => {
 .site-header__sub {
   font-size: 9px;
   letter-spacing: 0.28em;
-  color: rgba(255, 255, 255, 0.78);
+  color: #000000;
 }
 
 .site-header__icon-btn {
   position: relative;
   background: transparent;
   border: 0;
-  color: var(--color-text-inverse);
+  color: #000000;
   cursor: pointer;
   padding: 4px;
   display: inline-flex;
@@ -448,8 +451,8 @@ onUnmounted(() => {
   height: 16px;
   padding: 0 4px;
   border-radius: 9999px;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: #000000;
+  color: #ffffff;
   font-size: 10px;
   font-weight: 600;
   display: inline-flex;
@@ -469,7 +472,10 @@ onUnmounted(() => {
 
 .site-header__nav {
   display: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-header__main {
+  border-bottom: 1px solid var(--color-border);
 }
 
 @media (min-width: 1024px) {
@@ -481,6 +487,7 @@ onUnmounted(() => {
 .site-header__nav-inner {
   display: flex;
   justify-content: center;
+  border-top: 1px solid var(--color-border);
   gap: 18px;
   height: 52px;
   align-items: center;
@@ -488,7 +495,7 @@ onUnmounted(() => {
 
 @media (min-width: 1280px) {
   .site-header__nav-inner {
-    gap: 24px;
+    gap: 32px;
   }
 }
 
@@ -496,23 +503,21 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   height: 44px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
   white-space: nowrap;
-  color: var(--color-text-inverse);
+  color: #000000;
   transition: color var(--transition-fast);
 }
 
 .site-header__nav-link.is-seasonal {
-  color: #f3b2ba;
-  font-weight: 500;
+  color: var(--color-accent-hover);
 }
 
 .site-header__nav-link:hover,
 .site-header__nav-link.is-active {
-  color: var(--color-accent-gold-soft);
+  color: var(--color-accent-hover);
 }
 
 .site-header__search-panel {

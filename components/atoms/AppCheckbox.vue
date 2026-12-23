@@ -77,7 +77,7 @@ function onChange(event: Event): void {
 }
 
 .app-checkbox__input:checked + .app-checkbox__box {
-  background-color: var(--color-btn-dark);
+  background-color: var(--color-text-primary);
   border-color: var(--color-text-primary);
 }
 

@@ -226,3 +226,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **Yapılanlar:** Marka renk dili (orman yeşili, fildişi, altın) tasarım değişkenlerine işlendi; banner metin okunurluğu, mega menü, sayfa başlıkları, ürün kartı ve alt bilgi düzenlendi; koleksiyon dizinine görselli kartlar eklendi.
 - **Doğrulama:** Vitest, `typecheck`, `build`; 375/768/1280 px tarayıcı kontrolü.
 - **Açık Kalanlar:** Hesap ve ödeme adımlarının ayrıntılı tasarımı, ana sayfa bölüm ritmi, hero-5–7 ve aksesuar görselleri.
+
+---
+
+### 2026-12-24 — Claude Code, Başlık, mega menü ve alt bilgi düzeni
+- **İstek:** Düzenin referans siteyle aynı olması.
+- **Yapılanlar:** Beyaz başlık, referanstaki sütun/sıra ile mega menüler ve dört sütunlu alt bilgi; önceki turdaki özgün renk denemesi geri alındı. Metin ve görseller özgün kaldı.
+- **Doğrulama:** Vitest, `typecheck`, `build`; 159 menü/alt bilgi adresi açıldı.
+- **Açık Kalanlar:** Sayfa içi düzenler (kategori, ürün detayı, Hikayemiz, Mağazalar, kampanya sayfaları).
