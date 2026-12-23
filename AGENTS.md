@@ -51,13 +51,13 @@ Bileşenler `components/` altında katmanlara ayrılır ve bağımlılık yönü
 ## 6. Tasarım, Marka ve Kapsam Doğrulama Kuralları
 - **Marka Kimliği:** Projede **Atelier Botanica** marka adı korunacaktır.
 - **Tasarım Doğrulama:** `PROJE_YOL_HARITASI.md` içinde yer alan ilk renk, font, spacing ve responsive değerleri başlangıç tahminidir; tasarım kararları Atelier Rebul (`atelierrebul.com.tr`) tarayıcı incelemesiyle doğrulanır.
-- **Tam Kapsam Zorunluluğu:** Güncel `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` belgesi temel gereksinim kaynağıdır. 100 ürün, 10 kategori, 8 marka ve 15 sayfa yalnızca **asgari teknik alt sınırlardır**; katalog 100 ürünle sınırlandırılamaz, hedef sitenin tüm sayfa, kategori, koleksiyon, varyant, galeri, kampanya, yardımcı sayfa ve kullanıcı işlev kapsamı denetlenerek karşılanmalıdır.
+- **Tam Kapsam Zorunluluğu:** Proje kökündeki [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) belgesi temel gereksinim kaynağıdır. 100 ürün, 10 kategori, 8 marka ve 15 sayfa yalnızca **asgari teknik alt sınırlardır**; katalog 100 ürünle sınırlandırılamaz, hedef sitenin tüm sayfa, kategori, koleksiyon, varyant, galeri, kampanya, yardımcı sayfa ve kullanıcı işlev kapsamı denetlenerek karşılanmalıdır.
 
 ## 7. Yapılmaması Gerekenler ve Telif/Güvenlik Sınırları
 - Vue Options API (`data()`, `methods:`, `mounted()`) kullanmak.
 - Hazır e-ticaret şablonu veya başka bir öğrencinin/projenin kodunu izinsiz kopyalamak.
 - `json-server` gibi hazır mock sunucuları Express yerine kullanmak.
-- Hedef sitenin gerçek API'lerine otomatik istek (scraping) atmak yasaktır. *(Güncel gereksinim belgesi Bölüm 3 ve öğretim üyesi izni doğrultusunda, yalnızca bu eğitim projesinde kullanım izni bulunan orijinal ürün ve kampanya görselleri ile özgün görseller kullanılabilir; yalnızca yapay zekâ üretimi görsel kullanma zorunluluğu kaldırılmıştır.)*
+- Hedef sitenin gerçek API'lerine otomatik istek (scraping) atmak, referans sitenin orijinal logo, ürün fotoğrafları ve metinlerini doğrudan kopyalamak yasaktır; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görseller (ör. yapay zekâ üretimi veya özgün vektör varlıklar) ve özgün örnek veriler kullanılır.
 - Gerçek ödeme, gerçek kargo veya gerçek kart bilgisi toplama işlemi yapmak (ödeme adımları simüle edilir).
 - Firebase güvenlik kurallarını gevşetmek veya `.env` / Firebase gizli anahtarlarını Git reposuna / yapay zeka bağlamına koymak.
 - Çalıştırılıp doğrulanmamış kodu commit etmek.

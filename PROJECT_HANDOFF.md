@@ -3,8 +3,8 @@
 **Son Güncelleme:** 2026-12-23  
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
 **Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
-**Gereksinim Belgesi:** `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` *(Temel gereksinim kaynağı; Bölüm 3 kapsam ve görsel benzerlik kuralları güncellendi)*  
-**Mevcut Aşama:** Teknik altyapı (Faz 0–7), bilgi sayfaları ve çapraz kategori galeri eşleştirmesi (`355/355`) tamamlandı (`29 gerçek sayfa`, `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon / 12 mağaza`, `51/51 Vitest`, `typecheck 0`, `build`/`generate` exit 0). **Görsel Kapsam Notu:** `16` temel stüdyo ürün fotoğrafı + `4` stüdyo detay kırpması + `1` Yılbaşı SVG hero + `4` tanıtım kartı SVG görseli mevcuttur; 355 ürün için daha fazla benzersiz ürün fotoğrafı `image-generator` kota sınırı (`HTTP 429`) nedeniyle üretilememiştir. **Teslim öncesi kalan kullanıcı adımları:** Kalan benzersiz ürün görselleri (kota sonrası veya izinli varlıklarla), 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
+**Gereksinim Belgesi:** `proje_gereksinimleri.pdf` *(İlk gereksinim belgesi; görsel, logo ve telif kuralları bu belgeye göre geri alındı)*  
+**Mevcut Aşama:** Teknik altyapı (Faz 0–7), bilgi sayfaları ve çapraz kategori galeri eşleştirmesi (`355/355`) tamamlandı (`29 gerçek sayfa`, `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon / 12 mağaza`, `51/51 Vitest`, `typecheck 0`, `build`/`generate` exit 0). **Görsel Kapsam Notu:** Referans sitenin orijinal logo ve görselleri kopyalanmadan `16` özgün stüdyo ürün görseli + `4` stüdyo detay kırpması + `1` Yılbaşı SVG hero + `4` tanıtım kartı SVG görseli üretilmiştir; ek özgün ürün görseli üretimi `image-generator` kota sınırı (`HTTP 429`) nedeniyle durdurulmuştur. **Teslim öncesi kalan kullanıcı adımları:** İsteğe bağlı ek özgün/lisanslı görseller, 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
 
 > [!IMPORTANT]
 > **Çalışma Ortamı & Süreç Kuralı:**
@@ -18,7 +18,7 @@
 
 ## 1. Projenin Amacı ve Zorunlu Teknoloji Yığını
 
-`Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` kapsamında gerçek bir e-ticaret sitesinin (`atelierrebul.com.tr`) ön yüzünü tüm sayfa, modal ve çekmeceleriyle yeniden geliştirmek:
+`proje_gereksinimleri.pdf` kapsamında gerçek bir e-ticaret sitesinin (`atelierrebul.com.tr`) ön yüzünü tüm sayfa, modal ve çekmeceleriyle yeniden geliştirmek:
 
 - **Framework:** Nuxt 3 (`3.x`, Nuxt 4'e geçilmez; çalışan sürüm `3.21.11`, Nitro `2.14.0`, Vite `7.3.8`)
 - **UI & Script:** Vue 3 Composition API — tüm `.vue` dosyalarında yalnızca `<script setup lang="ts">` (Options API yasak)
@@ -29,7 +29,7 @@
 - **Mimari:** Atomic Design ([Brad Frost Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/))
 - **Test:** Vitest (`^3.1.1` / `3.2.7`) + `@vue/test-utils` + `supertest` + `happy-dom`
 - **Marka & Kapsam Kuralı:** Uygulamada **Atelier Botanica** marka adı korunur. `100 ürün / 10 kategori / 8 marka / 15 sayfa` değerleri yalnızca teknik asgari eşiktir; katalog 100 ürünle sınırlandırılmaz ve hedef sitenin tüm sayfa ve işlev kapsamı denetlenir.
-- **Etik, Görsel & Güvenlik:** Kullanım izni bulunan orijinal ürün ve kampanya görselleri ile özgün görseller eğitim kapsamında kullanılabilir (yalnızca yapay zekâ görseli kullanma zorunluluğu kaldırılmıştır). API scraping, Firebase güvenlik kurallarının gevşetilmesi ve gerçek ödeme entegrasyonu kesinlikle yasaktır.
+- **Etik, Görsel & Güvenlik:** Referans sitenin orijinal logo, ürün fotoğrafları ve metinleri doğrudan kopyalanmaz; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görseller kullanılır (`proje_gereksinimleri.pdf` Bölüm 3). API scraping, Firebase güvenlik kurallarının gevşetilmesi ve gerçek ödeme entegrasyonu kesinlikle yasaktır.
 
 ---
 
@@ -119,5 +119,5 @@ npm.cmd run generate
 ---
 
 ## 7. Yeni Conversation Nasıl Başlamalı?
-1. `PROJECT_HANDOFF.md`, `AGENTS.md` ve güncel `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` okunarak bağlam yüklenir.
+1. `PROJECT_HANDOFF.md`, `AGENTS.md` ve `proje_gereksinimleri.pdf` okunarak bağlam yüklenir.
 2. Kod veya görsel güncellemesi yapılacaksa önce yerel Express (`3001`) ve Nuxt (`3000`) sunucularının güncel JSON verisiyle çalıştığı doğrulanır.

@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi (Requirements Checklist)
 
-**Kaynak Belge:** [Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf](./Web%20Programlama%20%E2%80%93%20D%C3%B6nem%20Projesi%20Gereksinim%20Belgesi.pdf)  
+**Kaynak Belge:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Yol Haritası:** [PROJE_YOL_HARITASI.md](./PROJE_YOL_HARITASI.md)  
 **Son Güncelleme:** 2026-12-23
 
@@ -48,7 +48,7 @@
 | 27 | Gizli anahtarlar repoda ve AI bağlamında yok (`.env.example` mevcut) | ✅ Tamamlandı | `.env.example`, `.gitignore` | `.gitignore` `.env*` hariç tutuyor; `.env.example` oluşturuldu |
 | 28 | Tüm açık sayfalarda `useSeoMeta` / `useHead` + loading/error/empty state | ✅ Tamamlandı (Faz 4) | `pages/*.vue` | Tüm 14 SSR/SSG sayfasında `useSeoMeta` + Open Graph ve loading/error/empty ekranları mevcut |
 | 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ✅ Tamamlandı (Faz 5) | `nuxt.config.ts`, `plugins/firebase.client.ts` | `build`/`generate` hatasız; hidrasyon, görsel ve rota geçişleri canlı tarayıcıda doğrulandı |
-| 30 | Marka adı (**Atelier Botanica**), kullanım izni bulunan orijinal ürün/kampanya görselleri ile özgün görsellerin kullanımı, API scraping ve gerçek ödeme yasağı | ✅ Güncellendi | `AGENTS.md`, `public/`, `server-api/data/` | Güncel PDF Bölüm 3 ile hizalandı: yalnızca AI görsel zorunluluğu kaldırıldı, scraping/gerçek ödeme yasağı ve Firebase güvenliği korundu |
+| 30 | Telifli logo/fotoğraf/metin ve API scraping yok; özgün veya uygun lisanslı görseller (**Atelier Botanica**) | ✅ Tamamlandı | `AGENTS.md`, `public/`, `server-api/data/` | `proje_gereksinimleri.pdf` Bölüm 3 ile hizalandı: referans site logosu/fotoğrafları kopyalanmadı; özgün stüdyo/SVG görseller, scraping/gerçek ödeme yasağı ve Firebase güvenliği korundu |
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Hedef Site:** Atelier Rebul Türkiye ([atelierrebul.com.tr](https://www.atelierrebul.com.tr/)) — **Atelier Botanica** marka adı korunarak geliştirilen parfüm, kolonya, ev kokuları ve banyo/vücut bakım e-ticaret ön yüz klonu  
 **Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
-**Gereksinim Belgesi:** [Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf](./Web%20Programlama%20%E2%80%93%20D%C3%B6nem%20Projesi%20Gereksinim%20Belgesi.pdf)  
+**Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
 **Son Güncelleme:** 2026-12-23
 
@@ -24,7 +24,7 @@
 | **Kullanıcı Verisi** | Firebase Authentication + Cloud Firestore (`*.client.ts` plugin + güvenlik kuralları) |
 | **Bileşen Mimarisi** | Atomic Design (`atoms/` → `molecules/` → `organisms/` → `layouts/` → `pages/`) |
 | **Marka & Kapsam** | **Atelier Botanica** marka adı korunur. `100 ürün / 10 kategori / 8 marka / 15 sayfa` yalnızca teknik asgari eşiktir; katalog 100 ürünle sınırlandırılamaz, hedef sitenin tüm sayfa ve işlev kapsamı denetlenir. |
-| **Etik / Telif / Güvenlik** | Kullanım izni bulunan orijinal ürün/kampanya görselleri ve özgün görseller eğitim amaçlı kullanılabilir (yalnızca AI görseli zorunluluğu kaldırılmıştır). API scraping, Firebase güvenlik kurallarını gevşetme ve gerçek ödeme entegrasyonu **yasaktır**. |
+| **Etik / Telif / Güvenlik** | Referans sitenin orijinal logo, ürün fotoğrafları ve metinleri doğrudan kopyalanmaz; **Atelier Botanica** markası altında özgün, yer tutucu veya uygun lisanslı görseller ve özgün veriler kullanılır (`proje_gereksinimleri.pdf` Bölüm 3). API scraping, Firebase güvenlik kurallarını gevşetme ve gerçek ödeme entegrasyonu **yasaktır**. |
 | **Sadelik & Şablon** | Hazır e-ticaret şablonu kullanılmaz; okunabilir, sürdürülebilir, sözlü savunmada açıklanabilir mimari kurulur. |
 
 ### Atomic Design Bağımlılık Kuralları

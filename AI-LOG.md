@@ -150,3 +150,12 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   - `hand-cream-detail.jpg`, `liquid-soap-detail.jpg`, `hair-mist-detail.jpg` ve `gift-set-detail.jpg` detay kırpmaları üretilip `products.json` güncellendi; `355/355` üründe kategori dışı görsel sızıntısı `0`a indirildi ve `tests/catalog-data.spec.ts` içine regresyon testi eklendi (`51/51` geçti).
   - Özgün `public/images/banners/newyear-hero.svg` (Yılbaşı Özel hero) ve 4 konuya özel `public/images/pillars/{stores,heritage,sustainability,faq}.svg` görseli oluşturularak `banners.json` ve `BrandPillarsSection.vue` içine bağlandı.
   - `image-generator` ile yeni fotorealistik yılbaşı/ürün fotoğrafı denemesi `HTTP 429 RESOURCE_EXHAUSTED` (`3h3m41s`) hatasına takıldığı için `FEATURE_PARITY_CHECKLIST.md` (`A1`, `V1`) ve `PROJECT_HANDOFF.md` **Kısmen tamamlandı** / açık görsel kısıtı ile güncellendi.
+
+---
+
+### 2026-12-23 — İlk Gereksinim Belgesinin (`proje_gereksinimleri.pdf`) Geri Yüklenmesi ve Görsel/Logo/Telif Kurallarının Eski Hâline Döndürülmesi
+- **Amaç:** Proje klasörüne yeniden eklenen ilk gereksinim belgesi (`proje_gereksinimleri.pdf`) doğrultusunda, yalnızca görsel, logo ve telif kullanımına ilişkin belgelenmiş kuralları ilk hâline döndürmek; mevcut ürünleri, kategorileri, sayfaları, teknik mimariyi, çalışan özellikleri ve geçmiş `AI-LOG.md` kayıtlarını değiştirmemek.
+- **Yapılan Dokümantasyon Güncellemeleri:**
+  - `AGENTS.md`, `README.md`, `PROJECT_HANDOFF.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md` ve `FEATURE_PARITY_CHECKLIST.md` içindeki gereksinim belgesi referansı yeniden `proje_gereksinimleri.pdf` olarak güncellendi.
+  - Referans sitenin orijinal logo, ürün fotoğrafları ve metinlerinin doğrudan kopyalanmaması; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görsellerin kullanılması kuralı yeniden yürürlüğe konuldu (`proje_gereksinimleri.pdf` Bölüm 3).
+  - Mevcut uygulama kodu, `server-api/data/*.json` verileri, `public/images/**` varlıkları ve çalışan özellikler üzerinde hiçbir kod değişikliği yapılmadı.

@@ -4,7 +4,7 @@ Bu proje, Web Programlama dersi dönem projesi kapsamında **Atelier Rebul Türk
 
 > **Hedef Site Seçim Gerekçesi:** Atelier Rebul; parfüm, kolonya, ev kokuları ve banyo/vücut bakım kategorileri, hacim/koku notası varyantları, koleksiyon sayfaları, mega menüsü, mini sepet çekmecesi ve çok adımlı ödeme akışıyla 15+ sayfa asgari eşiğinin ötesinde tüm e-ticaret bileşenlerini doğal biçimde karşılayan zengin bir yapıya sahiptir.
 >
-> **Kapsam, Telif ve Güvenlik Notu:** Proje yalnızca eğitim amaçlıdır ve güncel `Web Programlama – Dönem Projesi Gereksinim Belgesi.pdf` belgesini esas alır. Katalog kapsamı 100 ürün alt sınırıyla sınırlı tutulmamış (`355 ürün / 765 varyant / 30 kategori / 26 koleksiyon`), hedef sitenin tüm sayfa ve işlev kapsamı denetlenmiştir. Kullanım izni bulunan orijinal ürün/kampanya görselleri ve özgün görseller eğitim kapsamında kullanılabilir; hedef site API'lerine otomatik istek (scraping), gerçek ödeme entegrasyonu ve ticari kullanım kesinlikle yasaktır.
+> **Kapsam, Telif ve Güvenlik Notu:** Proje yalnızca eğitim amaçlıdır ve [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) belgesini esas alır. Katalog kapsamı 100 ürün alt sınırıyla sınırlı tutulmamış (`355 ürün / 765 varyant / 30 kategori / 26 koleksiyon`), hedef sitenin tüm sayfa ve işlev kapsamı denetlenmiştir. Referans sitenin orijinal logo, ürün fotoğrafı ve metinleri doğrudan kopyalanmaz; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görseller kullanılır. Hedef site API'lerine otomatik istek (scraping), gerçek ödeme entegrasyonu ve ticari kullanım kesinlikle yasaktır.
 
 ---
 
