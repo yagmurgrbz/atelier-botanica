@@ -4,7 +4,7 @@
 **Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
 **Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
-**Son Güncelleme:** 2026-12-23
+**Son Güncelleme:** 2026-12-24 (son kod commit'i `d518ed1`, 96. commit)
 
 > **Not:** Bu dosya canlı takip belgesidir. Her yeni adımda tamamlanan maddeler `[x]` olarak işaretlenir ve en alttaki **Yapılan İşlemler Günlüğü** bölümüne kayıt eklenir. Kodlama Faz 1'den itibaren **kullanıcı onayı alındıktan sonra** başlatılacaktır.
 
@@ -44,6 +44,8 @@
 ---
 
 ## 2. Faz 0 Çıktıları: Hedef Site Envanteri ve Teknik Tasarım
+
+> Bu bölüm başlangıçtaki **plandır**; içindeki sayfa, bileşen ve tasarım değerleri güncel değildir. Güncel sayılar 3. bölümün sonunda ve `REQUIREMENTS_CHECKLIST.md` içindedir.
 
 ### 2.1 Atelier Rebul Site Envanteri (Sayfalar, Menüler, Modallar, Drawer'lar, Akışlar)
 
@@ -253,6 +255,73 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [ ] **7.3** Canlı yayın (Deploy).
 - [x] **7.4** Performans incelemesi ve optimizasyonu *(Faz 5 manuel testlerinde bazı sayfalarda gözlemlenen geç yüklenmenin analizi — `plugins/firebase.client.ts` paralel sync, non-blocking Google Fonts, JPEG sıkıştırma ve `HeroCarousel` CLS/LCP düzeltmeleri tamamlandı)*.
 
+### Güncel Plan: 7 Paket (2026-12-23'ten itibaren)
+
+| Paket | İçerik | Durum |
+| :-: | :--- | :--- |
+| 1 | Hata düzeltmeleri ve README | Tamamlandı |
+| 2 | Menü ve kategoriler | Tamamlandı |
+| 3 | Katalog ve filtreler | Tamamlandı |
+| 4 | Görseller | Tamamlandı (görsel tekrarı sürüyor) |
+| 5 | Referans düzeni ve tasarım | Kısmen: hesap, favori ve ödeme adımları karşılaştırılamadı |
+| 6 | Test ve performans | Kısmen: testler geçti, mobil Lighthouse 69–76 (hedef 80) |
+| 7 | Rapor, demo, GitHub | Bekliyor |
+
+### Güncel Sayılar
+
+| Kalem | Sayı |
+| :--- | :--- |
+| Ürün / varyant | 694 / 1081 |
+| Kategori | 47 (5 ana + 42 alt) |
+| Koleksiyon | 31 (8 signature, 12 collection, 11 kreasyon) |
+| Marka / mağaza / kampanya / banner | 8 / 12 / 5 / 4 |
+| Sayfa | 34 (+ geliştirme önizlemesi `ui-preview.vue` ve `error.vue`) |
+| Render modu | 12 SSR · 10 SSG · 12 CSR |
+| Dinamik rota | 8 |
+| Bileşen | 16 atom · 15 molecule · 56 organism · 4 layout |
+| Pinia store / composable / middleware | 5 / 9 / 3 |
+| Express ucu | 16 katalog + `/api/health` |
+| Dışa aktarılan TypeScript tip/arayüz | 32 |
+| Firestore koleksiyonu | 6 |
+| Görsel dosyası | 223 (162'si ürün galerilerinde) |
+
+### Doğrulama
+
+| Kontrol | Sonuç (2026-12-24, kod commit'i `d518ed1`) |
+| :--- | :--- |
+| `npm test` | 12 dosya, 78/78 geçti |
+| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
+| `npm run typecheck` | exit 0 |
+| `npm run build` | exit 0 |
+| `npm run generate` | exit 0, 22 çıktı prerender |
+| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
+
+Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24):
+
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Ana sayfa | 76 | 5,2 sn | 97 | 94 | 100 / 100 |
+| `/category/parfum` | 69 | 5,7 sn | 97 | 100 | 100 / 100 |
+| `/product/prod-453` | 71 | 4,4 sn | 92 | 94 | 100 / 100 |
+
+**Mobil performans hedefi (≥ 80) sağlanmıyor.**
+
+### Görsel Kaynakları
+
+| Klasör (`public/images/`) | Adet | Kaynak |
+| :--- | :---: | :--- |
+| `products/` | 162 | Yapay zekâ üretimi stüdyo görselleri (bir kısmı Google Gemini ile proje sahibi tarafından) ve bunlardan alınan tam/yakın/detay kırpımları |
+| `banners/`, `pillars/` | 4 + 4 | Yapay zekâ üretimi |
+| `pages/` | 37 | Betikle üretilen özgün vektör çizimler (SVG) |
+| `placeholders/` | 16 | Özgün SVG yer tutucular |
+
+Kullanım koşulları:
+- Referans sitenin logo, ürün fotoğrafı ve metinleri kopyalanmadı; marka **Atelier Botanica**'dır.
+- Görseller yalnızca bu eğitim projesi içindir; ticari kullanım yoktur.
+- Yapay zekâ görselleri üreten hizmetin kendi şartlarına tabidir; bu şartlar ayrıca hukuki olarak incelenmedi.
+- Yazı tipleri (EB Garamond, Work Sans) Google Fonts üzerinden SIL Open Font License ile yüklenir.
+- İstemler: `docs/gorsel-uretim-istemleri.md`, `docs/eksik-gorsel-istemleri.md`.
+
 ---
 
 ## 4. Yapılan İşlemler Günlüğü
@@ -284,3 +353,6 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 2026-12-22 23:20 | Faz 7 (Final Teknik Doğrulama) tamamlandı: `package.json` `EOVERRIDE` düzeltildi; geçici dizinde temiz `npm install` (`850` paket, exit 0) + `test` (`50/50`) + `typecheck` (0) + `build` + `generate` doğrulandı; `plugins/firebase.client.ts` paralel sync, `HeroCarousel` LCP/CLS=0 ve görsel sıkıştırma (~%80 küçültme) ile Lighthouse Masaüstü **Perf 98 / A11y 93 / BP 100 / SEO 100** ve Mobil **Perf 75** ölçüldü; 375px mobil header taşması (`AppHeader.vue`) giderildi; `firebase-tools` eksikliği nedeniyle Emulator testi çalıştırılamadığı kaydedildi. | `package.json`, `nuxt.config.ts`, `plugins/firebase.client.ts`, `components/organisms/HeroCarousel.vue`, `components/organisms/AppHeader.vue`, `pages/index.vue`, `public/images/**/*.jpg`, `REQUIREMENTS_CHECKLIST.md`, `PROJE_YOL_HARITASI.md`, `PROJECT_HANDOFF.md`, `AI-LOG.md` |
 
 | 2026-12-23 20:32 | **Claude Code Proje Devri:** `Kolonya 80°` ve `Parfüm` mega menü/katalog hizalamaları (`355` ürün / `742` varyant / `33` kategori / `27` koleksiyon / `12` mağaza) ve çapraz kategori galeri düzeltmeleri sonrası tüm devir belgeleri senkronize edildi; kalan 7 menü/alt kategori doğrulaması, özgün görsel genişletmesi (`HTTP 429`/`503`), Firebase Emulator testi ve Mobil Lighthouse (`>= 80`) hedefleri devredildi. | `PROJECT_HANDOFF.md`, `README.md`, `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md`, `FEATURE_PARITY_CHECKLIST.md`, `AI-LOG.md` |
+| 2026-12-23 | Paket 1–5: hata düzeltmeleri, menü/kategori, katalog ve filtreler, görseller, referans düzeni (ayrıntı `AI-LOG.md`). | uygulama kodu, `docs/` |
+| 2026-12-24 | Alt bilgi sayfaları, giriş/sepet/ödeme düzeni, Emulator denemeleri, ortak filtre paneli ve sıralama. | uygulama kodu, `tests/` |
+| 2026-12-24 | Tüm doğrulamalar yeniden çalıştırıldı, Lighthouse ölçüldü, yedi doküman kaynak koduyla eşitlendi. | `*.md` |

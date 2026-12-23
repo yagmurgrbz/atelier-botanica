@@ -61,3 +61,24 @@ Bileşenler `components/` altında katmanlara ayrılır ve bağımlılık yönü
 - Gerçek ödeme, gerçek kargo veya gerçek kart bilgisi toplama işlemi yapmak (ödeme adımları simüle edilir).
 - Firebase güvenlik kurallarını gevşetmek veya `.env` / Firebase gizli anahtarlarını Git reposuna / yapay zeka bağlamına koymak.
 - Çalıştırılıp doğrulanmamış kodu commit etmek.
+
+## 8. Dokümantasyon Güncelliği (her geliştirme aşamasının sonunda zorunlu)
+
+Aşağıdaki dosyalar mevcut kaynak koduyla uyumlu tutulur:
+
+- `AGENTS.md`, `AI-LOG.md`, `README.md`, `PROJECT_HANDOFF.md`
+- `PROJE_YOL_HARITASI.md`, `REQUIREMENTS_CHECKLIST.md`, `FEATURE_PARITY_CHECKLIST.md`
+
+Güncel tutulacak bilgiler:
+
+- Ürün, varyant, kategori, koleksiyon, sayfa ve bileşen sayıları (belgeden kopyalanmaz, kaynak dosyalardan sayılır).
+- Gerçek Git commit sayısı (`git rev-list --count HEAD`) ve son commit. Doküman commit'i kendi kimliğini içeremeyeceği için "son kod commit'i" yazılır.
+- Tamamlanan, kısmen tamamlanan ve eksik görevler; yapılan geliştirmeler ve çözülen hatalar.
+- Otomatik test, Firebase Emulator güvenlik testi, build, generate, typecheck ve Lighthouse sonuçları (tarih ve commit ile).
+- Görsel kaynakları ve kullanım koşulları.
+
+Kurallar:
+
+- `AI-LOG.md` içindeki geçmiş kayıtlar silinmez ve değiştirilmez; yeni çalışmalar için tarihli kayıt eklenir.
+- Doğrulanmamış hiçbir işlem tamamlanmış olarak işaretlenmez; tekrar ölçülmeyen sonuç eski tarihiyle yazılır.
+- Yalnızca yerel commit oluşturulur; GitHub push veya deploy proje sahibinin onayı olmadan yapılmaz.

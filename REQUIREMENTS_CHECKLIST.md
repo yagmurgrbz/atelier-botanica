@@ -1,78 +1,105 @@
-# Gereksinim Kontrol Listesi (Requirements Checklist)
+# Gereksinim Kontrol Listesi
 
-**Kaynak Belge:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Yol Haritası:** [PROJE_YOL_HARITASI.md](./PROJE_YOL_HARITASI.md)  
-**Son Güncelleme:** 2026-12-23
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `d518ed1` (96. commit)
 
-> Bu dosya geliştirme boyunca her faz sonunda güncellenir. Durum kodları: `⬜ Bekliyor` · `🟡 Devam Ediyor` · `✅ Tamamlandı` · `⚠️ Netleştirilecek`
-
----
+Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
 
 ## 1. Asgari Sayısal Gereksinimler
 
-| # | Gereksinim | Asgari | Planlanan | Mevcut | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
-| :-: | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| 1 | Sayfa (`pages/`) | 15 | 26 | 29 | ✅ Tamamlandı | `pages/` (8 SSR + 9 SSG + 12 CSR; `ui-preview.vue` hariç) | Tüm 29 sayfa `build` ve `generate` ile doğrulandı; hedef site kapsamı denetlendi |
-| 2 | Template / Layout (`layouts/`) | 4 | 4 | 4 | ✅ Tamamlandı | `layouts/{default,auth,checkout,account}.vue` | 4 layout geliştirildi; veri çekme yok |
-| 3 | Atom bileşeni | 15 | 16 | 16 | ✅ Tamamlandı | `components/atoms/*.vue` | 16 atom geliştirildi ve test edildi |
-| 4 | Molecule bileşeni | 12 | 14 | 14 | ✅ Tamamlandı | `components/molecules/*.vue` | 14 molecule geliştirildi ve test edildi |
-| 5 | Organism bileşeni | 8 | 33 | 47 | ✅ Asgari Sağlandı | `components/organisms/*.vue` | 47 organism geliştirildi (`FindInStoreModal`, `GuestCheckoutForm` dahil) |
-| 6 | Pinia Store | 5 | 5 | 5 | ✅ Tamamlandı | `stores/{auth,cart,favorites,catalog,ui}.ts` | Firestore sync & logout temizliği eklendi |
-| 7 | Composable | 6 | 7 | 8 | ✅ Tamamlandı | `composables/*.ts` | 7 temel + `useFirestoreData.ts` |
-| 8 | Route Middleware | 3 | 3 | 3 | ✅ Tamamlandı | `middleware/{auth,guest,cart-not-empty}.ts` | 3 middleware oluşturuldu ve derlendi |
-| 9 | Dinamik / İç İçe Rota | 4 | 6 | 6 | ✅ Tamamlandı | `category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]` | 6 dinamik/iç içe rota oluşturuldu |
-| 10 | Express Endpoint | 12 | 15 | 16 | ✅ Tamamlandı | `server-api/src/routes/catalogRoutes.ts` | `/api/health` hariç 16 katalog ucu (`/api/categories/tree` dahil) Supertest ile doğrulandı |
-| 11 | Firebase Koleksiyonu | 4 | 6 | 6 | ✅ Canlı Manuel Doğrulandı | `firestore.rules`, `firestore.indexes.json`, `plugins/firebase.client.ts` | Rules Playground + 2 test hesabı + `ORD-317225-8V2` ile canlı doğrulandı (Emulator kullanılmadı) |
-| 12 | Render Modu Dağılımı (SSR / SSG / CSR) | 6 / 4 / 2 | 8 / 6 / 12 | 8 / 9 / 12 | ✅ Tamamlandı | `nuxt.config.ts` (`routeRules`) | `8 SSR + 9 SSG + 12 CSR` doğrulandı |
-| 13 | TypeScript Tip / Arayüz | 12 | 20 | 27 | ✅ Tamamlandı | `types/*.ts` | 23 interface + 4 type; `npm run typecheck` 0 hata |
-| 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
-| 15 | Form Doğrulaması | 4 form | 5+ form | 6 form | ✅ Tamamlandı | `AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal` | İstemci doğrulamaları aktif |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 68+ | ✅ Tamamlandı | `.git/` | Faz 0–7, görsel düzeltmeler ve kategori hizalama commitleri (`main` dalı) |
+| # | Gereksinim | Asgari | Mevcut | Durum |
+| :-: | :--- | :---: | :---: | :---: |
+| 1 | Sayfa | 15 | 34 | ✅ |
+| 2 | Layout | 4 | 4 | ✅ |
+| 3 | Atom | 15 | 16 | ✅ |
+| 4 | Molecule | 12 | 15 | ✅ |
+| 5 | Organism | 8 | 56 | ✅ |
+| 6 | Pinia store | 5 | 5 | ✅ |
+| 7 | Composable | 6 | 9 | ✅ |
+| 8 | Route middleware | 3 | 3 | ✅ |
+| 9 | Dinamik rota | 4 | 8 | ✅ |
+| 10 | Express ucu | 12 | 16 (+ health) | ✅ |
+| 11 | Firestore koleksiyonu | 4 | 6 | ✅ (Emulator) |
+| 12 | SSR / SSG / CSR | 6 / 4 / 2 | 12 / 10 / 12 | ✅ |
+| 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
+| 14 | Responsive kırılım | 3 | 3 | ✅ |
+| 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
+| 16 | Git commit | 50 | 97 (bu güncellemeyle) | ✅ |
+| 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
 
----
+## 2. Mimari, Teknoloji ve Veri Kuralları
 
-## 2. Mimari, Teknoloji ve Veri Katmanı Kuralları
+| # | Kural | Durum | Kanıt |
+| :-: | :--- | :---: | :--- |
+| 18 | Hedef site için öğretim üyesi onayı | ⚠️ | Kayıtlı teyit yok |
+| 19 | 8 marka / koleksiyon ayrımı yorumu | ⚠️ | `Brand` ve `Collection` ayrı modeller; teyit yok |
+| 20 | Yalnızca `<script setup lang="ts">` | ✅ | Kaynak taraması (2026-12-24) |
+| 21 | TypeScript strict, `any` ve `@ts-ignore` yok | ✅ | Tarama 0 eşleşme; typecheck exit 0 |
+| 22 | Atomic Design bağımlılık yönü | ✅ | `tests/atoms-molecules.spec.ts` |
+| 23 | Express (json-server yok), filtre/sıralama/sayfalama | ✅ | `tests/api.spec.ts`, `tests/facets.spec.ts` |
+| 24 | Tipli yanıt, hata kodları, CORS, query doğrulama | ✅ | `tests/api.spec.ts` |
+| 25 | Misafir sepeti + girişte Firestore birleştirme | ✅ | `tests/cart-merge-auth-rules.spec.ts` |
+| 26 | Auth hazır olma ve middleware | ✅ | Emulator ile tarayıcıda giriş/yenileme akışları |
+| 27 | Firestore güvenlik kuralları | 🟡 | Emulator 102/102; canlıda güncel kuralların yayınlandığı doğrulanmadı |
+| 28 | Gizli anahtarlar repoda yok | ✅ | `.gitignore` `.env*`; yalnızca `.env.example` izleniyor |
+| 29 | SEO meta + loading/error/empty | 🟡 | Lighthouse SEO 100 (3 sayfa); 34 sayfa tek tek yeniden denetlenmedi |
+| 30 | `build` / `generate` hatasız | ✅ | 2026-12-24 |
+| 31 | Sıfır hidrasyon hatası | 🟡 | Son toplu tarayıcı denetimi 2026-12-23; sonraki sayfalar toplu denetlenmedi |
+| 32 | Telifli içerik ve scraping yok | ✅ | README "Görsel Kaynakları" |
 
-| # | Kural / Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
-| :-: | :--- | :---: | :--- | :--- |
-| 17 | Hedef site (`atelierrebul.com.tr`) öğretim üyesi onayı | ⚠️ Netleştirilecek | `PROJE_YOL_HARITASI.md` | Kullanıcı hocadan onay alacak |
-| 18 | 8 Marka vs Koleksiyon ayrımı (`Brand` / `Collection` ayrı modeller; hocayla netleştirme) | ⚠️ Netleştirilecek | `PROJE_YOL_HARITASI.md`, `types/brand.ts`, `types/collection.ts` | Ayrım planlandı, hoca onayı bekleniyor |
-| 19 | Vue 3 `<script setup lang="ts">` zorunluluğu (Options API yok) | ✅ Tamamlandı | `components/`, `pages/`, `layouts/` | Script içeren tüm `.vue` dosyalarında `<script setup lang="ts">` doğrulandı (`layouts/default.vue` ve `layouts/auth.vue` yalnızca template+style) |
-| 20 | TypeScript `strict: true` ve sıfır açık `any` | ✅ Tamamlandı | `tsconfig.json`, `types/*.ts` | `nuxi typecheck` 0 hata |
-| 21 | Atomic Design yukarı yönlü bağımlılık kuralı | ✅ Tamamlandı | `AGENTS.md`, `components/`, `tests/atoms-molecules.spec.ts` | Atom/Molecule katman uyumu Vitest ile doğrulandı |
-| 22 | Express sunucusu (`json-server` yok, ≥100 ürün alt sınırı, ≥10 kategori, ≥8 marka/seri, ≥2 uçta filtre/sıralama/sayfalama; 100 ürün üst sınır değildir) | ✅ Tamamlandı | `server-api/` | 355 ürün (742 varyant), 33 kategori, 8 marka, 27 koleksiyon, 12 mağaza; Supertest ile doğrulandı |
-| 23 | Standart tipli Express response ve tutarlı HTTP hata kodları + CORS + query doğrulama | ✅ Tamamlandı | `server-api/src/` | `ApiResponse<T>` / `PaginatedResponse<T>`, `400/404/500`, CORS doğrulandı |
-| 24 | Misafir sepeti (`localStorage`) + giriş sonrası Firestore sepet birleştirme | ✅ Doğrulandı | `stores/cart.ts`, `utils/cartMerge.ts` | Idempotent `mergeCartItems` + canlı test doğrulandı |
-| 25 | Firebase Auth initialization (`authReady`) & middleware yarış durumu önleme | ✅ Doğrulandı | `plugins/firebase.client.ts`, `stores/auth.ts`, `middleware/` | `syncWithFirestore` sonrası `markAuthReady` + önbellek |
-| 26 | Firestore güvenlik kuralları (yalnızca kendi verisine erişim) | ✅ Canlı Manuel Doğrulandı | `firestore.rules`, `firestore.indexes.json` | Console Rules Playground + 2 kullanıcı ile doğrulandı (Emulator yok) |
-| 27 | Gizli anahtarlar repoda ve AI bağlamında yok (`.env.example` mevcut) | ✅ Tamamlandı | `.env.example`, `.gitignore` | `.gitignore` `.env*` hariç tutuyor; `.env.example` oluşturuldu |
-| 28 | Tüm açık sayfalarda `useSeoMeta` / `useHead` + loading/error/empty state | ✅ Tamamlandı (Faz 4) | `pages/*.vue` | Tüm 14 SSR/SSG sayfasında `useSeoMeta` + Open Graph ve loading/error/empty ekranları mevcut |
-| 29 | `nuxt build` ve `nuxt generate` hatasız + sıfır hidrasyon hatası | ✅ Tamamlandı (Faz 5) | `nuxt.config.ts`, `plugins/firebase.client.ts` | `build`/`generate` hatasız; hidrasyon, görsel ve rota geçişleri canlı tarayıcıda doğrulandı |
-| 30 | Telifli logo/fotoğraf/metin ve API scraping yok; özgün veya uygun lisanslı görseller (**Atelier Botanica**) | ✅ Tamamlandı | `AGENTS.md`, `public/`, `server-api/data/` | `proje_gereksinimleri.pdf` Bölüm 3 ile hizalandı: referans site logosu/fotoğrafları kopyalanmadı; özgün stüdyo/SVG görseller, scraping/gerçek ödeme yasağı ve Firebase güvenliği korundu |
+## 3. Dokümantasyon ve Teslim
 
----
+| # | Gereksinim | Durum | Not |
+| :-: | :--- | :---: | :--- |
+| 33 | `AGENTS.md` | ✅ | 8. bölümde doküman güncelliği kuralı |
+| 34 | `AI-LOG.md` (≥10 kayıt) | ✅ | 40'tan fazla kayıt |
+| 35 | `README.md` | ✅ | 2026-12-24 |
+| 36 | Temiz `npm install` | ✅ | Son doğrulama 2026-12-22; sonrasında tekrarlanmadı |
+| 37 | Kapsam denetimi | 🟡 | `FEATURE_PARITY_CHECKLIST.md` |
+| 38 | Demo videosu | ⬜ | |
+| 39 | Kısa rapor | ⬜ | |
 
-## 3. Yapay Zeka Yönetimi, Dokümantasyon ve Teslim
+## 4. Bonus
 
-| # | Gereksinim | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
-| :-: | :--- | :---: | :--- | :--- |
-| 31 | `AGENTS.md` (kurallar, bağımlılık yönü, TS kuralları, yasaklar) | ✅ Tamamlandı | `AGENTS.md` | Faz 1'de oluşturuldu ve doğrulandı |
-| 32 | `AI-LOG.md` (en az 10 anlamlı kayıt) | ✅ Tamamlandı | `AI-LOG.md` | 16 gerçek kayıt eklendi |
-| 33 | `README.md` (seçim gerekçesi, kurulum, klasör yapısı, render tablosu, sayfalar, eksikler) | ✅ Tamamlandı | `README.md` | Güncel klasör yapısı, kurulum ve sayfa/render tablosu doğrulandı |
-| 34 | Demo videosu (3–5 dk, yan yana karşılaştırma + ana akış) | ⬜ Bekliyor | - | Kullanıcı tarafından teslim öncesi çekilecek |
-| 35 | Kısa rapor (en çok 2 sayfa) | ⬜ Bekliyor | - | Kullanıcı tarafından teslim öncesi hazırlanacak |
-| 36 | Temiz `npm install` sonrası 1–2 komutla çalışma | ✅ Doğrulandı | `package.json` | Ayrı geçici dizinde temiz `npm install` (850 paket, exit 0) + `test` + `typecheck` + `build` + `generate` doğrulandı |
-| 37 | Hedef site kapsam & UX denetimi (`FEATURE_PARITY_CHECKLIST.md`) | ✅ Tamamlandı | `FEATURE_PARITY_CHECKLIST.md` | Faz 5.5 kapsamında oluşturuldu ve doğrulandı |
+| Kalem | Durum | Sonuç |
+| :--- | :---: | :--- |
+| Vitest | ✅ | 78/78 + kural testleri 102/102 |
+| Lighthouse ≥ 80 | 🟡 | Masaüstü 92–97 sağlandı; mobil 69–76 sağlanmadı |
+| Erişilebilirlik | 🟡 | Lighthouse 94–100 (3 sayfa); elle tam denetim yok |
+| i18n, karanlık tema, deploy | ⬜ | Yapılmadı |
 
----
+## 5. Ölçüm Ayrıntıları
 
-## 4. Bonus Hedefleri (En Çok +10 Puan)
+| Kontrol | Sonuç (2026-12-24, kod commit'i `d518ed1`) |
+| :--- | :--- |
+| `npm test` | 12 dosya, 78/78 geçti |
+| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
+| `npm run typecheck` | exit 0 |
+| `npm run build` | exit 0 |
+| `npm run generate` | exit 0, 22 çıktı prerender |
+| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-| # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
-| :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | ✅ Tamamlandı | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 51/51 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
-| B2 | Lighthouse performans skoru ≥ 80 | 🟡 Kısmen Sağlandı | `nuxt.config.ts`, `HeroCarousel.vue` | Production build: Masaüstü **Perf 98** (A11y 93, BP 100, SEO 100, CLS 0); Mobil **Perf 75** (CLS 0, FCP 1.4s, LCP 5.5s — 80 hedefinin 5 puan altında) |
-| B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
-| B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
-| B5 | Karanlık tema *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
-| B6 | Canlı yayın (Deploy) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |
+Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24):
+
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Ana sayfa | 76 | 5,2 sn | 97 | 94 | 100 / 100 |
+| `/category/parfum` | 69 | 5,7 sn | 97 | 100 | 100 / 100 |
+| `/product/prod-453` | 71 | 4,4 sn | 92 | 94 | 100 / 100 |
+
+**Mobil performans hedefi (≥ 80) sağlanmıyor.**
+
+## 6. Görsel Kaynakları ve Kullanım Koşulları
+
+| Klasör (`public/images/`) | Adet | Kaynak |
+| :--- | :---: | :--- |
+| `products/` | 162 | Yapay zekâ üretimi stüdyo görselleri (bir kısmı Google Gemini ile proje sahibi tarafından) ve bunlardan alınan tam/yakın/detay kırpımları |
+| `banners/`, `pillars/` | 4 + 4 | Yapay zekâ üretimi |
+| `pages/` | 37 | Betikle üretilen özgün vektör çizimler (SVG) |
+| `placeholders/` | 16 | Özgün SVG yer tutucular |
+
+Kullanım koşulları:
+- Referans sitenin logo, ürün fotoğrafı ve metinleri kopyalanmadı; marka **Atelier Botanica**'dır.
+- Görseller yalnızca bu eğitim projesi içindir; ticari kullanım yoktur.
+- Yapay zekâ görselleri üreten hizmetin kendi şartlarına tabidir; bu şartlar ayrıca hukuki olarak incelenmedi.
+- Yazı tipleri (EB Garamond, Work Sans) Google Fonts üzerinden SIL Open Font License ile yüklenir.
+- İstemler: `docs/gorsel-uretim-istemleri.md`, `docs/eksik-gorsel-istemleri.md`.

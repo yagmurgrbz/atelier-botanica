@@ -307,3 +307,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Sıralama menüsü: Yeni Gelenler, Varsayılan, Artan Fiyat, Azalan Fiyat.
 - "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" örnek veridir: koku ailesi ve fiyattan türetilir (`utils/facets.ts`).
 - `tests/facets.spec.ts`: tüm kategori ve koleksiyonlarda seçenek sayıları ve sıralama denetleniyor.
+
+## 2026-12-24 — Dokümantasyon eşitlemesi ve yeniden ölçüm
+
+- İstek: yedi doküman her aşama sonunda kaynak koduyla uyumlu tutulsun; kural `AGENTS.md` içine yazılsın; geçmiş AI-LOG kayıtları korunsun.
+- Sayılar kaynak dosyalardan betikle sayıldı. `npm test` 78/78, `test:rules` 102/102, typecheck, build ve generate exit 0.
+- Lighthouse 13.9.1 (yerel): mobil 76/69/71, masaüstü 97/97/92 (ana sayfa, parfüm kategorisi, ürün). Mobil hedef 80 sağlanmadı.
+- Temiz `npm install` tekrarlanmadı; canlı Firebase'e dokunulmadı, kurallar yayınlanmadı, push yapılmadı.

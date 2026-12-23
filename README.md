@@ -4,7 +4,7 @@ Bu proje, Web Programlama dersi dönem projesi kapsamında **Atelier Rebul Türk
 
 > **Hedef Site Seçim Gerekçesi:** Atelier Rebul; parfüm, kolonya, ev kokuları ve banyo/vücut bakım kategorileri, hacim/koku notası varyantları, koleksiyon sayfaları, mega menüsü, mini sepet çekmecesi ve çok adımlı ödeme akışıyla 15+ sayfa asgari eşiğinin ötesinde tüm e-ticaret bileşenlerini doğal biçimde karşılayan zengin bir yapıya sahiptir.
 >
-> **Kapsam, Telif ve Güvenlik Notu:** Proje yalnızca eğitim amaçlıdır ve [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) belgesini esas alır. Katalog kapsamı 100 ürün alt sınırıyla sınırlı tutulmamış (`694 ürün / 1081 varyant / 47 kategori / 31 koleksiyon / 12 mağaza`), hedef sitenin sayfa ve işlev kapsamı denetlenmiştir. Referans sitenin orijinal logo, ürün fotoğrafı ve metinleri doğrudan kopyalanmaz; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görseller kullanılır. Hedef site API'lerine otomatik istek (scraping), gerçek ödeme entegrasyonu ve ticari kullanım kesinlikle yasaktır.
+> **Kapsam, Telif ve Güvenlik Notu:** Proje yalnızca eğitim amaçlıdır ve [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) belgesini esas alır. Katalog kapsamı 100 ürün alt sınırıyla sınırlı tutulmamış (`694 ürün / 1081 varyant / 47 kategori / 31 koleksiyon / 34 sayfa / 12 mağaza`), hedef sitenin sayfa ve işlev kapsamı denetlenmiştir. Referans sitenin orijinal logo, ürün fotoğrafı ve metinleri doğrudan kopyalanmaz; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görseller kullanılır. Hedef site API'lerine otomatik istek (scraping), gerçek ödeme entegrasyonu ve ticari kullanım kesinlikle yasaktır.
 
 ---
 
@@ -77,11 +77,11 @@ npm run generate
 ```text
 .
 ├── components/
-│   ├── atoms/        # store/API erişimi olmayan en küçük parçalar
-│   ├── molecules/    # yalnızca props/emit
-│   └── organisms/    # header, footer, kartlar, çekmeceler, modallar, sayfa bölümleri
+│   ├── atoms/        # 16 atom: store/API erişimi olmayan en küçük parçalar
+│   ├── molecules/    # 15 molecule: yalnızca props/emit
+│   └── organisms/    # 56 organism: header, footer, kartlar, çekmeceler, modallar, sayfa bölümleri
 ├── layouts/          # default, auth, checkout, account
-├── pages/            # 29 sayfa + ui-preview.vue (geliştirme önizlemesi)
+├── pages/            # 34 sayfa + ui-preview.vue (geliştirme önizlemesi)
 ├── stores/           # ui, catalog, cart, favorites, auth
 ├── composables/      # useAuth, useCart, useProducts, useFavorites, ...
 ├── middleware/       # auth, guest, cart-not-empty
@@ -92,7 +92,7 @@ npm run generate
 ├── tests/            # Vitest birim ve Supertest entegrasyon testleri
 ├── public/images/    # görsel varlıklar
 ├── firestore.rules, firestore.indexes.json
-└── AGENTS.md, AI-LOG.md
+└── AGENTS.md, AI-LOG.md, PROJECT_HANDOFF.md, kontrol listeleri
 ```
 
 ---
@@ -109,6 +109,10 @@ Modlar `nuxt.config.ts` içindeki `routeRules` ile tanımlanır. SEO gerektiren 
 | Arama sonuçları | `/search` | SSR |
 | Koleksiyon | `/collections/[slug]` | SSR |
 | Marka | `/brands/[slug]` | SSR |
+| Koleksiyon dizini | `/collections` | SSR |
+| Bilgi sayfaları | `/info/[slug]` | SSR |
+| Blog listesi | `/blog` | SSR |
+| Blog yazısı | `/blog/[slug]` | SSR |
 | Kampanyalar | `/campaigns` | SSR |
 | Mağaza bulucu | `/stores` | SSR |
 | Hikayemiz | `/about` | SSG |
@@ -120,6 +124,7 @@ Modlar `nuxt.config.ts` içindeki `routeRules` ile tanımlanır. SEO gerektiren 
 | Gizlilik politikası | `/privacy-policy` | SSG |
 | İade ve değişim | `/return-policy` | SSG |
 | Kullanım koşulları | `/terms` | SSG |
+| Hediye bulucu | `/gift-finder` | SSG |
 | Sepet | `/cart` | CSR |
 | Ödeme | `/checkout` | CSR |
 | Sipariş onayı | `/order-confirmation/[id]` | CSR |
@@ -133,7 +138,7 @@ Modlar `nuxt.config.ts` içindeki `routeRules` ile tanımlanır. SEO gerektiren 
 | Favorilerim | `/account/favorites` | CSR |
 | Yorumlarım | `/account/reviews` | CSR |
 
-Toplam: **8 SSR + 9 SSG + 12 CSR = 29 sayfa**. Ayrıca `error.vue` (404 ve genel hata).
+Toplam: **12 SSR + 10 SSG + 12 CSR = 34 sayfa**. Ayrıca `error.vue` (404 ve genel hata).
 
 ---
 
@@ -148,10 +153,53 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ---
 
+## Doğrulama Sonuçları
+
+| Kontrol | Sonuç (2026-12-24, kod commit'i `d518ed1`) |
+| :--- | :--- |
+| `npm test` | 12 dosya, 78/78 geçti |
+| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
+| `npm run typecheck` | exit 0 |
+| `npm run build` | exit 0 |
+| `npm run generate` | exit 0, 22 çıktı prerender |
+| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
+
+Lighthouse 13.9.1, yerel production build, `localhost`, her sayfa için tek ölçüm (2026-12-24):
+
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Ana sayfa | 76 | 5,2 sn | 97 | 94 | 100 / 100 |
+| `/category/parfum` | 69 | 5,7 sn | 97 | 100 | 100 / 100 |
+| `/product/prod-453` | 71 | 4,4 sn | 92 | 94 | 100 / 100 |
+
+**Mobil performans hedefi (≥ 80) sağlanmıyor.**
+
+## Görsel Kaynakları ve Kullanım Koşulları
+
+| Klasör (`public/images/`) | Adet | Kaynak |
+| :--- | :---: | :--- |
+| `products/` | 162 | Yapay zekâ üretimi stüdyo görselleri (bir kısmı Google Gemini ile proje sahibi tarafından) ve bunlardan alınan tam/yakın/detay kırpımları |
+| `banners/`, `pillars/` | 4 + 4 | Yapay zekâ üretimi |
+| `pages/` | 37 | Betikle üretilen özgün vektör çizimler (SVG) |
+| `placeholders/` | 16 | Özgün SVG yer tutucular |
+
+Kullanım koşulları:
+- Referans sitenin logo, ürün fotoğrafı ve metinleri kopyalanmadı; marka **Atelier Botanica**'dır.
+- Görseller yalnızca bu eğitim projesi içindir; ticari kullanım yoktur.
+- Yapay zekâ görselleri üreten hizmetin kendi şartlarına tabidir; bu şartlar ayrıca hukuki olarak incelenmedi.
+- Yazı tipleri (EB Garamond, Work Sans) Google Fonts üzerinden SIL Open Font License ile yüklenir.
+- İstemler: `docs/gorsel-uretim-istemleri.md`, `docs/eksik-gorsel-istemleri.md`.
+
+---
+
 ## Bilinen Eksikler
 
-- Katalog ve menü kapsamı referans siteyle henüz tam eşleşmiyor.
-- Ürünler az sayıda görseli paylaşıyor; bazı bannerlar geçici çizim.
-- Mobil Lighthouse performansı son ölçümde 75 (hedef 80).
-- Firebase Emulator güvenlik testleri çalıştırılmadı.
-- Demo videosu ve kısa rapor hazırlanmadı.
+- **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; son bir yan yana denetim yapılmadı.
+- **Mobil Lighthouse:** 69–76, hedef 80.
+- **Canlı Firebase:** güncel `firestore.rules` yalnızca Emulator'da doğrulandı; canlıda yayınlanıp yayınlanmadığı bilinmiyor. Canlı manuel testler 2026-12-21/22 tarihlidir.
+- **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
+- **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
+- Kısa rapor (en çok 2 sayfa).
+- 3–5 dakikalık demo videosu (proje sahibi çekecek).
+- GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
+- Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
