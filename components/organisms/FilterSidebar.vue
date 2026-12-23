@@ -10,6 +10,13 @@ interface FilterOption {
   value: string
 }
 
+export interface ExtraFilterGroup {
+  key: string
+  title: string
+  options: FilterOption[]
+  selected: string
+}
+
 interface Props {
   categories: FilterOption[]
   scentFamilies: FilterOption[]
@@ -20,6 +27,7 @@ interface Props {
   selectedPriceRange?: string
   selectedVolume?: string
   inStockOnly?: boolean
+  extraGroups?: ExtraFilterGroup[]
 }
 
 withDefaults(defineProps<Props>(), {
@@ -27,7 +35,8 @@ withDefaults(defineProps<Props>(), {
   selectedCollection: '',
   selectedPriceRange: '',
   selectedVolume: '',
-  inStockOnly: false
+  inStockOnly: false,
+  extraGroups: () => []
 })
 
 const emit = defineEmits<{
@@ -37,6 +46,7 @@ const emit = defineEmits<{
   'update:selectedPriceRange': [value: string]
   'update:selectedVolume': [value: string]
   'update:inStockOnly': [value: boolean]
+  'update:extra': [key: string, value: string]
   reset: []
 }>()
 </script>
@@ -133,6 +143,24 @@ const emit = defineEmits<{
         />
       </div>
     </div>
+
+    <template v-for="group in extraGroups" :key="group.key">
+      <AppDivider />
+      <div class="filter-sidebar__group">
+        <h3 class="filter-sidebar__group-title">{{ group.title }}</h3>
+        <div class="filter-sidebar__chips">
+          <FilterChip
+            v-for="option in group.options"
+            :key="option.value"
+            :label="option.label"
+            :value="option.value"
+            :active="group.selected === option.value"
+            @toggle="emit('update:extra', group.key, group.selected === $event ? '' : $event)"
+            @remove="emit('update:extra', group.key, '')"
+          />
+        </div>
+      </div>
+    </template>
 
     <AppDivider />
 

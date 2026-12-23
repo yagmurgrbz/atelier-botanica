@@ -185,3 +185,12 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - **İstem Özeti:** Bağımsız değerlendirme ve onaylanan 7 paketlik planın ilk paketi: tespit edilen hataların ve README eksiklerinin giderilmesi.
 - **Yapılanlar:** Üye siparişine kupon/hediye paketi/not alanları (kurallar yayınlanmadıysa temel siparişe geri dönüş), başlıktaki hacimle uyumlu varsayılan varyant, ürün sayfasında kategori adı ve marka bağlantısı, mobil slider okları ve duyuru barı, README render tablosu ve sayfa listesi.
 - **Doğrulama:** Vitest 58/58, `typecheck` 0 hata, mobil ve masaüstü tarayıcı kontrolü. `firestore.rules` yayınlanmadı; canlı Firestore yazımı denenmedi.
+
+---
+
+### 2026-12-23 — Claude Code, Paket 2 ve 3: Kategori, Menü, Katalog ve Filtreler
+- **Kullanılan Araç:** Claude Code
+- **İstem Özeti:** Referans menüdeki bağlantıların karşılanması, eksik kategori/koleksiyon/ürünlerin eklenmesi, kalıp ürün adlarının düzeltilmesi, filtrelerin genişletilmesi.
+- **Yapılanlar:** Ürünlerde çoklu kategori (`extraCategorySlugs`); Yılbaşı Özel ve 12 yeni alt kategori, 4 yeni koleksiyon; katalog 355'ten 440 ürüne; menü ve footer güncellemesi; kalıp adların temizlenmesi ve açıklamaların yenilenmesi; cinsiyet, koku konsantresi, kalıcılık ve "yeni" filtreleri. Mevcut ürün ve varyant ID'leri korundu; bir kısım eski ürünün adı, koleksiyonu, görseli ve fiyatı güncellendi.
+- **Doğrulama:** Vitest 63/63, `typecheck`, `build`, `generate`; masaüstü ve 375 px mobil tarayıcı kontrolü. Menü eşleştirmesi: `docs/menu-eslestirme.md`.
+- **Açık Kalanlar:** Kreasyonlar ve koleksiyon dizin sayfaları, hediye bulucu sayfası, blog ve bazı kurumsal sayfalar; görseller (Paket 4).

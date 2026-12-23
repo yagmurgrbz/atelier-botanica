@@ -12,6 +12,8 @@ export interface ProductFaqEntry {
   answer: string
 }
 
+const DECOR_CATEGORIES = new Set(['samdan', 'ev-aksesuarlari'])
+
 const SCENT_BEARING_CATEGORIES = new Set([
   'parfum',
   'kadin-parfum',
@@ -27,6 +29,8 @@ const SCENT_BEARING_CATEGORIES = new Set([
   'oda-spreyi',
   'mumlar',
   'dev-mumlar',
+  'buyuk-mumlar',
+  'araba-kokusu',
   'sac-vucut-misti'
 ])
 
@@ -65,6 +69,9 @@ export function getScentPerformance(product: Product): ScentPerformanceInfo | nu
 
 export function getProductIngredients(product: Product): string {
   const notes = [...product.scentNotes.top, ...product.scentNotes.heart, ...product.scentNotes.base].join(', ')
+  if (DECOR_CATEGORIES.has(product.categorySlug)) {
+    return 'Dekoratif aksesuardır; koku bileşeni içermez.'
+  }
   if (product.categorySlug.includes('mum')) {
     return `Doğal bitkisel balmumu karışımı, pamuklu fitil, ${notes} esansiyel yağ bileşenleri.`
   }
@@ -78,6 +85,12 @@ export function getProductIngredients(product: Product): string {
 }
 
 export function getProductUsage(product: Product): string {
+  if (DECOR_CATEGORIES.has(product.categorySlug)) {
+    return 'Yumuşak, kuru bir bezle silin. Yanan mumu gözetimsiz bırakmayın.'
+  }
+  if (product.categorySlug === 'araba-kokusu') {
+    return 'Aparatı havalandırma ızgarasına veya aynaya sabitleyin; koku azaldığında yedek dolumu değiştirin. Cilde uygulamayın.'
+  }
   if (product.categorySlug.includes('mum')) {
     return 'İlk yakışta mum yüzeyinin tamamen erimesi için 2–3 saat yakılması önerilir. Her kullanım öncesi fitili 5 mm kısaltın; yanıcı maddelerden uzak tutun.'
   }
