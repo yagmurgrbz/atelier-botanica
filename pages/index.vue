@@ -8,7 +8,7 @@ import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import HeroCarousel from '~/components/organisms/HeroCarousel.vue'
 import EditorialBannerSlider from '~/components/organisms/EditorialBannerSlider.vue'
 import EditorialSplitSection from '~/components/organisms/EditorialSplitSection.vue'
-import ProductGrid from '~/components/organisms/ProductGrid.vue'
+import ProductCarousel from '~/components/organisms/ProductCarousel.vue'
 import ArtisanalShowcase from '~/components/organisms/ArtisanalShowcase.vue'
 import BrandPillarsSection from '~/components/organisms/BrandPillarsSection.vue'
 import ScentFinderModal from '~/components/organisms/ScentFinderModal.vue'
@@ -61,9 +61,9 @@ type RecoTab = 'bestsellers' | 'newest' | 'gifts'
 const activeTab = ref<RecoTab>('bestsellers')
 
 const tabQueryMap: Record<RecoTab, ProductQueryParams> = {
-  bestsellers: { sort: 'rating_desc', limit: 4, page: 1 },
-  newest: { sort: 'newest', limit: 4, page: 1 },
-  gifts: { category: 'hediye-setleri', sort: 'featured', limit: 4, page: 1 }
+  bestsellers: { sort: 'rating_desc', limit: 12, page: 1 },
+  newest: { sort: 'newest', limit: 12, page: 1 },
+  gifts: { category: 'hediye-setleri', sort: 'featured', limit: 12, page: 1 }
 }
 
 const {
@@ -158,16 +158,16 @@ const floatingTabDismissed = ref(false)
 
     <EditorialSplitSection
       title="Aynı Gün Teslimat"
-      description="İstanbul içi seçili siparişlerinizde aynı gün kurye teslimatı ile kokularınız aynı gün kapınızda."
+      description="İstanbul içi seçili siparişlerinizde, hafta içi saat 12:00’ye kadar verirseniz kokularınız aynı gün kurye ile kapınızda."
       image="/images/banners/hero-3.jpg"
-      cta-label="Teslimat Seçenekleri"
+      cta-label="Keşfet"
       cta-link="/shipping"
       reverse
     />
 
     <section class="container home-reco" aria-label="Öne Çıkan Ürünler">
       <div class="home-reco__head">
-        <h2 class="home-reco__title">Yılbaşı Özel & Sezon Seçkisi</h2>
+        <h2 class="home-reco__title">Yılbaşı Özel</h2>
         <div class="home-reco__tabs" role="tablist" aria-label="Ürün Kategorileri">
           <button
             type="button"
@@ -219,11 +219,12 @@ const floatingTabDismissed = ref(false)
         description="Diğer sekmelere veya tüm kategorilere göz atabilirsiniz."
       />
 
-      <ProductGrid
+      <ProductCarousel
         v-else
+        title="Yılbaşı Özel"
+        hide-title
+        wide
         :products="tabProducts"
-        :loading="productsLoading"
-        :columns="4"
         :favorite-ids="favoriteIds"
         @add-to-cart="addToCart($event)"
         @quick-view="uiStore.openQuickView($event)"
@@ -339,6 +340,10 @@ const floatingTabDismissed = ref(false)
   border-bottom-color: var(--color-text-primary);
 }
 
+.home-reco :deep(.product-carousel) {
+  margin-bottom: 0;
+}
+
 .home-reco__more {
   margin-top: 28px;
   text-align: center;
@@ -351,6 +356,13 @@ const floatingTabDismissed = ref(false)
   letter-spacing: 0.14em;
   text-decoration: underline;
   color: var(--color-text-primary);
+}
+
+/* Masaüstünde sağdaki sekme yeterli; kutu yalnızca küçük ekranlarda görünür. */
+@media (min-width: 1024px) {
+  .home-scent-finder {
+    display: none;
+  }
 }
 
 .home-scent-finder {

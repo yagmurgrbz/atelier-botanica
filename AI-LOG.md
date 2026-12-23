@@ -260,3 +260,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstek: referanstaki gibi arada açılan pencereler; sayaç her yenilemede 11:02'den başlıyordu.
 - Yapılan: `PromoOverlays` (ilk ziyarette %10 penceresi, yan sekme, çerez bilgilendirmesi); sayaç hafta içi 12:00 (TR) son sipariş saatine göre hesaplanıyor; SSS'deki saat 12:00 ile eşitlendi.
 - Hata ve düzeltme: ilk denemede odak kilidi yanlış yoldan içe aktarıldı ve sayfalar 500 verdi; tip kontrolünde yakalanıp düzeltildi.
+
+## 2026-12-24 — Giriş, sepet ve ana sayfa düzeni
+
+- İstek: giriş, sepet ve ana sayfa referansla aynı düzende olsun.
+- Yapılan: `AuthPanels` (tek sayfada kayıt + giriş; `AuthForm` kaldırıldı, telefon profile yazılıyor); hesap simgesi giriş sayfasına gidiyor; sepet iki sütun, öneri sekmeleri ve yan ürün; boş sepet ekranı; ana sayfada ürün kaydırıcısı ve görselsiz 2x2 kutular; mobilde indirim sekmesi gizlendi.
+- Sınır: doğum tarihi, cinsiyet ve izin kutuları kaydedilmiyor (Firestore kuralları değiştirilmedi). Gerçek kayıt/giriş tarayıcıda denenmedi.

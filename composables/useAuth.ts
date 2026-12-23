@@ -84,7 +84,7 @@ export function useAuth() {
     }
   }
 
-  async function register(displayName: string, email: string, password: string): Promise<boolean> {
+  async function register(displayName: string, email: string, password: string, phone?: string): Promise<boolean> {
     const fb = getFirebase()
     if (!fb?.auth || !fb?.db) {
       uiStore.addToast('Firebase yapılandırması bulunamadı (.env kontrol edin).', 'error')
@@ -101,7 +101,8 @@ export function useAuth() {
         uid: cred.user.uid,
         email: cred.user.email ?? email.trim(),
         displayName: displayName.trim(),
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        ...(phone ? { phone } : {})
       }
 
       await setDoc(doc(fb.db, 'users', cred.user.uid), profile)

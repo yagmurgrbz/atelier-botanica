@@ -81,7 +81,7 @@ async function handleAuthSubmit(payload: { email: string; password: string }): P
   <MobileMenuDrawer
     :is-open="isMobileMenuOpen"
     @close="uiStore.closeMobileMenu()"
-    @open-auth="uiStore.openAuthModal()"
+    @open-auth="navigateTo('/login')"
   />
 
   <QuickViewModal

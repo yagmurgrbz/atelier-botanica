@@ -8,9 +8,13 @@ interface Props {
   title: string
   products: Product[]
   favoriteIds?: string[]
+  /** Başlık dışarıda verildiğinde yalnızca erişilebilir ad olarak kullanılır. */
+  hideTitle?: boolean
+  /** Masaüstünde beş yerine dört ürün gösterir. */
+  wide?: boolean
 }
 
-withDefaults(defineProps<Props>(), { favoriteIds: () => [] })
+withDefaults(defineProps<Props>(), { favoriteIds: () => [], hideTitle: false, wide: false })
 
 const emit = defineEmits<{
   addToCart: [product: Product]
@@ -26,8 +30,8 @@ function scroll(direction: 1 | -1): void {
 </script>
 
 <template>
-  <section class="product-carousel" :aria-label="title">
-    <h2 class="product-carousel__title">{{ title }}</h2>
+  <section class="product-carousel" :class="{ 'is-wide': wide }" :aria-label="title">
+    <h2 v-if="!hideTitle" class="product-carousel__title">{{ title }}</h2>
     <div class="product-carousel__wrap">
       <button type="button" class="product-carousel__nav" aria-label="Önceki ürünler" @click="scroll(-1)">
         <AppIcon name="chevron-left" :size="22" />
@@ -84,6 +88,10 @@ function scroll(direction: 1 | -1): void {
 @media (min-width: 1024px) {
   .product-carousel__track {
     grid-auto-columns: calc((100% - 48px) / 5);
+  }
+
+  .is-wide .product-carousel__track {
+    grid-auto-columns: calc((100% - 36px) / 4);
   }
 }
 

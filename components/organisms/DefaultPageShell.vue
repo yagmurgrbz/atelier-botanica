@@ -26,7 +26,7 @@ function handleAuthClick(): void {
   if (isAuthenticated.value) {
     router.push('/account')
   } else {
-    uiStore.openAuthModal()
+    router.push('/login')
   }
 }
 </script>

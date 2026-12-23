@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '~/composables/useAuth'
-import AuthForm from '~/components/organisms/AuthForm.vue'
+import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
+import AuthPanels from '~/components/organisms/AuthPanels.vue'
 
 definePageMeta({
-  layout: 'auth',
+  layout: false,
   middleware: ['guest']
 })
 
@@ -13,21 +14,30 @@ useSeoMeta({
   description: 'Yeni bir Atelier Botanica hesabı oluşturun.'
 })
 
+const route = useRoute()
 const router = useRouter()
-const { register, loading } = useAuth()
+const { login, register, loading } = useAuth()
+
+const target = () => (typeof route.query.redirect === 'string' ? route.query.redirect : '/account')
+
+async function handleLogin(payload: { email: string; password: string }): Promise<void> {
+  if (await login(payload.email, payload.password)) await router.push(target())
+}
 
 async function handleRegister(payload: {
   displayName: string
   email: string
   password: string
+  phone: string
 }): Promise<void> {
-  const ok = await register(payload.displayName, payload.email, payload.password)
-  if (ok) {
-    await router.push('/account')
+  if (await register(payload.displayName, payload.email, payload.password, payload.phone)) {
+    await router.push(target())
   }
 }
 </script>
 
 <template>
-  <AuthForm mode="register" :loading="loading" @submit="handleRegister" />
+  <DefaultPageShell>
+    <AuthPanels :loading="loading" @login="handleLogin" @register="handleRegister" />
+  </DefaultPageShell>
 </template>
