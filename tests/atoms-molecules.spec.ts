@@ -16,6 +16,7 @@ import SearchBar from '../components/molecules/SearchBar.vue'
 import NewsletterForm from '../components/molecules/NewsletterForm.vue'
 import MegaMenuPanel from '../components/molecules/MegaMenuPanel.vue'
 import { DESKTOP_NAV_ITEMS } from '../utils/navigationData'
+import { parsePriceRange } from '../utils/filterOptions'
 import categoriesData from '../server-api/data/categories.json'
 import collectionsData from '../server-api/data/collections.json'
 
@@ -171,7 +172,12 @@ describe('Molecule Components', () => {
         ...(item.promoLink ? [item.promoLink] : []),
         ...(item.columns?.flatMap((col) => col.links.map((l) => l.to)) ?? [])
       ]
-      for (const url of urls) {
+      for (const link of urls) {
+        const [url = '', query] = link.split('?')
+        if (query) {
+          const priceRange = new URLSearchParams(query).get('priceRange') ?? ''
+          expect(parsePriceRange(priceRange), `Unknown nav filter: ${link}`).not.toEqual({})
+        }
         if (url.startsWith('/category/')) {
           const slug = url.replace('/category/', '')
           expect(categorySlugs.has(slug), `Missing category slug in nav: ${slug}`).toBe(true)

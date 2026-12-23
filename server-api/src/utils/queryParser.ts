@@ -1,4 +1,9 @@
-import type { ProductQueryParams, ProductSortOption } from '../../../types'
+import type {
+  ProductConcentration,
+  ProductGender,
+  ProductQueryParams,
+  ProductSortOption
+} from '../../../types'
 import { HttpError } from './httpError'
 
 const VALID_SORT_OPTIONS: readonly ProductSortOption[] = [
@@ -8,6 +13,20 @@ const VALID_SORT_OPTIONS: readonly ProductSortOption[] = [
   'price_desc',
   'rating_desc'
 ]
+
+const VALID_GENDERS: readonly ProductGender[] = ['kadin', 'erkek', 'unisex']
+const VALID_CONCENTRATIONS: readonly ProductConcentration[] = ['extrait', 'edp', 'kolonya']
+
+function parseEnum<T extends string>(raw: string | undefined, field: string, valid: readonly T[]): T | undefined {
+  if (raw === undefined) return undefined
+  const match = valid.find((value) => value === raw)
+  if (match === undefined) {
+    throw new HttpError(400, 'INVALID_QUERY_PARAM', `Geçersiz '${field}' parametresi.`, {
+      [field]: `Geçerli değerler: ${valid.join(', ')}`
+    })
+  }
+  return match
+}
 
 function getSingleString(value: unknown): string | undefined {
   if (typeof value === 'string') {
@@ -62,6 +81,12 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
   const volume = rawVolume !== undefined ? parsePositiveInt(rawVolume, 'volume', 1) : undefined
   const inStock = parseOptionalBoolean(getSingleString(query.inStock), 'inStock')
 
+  const gender = parseEnum(getSingleString(query.gender), 'gender', VALID_GENDERS)
+  const concentration = parseEnum(getSingleString(query.concentration), 'concentration', VALID_CONCENTRATIONS)
+  const rawLongevity = getSingleString(query.longevity)
+  const longevity = rawLongevity !== undefined ? parsePositiveInt(rawLongevity, 'longevity', 1, 5) : undefined
+  const isNew = parseOptionalBoolean(getSingleString(query.isNew), 'isNew')
+
   if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
     throw new HttpError(400, 'INVALID_PRICE_RANGE', 'Minimum fiyat maksimum fiyattan büyük olamaz.', {
       minPrice: 'minPrice <= maxPrice olmalıdır.'
@@ -90,6 +115,10 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
     maxPrice,
     volume,
     inStock,
+    gender,
+    concentration,
+    longevity,
+    isNew,
     q: getSingleString(query.q),
     sort
   }

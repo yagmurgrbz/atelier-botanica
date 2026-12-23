@@ -356,5 +356,148 @@
     "displayOrder": 33,
     "isNavVisible": true,
     "productCount": 4
+  },
+  {
+    "id": "cat-yilbasi-ozel",
+    "slug": "yilbasi-ozel",
+    "name": "Yılbaşı Özel",
+    "description": "Sınırlı sayıdaki kış kokuları, yeni yıl hediye setleri ve sürpriz kutular.",
+    "image": "/images/products/gift-set.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 46,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-araba-kokusu",
+    "slug": "araba-kokusu",
+    "name": "Araba Kokusu",
+    "description": "Araç içi koku, yedek dolum ve araba parfümleri.",
+    "image": "/images/products/diffuser-1.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 47,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-buyuk-mumlar",
+    "slug": "buyuk-mumlar",
+    "name": "Büyük Mumlar",
+    "description": "650 g ve 950 g büyük boy kokulu mumlar.",
+    "image": "/images/products/candle-2.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 48,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-samdan",
+    "slug": "samdan",
+    "name": "Şamdan",
+    "description": "İnce mumlar için dekoratif şamdanlar.",
+    "image": "/images/products/candle-1.jpg",
+    "parentSlug": "ev-kokulari",
+    "displayOrder": 49,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-kati-sabun",
+    "slug": "kati-sabun",
+    "name": "Katı Sabunlar",
+    "description": "Geleneksel usulde hazırlanan katı sabunlar.",
+    "image": "/images/products/liquid-soap-detail.jpg",
+    "parentSlug": "banyo-vucut",
+    "displayOrder": 50,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-mini-hediyeler",
+    "slug": "mini-hediyeler",
+    "name": "Mini Hediyeler",
+    "description": "Küçük boy ürünler ve taşınabilir hediye kitleri.",
+    "image": "/images/products/perfume-travel.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 51,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-kadinlar-icin-hediye",
+    "slug": "kadinlar-icin-hediye",
+    "name": "Kadınlar İçin Hediye",
+    "description": "Kadınlar için seçilmiş koku ve bakım hediyeleri.",
+    "image": "/images/products/gift-set.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 52,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-erkekler-icin-hediye",
+    "slug": "erkekler-icin-hediye",
+    "name": "Erkekler İçin Hediye",
+    "description": "Erkekler için seçilmiş koku ve bakım hediyeleri.",
+    "image": "/images/products/gift-set-detail.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 53,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-kisiye-ozel-hediyeler",
+    "slug": "kisiye-ozel-hediyeler",
+    "name": "Kişiye Özel Hediyeler",
+    "description": "İmza kokularla kişiselleştirilebilen hediye seçenekleri.",
+    "image": "/images/products/gift-set.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 54,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-arkadasa-hediye",
+    "slug": "arkadasa-hediye",
+    "name": "Sevdikleriniz İçin Hediye",
+    "description": "Arkadaş ve yakınlar için küçük jestler.",
+    "image": "/images/products/gift-set-detail.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 55,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-dogum-gunu-hediyeleri",
+    "slug": "dogum-gunu-hediyeleri",
+    "name": "Özel Güne Hediye",
+    "description": "Doğum günü ve özel günler için setler.",
+    "image": "/images/products/gift-set.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 56,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-avantajli-hediye-setleri",
+    "slug": "avantajli-hediye-setleri",
+    "name": "Avantajlı Hediye Setleri",
+    "description": "İndirimli fiyatla sunulan hediye setleri.",
+    "image": "/images/products/gift-set-detail.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 57,
+    "isNavVisible": true,
+    "productCount": 0
+  },
+  {
+    "id": "cat-luks-parfum-hediye-setleri",
+    "slug": "luks-parfum-hediye-setleri",
+    "name": "Lüks Parfüm Hediye Setleri",
+    "description": "Extrait ve Eau de Parfum lüks setleri.",
+    "image": "/images/products/gift-set.jpg",
+    "parentSlug": "hediye-setleri",
+    "displayOrder": 58,
+    "isNavVisible": true,
+    "productCount": 0
   }
 ]

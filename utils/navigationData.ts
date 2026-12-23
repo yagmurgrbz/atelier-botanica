@@ -25,37 +25,45 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
   },
   {
     label: 'Yılbaşı Özel',
-    to: '/campaigns',
+    to: '/category/yilbasi-ozel',
     promoLabel: 'Yılbaşı Seçkisi',
     promoTitle: 'Özel Tasarım Hediye Kutuları',
-    promoLink: '/category/hediye-setleri',
+    promoLink: '/category/yilbasi-ozel',
     promoImage: '/images/products/gift-set.jpg',
     columns: [
       {
-        title: 'Kış & Tarçın Seçkisi',
+        title: 'Apple Cinnamon',
         links: [
-          { label: 'Çubuklu Oda Kokusu', to: '/category/cubuklu-oda-kokusu' },
-          { label: 'Kokulu Mumlar', to: '/category/mumlar' },
-          { label: 'Dev Mumlar & Şamdan', to: '/category/dev-mumlar' },
-          { label: 'Ev Aksesuarları', to: '/category/ev-aksesuarlari' }
+          { label: 'Apple Cinnamon Koleksiyonu', to: '/collections/apple-cinnamon' },
+          { label: 'Çubuklu Oda Kokusu', to: '/product/prod-199' },
+          { label: 'Mum 210 gr', to: '/product/prod-047' },
+          { label: 'Mum 950 gr', to: '/product/prod-356' },
+          { label: 'Miniature Kit', to: '/product/prod-359' },
+          { label: 'İkili Ev Hediye Seti', to: '/product/prod-349' }
         ]
       },
       {
-        title: 'Bereket Koleksiyonu',
+        title: 'Chestnut Caramel',
         links: [
+          { label: 'Chestnut Caramel Koleksiyonu', to: '/collections/chestnut-caramel' },
+          { label: 'Çubuklu Oda Kokusu', to: '/product/prod-197' },
+          { label: 'Mum 210 gr', to: '/product/prod-046' },
+          { label: 'Mum 950 gr', to: '/product/prod-357' },
+          { label: 'Miniature Kit', to: '/product/prod-358' },
+          { label: 'Saç ve Vücut Misti', to: '/product/prod-298' },
+          { label: 'Yılbaşı Tanışma Seti', to: '/product/prod-353' }
+        ]
+      },
+      {
+        title: 'Sürprizler',
+        links: [
+          { label: 'Tüm Yılbaşı Özel', to: '/category/yilbasi-ozel' },
+          { label: 'Advent Calendar', to: '/product/prod-360' },
+          { label: 'Wish Kit Palo Santo', to: '/product/prod-361' },
           { label: 'Bereket Koleksiyonu', to: '/collections/bereket' },
-          { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
-          { label: 'Leopard Koleksiyonu', to: '/collections/leopard' },
-          { label: 'Saç & Vücut Misti', to: '/category/sac-vucut-misti' }
-        ]
-      },
-      {
-        title: 'Sınırlı Sayıda & Fırsatlar',
-        links: [
-          { label: 'Tüm Kampanyalar', to: '/campaigns' },
-          { label: 'İndirimli Hediye Setleri', to: '/category/indirimli-hediye-setleri' },
-          { label: 'Parfüm Hediye Setleri', to: '/category/parfum-hediye-setleri' },
-          { label: 'Ev Kokusu Setleri', to: '/category/ev-kokusu-setleri' }
+          { label: 'Bereket Çubuklu Oda Kokusu', to: '/product/prod-202' },
+          { label: 'Bereket Mum 210 gr', to: '/product/prod-220' },
+          { label: 'Bereket Miniature Kit', to: '/product/prod-436' }
         ]
       }
     ]
@@ -73,27 +81,30 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
         links: [
           { label: 'Tüm Hediye Setleri', to: '/category/hediye-setleri' },
           { label: 'Parfüm Hediye Setleri', to: '/category/parfum-hediye-setleri' },
-          { label: 'Ev & Oda Kokusu Setleri', to: '/category/ev-kokusu-setleri' },
+          { label: 'Ev Hediye Setleri', to: '/category/ev-kokusu-setleri' },
           { label: 'Kolonya Hediye Setleri', to: '/category/kolonya-hediye-setleri' },
-          { label: 'Banyo & Vücut Setleri', to: '/category/banyo-vucut-setleri' },
-          { label: 'İndirimli Hediye Setleri', to: '/category/indirimli-hediye-setleri' }
+          { label: 'Vücut Bakım Setleri', to: '/category/banyo-vucut-setleri' },
+          { label: 'Avantajlı Hediye Setleri', to: '/category/avantajli-hediye-setleri' },
+          { label: 'Mini Hediyeler', to: '/category/mini-hediyeler' },
+          { label: 'Lüks Parfüm Hediye Setleri', to: '/category/luks-parfum-hediye-setleri' }
         ]
       },
       {
-        title: 'Kişiye Özel Hediyeler',
+        title: 'Kime Hediye',
         links: [
-          { label: 'Kadınlar İçin Hediye', to: '/category/kadin-parfum' },
-          { label: 'Erkekler İçin Hediye', to: '/category/erkek-parfum' },
-          { label: 'Lüks Niş Hediyeler', to: '/category/nis-parfum' },
-          { label: 'Seyahat Boyu Hediyeler', to: '/category/seyahat-boylari' }
+          { label: 'Kişiye Özel Hediyeler', to: '/category/kisiye-ozel-hediyeler' },
+          { label: 'Erkekler İçin Hediye', to: '/category/erkekler-icin-hediye' },
+          { label: 'Kadınlar İçin Hediye', to: '/category/kadinlar-icin-hediye' },
+          { label: 'Arkadaşa Hediye', to: '/category/arkadasa-hediye' },
+          { label: 'Doğum Günü Hediyeleri', to: '/category/dogum-gunu-hediyeleri' }
         ]
       },
       {
-        title: 'Özel Seçkiler',
+        title: 'Fiyata Göre',
         links: [
-          { label: 'Mini Hediyeler', to: '/category/seyahat-boylari' },
-          { label: 'Avantajlı Hediyeler', to: '/category/indirimli-hediye-setleri' },
-          { label: 'Lüks Parfüm Hediyeleri', to: '/category/parfum-hediye-setleri' }
+          { label: '0 - 4.000 TL', to: '/category/hediye-setleri?priceRange=0-4000' },
+          { label: '4.000 - 6.000 TL', to: '/category/hediye-setleri?priceRange=4000-6000' },
+          { label: '6.000 TL ve üzeri', to: '/category/hediye-setleri?priceRange=6000%2B' }
         ]
       }
     ]
@@ -107,19 +118,47 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     promoImage: '/images/products/perfume-4.jpg',
     columns: [
       {
-        title: 'Artisanal Koleksiyon',
+        title: 'Extrait 100 ml',
         links: [
-          { label: 'Parfum Artisanal Serisi', to: '/collections/parfum-artisanal' },
-          { label: 'Niş Parfümler', to: '/category/nis-parfum' },
-          { label: 'Collection Atelier', to: '/collections/collection-atelier' }
+          { label: 'No:1', to: '/product/prod-146' },
+          { label: 'No:2', to: '/product/prod-148' },
+          { label: 'No:3', to: '/product/prod-380' },
+          { label: 'No:4', to: '/product/prod-382' },
+          { label: 'No:5', to: '/product/prod-384' },
+          { label: 'No:6', to: '/product/prod-386' },
+          { label: 'No:7', to: '/product/prod-388' }
         ]
       },
       {
-        title: 'İmza & Seyahat Boyları',
+        title: 'Extrait 10 ml',
         links: [
-          { label: '1895 İmza Koleksiyonu', to: '/collections/1895' },
-          { label: 'J.C.R. Koleksiyonu', to: '/collections/jcr-koleksiyonu' },
-          { label: 'Seyahat Boyları (10–12 ml)', to: '/category/seyahat-boylari' }
+          { label: 'No:1', to: '/product/prod-147' },
+          { label: 'No:2', to: '/product/prod-150' },
+          { label: 'No:3', to: '/product/prod-381' },
+          { label: 'No:4', to: '/product/prod-383' },
+          { label: 'No:5', to: '/product/prod-385' },
+          { label: 'No:6', to: '/product/prod-387' },
+          { label: 'No:7', to: '/product/prod-389' }
+        ]
+      },
+      {
+        title: 'Lüks Parfüm Setleri',
+        links: [
+          { label: 'Set No:1', to: '/product/prod-390' },
+          { label: 'Set No:2', to: '/product/prod-391' },
+          { label: 'Set No:3', to: '/product/prod-392' },
+          { label: 'Set No:4', to: '/product/prod-393' },
+          { label: 'Set No:5', to: '/product/prod-394' },
+          { label: 'Set No:6', to: '/product/prod-395' },
+          { label: 'Set No:7', to: '/product/prod-396' }
+        ]
+      },
+      {
+        title: 'Koleksiyon',
+        links: [
+          { label: 'Tüm Parfum Artisanal', to: '/collections/parfum-artisanal' },
+          { label: 'Travel Case', to: '/product/prod-100' },
+          { label: 'Niş Parfümler', to: '/category/nis-parfum' }
         ]
       }
     ]
@@ -160,6 +199,7 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
       {
         title: 'Collection Atelier',
         links: [
+          { label: 'L\'Atelier Eau de Parfum', to: '/product/prod-019' },
           { label: 'Majesté Eau de Parfum', to: '/product/prod-112' },
           { label: 'No.94 Eau de Parfum', to: '/product/prod-129' },
           { label: 'J.C. Reboul Eau de Parfum', to: '/product/prod-135' },
@@ -212,7 +252,13 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Cologne Absolue', to: '/collections/cologne-absolue' },
           { label: 'Green Tea', to: '/collections/green-tea' },
           { label: 'Mandarin', to: '/collections/mandarin' },
-          { label: 'Amber · Yasemin · Gül · Ice', to: '/collections/amber' }
+          { label: 'Amber · Yasemin · Gül · Ice', to: '/collections/amber' },
+          { label: 'Greyfurt', to: '/collections/greyfurt' },
+          { label: 'Mine Çiçeği & Zencefil', to: '/collections/mine-cicegi-zencefil' },
+          { label: 'Limon Otu & Bal', to: '/collections/limon-otu-bal' },
+          { label: 'Apple Cinnamon', to: '/collections/apple-cinnamon' },
+          { label: 'Chestnut Caramel', to: '/collections/chestnut-caramel' },
+          { label: 'Leopard', to: '/collections/leopard' }
         ]
       }
     ]
@@ -239,7 +285,9 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Yeşil Çay Kolonyası 200 ml', to: '/product/prod-031' },
           { label: 'Mandalina Kolonyası 200 ml', to: '/product/prod-032' },
           { label: 'Amber Kolonyası 200 ml', to: '/product/prod-181' },
-          { label: 'Gül Kolonyası', to: '/collections/gul' }
+          { label: 'Gül Kolonyası', to: '/collections/gul' },
+          { label: 'Greyfurt Kolonya', to: '/product/prod-378' },
+          { label: 'Mine Çiçeği & Zencefil Kolonya', to: '/product/prod-379' }
         ]
       }
     ]
@@ -259,8 +307,11 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Çubuklu Oda Kokusu', to: '/category/cubuklu-oda-kokusu' },
           { label: 'Ev Parfümleri & Oda Spreyleri', to: '/category/oda-spreyi' },
           { label: 'Kokulu Mumlar', to: '/category/mumlar' },
-          { label: 'Dev Mumlar & Şamdan', to: '/category/dev-mumlar' },
-          { label: 'Ev Aksesuarları', to: '/category/ev-aksesuarlari' }
+          { label: 'Dev Mumlar', to: '/category/dev-mumlar' },
+          { label: 'Ev Aksesuarları', to: '/category/ev-aksesuarlari' },
+          { label: 'Büyük Mumlar', to: '/category/buyuk-mumlar' },
+          { label: 'Şamdan', to: '/category/samdan' },
+          { label: 'Araba Kokusu', to: '/category/araba-kokusu' }
         ]
       },
       {
@@ -289,7 +340,8 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
           { label: 'Tüm Banyo & Vücut', to: '/category/banyo-vucut' },
           { label: 'Sıvı Sabunlar', to: '/category/sivi-sabun' },
           { label: 'Sıvı Sabun Refill', to: '/category/sivi-sabun-refill' },
-          { label: 'Duş Jelleri', to: '/category/dus-jelleri' }
+          { label: 'Duş Jelleri', to: '/category/dus-jelleri' },
+          { label: 'Katı Sabunlar', to: '/category/kati-sabun' }
         ]
       },
       {

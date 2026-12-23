@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest'
+import categories from '../server-api/data/categories.json'
+import collections from '../server-api/data/collections.json'
+import products from '../server-api/data/products.json'
+import { queryProducts } from '../server-api/src/services/catalogService'
+import { parseProductQuery } from '../server-api/src/utils/queryParser'
+import { DESKTOP_NAV_ITEMS } from '../utils/navigationData'
+
+const links = DESKTOP_NAV_ITEMS.flatMap((item) => [
+  item.to,
+  ...(item.promoLink ? [item.promoLink] : []),
+  ...(item.columns?.flatMap((column) => column.links.map((link) => link.to)) ?? [])
+])
+
+describe('Menü bağlantıları', () => {
+  it('her bağlantı katalogda var olan bir hedefe gider', () => {
+    const targets = new Set([
+      '/campaigns',
+      ...categories.map((c) => `/category/${c.slug}`),
+      ...collections.map((c) => `/collections/${c.slug}`),
+      ...products.map((p) => `/product/${p.id}`)
+    ])
+    for (const link of links) {
+      expect(targets.has(link.split('?')[0] ?? ''), link).toBe(true)
+    }
+  })
+})
+
+describe('Çoklu kategori ve yeni filtreler', () => {
+  const list = (query: Record<string, unknown>) =>
+    queryProducts(parseProductQuery({ limit: '50', ...query }))
+
+  it('ek kategorideki ürün o kategoride listelenir', () => {
+    const result = list({ category: 'yilbasi-ozel' })
+    expect(result.items.some((p) => p.categorySlug === 'mumlar' || p.categorySlug === 'buyuk-mumlar')).toBe(true)
+  })
+
+  it('konsantrasyon, cinsiyet ve kalıcılık filtreleri sonuç döndürür', () => {
+    for (const p of list({ concentration: 'extrait' }).items) expect(p.title).toMatch(/extrait/i)
+    expect(list({ concentration: 'extrait' }).meta.total).toBeGreaterThan(0)
+    expect(list({ gender: 'kadin' }).meta.total).toBeGreaterThan(0)
+    expect(list({ category: 'parfum', longevity: '5' }).meta.total).toBeGreaterThan(0)
+  })
+
+  it('geçersiz filtre değeri reddedilir', () => {
+    expect(() => parseProductQuery({ gender: 'x' })).toThrow()
+  })
+
+  it('şablon sözcüklü ürün adı kalmaz', () => {
+    const filler = /(İmza Özü|Gece İksiri|Botanik Seçki|Altın Seri|Klasik Formül|Zarif Esinti|Kadife Doku)/
+    expect(products.filter((p) => filler.test(p.title)).map((p) => p.title)).toEqual([])
+  })
+})

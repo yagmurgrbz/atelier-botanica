@@ -42,6 +42,10 @@ describe('Catalog JSON Data Integrity', () => {
 
     for (const product of products) {
       expect(categorySlugs.has(product.categorySlug)).toBe(true)
+      for (const extra of product.extraCategorySlugs ?? []) {
+        expect(categorySlugs.has(extra), `${product.id}: ${extra}`).toBe(true)
+        expect(extra).not.toBe(product.categorySlug)
+      }
       expect(brandSlugs.has(product.brandSlug)).toBe(true)
       expect(collectionSlugs.has(product.collectionSlug)).toBe(true)
       expect(product.variants.length).toBeGreaterThan(0)
@@ -100,7 +104,9 @@ describe('Catalog JSON Data Integrity', () => {
     expect(colSlugs.size).toBe(collections.length)
     expect(collections.length).toBeGreaterThanOrEqual(20)
 
-    const usedCatSlugs = new Set(products.map((p) => p.categorySlug))
+    const usedCatSlugs = new Set(
+      products.flatMap((p) => [p.categorySlug, ...(p.extraCategorySlugs ?? [])])
+    )
     const usedColSlugs = new Set(products.map((p) => p.collectionSlug))
     for (const cat of categories) {
       expect(usedCatSlugs.has(cat.slug), `Category has 0 products: ${cat.slug}`).toBe(true)

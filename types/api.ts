@@ -31,6 +31,9 @@ export type ProductSortOption =
   | 'price_desc'
   | 'rating_desc'
 
+export type ProductGender = 'kadin' | 'erkek' | 'unisex'
+export type ProductConcentration = 'extrait' | 'edp' | 'kolonya'
+
 export interface ProductQueryParams {
   page?: number
   limit?: number
@@ -42,6 +45,10 @@ export interface ProductQueryParams {
   maxPrice?: number
   volume?: number
   inStock?: boolean
+  gender?: ProductGender
+  concentration?: ProductConcentration
+  longevity?: number
+  isNew?: boolean
   q?: string
   sort?: ProductSortOption
 }

@@ -6,6 +6,7 @@ import campaignsData from '../../data/campaigns.json'
 import bannersData from '../../data/banners.json'
 import storesData from '../../data/stores.json'
 import type {
+  ProductConcentration,
   Banner,
   Brand,
   Campaign,
@@ -19,6 +20,7 @@ import type {
   StoreLocation
 } from '../../../types'
 import { getDefaultVariant } from '../../../utils/productVariant'
+import { getScentPerformance } from '../../../utils/productDetails'
 import { HttpError } from '../utils/httpError'
 import { matchesTurkishSearch } from '../utils/turkishText'
 
@@ -64,8 +66,21 @@ function getCategoryAndDescendantSlugs(rootSlug: string): Set<string> {
 
 function withComputedCategoryCount(category: Category): Category {
   const scope = getCategoryAndDescendantSlugs(category.slug)
-  const productCount = products.filter((p) => scope.has(p.categorySlug)).length
+  const productCount = products.filter((p) => isInCategories(p, scope)).length
   return { ...category, productCount }
+}
+
+function isInCategories(product: Product, scope: Set<string>): boolean {
+  return (
+    scope.has(product.categorySlug) ||
+    (product.extraCategorySlugs?.some((slug) => scope.has(slug)) ?? false)
+  )
+}
+
+const CONCENTRATION_PATTERNS: Record<ProductConcentration, RegExp> = {
+  extrait: /extrait/i,
+  edp: /eau de parfum|\bedp\b/i,
+  kolonya: /kolonya(?!lı)|cologne(?! absolue)/i
 }
 
 function sortByDisplayOrder<T extends { displayOrder?: number }>(list: T[]): T[] {
@@ -89,7 +104,11 @@ export function queryProducts(params: ProductQueryParams): {
   const categoryScope = params.category ? getCategoryAndDescendantSlugs(params.category) : null
 
   let filtered = products.filter((product) => {
-    if (categoryScope && !categoryScope.has(product.categorySlug)) return false
+    if (categoryScope && !isInCategories(product, categoryScope)) return false
+    if (params.gender && !isInCategories(product, new Set([`${params.gender}-parfum`]))) return false
+    if (params.concentration && !CONCENTRATION_PATTERNS[params.concentration].test(product.title)) return false
+    if (params.longevity && getScentPerformance(product)?.longevityLevel !== params.longevity) return false
+    if (params.isNew !== undefined && product.isNew !== params.isNew) return false
     if (params.brand && product.brandSlug !== params.brand) return false
     if (params.collection && product.collectionSlug !== params.collection) return false
     if (params.scentFamily && !matchesTurkishSearch(product.scentFamily, params.scentFamily)) {
@@ -215,7 +234,7 @@ export function getCategoryBySlug(slug: string): {
     category,
     subcategories,
     parentCategory: rawParent ? withComputedCategoryCount(rawParent) : null,
-    products: products.filter((p) => scope.has(p.categorySlug))
+    products: products.filter((p) => isInCategories(p, scope))
   }
 }
 

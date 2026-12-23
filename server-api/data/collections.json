@@ -322,5 +322,53 @@
     "scentProfile": "Oryantal, odunsu ve çiçeksi imza notalar",
     "displayOrder": 27,
     "isNavVisible": true
+  },
+  {
+    "id": "col-apple-cinnamon",
+    "slug": "apple-cinnamon",
+    "name": "Apple Cinnamon",
+    "tagline": "Elma ve tarçının kış sıcaklığı",
+    "description": "Apple Cinnamon serisinde mum, oda kokusu ve bakım ürünleri bir arada: elma ve tarçının kış sıcaklığı.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Meyveli & Baharatlı",
+    "kind": "creation",
+    "displayOrder": 28,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-chestnut-caramel",
+    "slug": "chestnut-caramel",
+    "name": "Chestnut Caramel",
+    "tagline": "Kestane ve karamelin yumuşak tatlılığı",
+    "description": "Chestnut Caramel serisinde mum, oda kokusu ve bakım ürünleri bir arada: kestane ve karamelin yumuşak tatlılığı.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Gurme & Odunsu",
+    "kind": "creation",
+    "displayOrder": 29,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-greyfurt",
+    "slug": "greyfurt",
+    "name": "Greyfurt",
+    "tagline": "Keskin ve canlı narenciye ferahlığı",
+    "description": "Greyfurt serisinde mum, oda kokusu ve bakım ürünleri bir arada: keskin ve canlı narenciye ferahlığı.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Narenciye",
+    "kind": "creation",
+    "displayOrder": 30,
+    "isNavVisible": true
+  },
+  {
+    "id": "col-mine-cicegi-zencefil",
+    "slug": "mine-cicegi-zencefil",
+    "name": "Mine Çiçeği & Zencefil",
+    "tagline": "Yeşil tazelik ve hafif baharat",
+    "description": "Mine Çiçeği & Zencefil serisinde mum, oda kokusu ve bakım ürünleri bir arada: yeşil tazelik ve hafif baharat.",
+    "heroImage": "/images/banners/hero-2.jpg",
+    "scentProfile": "Aromatik",
+    "kind": "creation",
+    "displayOrder": 31,
+    "isNavVisible": true
   }
 ]

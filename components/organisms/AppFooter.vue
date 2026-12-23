@@ -39,7 +39,7 @@ const columns = [
   {
     title: 'Özel Sayfalar',
     links: [
-      { label: 'Yılbaşı Özel', to: '/campaigns' },
+      { label: 'Yılbaşı Özel', to: '/category/yilbasi-ozel' },
       { label: 'Parfum Artisanal', to: '/collections/parfum-artisanal' },
       { label: 'İstanbul Koleksiyonu', to: '/collections/istanbul' },
       { label: '1895 Koleksiyonu', to: '/collections/1895' },

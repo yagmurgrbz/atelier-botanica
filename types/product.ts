@@ -21,6 +21,8 @@ export interface Product {
   subtitle: string
   description: string
   categorySlug: string
+  /** Ürünün birincil kategorisi dışında listelendiği kategoriler. */
+  extraCategorySlugs?: string[]
   brandSlug: string
   collectionSlug: string
   scentFamily: string
