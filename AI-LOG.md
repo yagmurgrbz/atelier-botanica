@@ -272,3 +272,8 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstek: olmayan (sahte) bir hesapla test edilsin.
 - Yapılan: `NUXT_PUBLIC_FIREBASE_USE_EMULATOR=true` ve `demo-` proje kimliğinde Auth/Firestore Emulator bağlantısı eklendi; gerçek Firebase'e yazılmadı.
 - Sonuç (tarayıcıda): kayıt, yanlış giriş uyarısı, iki kullanıcının favori/sepet ayrılığı, tekrar girişte geri gelme, adres ekleme, simüle sipariş ve sipariş listesi çalıştı. Koyu düğmenin üzerine gelince çıkan yeşil renk düzeltildi.
+
+## 2026-12-24 — Şifre sıfırlama, misafir siparişi, telefonda üye akışı
+
+- Yerel Emulator'da 375px ekranda denendi: kayıt, giriş, adres, simüle üye siparişi; şifre sıfırlama (eski şifre reddedildi, yenisiyle giriş yapıldı); misafir siparişi. Hepsi çalıştı.
+- Düzeltme: ödeme adım kutularında etiket dar ekranda taşıyordu.

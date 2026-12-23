@@ -76,4 +76,12 @@ const steps = [
   justify-content: center;
   flex-shrink: 0;
 }
+
+/* Dar ekranda numara üstte, yazı altta: uzun etiket kutudan taşmasın. */
+@media (max-width: 480px) {
+  .checkout-stepper__item {
+    flex-direction: column;
+    text-align: center;
+  }
+}
 </style>
