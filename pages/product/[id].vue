@@ -246,6 +246,8 @@ useSeoMeta({
         <ProductDetailInfo
           :product="product"
           :is-favorite="isFavorite(product.id)"
+          :rating="dynamicAverageRating"
+          :review-count="dynamicReviewCount"
           @add-to-cart="addToCart($event.product, $event.variantId, $event.quantity)"
           @toggle-favorite="toggleFavorite($event.id, $event.title)"
           @open-find-in-store="handleOpenFindInStore"

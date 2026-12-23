@@ -12,9 +12,11 @@ interface Props {
   hideTitle?: boolean
   /** Masaüstünde beş yerine dört ürün gösterir. */
   wide?: boolean
+  /** Ürün kartlarını çerçeveli düğmeyle gösterir. */
+  boxed?: boolean
 }
 
-withDefaults(defineProps<Props>(), { favoriteIds: () => [], hideTitle: false, wide: false })
+withDefaults(defineProps<Props>(), { favoriteIds: () => [], hideTitle: false, wide: false, boxed: false })
 
 const emit = defineEmits<{
   addToCart: [product: Product]
@@ -39,7 +41,8 @@ function scroll(direction: 1 | -1): void {
       <div ref="track" class="product-carousel__track">
         <div v-for="product in products" :key="product.id" class="product-carousel__item">
           <ProductCard
-            compact
+            :compact="!boxed"
+            :boxed="boxed"
             :product="product"
             :is-favorite="favoriteIds.includes(product.id)"
             @add-to-cart="emit('addToCart', $event)"

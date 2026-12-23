@@ -11,13 +11,10 @@ import type {
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
-import { useDebounce } from '~/composables/useDebounce'
-import { useProducts } from '~/composables/useProducts'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import FacetDrawer from '~/components/organisms/FacetDrawer.vue'
 import { useListingQuery } from '~/composables/useListingQuery'
 import ProductGrid from '~/components/organisms/ProductGrid.vue'
-import SearchBar from '~/components/molecules/SearchBar.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import PaginationControls from '~/components/molecules/PaginationControls.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
@@ -36,44 +33,25 @@ const apiBase = config.public.apiBaseUrl
 const uiStore = useUiStore()
 const { addToCart } = useCart()
 const { favoriteIds, toggleFavorite } = useFavorites()
-const { fetchSearchSuggestions } = useProducts()
 
 function readString(val: unknown): string {
   return typeof val === 'string' ? val : ''
 }
 
-const searchInput = ref(readString(route.query.q))
 const selectedCategory = ref(readString(route.query.category))
 const { selection, sort, page, apiQuery, queryKey, toggle, reset, setSort, setPage } = useListingQuery()
 const columns = ref<3 | 4>(3)
 const isMobileFilterOpen = ref(false)
-const suggestions = ref<string[]>([])
-
-const debouncedInput = useDebounce(searchInput, 250)
-
-watch(debouncedInput, async (next) => {
-  if (next.trim().length < 2) {
-    suggestions.value = []
-    return
-  }
-  try {
-    suggestions.value = await fetchSearchSuggestions(next)
-  } catch {
-    suggestions.value = []
-  }
-})
 
 watch(
   () => route.query,
   (q) => {
-    searchInput.value = readString(q.q)
     selectedCategory.value = readString(q.category)
   }
 )
 
 function syncQuery(): void {
   const nextQuery: LocationQueryRaw = { ...route.query, page: undefined }
-  nextQuery.q = searchInput.value.trim() || undefined
   nextQuery.category = selectedCategory.value || undefined
   router.replace({ path: '/search', query: nextQuery })
 }
@@ -110,12 +88,6 @@ const meta = computed(() => searchRes.value?.meta ?? { page: 1, limit: 12, total
 const categoryOptions = computed(() =>
   (categoriesRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))
 )
-function handleSearchSubmit(queryText: string): void {
-  searchInput.value = queryText
-  suggestions.value = []
-  syncQuery()
-}
-
 function handleCategoryChange(nextCategory: string): void {
   selectedCategory.value = nextCategory === selectedCategory.value ? '' : nextCategory
   syncQuery()
@@ -123,7 +95,8 @@ function handleCategoryChange(nextCategory: string): void {
 
 function handleResetFilters(): void {
   selectedCategory.value = ''
-  router.replace({ path: '/search', query: searchInput.value.trim() ? { q: searchInput.value.trim() } : {} })
+  const term = activeQueryTerm.value.trim()
+  router.replace({ path: '/search', query: term ? { q: term } : {} })
 }
 
 const seoTitle = computed(() =>
@@ -149,19 +122,9 @@ useSeoMeta({
     <div class="container search-page">
       <Breadcrumb :items="[{ label: 'Ana Sayfa', to: '/' }, { label: 'Arama' }]" />
 
-      <div class="search-page__head">
-        <h1 class="search-page__title">
-          {{ activeQueryTerm ? `"${activeQueryTerm}" için sonuçlar` : 'Tüm Ürünlerde Ara' }}
-        </h1>
-        <div class="search-page__bar">
-          <SearchBar
-            v-model="searchInput"
-            :suggestions="suggestions"
-            @submit="handleSearchSubmit"
-            @select-suggestion="handleSearchSubmit"
-          />
-        </div>
-      </div>
+      <h1 class="sr-only">
+        {{ activeQueryTerm ? `"${activeQueryTerm}" için sonuçlar` : 'Tüm Ürünler' }}
+      </h1>
 
       <ListingToolbar
         :sort="sort"
@@ -171,7 +134,7 @@ useSeoMeta({
         @sort="setSort"
         @columns="columns = $event"
       />
-      <p class="search-page__count" aria-live="polite">{{ meta.total }} sonuç bulundu</p>
+      <p class="sr-only" aria-live="polite">{{ meta.total }} sonuç bulundu</p>
 
       <div class="search-page__layout">
         <div class="search-page__main">
@@ -238,28 +201,6 @@ useSeoMeta({
 .search-page {
   padding-top: var(--space-6);
   padding-bottom: var(--space-12);
-}
-
-.search-page__head {
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.search-page__title {
-  font-size: clamp(24px, 3vw, 34px);
-  color: var(--color-text-primary);
-}
-
-.search-page__bar {
-  max-width: 520px;
-}
-
-.search-page__count {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
 }
 
 .search-page__layout {

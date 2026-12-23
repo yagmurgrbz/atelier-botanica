@@ -11,6 +11,7 @@ import {
 import AppBadge from '../atoms/AppBadge.vue'
 import AppButton from '../atoms/AppButton.vue'
 import AppIcon from '../atoms/AppIcon.vue'
+import AppRating from '../atoms/AppRating.vue'
 import ProductPrice from '../molecules/ProductPrice.vue'
 import VariantSelector from '../molecules/VariantSelector.vue'
 import QuantitySelector from '../molecules/QuantitySelector.vue'
@@ -19,10 +20,14 @@ import ScentNotesList from '../molecules/ScentNotesList.vue'
 interface Props {
   product: Product
   isFavorite?: boolean
+  rating?: number
+  reviewCount?: number
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  isFavorite: false
+  isFavorite: false,
+  rating: 0,
+  reviewCount: 0
 })
 
 const emit = defineEmits<{
@@ -43,6 +48,13 @@ const tabs: { key: TabKey; label: string }[] = [
   { key: 'usage', label: 'Kullanım' },
   { key: 'faq', label: 'Sıkça Sorulan Sorular' }
 ]
+
+const tabsRef = ref<HTMLElement | null>(null)
+
+function showReviews(): void {
+  activeTab.value = 'reviews'
+  tabsRef.value?.scrollIntoView({ behavior: 'smooth' })
+}
 
 onMounted(() => {
   isClientMounted.value = true
@@ -133,6 +145,12 @@ function handleAdd(): void {
           </button>
         </div>
 
+        <button v-if="reviewCount > 0" type="button" class="pd-info__rating" @click="showReviews">
+          <span>{{ rating.toFixed(1) }}</span>
+          <AppRating :rating="rating" />
+          <span>{{ reviewCount }} Değerlendirme</span>
+        </button>
+
         <VariantSelector v-model="selectedVariantId" :variants="product.variants" :image="product.images[0]" />
 
         <dl class="pd-info__performance">
@@ -199,7 +217,7 @@ function handleAdd(): void {
       </div>
     </div>
 
-    <div class="pd-info__tabs" role="tablist" aria-label="Ürün bilgileri">
+    <div ref="tabsRef" class="pd-info__tabs" role="tablist" aria-label="Ürün bilgileri">
       <button
         v-for="tab in tabs"
         :key="tab.key"
@@ -252,6 +270,19 @@ function handleAdd(): void {
 </template>
 
 <style scoped>
+.pd-info__rating {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
 .pd-info__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

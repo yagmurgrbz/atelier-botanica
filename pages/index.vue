@@ -224,6 +224,7 @@ const floatingTabDismissed = ref(false)
         title="Yılbaşı Özel"
         hide-title
         wide
+        boxed
         :products="tabProducts"
         :favorite-ids="favoriteIds"
         @add-to-cart="addToCart($event)"

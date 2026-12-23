@@ -11,11 +11,14 @@ interface Props {
   product: Product
   isFavorite?: boolean
   compact?: boolean
+  /** Ana sayfa şeridi: çerçeveli fiyat ve düğme. */
+  boxed?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   isFavorite: false,
-  compact: false
+  compact: false,
+  boxed: false
 })
 
 const emit = defineEmits<{
@@ -45,7 +48,7 @@ const activeImage = computed(() => {
 <template>
   <article
     class="product-card"
-    :class="{ 'product-card--compact': compact }"
+    :class="{ 'product-card--compact': compact, 'product-card--boxed': boxed }"
     @mouseenter="isHovered = true"
     @mouseleave="isHovered = false"
   >
@@ -246,5 +249,44 @@ const activeImage = computed(() => {
   background-color: var(--color-accent-hover);
   text-transform: uppercase;
   font-weight: 600;
+}
+
+.product-card--boxed .product-card__body {
+  padding: var(--space-4) 0 var(--space-3);
+}
+
+.product-card--boxed .product-card__title {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.product-card--boxed .product-card__footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 0;
+}
+
+.product-card--boxed .product-card__price-box,
+.product-card--boxed .product-card__add-btn {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  min-width: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-text-primary);
+}
+
+.product-card--boxed .product-card__add-btn {
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+@media (min-width: 1280px) {
+  .product-card--boxed .product-card__footer {
+    grid-template-columns: 1fr auto;
+  }
 }
 </style>

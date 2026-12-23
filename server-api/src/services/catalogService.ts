@@ -139,6 +139,12 @@ export function queryProducts(params: ProductQueryParams): {
         return b.rating - a.rating
       case 'featured':
       default:
+        // Aramada adı eşleşen ürünler önce gelir.
+        if (params.q) {
+          const byTitle =
+            Number(matchesTurkishSearch(b.title, params.q)) - Number(matchesTurkishSearch(a.title, params.q))
+          if (byTitle !== 0) return byTitle
+        }
         return Number(b.isFeatured) - Number(a.isFeatured) || b.rating - a.rating
     }
   })
