@@ -6,15 +6,15 @@
   /* Renk Paleti (Doğrulanmış Değerler) */
   --color-bg-primary: #ffffff;
   --color-bg-surface: #ffffff;
-  --color-bg-product: #f4f2ef;
-  --color-bg-subtle: #faf8f7;
-  --color-bg-header: #333333;
-  --color-bg-announcement: #000000;
-  --color-bg-footer-top: #ffffff;
+  --color-bg-product: #f2eee6;
+  --color-bg-subtle: #f9f6f0;
+  --color-bg-header: #1f2e27; /* Botanica orman yeşili */
+  --color-bg-announcement: #131d19;
+  --color-bg-footer-top: #f9f6f0;
   --color-bg-artisanal: #522c13;
   --color-text-artisanal: #efe6db;
   --color-border-artisanal: #5f3814;
-  --color-border-footer: #707070;
+  --color-border-footer: #d8d0c1;
 
   --color-text-primary: #1f1b1f;
   --color-text-secondary: #6f6f6f;
@@ -23,11 +23,13 @@
 
   --color-accent-primary: #253830; /* Koyu orman yeşili rozet/vurgu */
   --color-accent-hover: #8b2635;   /* Mega menü / aktif link bordo vurgusu */
-  --color-accent-gold: #c9992b;    /* Ücretsiz kargo / altın vurgu */
+  --color-accent-gold: #c9992b;
+  --color-accent-gold-text: #866214; /* Açık zeminde küçük metin için kontrastlı altın */
+  --color-accent-gold-soft: #e2c37e; /* Koyu zeminde vurgu */    /* Ücretsiz kargo / altın vurgu */
 
-  --color-btn-dark: #333333;
-  --color-border: #e5e2dd;
-  --color-border-strong: #3a3a3a;
+  --color-btn-dark: #1f2e27;
+  --color-border: #e8e2d7;
+  --color-border-strong: #8d8579;
 
   --color-danger: #9e3b33;
   --color-success: #253830;

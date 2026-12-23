@@ -73,7 +73,7 @@ const emit = defineEmits<{
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-text-primary);
+  background-color: var(--color-btn-dark);
 }
 
 .app-radio__input:focus-visible + .app-radio__circle {

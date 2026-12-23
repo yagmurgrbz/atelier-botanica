@@ -407,7 +407,7 @@ function handleAdd(): void {
 }
 
 .pd-info__dot.is-filled {
-  background-color: var(--color-text-primary);
+  background-color: var(--color-btn-dark);
 }
 
 .pd-info__perf-text {

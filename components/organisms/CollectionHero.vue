@@ -60,7 +60,7 @@ withDefaults(defineProps<Props>(), {
 .collection-hero__content.has-image {
   position: relative;
   z-index: 2;
-  background-color: var(--color-bg-surface);
+  background-color: var(--color-bg-subtle);
   margin-top: -40px;
   padding: var(--space-6) var(--space-6);
   max-width: 760px;
@@ -71,7 +71,7 @@ withDefaults(defineProps<Props>(), {
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: var(--color-accent-gold);
+  color: var(--color-accent-gold-text);
   margin-bottom: var(--space-2);
 }
 
@@ -79,6 +79,15 @@ withDefaults(defineProps<Props>(), {
   font-size: clamp(28px, 3.2vw, 42px);
   color: var(--color-text-primary);
   margin-bottom: var(--space-2);
+}
+
+.collection-hero__title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: var(--space-3) auto 0;
+  background-color: var(--color-accent-gold);
 }
 
 .collection-hero__subtitle {

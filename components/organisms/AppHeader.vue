@@ -512,7 +512,7 @@ onUnmounted(() => {
 
 .site-header__nav-link:hover,
 .site-header__nav-link.is-active {
-  color: #e06d7a;
+  color: var(--color-accent-gold-soft);
 }
 
 .site-header__search-panel {

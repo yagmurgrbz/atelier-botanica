@@ -52,7 +52,7 @@ const emit = defineEmits<{
 
 .variant-selector__item.is-selected {
   border-color: var(--color-text-primary);
-  background-color: var(--color-text-primary);
+  background-color: var(--color-btn-dark);
   color: var(--color-text-inverse);
 }
 

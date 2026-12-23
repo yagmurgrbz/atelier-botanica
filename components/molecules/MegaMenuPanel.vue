@@ -58,7 +58,7 @@ const emit = defineEmits<{
   left: 0;
   right: 0;
   background-color: var(--color-bg-surface);
-  border-top: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent-gold);
   border-bottom: 1px solid var(--color-border);
   padding: var(--space-8) 0;
   z-index: var(--z-dropdown);
@@ -80,10 +80,10 @@ const emit = defineEmits<{
 .mega-panel__title {
   font-family: var(--font-body);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-primary);
+  letter-spacing: 0.14em;
+  color: var(--color-accent-gold-text);
   margin-bottom: var(--space-3);
 }
 

@@ -219,3 +219,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 ### 2026-12-23 — Claude Code, Paket 4 Sonrası Görsel Denetimi
 - **Yapılanlar:** 694 ürün için otomatik görsel denetimi (`tests/catalog-images.spec.ts`); 70 tür uyumsuzluğu giderildi. Her galeri tek fotoğrafın tam, yakın ve detay görünümü oldu. Hacim seçiminin galeriyi başka kareye atlatması kaldırıldı. Eksik görsel istemleri `docs/eksik-gorsel-istemleri.md`. Görsel testindeki dosya adı desenleri kırpım dosyalarını kapsayacak şekilde genişletildi.
 - **Doğrulama:** 14 sayfada 375/768/1280 px kırık görsel ve yatay taşma yok. Üye favorileri sayfası tarayıcıda denenmedi.
+
+---
+
+### 2026-12-23 — Claude Code, Paket 5: Tasarım (ilk tur)
+- **Yapılanlar:** Marka renk dili (orman yeşili, fildişi, altın) tasarım değişkenlerine işlendi; banner metin okunurluğu, mega menü, sayfa başlıkları, ürün kartı ve alt bilgi düzenlendi; koleksiyon dizinine görselli kartlar eklendi.
+- **Doğrulama:** Vitest, `typecheck`, `build`; 375/768/1280 px tarayıcı kontrolü.
+- **Açık Kalanlar:** Hesap ve ödeme adımlarının ayrıntılı tasarımı, ana sayfa bölüm ritmi, hero-5–7 ve aksesuar görselleri.

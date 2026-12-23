@@ -109,8 +109,15 @@ function prev(): void {
 .hero-carousel__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(18, 15, 16, 0.72) 0%, rgba(18, 15, 16, 0.32) 55%, rgba(18, 15, 16, 0.12) 100%);
+  background: linear-gradient(90deg, rgba(19, 29, 25, 0.88) 0%, rgba(19, 29, 25, 0.66) 42%, rgba(19, 29, 25, 0.12) 75%);
   z-index: 1;
+}
+
+/* Dar ekranda metin görselin tamamına yayılır; geçiş de tüm yüzeyi kapsar. */
+@media (max-width: 767px) {
+  .hero-carousel__overlay {
+    background: linear-gradient(180deg, rgba(19, 29, 25, 0.5) 0%, rgba(19, 29, 25, 0.82) 100%);
+  }
 }
 
 .hero-carousel__content {
@@ -121,7 +128,7 @@ function prev(): void {
 }
 
 .hero-carousel__title {
-  font-size: 38px;
+  font-size: clamp(30px, 8vw, 38px);
   max-width: 560px;
   margin-bottom: var(--space-3);
 }

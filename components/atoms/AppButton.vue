@@ -86,12 +86,12 @@ const emit = defineEmits<{
 }
 
 .app-btn--primary:hover:not(:disabled) {
-  background-color: var(--color-text-primary);
+  background-color: var(--color-btn-dark);
   border-color: var(--color-text-primary);
 }
 
 .app-btn--dark {
-  background-color: var(--color-text-primary);
+  background-color: var(--color-btn-dark);
   color: var(--color-text-inverse);
   border-color: var(--color-text-primary);
 }
@@ -108,7 +108,7 @@ const emit = defineEmits<{
 }
 
 .app-btn--outline:hover:not(:disabled) {
-  background-color: var(--color-text-primary);
+  background-color: var(--color-btn-dark);
   color: var(--color-text-inverse);
 }
 

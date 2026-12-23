@@ -120,7 +120,7 @@ const columns = [
 .site-footer__top {
   background-color: var(--color-bg-footer-top);
   padding: 48px 0 36px;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-accent-gold);
 }
 
 .site-footer__newsletter {
