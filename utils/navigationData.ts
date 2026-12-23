@@ -128,39 +128,46 @@ export const DESKTOP_NAV_ITEMS: NavMenuItem[] = [
     label: 'Parfüm',
     to: '/category/parfum',
     promoLabel: 'İmza Seçki',
-    promoTitle: '1895 İmza Parfümleri',
-    promoLink: '/collections/1895',
+    promoTitle: '1895 & Signature Parfümleri',
+    promoLink: '/collections/signature-collection',
     promoImage: '/images/products/perfume-1.jpg',
     columns: [
       {
-        title: 'Kategoriler',
+        title: 'Parfüm',
         links: [
-          { label: 'Tüm Parfümler', to: '/category/parfum' },
+          { label: 'Niş Parfüm', to: '/category/nis-parfum' },
+          { label: 'Orijinal Boy Parfümler', to: '/category/orijinal-boy-parfumler' },
+          { label: 'Mini Boy Parfümler', to: '/category/mini-boy-parfumler' },
+          { label: 'Seyahat Boy Parfümler', to: '/category/seyahat-boylari' },
           { label: 'Kadın Parfüm', to: '/category/kadin-parfum' },
           { label: 'Erkek Parfüm', to: '/category/erkek-parfum' },
-          { label: 'Unisex Parfüm', to: '/category/unisex-parfum' },
-          { label: 'Niş Parfüm', to: '/category/nis-parfum' },
-          { label: 'Seyahat Boyları', to: '/category/seyahat-boylari' }
+          { label: 'Unisex Parfümler', to: '/category/unisex-parfum' },
+          { label: 'İndirimli Parfümler', to: '/category/indirimli-parfumler' }
         ]
       },
       {
-        title: 'İmza Koleksiyonlar',
+        title: 'Signature Collection',
         links: [
-          { label: 'İstanbul Koleksiyonu', to: '/collections/istanbul' },
-          { label: 'İstanbul Golden Hour', to: '/collections/istanbul-golden-hour' },
-          { label: 'İstanbul Bosphorus', to: '/collections/istanbul-bosphorus' },
-          { label: 'Pera Koleksiyonu', to: '/collections/pera' },
-          { label: '1895 Koleksiyonu', to: '/collections/1895' },
-          { label: 'J.C.R. Koleksiyonu', to: '/collections/jcr-koleksiyonu' }
+          { label: 'J.C.R. Eau de Parfum', to: '/product/prod-116' },
+          { label: 'İstanbul Eau de Parfum', to: '/product/prod-001' },
+          { label: 'İstanbul Extrait de Parfum', to: '/product/prod-109' },
+          { label: 'İstanbul Bosphorus Eau de Parfum', to: '/product/prod-126' },
+          { label: '1895 Eau de Parfum', to: '/product/prod-003' },
+          { label: 'Pera Eau de Parfum', to: '/product/prod-002' },
+          { label: 'Golden Hour Eau de Parfum', to: '/product/prod-111' }
         ]
       },
       {
-        title: 'Koku Aileleri',
+        title: 'Collection Atelier',
         links: [
-          { label: 'Oryantal & Baharatlı', to: '/search?q=oryantal' },
-          { label: 'Çiçeksi & Misk', to: '/search?q=ciceksi' },
-          { label: 'Odunsu & Amber', to: '/search?q=odunsu' },
-          { label: 'Turunçgil & Ferah', to: '/search?q=turuncgil' }
+          { label: 'Majesté Eau de Parfum', to: '/product/prod-112' },
+          { label: 'No.94 Eau de Parfum', to: '/product/prod-129' },
+          { label: 'J.C. Reboul Eau de Parfum', to: '/product/prod-135' },
+          { label: 'Amourose Eau de Parfum', to: '/product/prod-149' },
+          { label: 'Tugra Eau de Parfum', to: '/product/prod-142' },
+          { label: 'Eau Mystique Eau de Parfum', to: '/product/prod-143' },
+          { label: 'Bisous Eau de Parfum', to: '/product/prod-144' },
+          { label: 'Oud Royal Eau de Parfum', to: '/product/prod-145' }
         ]
       }
     ]

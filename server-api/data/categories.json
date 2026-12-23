@@ -323,5 +323,38 @@
     "displayOrder": 45,
     "isNavVisible": true,
     "productCount": 0
+  },
+  {
+    "id": "cat-31",
+    "slug": "orijinal-boy-parfumler",
+    "name": "Orijinal Boy Parfümler",
+    "description": "100 ml ve 125 ml orijinal boy imza parfümler.",
+    "image": "/images/products/perfume-1.jpg",
+    "parentSlug": "parfum",
+    "displayOrder": 31,
+    "isNavVisible": true,
+    "productCount": 4
+  },
+  {
+    "id": "cat-32",
+    "slug": "mini-boy-parfumler",
+    "name": "Mini Boy Parfümler",
+    "description": "10 ml ve 12 ml mini boy ve cep parfümleri.",
+    "image": "/images/products/perfume-travel.jpg",
+    "parentSlug": "parfum",
+    "displayOrder": 32,
+    "isNavVisible": true,
+    "productCount": 4
+  },
+  {
+    "id": "cat-33",
+    "slug": "indirimli-parfumler",
+    "name": "İndirimli Parfümler",
+    "description": "Sezon avantajlarıyla sunulan indirimli Eau de Parfum seçenekleri.",
+    "image": "/images/products/perfume-4.jpg",
+    "parentSlug": "parfum",
+    "displayOrder": 33,
+    "isNavVisible": true,
+    "productCount": 4
   }
 ]

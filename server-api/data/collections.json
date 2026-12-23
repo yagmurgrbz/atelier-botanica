@@ -310,5 +310,17 @@
     "kind": "creation",
     "displayOrder": 26,
     "isNavVisible": true
+  },
+  {
+    "id": "col-27",
+    "slug": "signature-collection",
+    "name": "Signature Collection",
+    "description": "İstanbul, Pera, 1895 ve J.C.R. imza parfümlerini bir araya getiren ikonik koleksiyon.",
+    "heroImage": "/images/banners/hero-1.jpg",
+    "kind": "signature",
+    "tagline": "İkonik İmza Parfüm Seçkisi",
+    "scentProfile": "Oryantal, odunsu ve çiçeksi imza notalar",
+    "displayOrder": 27,
+    "isNavVisible": true
   }
 ]

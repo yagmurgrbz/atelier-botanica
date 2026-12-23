@@ -2,8 +2,8 @@
   {
     "id": "prod-001",
     "slug": "istanbul-parfum-1",
-    "title": "İstanbul İmza Özü Eau de Parfum",
-    "subtitle": "İstanbul Koleksiyonu · Oryantal",
+    "title": "İstanbul Eau de Parfum 125 ml",
+    "subtitle": "Signature Collection · Oryantal",
     "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
     "categorySlug": "parfum",
     "brandSlug": "maison-rebul",
@@ -30,15 +30,15 @@
         "id": "prod-001-v1",
         "label": "50 ml",
         "volumeMl": 50,
-        "price": 1650,
+        "price": 3750,
         "sku": "AR-001-A",
         "inStock": true
       },
       {
         "id": "prod-001-v2",
-        "label": "100 ml",
-        "volumeMl": 100,
-        "price": 2558,
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 6000,
         "sku": "AR-001-B",
         "inStock": true
       }
@@ -57,8 +57,8 @@
   {
     "id": "prod-002",
     "slug": "pera-parfum-2",
-    "title": "Pera Gece İksiri Eau de Parfum",
-    "subtitle": "Pera Koleksiyonu · Çiçeksi",
+    "title": "Pera Eau de Parfum 125 ml",
+    "subtitle": "Signature Collection · Çiçeksi Oryantal",
     "description": "Gül, zencefil ve paçuli ile zamansız bir imza. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
     "categorySlug": "parfum",
     "brandSlug": "botanica-lab",
@@ -82,17 +82,17 @@
     "variants": [
       {
         "id": "prod-002-v1",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 1695,
+        "label": "12 ml",
+        "volumeMl": 12,
+        "price": 1300,
         "sku": "AR-002-A",
         "inStock": true
       },
       {
         "id": "prod-002-v2",
-        "label": "100 ml",
-        "volumeMl": 100,
-        "price": 2627,
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 6000,
         "sku": "AR-002-B",
         "inStock": true
       }
@@ -111,8 +111,8 @@
   {
     "id": "prod-003",
     "slug": "1895-parfum-3",
-    "title": "1895 Botanik Seçki Eau de Parfum",
-    "subtitle": "1895 Koleksiyonu · Turunçgil",
+    "title": "1895 Eau de Parfum 125 ml",
+    "subtitle": "Signature Collection · Turunçgil Aromatik",
     "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
     "categorySlug": "parfum",
     "brandSlug": "bosphorus-atelier",
@@ -136,17 +136,17 @@
     "variants": [
       {
         "id": "prod-003-v1",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 1740,
+        "label": "12 ml",
+        "volumeMl": 12,
+        "price": 1300,
         "sku": "AR-003-A",
         "inStock": true
       },
       {
         "id": "prod-003-v2",
-        "label": "100 ml",
-        "volumeMl": 100,
-        "price": 2697,
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 6000,
         "sku": "AR-003-B",
         "inStock": true
       }
@@ -168,7 +168,7 @@
     "title": "Çırağan Altın Seri Eau de Parfum",
     "subtitle": "Çırağan Koleksiyonu · Odunsu",
     "description": "Yasemin, beyaz çay ve sedir ağacı notaları. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
-    "categorySlug": "parfum",
+    "categorySlug": "orijinal-boy-parfumler",
     "brandSlug": "pera-essence",
     "collectionSlug": "ciragan",
     "scentFamily": "Odunsu",
@@ -223,7 +223,7 @@
     "title": "Original Formula Klasik Formül Eau de Parfum",
     "subtitle": "Original Formula · Aromatik",
     "description": "Lavanta ve limon çiçeğinin geleneksel dengesi. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
-    "categorySlug": "parfum",
+    "categorySlug": "orijinal-boy-parfumler",
     "brandSlug": "nordic-mist",
     "collectionSlug": "original-formula",
     "scentFamily": "Aromatik",
@@ -277,7 +277,7 @@
     "title": "Botanical Rezerv Karışım Eau de Parfum",
     "subtitle": "Botanical Koleksiyonu · Oryantal",
     "description": "Biberiye, adaçayı ve yeşil yaprak özleri. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
-    "categorySlug": "parfum",
+    "categorySlug": "orijinal-boy-parfumler",
     "brandSlug": "orient-reserve",
     "collectionSlug": "botanical",
     "scentFamily": "Oryantal",
@@ -333,7 +333,7 @@
     "title": "Green Tea Zarif Esinti Eau de Parfum",
     "subtitle": "Green Tea Koleksiyonu · Çiçeksi",
     "description": "Yeşil çay yaprakları ve taze bergamot enerjisi. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
-    "categorySlug": "parfum",
+    "categorySlug": "orijinal-boy-parfumler",
     "brandSlug": "citrus-grove",
     "collectionSlug": "green-tea",
     "scentFamily": "Çiçeksi",
@@ -444,7 +444,7 @@
     "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Eau de Parfum formunda günlük kullanım ve özel anlar için eczacılık geleneğiyle formüle edilmiştir.",
     "categorySlug": "parfum",
     "brandSlug": "maison-rebul",
-    "collectionSlug": "istanbul",
+    "collectionSlug": "signature-collection",
     "scentFamily": "Odunsu",
     "scentNotes": {
       "top": [
@@ -5886,8 +5886,8 @@
   {
     "id": "prod-109",
     "slug": "istanbul-parfum-109",
-    "title": "İstanbul Saf Eau de Parfum",
-    "subtitle": "İstanbul Koleksiyonu · Oryantal",
+    "title": "İstanbul Extrait de Parfum 125 ml",
+    "subtitle": "Signature Collection · Yoğun Oryantal",
     "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Parfüm kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
     "categorySlug": "parfum",
     "brandSlug": "maison-rebul",
@@ -5915,24 +5915,16 @@
         "id": "prod-109-v1",
         "label": "50 ml",
         "volumeMl": 50,
-        "price": 2525,
+        "price": 4500,
         "sku": "AR-109-A",
         "inStock": true
       },
       {
         "id": "prod-109-v2",
-        "label": "100 ml",
-        "volumeMl": 100,
-        "price": 3750,
-        "sku": "AR-109-B",
-        "inStock": true
-      },
-      {
-        "id": "prod-109-v3",
         "label": "125 ml",
         "volumeMl": 125,
-        "price": 4480,
-        "sku": "AR-109-C",
+        "price": 7200,
+        "sku": "AR-109-B",
         "inStock": true
       }
     ],
@@ -6014,8 +6006,8 @@
   {
     "id": "prod-111",
     "slug": "istanbul-golden-hour-parfum-111",
-    "title": "İstanbul Golden Hour Zarif İmza Parfüm",
-    "subtitle": "İstanbul Golden Hour · Aromatik",
+    "title": "İstanbul Golden Hour Eau de Parfum 125 ml",
+    "subtitle": "Signature Collection · Sıcak Çiçeksi",
     "description": "Sıcak kehribar, baharatlı vanilya ve çiçeksi altın notalar. Parfüm kategorisinde aromatik notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
     "categorySlug": "parfum",
     "brandSlug": "nordic-mist",
@@ -6041,17 +6033,17 @@
     "variants": [
       {
         "id": "prod-111-v1",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 2510,
+        "label": "12 ml",
+        "volumeMl": 12,
+        "price": 1300,
         "sku": "AR-111-A",
         "inStock": true
       },
       {
         "id": "prod-111-v2",
-        "label": "100 ml",
-        "volumeMl": 100,
-        "price": 3840,
+        "label": "50 ml",
+        "volumeMl": 50,
+        "price": 3750,
         "sku": "AR-111-B",
         "inStock": true
       },
@@ -6059,7 +6051,7 @@
         "id": "prod-111-v3",
         "label": "125 ml",
         "volumeMl": 125,
-        "price": 4465,
+        "price": 6000,
         "sku": "AR-111-C",
         "inStock": true
       }
@@ -6078,10 +6070,10 @@
   {
     "id": "prod-112",
     "slug": "collection-atelier-parfum-112",
-    "title": "Collection Atelier Botanik Atölye Esansı",
-    "subtitle": "Collection Atelier · Oryantal",
+    "title": "Majesté Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Majesté, Amourose, Oud Royal ve nadir atölye parfümleri. Parfüm kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "parfum",
+    "categorySlug": "indirimli-parfumler",
     "brandSlug": "citrus-grove",
     "collectionSlug": "collection-atelier",
     "scentFamily": "Oryantal",
@@ -6105,27 +6097,12 @@
     "variants": [
       {
         "id": "prod-112-v1",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 2450,
-        "sku": "AR-112-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-112-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 3780,
-        "sku": "AR-112-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-112-A",
         "inStock": true
-      },
-      {
-        "id": "prod-112-v3",
-        "label": "125 ml",
-        "volumeMl": 125,
-        "price": 4510,
-        "sku": "AR-112-C",
-        "inStock": false
       }
     ],
     "images": [
@@ -6334,8 +6311,8 @@
   {
     "id": "prod-116",
     "slug": "jcr-koleksiyonu-kadin-parfum-116",
-    "title": "J.C.R. Kadife Çiçeksi İksir EDP",
-    "subtitle": "J.C.R. Koleksiyonu · Odunsu",
+    "title": "J.C.R. Eau de Parfum 125 ml",
+    "subtitle": "Signature Collection · Odunsu Baharatlı",
     "description": "Jean Cesar Reboul anısına yüksek konsantrasyonlu imza seçki. Kadın Parfüm kategorisinde odunsu notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
     "categorySlug": "kadin-parfum",
     "brandSlug": "maison-rebul",
@@ -6363,7 +6340,7 @@
         "id": "prod-116-v1",
         "label": "12 ml",
         "volumeMl": 12,
-        "price": 1025,
+        "price": 1300,
         "sku": "AR-116-A",
         "inStock": true
       },
@@ -6371,7 +6348,7 @@
         "id": "prod-116-v2",
         "label": "50 ml",
         "volumeMl": 50,
-        "price": 2650,
+        "price": 3750,
         "sku": "AR-116-B",
         "inStock": true
       },
@@ -6379,7 +6356,7 @@
         "id": "prod-116-v3",
         "label": "125 ml",
         "volumeMl": 125,
-        "price": 4680,
+        "price": 6000,
         "sku": "AR-116-C",
         "inStock": true
       }
@@ -6950,8 +6927,8 @@
   {
     "id": "prod-126",
     "slug": "istanbul-erkek-parfum-126",
-    "title": "İstanbul Zarif Erkek Eau de Parfum",
-    "subtitle": "İstanbul Koleksiyonu · Odunsu",
+    "title": "İstanbul Bosphorus Eau de Parfum 125 ml",
+    "subtitle": "Signature Collection · Ferah Akuatik",
     "description": "Tarçın, safran ve amber notalarının sıcak uyumu. Erkek Parfüm kategorisinde odunsu notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
     "categorySlug": "erkek-parfum",
     "brandSlug": "nordic-mist",
@@ -6979,15 +6956,15 @@
         "id": "prod-126-v1",
         "label": "50 ml",
         "volumeMl": 50,
-        "price": 2550,
+        "price": 3750,
         "sku": "AR-126-A",
         "inStock": true
       },
       {
         "id": "prod-126-v2",
-        "label": "100 ml",
-        "volumeMl": 100,
-        "price": 3880,
+        "label": "125 ml",
+        "volumeMl": 125,
+        "price": 6000,
         "sku": "AR-126-B",
         "inStock": true
       }
@@ -7118,10 +7095,10 @@
   {
     "id": "prod-129",
     "slug": "collection-atelier-erkek-parfum-129",
-    "title": "Collection Atelier Sıcak Erkek Eau de Parfum",
-    "subtitle": "Collection Atelier · Odunsu",
+    "title": "No.94 Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Majesté, Amourose, Oud Royal ve nadir atölye parfümleri. Erkek Parfüm kategorisinde odunsu notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "erkek-parfum",
+    "categorySlug": "indirimli-parfumler",
     "brandSlug": "bosphorus-atelier",
     "collectionSlug": "collection-atelier",
     "scentFamily": "Odunsu",
@@ -7145,18 +7122,11 @@
     "variants": [
       {
         "id": "prod-129-v1",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 2580,
-        "sku": "AR-129-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-129-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 3910,
-        "sku": "AR-129-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-129-A",
         "inStock": true
       }
     ],
@@ -7486,10 +7456,10 @@
   {
     "id": "prod-135",
     "slug": "collection-atelier-unisex-parfum-135",
-    "title": "Collection Atelier Atölye Botanik İmza EDP",
-    "subtitle": "Collection Atelier · Oryantal",
+    "title": "J.C. Reboul Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Majesté, Amourose, Oud Royal ve nadir atölye parfümleri. Unisex Parfüm kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "unisex-parfum",
+    "categorySlug": "indirimli-parfumler",
     "brandSlug": "citrus-grove",
     "collectionSlug": "collection-atelier",
     "scentFamily": "Oryantal",
@@ -7513,26 +7483,11 @@
     "variants": [
       {
         "id": "prod-135-v1",
-        "label": "12 ml",
-        "volumeMl": 12,
-        "price": 1070,
-        "sku": "AR-135-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-135-v2",
-        "label": "50 ml",
-        "volumeMl": 50,
-        "price": 2805,
-        "sku": "AR-135-B",
-        "inStock": true
-      },
-      {
-        "id": "prod-135-v3",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 4235,
-        "sku": "AR-135-C",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-135-A",
         "inStock": true
       }
     ],
@@ -7926,12 +7881,12 @@
   {
     "id": "prod-142",
     "slug": "jcr-koleksiyonu-nis-parfum-142",
-    "title": "J.C.R. Yoğun Niş Rezerv Parfüm",
-    "subtitle": "J.C.R. Koleksiyonu · Aromatik",
+    "title": "Tugra Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Jean Cesar Reboul anısına yüksek konsantrasyonlu imza seçki. Niş Parfüm kategorisinde aromatik notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "nis-parfum",
+    "categorySlug": "erkek-parfum",
     "brandSlug": "bosphorus-atelier",
-    "collectionSlug": "jcr-koleksiyonu",
+    "collectionSlug": "collection-atelier",
     "scentFamily": "Aromatik",
     "scentNotes": {
       "top": [
@@ -7953,18 +7908,11 @@
     "variants": [
       {
         "id": "prod-142-v1",
-        "label": "10 ml",
-        "volumeMl": 10,
-        "price": 1540,
-        "sku": "AR-142-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-142-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 6865,
-        "sku": "AR-142-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-142-A",
         "inStock": true
       }
     ],
@@ -7982,12 +7930,12 @@
   {
     "id": "prod-143",
     "slug": "japon-koleksiyonu-nis-parfum-143",
-    "title": "Japon Zarif Elixir No. Serisi",
-    "subtitle": "Japon Koleksiyonu · Oryantal",
+    "title": "Eau Mystique Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Sakura, beyaz çay ve bambu ile sakinleştirici denge. Niş Parfüm kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "nis-parfum",
+    "categorySlug": "unisex-parfum",
     "brandSlug": "nordic-mist",
-    "collectionSlug": "japon-koleksiyonu",
+    "collectionSlug": "collection-atelier",
     "scentFamily": "Oryantal",
     "scentNotes": {
       "top": [
@@ -8009,18 +7957,11 @@
     "variants": [
       {
         "id": "prod-143-v1",
-        "label": "10 ml",
-        "volumeMl": 10,
-        "price": 1480,
-        "sku": "AR-143-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-143-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 6910,
-        "sku": "AR-143-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-143-A",
         "inStock": true
       }
     ],
@@ -8038,12 +7979,12 @@
   {
     "id": "prod-144",
     "slug": "my-beautiful-garden-nis-parfum-144",
-    "title": "My Beautiful Garden Botanik Artisanal Extrait de Parfum",
-    "subtitle": "My Beautiful Garden · Odunsu",
+    "title": "Bisous Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Şakayık, frezya ve taze kesilmiş yeşil sap notaları. Niş Parfüm kategorisinde odunsu notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "nis-parfum",
+    "categorySlug": "kadin-parfum",
     "brandSlug": "citrus-grove",
-    "collectionSlug": "my-beautiful-garden",
+    "collectionSlug": "collection-atelier",
     "scentFamily": "Odunsu",
     "scentNotes": {
       "top": [
@@ -8065,18 +8006,11 @@
     "variants": [
       {
         "id": "prod-144-v1",
-        "label": "10 ml",
-        "volumeMl": 10,
-        "price": 1525,
-        "sku": "AR-144-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-144-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 6850,
-        "sku": "AR-144-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-144-A",
         "inStock": true
       }
     ],
@@ -8094,12 +8028,12 @@
   {
     "id": "prod-145",
     "slug": "yasemin-nis-parfum-145",
-    "title": "Yasemin Kadife Niş Rezerv Parfüm",
-    "subtitle": "Yasemin Kreasyonu · Aromatik",
+    "title": "Oud Royal Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Saf beyaz yasemin ve narin misk dokunuşu. Niş Parfüm kategorisinde aromatik notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "nis-parfum",
+    "categorySlug": "erkek-parfum",
     "brandSlug": "maison-rebul",
-    "collectionSlug": "yasemin",
+    "collectionSlug": "collection-atelier",
     "scentFamily": "Aromatik",
     "scentNotes": {
       "top": [
@@ -8121,18 +8055,11 @@
     "variants": [
       {
         "id": "prod-145-v1",
-        "label": "10 ml",
-        "volumeMl": 10,
-        "price": 1465,
-        "sku": "AR-145-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-145-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 6895,
-        "sku": "AR-145-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-145-A",
         "inStock": true
       }
     ],
@@ -8318,10 +8245,10 @@
   {
     "id": "prod-149",
     "slug": "collection-atelier-nis-parfum-149",
-    "title": "Collection Atelier Saf Elixir No. Serisi",
-    "subtitle": "Collection Atelier · Oryantal",
+    "title": "Amourose Eau de Parfum 100 ml",
+    "subtitle": "Collection Atelier · Eau de Parfum",
     "description": "Majesté, Amourose, Oud Royal ve nadir atölye parfümleri. Niş Parfüm kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "nis-parfum",
+    "categorySlug": "indirimli-parfumler",
     "brandSlug": "maison-rebul",
     "collectionSlug": "collection-atelier",
     "scentFamily": "Oryantal",
@@ -8345,18 +8272,11 @@
     "variants": [
       {
         "id": "prod-149-v1",
-        "label": "10 ml",
-        "volumeMl": 10,
-        "price": 1540,
-        "sku": "AR-149-A",
-        "inStock": true
-      },
-      {
-        "id": "prod-149-v2",
         "label": "100 ml",
         "volumeMl": 100,
-        "price": 6865,
-        "sku": "AR-149-B",
+        "price": 4100,
+        "compareAtPrice": 5500,
+        "sku": "AR-149-A",
         "inStock": true
       }
     ],
@@ -8433,7 +8353,7 @@
     "title": "Fleur Méditerranéenne Sıcak Seyahat Boyu EDP",
     "subtitle": "Fleur Méditerranéenne · Oryantal",
     "description": "Portakal çiçeği, yasemin ve güneşle ısınmış turunçgiller. Seyahat Boyları kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "seyahat-boylari",
+    "categorySlug": "mini-boy-parfumler",
     "brandSlug": "bosphorus-atelier",
     "collectionSlug": "fleur-mediterraneenne",
     "scentFamily": "Oryantal",
@@ -8489,7 +8409,7 @@
     "title": "Leopard Sabah Cep Parfümü",
     "subtitle": "Leopard Koleksiyonu · Odunsu",
     "description": "Özel desenli seramik mum ve çubuklu oda kokusu serisi. Seyahat Boyları kategorisinde odunsu notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "seyahat-boylari",
+    "categorySlug": "mini-boy-parfumler",
     "brandSlug": "nordic-mist",
     "collectionSlug": "leopard",
     "scentFamily": "Odunsu",
@@ -8545,7 +8465,7 @@
     "title": "Ice Atölye Travel Case Sprey",
     "subtitle": "Ice Kreasyonu · Aromatik",
     "description": "Buzul nane, limon kabuğu ve kristal ferahlık. Seyahat Boyları kategorisinde aromatik notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "seyahat-boylari",
+    "categorySlug": "mini-boy-parfumler",
     "brandSlug": "citrus-grove",
     "collectionSlug": "ice",
     "scentFamily": "Aromatik",
@@ -8601,7 +8521,7 @@
     "title": "1895 Saf Seyahat Boyu EDP",
     "subtitle": "1895 Koleksiyonu · Oryantal",
     "description": "Bergamot, neroli ve meşe yosunu ile klasik ferahlık. Seyahat Boyları kategorisinde oryantal notalarla dengeli esans oranıyla özenle hazırlanmıştır.",
-    "categorySlug": "seyahat-boylari",
+    "categorySlug": "mini-boy-parfumler",
     "brandSlug": "maison-rebul",
     "collectionSlug": "1895",
     "scentFamily": "Oryantal",
