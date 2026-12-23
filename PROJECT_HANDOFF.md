@@ -1,123 +1,89 @@
-# PROJECT_HANDOFF.md — Conversation Geçiş ve Proje Devir Belgesi
+# PROJECT_HANDOFF.md — Claude Code Proje Devir ve Teknik Referans Belgesi
 
 **Son Güncelleme:** 2026-12-23  
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** E-Ticaret Sitesi Ön Yüz Klonu (`atelier-rebul-clone`)  
-**Hedef Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
-**Gereksinim Belgesi:** `proje_gereksinimleri.pdf` *(İlk gereksinim belgesi; görsel, logo ve telif kuralları bu belgeye göre geri alındı)*  
-**Mevcut Aşama:** Teknik altyapı (Faz 0–7), bilgi sayfaları ve çapraz kategori galeri eşleştirmesi (`355/355`) tamamlandı (`29 gerçek sayfa`, `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon / 12 mağaza`, `51/51 Vitest`, `typecheck 0`, `build`/`generate` exit 0). **Görsel Kapsam Notu:** Referans sitenin orijinal logo ve görselleri kopyalanmadan `16` özgün stüdyo ürün görseli + `4` stüdyo detay kırpması + `1` Yılbaşı SVG hero + `4` tanıtım kartı SVG görseli üretilmiştir; ek özgün ürün görseli üretimi `image-generator` kota sınırı (`HTTP 429`) nedeniyle durdurulmuştur. **Teslim öncesi kalan kullanıcı adımları:** İsteğe bağlı ek özgün/lisanslı görseller, 2 sayfa kısa rapor, 3–5 dk demo videosu ve GitHub push.
+**Hedef Referans Site:** [https://www.atelierrebul.com.tr/](https://www.atelierrebul.com.tr/)  
+**Temel Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
+**Git Durumu (Devir Öncesi Doğrulanan):** `main` dalı, **68 commit** (`HEAD: 1984f19 feat(parfum): align Parfüm mega menu, subcategories, Signature Collection and Collection Atelier with reference`), temiz çalışma dizini  
+**Son Test Sonuçları:** `npm.cmd run typecheck` **0 hata** · `npm.cmd test` **7 dosya / 51/51 test geçti** · `npm.cmd run build` & `npm.cmd run generate` **exit 0** (son kod değişikliği `1984f19` öncesi/sonrası doğrulandı)
 
 > [!IMPORTANT]
-> **Çalışma Ortamı & Süreç Kuralı:**
-> - Kullanıcı VS Code üzerinden **Nuxt Frontend (`http://localhost:3000`)** ve **Express API (`http://localhost:3001`)** sunucularını çalıştırmaktadır. **Kullanıcının açık süreçleri kesinlikle izinsiz kapatılmamalıdır.**
-> - `scripts/ensure-port.mjs` portu kilitler: Nuxt her zaman `3000`, Express API her zaman `3001` portunu kullanır.
-> - `nuxt.config.ts` `buildDir` ayarı `build`/`generate` komutlarında `.nuxt-build` kullanır; böylece çalışan `dev` sunucusunun `.nuxt` klasörüyle çakışmaz.
-> - GitHub uzak deposu (`origin` → `main`) tanımlanmıştır; push işlemi proje tamamlanana kadar ertelenmiştir.
-> - **Firebase Ortamı:** `atelier-botanica-edu` projesi (ücretsiz **Spark** planı), `atelier-botanica-web` Web App, Email/Password Authentication ve Cloud Firestore (Production Mode) aktiftir. `firestore.rules` ve 3 composite index (`orders`, `reviews` x2) Firebase Console üzerinden yayınlanmış ve `Enabled` durumuna gelmiştir. Gerçek anahtarlar yalnızca yerel `.env` dosyasındadır (Git ve AI bağlamı dışındadır).
+> **Korunacak Kurallar & Çalışma Ortamı:**
+> - **Marka & Telif (`proje_gereksinimleri.pdf` Bölüm 3):** **Atelier Botanica** marka adı ve özgün logosu korunacaktır. Referans sitenin orijinal logo, ürün fotoğrafları ve metinleri doğrudan kopyalanmaz; özgün, yer tutucu veya uygun lisanslı görseller kullanılır.
+> - **Kesin Yasaklar:** API scraping, gerçek ödeme/kargo/kart bilgisi toplama, Firebase güvenlik kurallarını gevşetme, mevcut `prod-*` / `variant.id` kimliklerini bozma ve mevcut testleri gevşetme/silme yasaktır.
+> - **Sabit Portlar & Dev Build:** `scripts/ensure-port.mjs` Nuxt için `3000`, Express API için `3001` portunu kilitler. `nuxt.config.ts` `buildDir` olarak `.nuxt-build` kullanır; böylece çalışan `dev` sunucusuyla çakışmaz.
+> - **Firebase Ortamı:** `atelier-botanica-edu` (Spark), Email/Password Auth + Cloud Firestore (Production Mode), `firestore.rules` ve 3 composite index (`orders`, `reviews` x2) aktiftir. Gizli anahtarlar yalnızca yerel `.env` dosyasındadır (`.env.example` şablonu mevcuttur).
 
 ---
 
-## 1. Projenin Amacı ve Zorunlu Teknoloji Yığını
+## 1. Teknoloji Yığını, Mimari ve Önemli Dosyalar
 
-`proje_gereksinimleri.pdf` kapsamında gerçek bir e-ticaret sitesinin (`atelierrebul.com.tr`) ön yüzünü tüm sayfa, modal ve çekmeceleriyle yeniden geliştirmek:
+- **Framework & Build:** Nuxt `3.21.11` (Nuxt 4'e geçilmez), Vue `3.5.48` (`<script setup lang="ts">`, Options API yasak), Vite `7.3.8`, Nitro `2.14.0`.
+- **Tip Güvenliği:** TypeScript `strict: true`, `noImplicitAny: true`, `noUncheckedIndexedAccess: true` (sıfır `any` / `@ts-ignore`). Merkezi tipler: `types/{api,catalog,order,product,user}.ts`.
+- **Atomic Design (`components/`):** Bağımlılık yalnızca yukarı doğrudur (`atoms/` → `molecules/` → `organisms/` → `layouts/` → `pages/`).
+  - `layouts/` (`4`): `default.vue`, `auth.vue`, `checkout.vue`, `account.vue`.
+  - `stores/` (`5`): `auth.ts`, `cart.ts`, `favorites.ts`, `catalog.ts`, `ui.ts`.
+  - `composables/` (`8`): `useAuth`, `useCart`, `useProducts`, `useDebounce`, `useFormValidation`, `useToast`, `useFavorites`, `useFirestoreData`.
+  - `middleware/` (`3`): `auth.ts`, `guest.ts`, `cart-not-empty.ts`.
+- **Veri Katmanı:**
+  - **Katalog API (`server-api/`):** Express + yerel JSON (`products.json`, `categories.json`, `collections.json`, `brands.json`, `banners.json`, `campaigns.json`, `stores.json`). `json-server` kullanılmaz.
+  - **Kullanıcı Verisi (`plugins/firebase.client.ts`, `firestore.rules`):** `users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`.
+- **Önemli Dosyalar:** `nuxt.config.ts` (`routeRules`: 8 SSR, 9 SSG, 12 CSR), `utils/navigationData.ts`, `components/molecules/MegaMenuPanel.vue`, `components/organisms/{AppHeader,AppFooter,ProductCard,ProductDetailGallery,BrandPillarsSection,ScentFinderModal,StoreLocatorList}.vue`, `tests/*.spec.ts`.
 
-- **Framework:** Nuxt 3 (`3.x`, Nuxt 4'e geçilmez; çalışan sürüm `3.21.11`, Nitro `2.14.0`, Vite `7.3.8`)
-- **UI & Script:** Vue 3 Composition API — tüm `.vue` dosyalarında yalnızca `<script setup lang="ts">` (Options API yasak)
-- **Tip Güvenliği:** TypeScript `strict: true`, `noImplicitAny: true`, `noUncheckedIndexedAccess: true` (açık `any`, `@ts-ignore`, `@ts-expect-error` yasak)
-- **Durum Yönetimi:** Pinia (`^3.0.1` + `@pinia/nuxt@^0.10.1`)
-- **Katalog API:** Öğrenci tarafından yazılan Express sunucusu (`server-api/`, port `3001`) + yerel `server-api/data/*.json` (`json-server` yasak)
-- **Kullanıcı Verisi:** Firebase Authentication + Cloud Firestore (`plugins/firebase.client.ts`, `firestore.rules`, `firestore.indexes.json`)
-- **Mimari:** Atomic Design ([Brad Frost Chapter 2](https://atomicdesign.bradfrost.com/chapter-2/))
-- **Test:** Vitest (`^3.1.1` / `3.2.7`) + `@vue/test-utils` + `supertest` + `happy-dom`
-- **Marka & Kapsam Kuralı:** Uygulamada **Atelier Botanica** marka adı korunur. `100 ürün / 10 kategori / 8 marka / 15 sayfa` değerleri yalnızca teknik asgari eşiktir; katalog 100 ürünle sınırlandırılmaz ve hedef sitenin tüm sayfa ve işlev kapsamı denetlenir.
-- **Etik, Görsel & Güvenlik:** Referans sitenin orijinal logo, ürün fotoğrafları ve metinleri doğrudan kopyalanmaz; **Atelier Botanica** marka adı korunarak özgün, yer tutucu veya uygun lisanslı görseller kullanılır (`proje_gereksinimleri.pdf` Bölüm 3). API scraping, Firebase güvenlik kurallarının gevşetilmesi ve gerçek ödeme entegrasyonu kesinlikle yasaktır.
-
----
-
-## 2. Asgari Sayısal Gereksinimler Durumu
-
-| Gereksinim | Asgari | Mevcut Durum |
-| :--- | :---: | :--- |
-| Sayfa (`pages/`) | 15 | **26/26 Tamamlandı** (8 SSR + 6 SSG + 12 CSR; `ui-preview.vue` hariç) + `error.vue` |
-| Template / Layout (`layouts/`) | 4 | **4/4 Tamamlandı** (`default`, `auth`, `checkout`, `account`) |
-| Atom (`components/atoms/`) | 15 | **16/16 Tamamlandı** |
-| Molecule (`components/molecules/`) | 12 | **14/14 Tamamlandı** (`MegaMenuPanel` dahil) |
-| Organism (`components/organisms/`) | 8 | **47/47 Tamamlandı** (`FindInStoreModal`, `GuestCheckoutForm` dahil) |
-| Pinia Store (`stores/`) | 5 | **5/5 Tamamlandı** (`auth`, `cart`, `favorites`, `catalog`, `ui`) |
-| Composable (`composables/`) | 6 | **8/8 Tamamlandı** (`useProducts`, `useCart`, `useAuth`, `useFavorites`, `useDebounce`, `useFormValidation`, `useToast`, `useFirestoreData`) |
-| Route Middleware (`middleware/`) | 3 | **3/3 Tamamlandı** (`auth`, `guest`, `cart-not-empty`) |
-| Dinamik / İç İçe Rota | 4 | **6/6 Tamamlandı** (`category/[slug]`, `product/[id]`, `collections/[slug]`, `brands/[slug]`, `order-confirmation/[id]`, `account/orders/[id]`) |
-| Express Endpoint | 12 | **15 katalog ucu + `/api/health` Tamamlandı** |
-| Firebase Koleksiyonu | 4 | **6/6 Tamamlandı** (`users`, `carts`, `orders`, `favorites`, `addresses`, `reviews`) |
-| Render Modu (`SSR / SSG / CSR`) | 6 / 4 / 2 | **8 / 6 / 12 Tamamlandı** (`nuxt.config.ts` `routeRules`) |
-| TypeScript Tip / Arayüz (`types/`) | 12 | **20/20 Tamamlandı** |
-| Responsive Kırılım | 3 | **3/3 Tamamlandı** (Mobil `375px`, Tablet `768px`, Masaüstü `1440px`) |
-| Form Doğrulaması | 4 form | **6 form Tamamlandı** (`AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal`) |
-| Git Commit Geçmişi | 50 | **42+ anlamlı yerel commit** (`main` dalı — artımlı devam ediyor) |
-| `AI-LOG.md` | 10 kayıt | **12 gerçek kayıt** (asgari 10 sağlandı) |
-
----
-
-## 3. Tamamlanan Fazlar, Önemli Teknik Değişiklikler ve Çözülen Hatalar
-
-- **Faz 0–3 (Analiz, İskelet, Express API, Atomic UI):** `atelierrebul.com.tr` envanteri, strict TypeScript + Nuxt 3 + Pinia, 15 Express katalog ucu (108 ürün, 12 kategori, 8 marka, 8 koleksiyon, 4 kampanya, 4 banner, 6 mağaza), 4 layout, 16 atom, 13 molecule ve ilk 18 organism tamamlandı.
-- **Faz 4 (Store'lar, Composable'lar, SSR + SSG, SEO):**
-  - 24 eksik katalog görsel referansı düzeltildi ve `public/` dosya varlığı testi eklendi.
-  - 5 Pinia store (sepet varyant/stok/adet doğrulamalarıyla), 7 composable, 6 modal/drawer için `utils/focusTrap.ts`, 8 SSR ve 6 SSG sayfası, URL query senkronizasyonu, `error.vue` ve Open Graph etiketleri tamamlandı.
-  - `.gitignore` `.env.*` ve `.data/` için sertleştirildi; `nuxt.config.ts` içinde `buildDir` (`.nuxt-build`) ayrıştırıldı.
-- **Faz 5 & Kapanış Düzeltmeleri (Firebase Auth/Firestore, Middleware, 12 CSR Sayfası):**
-  - `firebase@^13.5.1` kuruldu; Windows Uygulama Denetimi (`error: 4551`) nedeniyle `rollup` paketi resmi WebAssembly paketi `npm:@rollup/wasm-node@4.71.1` ile değiştirildi.
-  - `plugins/firebase.client.ts`, `firestore.rules` (şema alan listeleri + değişmez siparişler), `firestore.indexes.json` (3 composite index), idempotent `utils/cartMerge.ts`, çıkışta özel durum temizliği, `utils/orderStatus.ts` (Türkçe sipariş/kargo durumları), `utils/dateFormat.ts` (Türkçe tarih), `useFirestoreData.ts` (yorum oluşturma/güncelleme/silme dahil), 3 middleware ve 12 CSR sayfası tamamlandı.
-  - **Çözülen Kritik Hatalar:**
-    1. `AppImage.vue`: SSR'da erken yüklenen görsellerin `opacity: 0` kalması `onMounted` `img.complete` kontrolüyle çözüldü.
-    2. `firebase.client.ts` Deadlock: `appMountedPromise` beklemesi kaldırılarak `/account` ve `/account/favorites` Ctrl+F5 beyaz ekran sorunu giderildi.
-    3. `<Suspense>` Hidrasyon Uyumsuzluğu: `ProductCard.vue` ve `ProductDetailInfo.vue` içinde `isClientMounted` ile SSR/client ilk render eşitlendi (`AppIcon` `fill` mismatch giderildi); `cart`/`favorites` önbellekleri `uid` ile izole edildi.
-    4. Dinamik Rota Parametre Yarış Durumu: `[id].vue` ve `[slug].vue` sayfalarında rota çıkışında `route.params` `undefined` olduğunda tetiklenen `GET /api/products//related 404` ve `images[0]` hataları `ref` + `watch` korumasıyla çözüldü.
-    5. Demo + Firebase yorumları `id` tekilliğiyle birleştirildi, dinamik puan ve değerlendirme sayısı hesaplandı.
-- **Doğrulanan Manuel Tarayıcı Testleri:** İki farklı test kullanıcısıyla hydration, ürün görselleri, favori yönlendirmesi, profil, sepet, auth deadlock çözümü, sayfalar arası geçiş, kullanıcılar arası veri izolasyonu (`ORD-317225-8V2` siparişi dahil), yorum CRUD, dinamik puan/sayı, demo yorumların korunması ve Türkçe tarih formatı canlı tarayıcıda doğrulandı.
-
----
-
-## 4. Yeniden Çalıştırma Komutları ve Yapılandırma
-
+### Çalıştırma ve Doğrulama Komutları (Windows PowerShell)
 ```powershell
-# Terminal 1 — Yerel Express Katalog API (Sabit Port: 3001)
-npm.cmd run api
-
-# Terminal 2 — Nuxt 3 Ön Yüz (Sabit Port: 3000)
-npm.cmd run dev
-
-# Doğrulama ve Derleme Komutları
-npm.cmd test
-npm.cmd run typecheck
-npm.cmd run build
-npm.cmd run generate
+npm.cmd run api        # Terminal 1 — Express Katalog API (http://localhost:3001/api)
+npm.cmd run dev        # Terminal 2 — Nuxt 3 Ön Yüz (http://localhost:3000)
+npm.cmd test           # Vitest birim & veri bütünlüğü testleri (51 test)
+npm.cmd run typecheck  # Nuxt + server-api strict TypeScript kontrolü
+npm.cmd run build      # Production SSR build (.nuxt-build)
+npm.cmd run generate   # Statik SSG prerender (.output/public)
 ```
 
-- **Firebase Yapılandırması:** Yerel `.env` dosyasında `NUXT_PUBLIC_API_BASE_URL` ve 6 adet `NUXT_PUBLIC_FIREBASE_*` değişkeni tanımlıdır (şablon: `.env.example`; gizli değerler Git'e veya AI bağlamına konmaz).
+---
+
+## 2. Tamamlanan, Kısmen Tamamlanan ve Eksik Kalan Özellikler
+
+### A. Tamamlananlar (Çalışır ve Doğrulanmış)
+- **Çekirdek Teknik Altyapı (Faz 0–5):** 29 gerçek sayfa (`pages/`, `ui-preview.vue` hariç) + `error.vue`, 4 layout, 16 atom, 14+ molecule, 47+ organism, 5 Pinia store, 8 composable, 3 middleware, 16 Express katalog ucu + `/api/health`, Firebase Auth + Firestore (`6` koleksiyon, `firestore.rules`, `firestore.indexes.json`).
+- **Alışveriş & Kullanıcı Akışları (Faz 5.5):** Misafir ödeme akışı (`GuestCheckoutForm`), telefon & posta kodlu adres formu, kupon kodu (`BOTANICA10` vb.) + hediye paketi/notu hesaplaması, gelişmiş filtreleme & URL query senkronizasyonu, ürün detay akordeonları, `Mağazada Bul` modalı, galeri okları/sayacı/lightbox zoom modalı, `İmza Kokunu Bul` 3 adımlı modalı.
+- **Bilgi & Kurumsal Sayfalar:** `/stores` (12 mağaza, canlı arama, yol tarifi), `/about` (2 editoryal bölüm, 6 aşamalı `1895–2026` zaman çizelgesi), `/sustainability` (4 sütun + `%78 Daha Az Plastik`), `/faq` (3 iletişim kartı + canlı arama + 15 soru), `/shipping` (3 teslimat kademesi), `/corporate` (talep formu simülasyonu), `/campaigns`.
+- **Çapraz Kategori Galeri Düzeltmesi & Seçili Mega Menüler:** 355 ürünün tamamındaki şablon açıklamalar ve 264 üründeki çapraz kategori görsel sızıntıları temizlendi (`tests/catalog-data.spec.ts` regresyon testi eklendi). **`Kolonya 80°`** (7 link, `prod-029`, `prod-031`, `prod-032`, `prod-181`, `prod-175`, `kolonyali-mendil`) ve **`Parfüm`** (`orijinal-boy-parfumler`, `mini-boy-parfumler`, `indirimli-parfumler`, `signature-collection`, `collection-atelier`) mega menü ve katalog verileri referans siteye göre hizalandı.
+
+### B. Kısmen Tamamlananlar
+- **Mega Menü & Alt Kategori Doğrulaması:** 9 üst menüden yalnızca `Kolonya 80°` ve `Parfüm` derinlemesine denetlenip güncellendi; `Parfüm` altındaki 9 tekil ürün detay sayfası (`Golden Hour EDP` + 8 `Collection Atelier` ürünü) sunucu yeniden başlatması sonrası `HUB_WINDOW_REQUIRED` nedeniyle bireysel açılamadı. Diğer 7 üst menü/kategori henüz tek tek doğrulanmadı.
+- **Görsel Çeşitlilik & Yılbaşı/Tanıtım Görselleri:** 355 ürün hâlâ **16 temel stüdyo ürün fotoğrafı** (+ 4 detay kırpması) paylaşmaktadır. Ana sayfa Yılbaşı bannerı (`newyear-hero.svg`) ve 4 tanıtım kartı (`public/images/pillars/*.svg`) geçici/vektör SVG varlıklardır; fotorealistik görsel üretimi **HTTP 429 (`RESOURCE_EXHAUSTED`)** ve **HTTP 503 (`UNAVAILABLE: No capacity available for model gemini-nano-banana-3`)** hataları nedeniyle tamamlanamamıştır.
+- **Lighthouse Performansı:** Production build üzerinde Masaüstü **Perf 98**, Mobil **Perf 75** ölçülmüştür (Mobil `>= 80` hedefinin 5 puan altındadır; yeni revizyonlar sonrası tekrar ölçülmemiştir).
+
+### C. Eksik Kalanlar (Devredilen Açık Kalemler)
+1. **Diğer Ana Kategoriler, Alt Kategoriler ve Mega Menüler:** `Yılbaşı Özel`, `Hediyeler`, `Parfum Artisanal`, `Koleksiyonlar`, `Ev Dekorasyonu` ve `Banyo ve Vücut` menülerindeki bağlantıların hedef siteyle tek tek karşılaştırılması, eksik alt kategori/ürün içeriklerinin doğrulanması.
+2. **Ürün Kataloğundaki Doğrulanmamış Veriler:** `Kolonya 80°` ve `Parfüm` dışındaki alt kategorilere tıklandığında açılan sayfalardaki ürün isimleri, hacimler, fiyatlar ve açıklamaların referans kapsamıyla uyumluluğu.
+3. **Görsel Kalite & Özgün Ürün Fotoğrafları:** Görsel üretim kotası/kapasitesi (`HTTP 429` / `HTTP 503`) açıldığında veya uygun lisanslı varlıklar eklendiğinde 355 ürün arasındaki tekrarın azaltılması; `newyear-hero.svg` ve `pillars/*.svg` geçici SVG’lerinin yüksek kaliteli özgün/lisanslı fotoğraflarla değiştirilmesi ve ana sayfa/diğer sayfaların görsel kalitesinin yükseltilmesi.
+4. **Firebase Emulator Güvenlik Testleri:** Yerel ortamda `firebase-tools` / Java Emulator kurulumu olmadığı için otomatik kullanıcı izolasyonu güvenlik kuralı testleri çalıştırılmamıştır.
+5. **Kalan Regresyon Testleri & Mobil Lighthouse:** Güncellenen mega menüler, mobil performans (`>= 80`) ve kalan akışlar için ek E2E/Lighthouse doğrulamaları.
+6. **Teslim Paketleri (Kullanıcı):** En çok 2 sayfalık kısa rapor, 3–5 dakikalık yan yana demo videosu ve GitHub deposuna push.
 
 ---
 
-## 5. Gerçek Test Sonuçları (Faz 5 Kapanışı)
+## 3. Önceden Çözülen Kritik Hatalar (Tekrar Yaşanmaması İçin)
 
-- **`npm.cmd test` (Vitest):** **7 dosya, 50/50 test geçti** (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) ✅
-- **`npm.cmd run typecheck`:** `nuxt typecheck && tsc --noEmit -p server-api/tsconfig.json` — **0 hata** ✅
-- **`npm.cmd run build` & `npm.cmd run generate`:** Her ikisi de **exit code 0** ✅
-- **Yapılmamış Güvenlik Testi Notu:** Yerel makinede Java / Firebase CLI bulunmadığından **kapsamlı Firebase Emulator güvenlik kuralı testi çalıştırılmamıştır** (yalnızca Rules Playground ve iki test hesabıyla manuel UI doğrulaması yapılmıştır).
-
----
-
-## 6. Güncel Durum ve Teslim Öncesi Kalan Adımlar
-
-- **Tamamlanan Fazlar (Faz 0 – Faz 7 + Kapsam Tamamlama):**
-  - `FEATURE_PARITY_CHECKLIST.md` oluşturuldu; misafir ödeme akışı, telefon/posta kodlu adres formu, kupon/hediye paketi, hover mega menüler, gelişmiş filtreler, ürün detay galerisi/büyütme modalı, `İmza Kokunu Bul`, `/sustainability`, `/shipping`, `/corporate`, 12 mağazalı `/stores`, 6 aşamalı `/about` ve 15 sorulu `/faq` sayfaları tamamlandı.
-  - Katalog `355 ürün / 765 varyant / 30 kategori / 26 koleksiyon` kapsamına genişletildi ve tüm ürün açıklamalarından şablon ifadeler kaldırıldı.
-- **Teslim Öncesi Kalan Adımlar (Kullanıcı):**
-  1. `3–5` dakikalık demo videosu (hedef site ile yan yana karşılaştırma ve ana akışlar).
-  2. En çok `2` sayfalık kısa proje raporu.
-  3. GitHub deposuna push ve öğretim üyesine erişim verilmesi.
+1. **SSR `AppImage.vue` Görünmezlik Hatası:** SSR sonrası erken yüklenen görsellerin `opacity: 0` kalmaması için `onMounted` içinde `img.complete` kontrolü korunmalıdır.
+2. **Firebase Auth Deadlock (`/account`, `/account/favorites` Ctrl+F5):** `plugins/firebase.client.ts` içinde `appMountedPromise` beklenmemelidir; `syncWithFirestore` sonrası `markAuthReady` çağrısı korunmalıdır.
+3. **`<Suspense>` Hidrasyon Uyuşmazlığı & Önbellek İzolasyonu:** `ProductCard.vue`, `ProductDetailInfo.vue` ve `AppHeader.vue` içindeki istemciye özel ikon/rozet durumları `isClientMounted` / `<ClientOnly>` ile korunmalı, `cart`/`favorites` yerel önbellekleri `uid` ile izole edilmelidir.
+4. **Dinamik Rota `undefined` Parametre Yarış Durumu:** `[id].vue` ve `[slug].vue` sayfalarında rota çıkışında `route.params` `undefined` olduğunda oluşan `404` / `images[0]` hatalarını önleyen `ref` + `watch` korumaları kaldırılmamalıdır.
+5. **Favori Yönlendirmesi & Yorum Birleştirme:** Favoriler rotası `/account/favorites` olarak sabit kalmalı; demo + Firebase yorumları `id` tekilliğiyle birleştirilip dinamik ortalama puan hesaplaması korunmalıdır.
 
 ---
 
-## 7. Yeni Conversation Nasıl Başlamalı?
-1. `PROJECT_HANDOFF.md`, `AGENTS.md` ve `proje_gereksinimleri.pdf` okunarak bağlam yüklenir.
-2. Kod veya görsel güncellemesi yapılacaksa önce yerel Express (`3001`) ve Nuxt (`3000`) sunucularının güncel JSON verisiyle çalıştığı doğrulanır.
+## 4. Claude Code İçin Önceliklendirilmiş Başlangıç Görev Listesi
+
+- **P0 — Katalog & Mega Menü Kapsam Eşitlemesi:**
+  1. `Parfüm` mega menüsündeki kalan 9 tekil PDP’yi (`Golden Hour EDP` + 8 `Collection Atelier`) doğrula.
+  2. Sırayla `Yılbaşı Özel`, `Hediyeler`, `Parfum Artisanal`, `Koleksiyonlar`, `Ev Dekorasyonu` ve `Banyo ve Vücut` mega menülerini ve alt kategori sayfalarını referans siteyle karşılaştırıp `navigationData.ts`, `categories.json`, `collections.json` ve `products.json` verilerini hizala (mevcut `prod-*` ve `variant.id` değerlerini koruyarak).
+- **P1 — Görsel Kalite & Yılbaşı/Sayfa İyileştirmeleri:**
+  3. Görsel üretim servisi veya uygun lisanslı özgün görsellerle `newyear-hero.svg` ve `pillars/*.svg` varlıklarını fotoğraflarla değiştir; 355 ürün arasındaki görsel tekrarını azalt.
+  4. Ana sayfa ve alt sayfaların görsel boşluk, tipografi ve responsive kalitesini son kez cilala.
+- **P2 — Güvenlik, Performans & Teslim:**
+  5. Mümkünse Firebase Emulator ile kullanıcı izolasyon testlerini çalıştır.
+  6. Production build üzerinde Mobil Lighthouse (`>= 80`) ve son `typecheck` / `vitest` / `build` / `generate` doğrulamalarını tamamla.
+  7. Kısa rapor (≤ 2 sayfa), demo videosu (3–5 dk) ve GitHub push ile teslimi tamamla.

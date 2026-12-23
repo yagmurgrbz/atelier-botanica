@@ -27,7 +27,7 @@
 | 13 | TypeScript Tip / Arayüz | 12 | 20 | 27 | ✅ Tamamlandı | `types/*.ts` | 23 interface + 4 type; `npm run typecheck` 0 hata |
 | 14 | Responsive Kırılım | 3 | 3 | 3 | ✅ Tamamlandı | `assets/css/tokens.css`, `components/` | 375px, 768px, 1440px tarayıcıda incelendi |
 | 15 | Form Doğrulaması | 4 form | 5+ form | 6 form | ✅ Tamamlandı | `AuthForm`, `ForgotPasswordForm`, `ProfileForm`, `PaymentSimulationForm`, `ContactFormSection`, `AddressModal` | İstemci doğrulamaları aktif |
-| 16 | Git Commit Geçmişi | 50 | 50+ | 61+ | ✅ Tamamlandı | `.git/` | Faz 0–7 ve kapsam tamamlama yerel commitleri (`main` dalı) |
+| 16 | Git Commit Geçmişi | 50 | 50+ | 68+ | ✅ Tamamlandı | `.git/` | Faz 0–7, görsel düzeltmeler ve kategori hizalama commitleri (`main` dalı) |
 
 ---
 
@@ -40,7 +40,7 @@
 | 19 | Vue 3 `<script setup lang="ts">` zorunluluğu (Options API yok) | ✅ Tamamlandı | `components/`, `pages/`, `layouts/` | Script içeren tüm `.vue` dosyalarında `<script setup lang="ts">` doğrulandı (`layouts/default.vue` ve `layouts/auth.vue` yalnızca template+style) |
 | 20 | TypeScript `strict: true` ve sıfır açık `any` | ✅ Tamamlandı | `tsconfig.json`, `types/*.ts` | `nuxi typecheck` 0 hata |
 | 21 | Atomic Design yukarı yönlü bağımlılık kuralı | ✅ Tamamlandı | `AGENTS.md`, `components/`, `tests/atoms-molecules.spec.ts` | Atom/Molecule katman uyumu Vitest ile doğrulandı |
-| 22 | Express sunucusu (`json-server` yok, ≥100 ürün alt sınırı, ≥10 kategori, ≥8 marka/seri, ≥2 uçta filtre/sıralama/sayfalama; 100 ürün üst sınır değildir) | ✅ Tamamlandı | `server-api/` | 355 ürün (765 varyant), 30 kategori, 8 marka, 26 koleksiyon, 12 mağaza; Supertest ile doğrulandı |
+| 22 | Express sunucusu (`json-server` yok, ≥100 ürün alt sınırı, ≥10 kategori, ≥8 marka/seri, ≥2 uçta filtre/sıralama/sayfalama; 100 ürün üst sınır değildir) | ✅ Tamamlandı | `server-api/` | 355 ürün (742 varyant), 33 kategori, 8 marka, 27 koleksiyon, 12 mağaza; Supertest ile doğrulandı |
 | 23 | Standart tipli Express response ve tutarlı HTTP hata kodları + CORS + query doğrulama | ✅ Tamamlandı | `server-api/src/` | `ApiResponse<T>` / `PaginatedResponse<T>`, `400/404/500`, CORS doğrulandı |
 | 24 | Misafir sepeti (`localStorage`) + giriş sonrası Firestore sepet birleştirme | ✅ Doğrulandı | `stores/cart.ts`, `utils/cartMerge.ts` | Idempotent `mergeCartItems` + canlı test doğrulandı |
 | 25 | Firebase Auth initialization (`authReady`) & middleware yarış durumu önleme | ✅ Doğrulandı | `plugins/firebase.client.ts`, `stores/auth.ts`, `middleware/` | `syncWithFirestore` sonrası `markAuthReady` + önbellek |
@@ -70,7 +70,7 @@
 
 | # | Bonus Kalemi | Durum | İlgili Dosya Yolları | Doğrulama Sonucu |
 | :-: | :--- | :---: | :--- | :--- |
-| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | ✅ Tamamlandı | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 50/50 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
+| B1 | Birim testleri (Vitest) — her faz sonunda artımlı | ✅ Tamamlandı | `tests/*.spec.ts`, `vitest.config.ts` | 7 dosya, 51/51 test geçti (`smoke`, `catalog-data`, `cart-merge-auth-rules`, `ui-regressions`, `stores-composables`, `atoms-molecules`, `api`) |
 | B2 | Lighthouse performans skoru ≥ 80 | 🟡 Kısmen Sağlandı | `nuxt.config.ts`, `HeroCarousel.vue` | Production build: Masaüstü **Perf 98** (A11y 93, BP 100, SEO 100, CLS 0); Mobil **Perf 75** (CLS 0, FCP 1.4s, LCP 5.5s — 80 hedefinin 5 puan altında) |
 | B3 | Erişilebilirlik iyileştirmeleri (ARIA, klavye, kontrast) | ✅ Uygulandı (Faz 3) | `components/`, `assets/css/` | Escape kapatma, `role="dialog"`, `aria-modal`, `:focus-visible` eklendi |
 | B4 | Çoklu dil (`i18n`) *(Opsiyonel Faz 7)* | ⬜ Bekliyor | - | Opsiyonel |

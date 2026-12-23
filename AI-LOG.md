@@ -170,3 +170,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
   - `pages/index.vue`: Kapatılabilir (`×`) sağ kenar `İmza Kokunu Bul` sekmesi eklendi ve hero ok düğmesiyle çakışmaması için `top: 68%` konumuna alındı.
 - **Görsel Kota Durumu:** `image-generator` servisi `HTTP 503 UNAVAILABLE (No capacity available for model gemini-nano-banana-3)` döndürdüğü için ek fotorealistik görsel üretilemedi; mevcut 16 özgün stüdyo ürün görseli, 4 detay kırpması, 1 Yılbaşı SVG hero ve 4 tanıtım kartı SVG görseli korundu.
 - **Doğrulama:** `typecheck` (0 hata), `vitest run` (51/51), `nuxt build`, `nuxt generate` ve `1440px` / `768px` / `375px` tarayıcı testleri (14 ana/alt rota, mega menü hover, ürün zoom modalı, mobil çekmece, 12 mağaza) hatasız geçti.
+
+---
+
+### 2026-12-23 — Claude Code Devir Hazırlığı Kaydı
+- **Amaç:** Projeyi Claude Code'a devretmeden önce `proje_gereksinimleri.pdf` temel gereksinim kaynağını doğrulamak, tüm belgeleri gerçek kaynak kodu ve katalog sayımlarıyla (`355` ürün / `742` varyant / `33` kategori / `27` koleksiyon / `12` mağaza / `29` sayfa / `51/51` Vitest / `68` commit) senkronize etmek, çözülmüş kritik hataları ve açık kalan tüm teknik/görsel/katalog sorunlarını ayrıntılı biçimde devretmek.
+- **Devredilen Açık Kalemler:** `Kolonya 80°` ve `Parfüm` dışındaki mega menü ve alt kategorilerin referans siteyle tek tek hizalanması, `Parfüm` altındaki 9 tekil PDP'nin (`HUB_WINDOW_REQUIRED`) doğrulanması, 355 ürünün 16 temel stüdyo görseli + 4 detay kırpması paylaşmasının azaltılması, `newyear-hero.svg` ve `pillars/*.svg` geçici görsellerinin fotoğraflarla değiştirilmesi (`HTTP 429` / `HTTP 503` görsel üretim engelleri), Firebase Emulator güvenlik testleri, Mobil Lighthouse (`75` -> `>= 80`) iyileştirmesi ve teslim paketleri (kısa rapor, demo videosu, GitHub push).
+- **Kısıt Uyumu:** Uygulama kodu, ürün/varyant ID'leri, görseller ve geçmiş `AI-LOG.md` kayıtları değiştirilmedi; yalnızca devir dokümantasyonu güncellendi.
