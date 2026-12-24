@@ -221,7 +221,7 @@ Kullanım koşulları:
 
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
 - **Lighthouse:** 11 sayfada mobil 89–100 (`fa7a425`); diğer sayfalar ölçülmedi. Renk kontrastı, küçük dokunma hedefleri ve `/about` CLS 0,126 açık.
-- **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Depodaki güncel `firestore.rules` dosyasının canlıda yayınlanan sürümle aynı olduğu doğrulanmadı.
+- **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Proje sahibinin bildirimine göre canlıdaki kurallar güncel ve üç indeks `Enabled` (2026-12-24; ayrıca denetlenmedi).
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 - Kısa rapor (en çok 2 sayfa).

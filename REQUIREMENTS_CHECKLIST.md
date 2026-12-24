@@ -1,64 +1,78 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `72d68d8` (121. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `72d68d8` (121. commit); denetim anındaki son commit `c377914`
 
-Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
+## 1. Son Denetim (2026-12-24, kaynak kod `c377914`)
 
-## 1. Asgari Sayısal Gereksinimler
+Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulanamadı**. Sayılar kaynak dosyalardan betikle sayıldı; API ve SEO satırları çalışan yerel sunucuda denendi.
 
-| # | Gereksinim | Asgari | Mevcut | Durum |
-| :-: | :--- | :---: | :---: | :---: |
-| 1 | Sayfa | 15 | 34 | ✅ |
-| 2 | Layout | 4 | 4 | ✅ |
-| 3 | Atom | 15 | 16 | ✅ |
-| 4 | Molecule | 12 | 15 | ✅ |
-| 5 | Organism | 8 | 57 | ✅ |
-| 6 | Pinia store | 5 | 5 | ✅ |
-| 7 | Composable | 6 | 9 | ✅ |
-| 8 | Route middleware | 3 | 3 | ✅ |
-| 9 | Dinamik rota | 4 | 8 | ✅ |
-| 10 | Express ucu | 12 | 16 (+ health) | ✅ |
-| 11 | Firestore koleksiyonu | 4 | 6 | ✅ (Emulator) |
-| 12 | SSR / SSG / CSR | 6 / 4 / 2 | 12 / 10 / 12 | ✅ |
-| 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
-| 14 | Responsive kırılım | 3 | 3 | ✅ |
-| 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
-| 16 | Git commit | 50 | 120 (bu güncellemeyle) | ✅ |
-| 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
+### Asgari sayısal gereksinimler
 
-## 2. Mimari, Teknoloji ve Veri Kuralları
+| # | Gereksinim (asgari) | Mevcut ve kanıt | Durum |
+| :-: | :--- | :--- | :---: |
+| 1 | Sayfa (15) | 34 dosya, `pages/` (ayrıca geliştirme önizlemesi `ui-preview.vue`) | Karşılandı |
+| 2 | Layout (4) | `layouts/{default,auth,checkout,account}.vue`. Sayfalar `DefaultPageShell` (26) ve `AccountPageShell` (6) ile, ödeme `<NuxtLayout name="checkout">`, şifre sıfırlama `auth` ile kullanır | Karşılandı |
+| 3 | Atom (15) | 16, `components/atoms/`; 15'i kullanılıyor (`AppRadio` kullanılmıyor) | Karşılandı |
+| 4 | Molecule (12) | 15, `components/molecules/` | Karşılandı |
+| 5 | Organism (8) | 57, `components/organisms/`; `AccountNavSidebar` ve `StoryTimeline` kullanılmıyor | Karşılandı |
+| 6 | Pinia store (5; auth, cart, favorites, catalog, ui) | 5 dosya, `stores/`. **`catalog` hiçbir sayfa veya bileşende çağrılmıyor** | Kısmen |
+| 7 | Composable (6) | 9, `composables/`; hepsi kullanılıyor | Karşılandı |
+| 8 | Middleware (3) | `auth` (6 sayfa), `guest` (3), `cart-not-empty` (ödeme) | Karşılandı |
+| 9 | Dinamik / iç içe rota (4) | 8: `product/[id]`, `category/[slug]`, `collections/[slug]`, `brands/[slug]`, `blog/[slug]`, `info/[slug]`, `account/orders/[id]`, `order-confirmation/[id]` | Karşılandı |
+| 10 | Express ucu (12; 2'sinde filtre/sıralama/sayfalama) | 16 katalog + `/api/health`, `server-api/src/routes/catalogRoutes.ts`; `/products` ve `/search` denendi; 400/404 kodları ve CORS kısıtı doğrulandı | Karşılandı |
+| 11 | Firestore koleksiyonu (4) | 6: `users`, `carts`, `favorites`, `addresses`, `orders`, `reviews` | Karşılandı |
+| 12 | SSR / SSG / CSR (6 / 4 / 2) | 12 / 10 / 12, `nuxt.config.ts` `routeRules`; gerekçe README'de | Karşılandı |
+| 13 | TypeScript tip/arayüz (12) | 32 dışa aktarım, `types/` | Karşılandı |
+| 14 | Responsive kırılım (3) | 768 ve 1024 px ana kırılımlar; 375–1440 px taraması (`0c26810`) | Karşılandı |
+| 15 | Form doğrulaması (4 form) | `AuthPanels` (giriş, kayıt), `AddressModal`, `GuestCheckoutForm`, `PaymentSimulationForm`, `ForgotPasswordForm`, `ProfileForm`, `ContactFormSection`; `useFormValidation` | Karşılandı |
+| 16 | Git commit (50) | 123 (bu kayıtla); 122'nin 121'i `feat:`/`fix:`/`docs:` biçiminde; yazar adı hepsinde "Student Developer" | Karşılandı |
+| 17 | Ürün / kategori / marka (100 / 10 / 8) | 694 (1081 varyant) / 47 / 8, her markada en az 49 ürün, `server-api/data/` | Karşılandı |
 
-| # | Kural | Durum | Kanıt |
-| :-: | :--- | :---: | :--- |
-| 18 | Hedef site için öğretim üyesi onayı | ⚠️ | Kayıtlı teyit yok |
-| 19 | 8 marka / koleksiyon ayrımı yorumu | ⚠️ | `Brand` ve `Collection` ayrı modeller; teyit yok |
-| 20 | Yalnızca `<script setup lang="ts">` | ✅ | Kaynak taraması (2026-12-24) |
-| 21 | TypeScript strict, `any` ve `@ts-ignore` yok | ✅ | Tarama 0 eşleşme; typecheck exit 0 |
-| 22 | Atomic Design bağımlılık yönü | ✅ | `tests/atoms-molecules.spec.ts` |
-| 23 | Express (json-server yok), filtre/sıralama/sayfalama | ✅ | `tests/api.spec.ts`, `tests/facets.spec.ts` |
-| 24 | Tipli yanıt, hata kodları, CORS, query doğrulama | ✅ | `tests/api.spec.ts` |
-| 25 | Misafir sepeti + girişte Firestore birleştirme | ✅ | `tests/cart-merge-auth-rules.spec.ts` |
-| 26 | Auth hazır olma ve middleware | ✅ | Emulator ile tarayıcıda giriş/yenileme akışları |
-| 27 | Firestore güvenlik kuralları | 🟡 | Emulator 102/102; canlıda güncel kuralların yayınlandığı doğrulanmadı |
-| 28 | Gizli anahtarlar repoda yok | ✅ | `.gitignore` `.env*`; yalnızca `.env.example` izleniyor |
-| 29 | SEO meta + loading/error/empty | 🟡 | Lighthouse SEO 100 (3 sayfa); 34 sayfa tek tek yeniden denetlenmedi |
-| 30 | `build` / `generate` hatasız | ✅ | 2026-12-24 |
-| 31 | Sıfır hidrasyon hatası | 🟡 | Son toplu tarayıcı denetimi 2026-12-23; sonraki sayfalar toplu denetlenmedi |
-| 32 | Telifli içerik ve scraping yok | ✅ | README "Görsel Kaynakları" |
+### Mimari, teknoloji ve davranış kuralları
 
-## 3. Dokümantasyon ve Teslim
+| # | Kural | Kanıt | Durum |
+| :-: | :--- | :--- | :---: |
+| 18 | `<script setup lang="ts">`, Options API yok | Tarama 0 aykırı dosya (`layouts/default.vue` ve `auth.vue` yalnızca şablon) | Karşılandı |
+| 19 | `strict: true`, açık `any` yok | `tsconfig.json`, `nuxt.config.ts`; `any` ve `@ts-ignore` 0; typecheck exit 0 | Karşılandı |
+| 20 | Atom: bağımlılık, store, API yok | 16 atomun hiçbirinde yok | Karşılandı |
+| 21 | Molecule: atomlardan oluşur, store yok, organism yok | Store/API/organism yok. `MegaMenuPanel` ve `VariantSelector` atom kullanmıyor; `CartItemRow` başka bir molecule (`QuantitySelector`) içeriyor | Kısmen |
+| 22 | Template veri çekmez; sayfa veriyi `useAsyncData` ile çeker | Layout'larda store/fetch yok; `AppHeader` ve `LeaveSuggestions` composable ile veri çeker (organism'e izinli) | Karşılandı |
+| 23 | Vue Router: sayfa geçişleri (Bölüm 2) | Sayfa veya layout geçişi tanımlı değil | Karşılanmadı |
+| 24 | Herkese açık sayfalarda başlık, açıklama, Open Graph | 22 herkese açık adreste dört etiket de var. `/ui-preview` yalnızca başlık taşıyor | Karşılandı |
+| 25 | Yükleme, hata, boş durum | Veri çeken sayfalarda üç durum da kodda var (kaynak taraması; her durum tek tek tetiklenmedi) | Karşılandı |
+| 26 | Hidrasyon hatası yok | 140 adres taraması (`0c26810`); sonrasında uygulama kodu değişmedi | Karşılandı |
+| 27 | `build` / `generate` hatasız | 2026-12-24, temiz klon | Karşılandı |
+| 28 | Firebase Auth + Firestore, `*.client.ts`, güvenlik kuralları | `plugins/firebase.client.ts`, `firestore.rules`; Emulator 102/102 (`0c26810`); canlı akışlar ve kuralların güncelliği proje sahibinin bildirimi | Karşılandı |
+| 29 | Gizli anahtar repoda ve geçmişte yok | Tüm Git nesneleri tarandı: API anahtarı, özel anahtar, servis hesabı, jeton yok; yalnızca herkese açık proje kimliği bir belgede geçiyor | Karşılandı |
+| 30 | `.env.example`, iki komutla çalışma | `npm run api`, `npm run dev` | Karşılandı |
 
-| # | Gereksinim | Durum | Not |
-| :-: | :--- | :---: | :--- |
-| 33 | `AGENTS.md` | ✅ | 8. bölümde doküman güncelliği kuralı |
-| 34 | `AI-LOG.md` (≥10 kayıt) | ✅ | 40'tan fazla kayıt |
-| 35 | `README.md` | ✅ | 2026-12-24 |
-| 36 | Temiz `npm install` | ✅ | 2026-12-24, `72d68d8`, Windows 11: clone, install, test 108/108, build, generate, çalıştırma |
-| 37 | Kapsam denetimi | 🟡 | `FEATURE_PARITY_CHECKLIST.md` |
-| 38 | Demo videosu | ⬜ | |
-| 39 | Kısa rapor | ⬜ | |
+### Zorunlu sayfa ve pencereler
 
-## 4. Bonus
+| Grup | Kanıt | Durum |
+| :--- | :--- | :---: |
+| Alışveriş, satın alma, kimlik, hesap, bilgilendirme | `pages/`; ayrıntı README sayfa tablosunda | Karşılandı |
+| 404 ve genel hata | `error.vue` | Karşılandı |
+| Modal / çekmece | `MiniCartDrawer`, `MobileMenuDrawer`, `FilterDrawer`, `AddressModal`, `AuthModal`, `QuickViewModal`, `ToastContainer` | Karşılandı |
+| Hedef siteye birebir benzerlik ve tüm sayfaları | `FEATURE_PARITY_CHECKLIST.md`; giriş gerektiren referans sayfaları karşılaştırılmadı | Doğrulanamadı |
+| Telifli içerik kopyalanmaması, scraping yok | README "Görsel Kaynakları", AI-LOG (beyana dayalı) | Karşılandı |
+
+## 2. Yapay Zekâ, Dokümantasyon ve Teslim
+
+| # | Gereksinim | Kanıt / not | Durum |
+| :-: | :--- | :--- | :---: |
+| 31 | `AGENTS.md` | Yığın, Atomic Design, isimlendirme, TypeScript, yasaklar | Karşılandı |
+| 32 | `AI-LOG.md` (≥ 10 kayıt: araç, istem, değerlendirme, düzeltme) | 40'tan fazla tarihli kayıt | Karşılandı |
+| 33 | `README.md` | Hedef ve gerekçe, kurulum, klasör yapısı, render tablosu, sayfa listesi, eksikler | Karşılandı |
+| 34 | Temiz `npm install` | Windows 11 klonu (`72d68d8`); macOS/Linux denenmedi | Karşılandı |
+| 35 | En az 1 test kullanıcısı ve örnek sipariş | Depoda veya teslimde hazır bir test hesabı bilgisi yok. Canlı projedeki hesap ve siparişler denetlenmedi | Kısmen |
+| 36 | Kısa rapor (≤ 2 sayfa) | Henüz yazılmadı | Karşılanmadı |
+| 37 | Demo videosu (güncel süre 7 dk 30 sn) | Henüz çekilmedi | Karşılanmadı |
+| 38 | Git deposu bağlantısı, hocaya açık | Uzak depo tanımlı; push yapılmadı, erişim denetlenmedi | Karşılanmadı |
+| 39 | Hedef site için öğretim üyesi onayı | Kayıt yok; proje sahibi doğrulamalı | Doğrulanamadı |
+| 40 | 8 marka / koleksiyon yorumu | `Brand` ve `Collection` ayrı modeller; teyit yok | Doğrulanamadı |
+| 41 | Projeyi sözlü savunabilme | Proje sahibine ait | Doğrulanamadı |
+
+## 3. Bonus
 
 | Kalem | Durum | Sonuç |
 | :--- | :---: | :--- |
@@ -67,7 +81,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | Erişilebilirlik | 🟡 | Lighthouse 93–100 (11 sayfa); renk kontrastı ve dokunma hedefi açık; elle tam denetim yok |
 | i18n, karanlık tema, deploy | ⬜ | Yapılmadı |
 
-## 5. Ölçüm Ayrıntıları
+## 4. Ölçüm Ayrıntıları
 
 | Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
@@ -96,7 +110,7 @@ Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `lo
 
 **Mobil performans hedefi (≥ 80) ölçülen 11 sayfanın tamamında sağlanıyor (89–100); performans için kod değiştirilmedi.** Kalan sayfalar ölçülmedi; yayındaki sunucuda ve başka bilgisayarda sonuç değişebilir. 100'ün altındaki erişilebilirlik puanlarının nedeni renk kontrastı ve (ana sayfa, ürün) küçük dokunma hedefleridir. `/about` mobilde yerleşim kayması (CLS) 0,126'dır (boyutu belirtilmemiş alıntı görseli). Bu ikisi tasarımı etkileyeceği için değiştirilmedi.
 
-## 6. Görsel Kaynakları ve Kullanım Koşulları
+## 5. Görsel Kaynakları ve Kullanım Koşulları
 
 | Klasör (`public/images/`) | Adet | Kaynak |
 | :--- | :---: | :--- |

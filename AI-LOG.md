@@ -424,3 +424,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Gerçek `git clone` üzerinde: `npm install` 851 paket, `package-lock.json` değişmedi, `npm test` 108/108, typecheck, build, generate, preview, API ve dev sunucusu `.env` olmadan çalıştı. Veri ve kaynakta başvurulan görseller tam; harf duyarlılığı kaynaklı yol hatası yok. Emulator kurulum için gerekmiyor.
 - README kurulum bölümü yenilendi: Node `>= 24.12` (Firebase paketlerinin bildirdiği alt sınır), üç işletim sistemi için komutlar, Firebase proje kurulum adımları.
 - Denenmedi: macOS/Linux, Node 20/22, npm 12, yeni bir Firebase projesiyle README adımları. Firestore Emulator testleri ve kapsamlı tarama istek gereği yinelenmedi.
+
+## 2026-12-24 — Teslim hazırlığı: gereksinim denetimi (Claude Code)
+
+- İstem (özet): PDF'e göre her zorunlu gereksinimi koddan doğrula; hocanın kendi Firebase projesi açmadan deneyebileceği güvenli bir teslim çözümü öner; `.git` geçmişinde gizli bilgi ara; kural ve büyük kod değişikliği yapma.
+- Sonuç: sayısal alt sınırlar karşılanıyor. Açıklar: `catalog` store kullanılmıyor, sayfa geçişi yok, test hesabı/örnek sipariş teslimde yok, rapor–video–GitHub bekliyor. Uygulama kodu değiştirilmedi.
+- İlk betik layout'ların kullanılmadığını düşündürdü; sayfa kabukları okununca dördünün de kullanıldığı görüldü.
+- Geçmiş taraması: `.env` değerleri yalnızca betiğin belleğinde karşılaştırıldı, hiçbir değer yazdırılmadı.

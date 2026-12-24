@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `72d68d8` (121. commit); bu doküman güncellemesiyle 122. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `72d68d8` (121. commit); bu doküman güncellemesiyle 123. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -75,7 +75,7 @@ Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `lo
 ### Kısmen Tamamlanan
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
 - **Lighthouse:** 11 sayfada mobil 89–100 (`fa7a425`); diğer sayfalar ölçülmedi. Renk kontrastı, küçük dokunma hedefleri ve `/about` CLS 0,126 açık.
-- **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Depodaki güncel `firestore.rules` dosyasının canlıda yayınlanan sürümle aynı olduğu doğrulanmadı.
+- **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Proje sahibinin bildirimine göre canlıdaki kurallar güncel ve üç indeks `Enabled` (2026-12-24; ayrıca denetlenmedi).
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 
@@ -117,7 +117,7 @@ npm.cmd run generate
 1. Proje sahibinin onayıyla: gereksinim denetimi, dokümantasyon, kısa rapor, video anlatım metni.
 2. Teslim paketi (video çekilip GitHub’a yüklendikten sonra; aşağıdaki teslim yapısı).
 3. Teslim hazırlığı: kısa rapor (en çok 2 sayfa), demo videosu, onayla GitHub push.
-4. Proje sahibi: şifre sıfırlama e-postasını denemek, canlıdaki `firestore.rules` sürümünü karşılaştırmak.
+4. Proje sahibi: şifre sıfırlama e-postasını denemek.
 
 ## Teslim Yapısı (öğretim üyesinin 22 Aralık açıklaması; henüz oluşturulmadı)
 
@@ -131,7 +131,15 @@ Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yük
 - Dış ZIP'ten çıkan klasörün adı `Isim_Soyisim_Numara` olmalıdır.
 - Kaynak ZIP'e girmeyecekler: `node_modules`, `.nuxt`, `.nuxt-build`, `.output`, `dist`, `.data`, `*.log` ve gizli bilgiler (`.env`).
 - `.git` klasörü dahil edilmelidir: bir birim testi `git ls-files` kullanır ve commit geçmişi görünür.
-- Karar bekliyor: öğretim üyesinin giriş/sipariş akışını deneyebilmesi için Firebase web yapılandırmasının nasıl verileceği.
+- **Önerilen, onay bekliyor:** öğretim üyesi kendi Firebase projesini açmasın diye kaynak ZIP'e yalnızca `NUXT_PUBLIC_*`, `API_PORT` ve `CORS_ORIGIN` satırlarını içeren `.env` konur (Git'e eklenmez). Web yapılandırması tarayıcıya zaten gönderilen herkese açık tanımlayıcılardır; erişimi Auth ve `firestore.rules` sınırlar. Servis hesabı anahtarı konmaz. Aynı ZIP'e, yalnızca bu teslim için açılan test hesabının bilgileri (`TEST-HESABI.txt`, Git dışında) eklenir.
+- Git geçmişi tarandı (2026-12-24, `c377914`): gizli anahtar yok. Depo değişirse teslimden önce yeniden taranır.
+
+### Denetimde açık kalanlar (onay bekliyor)
+
+1. `catalog` store kullanılmıyor.
+2. Sayfa geçişi tanımlı değil.
+3. Test hesabı ve örnek sipariş teslimde yok.
+4. Küçükler: üç kullanılmayan bileşen, üç molecule'ün katman sapması, `nuxt.config.ts` içindeki eski "6 SSG" yorumu (gerçek: 10), herkese açık `/ui-preview`.
 
 ## Liste sayfaları (2026-12-24)
 
