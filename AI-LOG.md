@@ -337,3 +337,8 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Gözlem: yerel Emulator'da yeni üyenin ilk adres kaydı 40–50 sn sürdü (eski oturum ayarıyla da aynı; istek hemen gidiyor, yanıt geç dönüyor). Canlı Firebase'de denenmedi.
 - PDF denetimi: herkese açık 8 sayfada eksik Open Graph etiketleri eklendi (`3968c09`). `npm test` 80/80, `test:rules` 102/102, typecheck, build, generate exit 0.
 - Açık kalanlar: canlı Firebase'de test kullanıcısı ve örnek sipariş; temiz `npm install` denemesi bu turda yinelenmedi; rapor ve demo videosu.
+
+## 2026-12-24 — Örnek marka adı
+
+- Proje sahibinin onayıyla "Maison Rebul (Örnek)" markası "Atelier Botanica (Örnek)" oldu (slug `atelier-botanica`, 301 ürün). Ürün ve varyant kimlikleri değişmedi.
+- `npm test` 80/80, typecheck, build, generate exit 0 (`1809ce6`). Kural testleri yinelenmedi (kurallar değişmedi).

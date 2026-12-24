@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `3968c09` (102. commit); bu doküman güncellemesiyle 103. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `1809ce6` (104. commit); bu doküman güncellemesiyle 105. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,7 +36,7 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `3968c09`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `1809ce6`) |
 | :--- | :--- |
 | `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |

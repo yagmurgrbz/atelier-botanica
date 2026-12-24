@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `3968c09` (102. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `1809ce6` (104. commit)
 
 Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
 
@@ -23,7 +23,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
 | 14 | Responsive kırılım | 3 | 3 | ✅ |
 | 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
-| 16 | Git commit | 50 | 103 (bu güncellemeyle) | ✅ |
+| 16 | Git commit | 50 | 105 (bu güncellemeyle) | ✅ |
 | 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
 
 ## 2. Mimari, Teknoloji ve Veri Kuralları
@@ -69,7 +69,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 
 ## 5. Ölçüm Ayrıntıları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `3968c09`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `1809ce6`) |
 | :--- | :--- |
 | `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
