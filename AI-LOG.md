@@ -364,3 +364,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Yavaş test: süre koku ailesi filtresinin her üründe Türkçe harf dönüşümü yapmasındandı (sorgu başına 86 ms'nin 75'i). Bilinen adlar doğrudan karşılaştırılıyor; sorgu 11 ms, ilgili test 28 ms. Zaman aşımı sınırı değiştirilmedi.
 - Bir önceki turda eklenen `tests/listings.spec.ts` yeni isteğe göre yeniden yazıldı (gizlenen ürün olmaması, sayfalama/adet tutarlılığı, kurallar). Diğer testler değişmedi.
 - Kontroller (`49d8e32`): `npm test` 85/85, `test:rules` 102/102, typecheck, build, generate exit 0; 51 liste adresi 375/768/1440 px'te sorunsuz; yerel Emulator akışı 17/17 (ayrı deneme portlarında; adres kaydının geri gelmesi 39 sn sürdü). Canlı Firebase ve Lighthouse denenmedi.
+
+## 2026-12-24 — Kupon ve hediye bilgisinde oturum izolasyonu
+
+- Proje sahibinin elle testte bulduğu hata: çıkışta sepet boşalıyor, kupon ve hediye notu misafirde kalıyordu.
+- Kök neden: `resetPrivateState` yalnızca ürünleri temizliyordu; kupon, hediye paketi ve not hem bellekte hem tek bir `ar_cart_extras` kaydında sahipsiz duruyordu.
+- Düzeltme: çıkışta bellek ve kayıt silinir; kayda sahibinin uid'i (misafirde `null`) yazılır. Başka hesaba veya misafire uygulanmaz; misafirin girdiği bilgiler girişte sepetle birlikte taşınır. Sahibi yazılmamış eski kayıtlar bir kez yok sayılır. Firebase kuralları değişmedi.
+- `tests/cart-session-isolation.spec.ts` (5 test; düzeltmeden önce 4'ü başarısızdı). `npm test` 90/90, typecheck, build, generate exit 0 (`4e3a269`). Yerel Emulator'da tarayıcı senaryoları 9/9: yenileme, misafirden üyeliğe geçiş, çıkış, hesap değiştirme, oturum kaybı. Canlı Firebase denenmedi; kural testleri yinelenmedi.
