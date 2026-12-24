@@ -329,3 +329,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Firebase oturumu `initializeAuth` ile açılır pencere desteği olmadan başlatılıyor (yalnızca e-posta/şifre kullanılıyor). Sosyal giriş eklenirse `popupRedirectResolver` gerekir.
 - Firebase Emulator'da deneme: kayıt, yenilemede oturumun korunması, çıkışta sepetin boşalması, yeniden girişte geri gelmesi. Gerçek Firebase'e dokunulmadı.
 - `npm test` 80/80, `test:rules` 102/102, typecheck, build, generate exit 0 (`840f413`). Lighthouse mobil ortanca: ana sayfa 84, kategori 94, ürün 81.
+
+## 2026-12-24 — Paket 6: sayfa taraması, alışveriş akışları, PDF denetimi
+
+- 29 adres 375/768/1440 genişlikte tarandı: taşma, kırık görsel ve konsol hatası yok; yalnızca olmayan adresler beklenen 404'ü verdi.
+- Firebase Emulator'da otomatik deneme (17/17): misafir siparişi; üye A kaydı, adres, sipariş; çıkış; üye B'nin A'nın sepet, favori, sipariş ve adresini görememesi; A'nın verilerinin geri gelmesi; 82 iç bağlantı.
+- Gözlem: yerel Emulator'da yeni üyenin ilk adres kaydı 40–50 sn sürdü (eski oturum ayarıyla da aynı; istek hemen gidiyor, yanıt geç dönüyor). Canlı Firebase'de denenmedi.
+- PDF denetimi: herkese açık 8 sayfada eksik Open Graph etiketleri eklendi (`3968c09`). `npm test` 80/80, `test:rules` 102/102, typecheck, build, generate exit 0.
+- Açık kalanlar: canlı Firebase'de test kullanıcısı ve örnek sipariş; temiz `npm install` denemesi bu turda yinelenmedi; rapor ve demo videosu.

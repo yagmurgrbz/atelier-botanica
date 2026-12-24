@@ -4,7 +4,7 @@
 **Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
 **Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
-**Son Güncelleme:** 2026-12-24 (son kod commit'i `840f413`, 100. commit)
+**Son Güncelleme:** 2026-12-24 (son kod commit'i `3968c09`, 102. commit)
 
 > **Not:** Bu dosya canlı takip belgesidir. Her yeni adımda tamamlanan maddeler `[x]` olarak işaretlenir ve en alttaki **Yapılan İşlemler Günlüğü** bölümüne kayıt eklenir. Kodlama Faz 1'den itibaren **kullanıcı onayı alındıktan sonra** başlatılacaktır.
 
@@ -287,7 +287,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 
 ### Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `840f413`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `3968c09`) |
 | :--- | :--- |
 | `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |

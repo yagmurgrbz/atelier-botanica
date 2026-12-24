@@ -155,7 +155,7 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ## Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `840f413`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `3968c09`) |
 | :--- | :--- |
 | `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
