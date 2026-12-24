@@ -153,21 +153,44 @@ export interface StoredCartExtras {
   couponCode: string
   giftWrap: boolean
   giftNote: string
+  /** Bilgiyi giren oturum: üyenin uid'i, misafir için null. */
+  ownerUid: string | null
 }
 
-export function readCartExtrasFromStorage(): StoredCartExtras {
-  if (!import.meta.client) return { couponCode: '', giftWrap: false, giftNote: '' }
+const EMPTY_CART_EXTRAS: StoredCartExtras = { couponCode: '', giftWrap: false, giftNote: '', ownerUid: null }
+
+/** Sahibi belli olmayan (eski biçim) veya bozuk kayıt boş sayılır. */
+export function parseCartExtras(raw: unknown): StoredCartExtras {
+  if (typeof raw !== 'string') return { ...EMPTY_CART_EXTRAS }
   try {
-    const raw = window.localStorage.getItem(CART_EXTRAS_KEY)
-    if (!raw) return { couponCode: '', giftWrap: false, giftNote: '' }
     const parsed = JSON.parse(raw) as Partial<StoredCartExtras>
+    if (parsed.ownerUid !== null && typeof parsed.ownerUid !== 'string') return { ...EMPTY_CART_EXTRAS }
     return {
       couponCode: typeof parsed.couponCode === 'string' ? parsed.couponCode : '',
       giftWrap: Boolean(parsed.giftWrap),
-      giftNote: typeof parsed.giftNote === 'string' ? parsed.giftNote : ''
+      giftNote: typeof parsed.giftNote === 'string' ? parsed.giftNote : '',
+      ownerUid: parsed.ownerUid
     }
   } catch {
-    return { couponCode: '', giftWrap: false, giftNote: '' }
+    return { ...EMPTY_CART_EXTRAS }
+  }
+}
+
+export function readCartExtrasFromStorage(): StoredCartExtras {
+  if (!import.meta.client) return { ...EMPTY_CART_EXTRAS }
+  try {
+    return parseCartExtras(window.localStorage.getItem(CART_EXTRAS_KEY))
+  } catch {
+    return { ...EMPTY_CART_EXTRAS }
+  }
+}
+
+export function clearCartExtrasStorage(): void {
+  if (!import.meta.client) return
+  try {
+    window.localStorage.removeItem(CART_EXTRAS_KEY)
+  } catch {
+    // yoksay
   }
 }
 

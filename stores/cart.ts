@@ -5,10 +5,12 @@ import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore'
 import type { CartItem, Product } from '~/types'
 import { mergeCartItems } from '~/utils/cartMerge'
 import {
+  clearCartExtrasStorage,
   computeCartTotals,
   readCartExtrasFromStorage,
   validateCoupon,
-  writeCartExtrasToStorage
+  writeCartExtrasToStorage,
+  type StoredCartExtras
 } from '~/utils/cartExtras'
 
 const GUEST_CART_KEY = 'ar_guest_cart'
@@ -176,10 +178,31 @@ export const useCartStore = defineStore('cart', () => {
     hydrated.value = true
     const guest = readGuestCartFromStorage()
     items.value = guest.length > 0 ? guest : readCloudCacheFromStorage()
+    // Üyeye ait kayıt, oturum doğrulanana kadar (syncWithFirestore) uygulanmaz.
     const extras = readCartExtrasFromStorage()
+    if (extras.ownerUid === null) setExtras(extras)
+  }
+
+  function setExtras(extras: Pick<StoredCartExtras, 'couponCode' | 'giftWrap' | 'giftNote'>): void {
     couponCode.value = extras.couponCode
     giftWrap.value = extras.giftWrap
     giftNote.value = extras.giftNote
+  }
+
+  function clearExtras(): void {
+    setExtras({ couponCode: '', giftWrap: false, giftNote: '' })
+  }
+
+  /** Misafirin bilgileri giriş yapan üyeye geçer; başka üyenin bilgileri silinir. */
+  function adoptExtras(uid: string): void {
+    const extras = readCartExtrasFromStorage()
+    if (extras.ownerUid === null || extras.ownerUid === uid) {
+      setExtras(extras)
+      persistExtras()
+    } else {
+      clearExtras()
+      clearCartExtrasStorage()
+    }
   }
 
   async function syncWithFirestore(uid: string, db: Firestore): Promise<void> {
@@ -187,6 +210,7 @@ export const useCartStore = defineStore('cart', () => {
     activeDb = db
     syncedUid.value = uid
     mergedForUid.value = uid
+    adoptExtras(uid)
 
     const guestItems = readGuestCartFromStorage()
     clearGuestStorage()
@@ -220,8 +244,10 @@ export const useCartStore = defineStore('cart', () => {
     mergedForUid.value = null
     activeDb = null
     hydrated.value = false
+    clearExtras()
     clearGuestStorage()
     clearCloudCache()
+    clearCartExtrasStorage()
   }
 
   function addItem(product: Product, variantId?: string, quantity = 1): CartActionResult {
@@ -342,7 +368,8 @@ export const useCartStore = defineStore('cart', () => {
     writeCartExtrasToStorage({
       couponCode: couponCode.value,
       giftWrap: giftWrap.value,
-      giftNote: giftNote.value
+      giftNote: giftNote.value,
+      ownerUid: syncedUid.value
     })
   }
 
