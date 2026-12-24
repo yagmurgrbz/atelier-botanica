@@ -82,3 +82,14 @@ Kurallar:
 - `AI-LOG.md` içindeki geçmiş kayıtlar silinmez ve değiştirilmez; yeni çalışmalar için tarihli kayıt eklenir.
 - Doğrulanmamış hiçbir işlem tamamlanmış olarak işaretlenmez; tekrar ölçülmeyen sonuç eski tarihiyle yazılır.
 - Yalnızca yerel commit oluşturulur; GitHub push veya deploy proje sahibinin onayı olmadan yapılmaz.
+
+## 9. Sunucu Yönetimi (geliştirme ve test aşamalarında)
+
+Express API ve Nuxt sunucularını kodlama ajanı yönetir:
+
+- API `npm.cmd run api` (port `3001`), Nuxt `npm.cmd run dev` (port `3000`) ile çalıştırılır.
+- Gerektiğinde ilgili sunucu güvenli şekilde yeniden başlatılır: önce portu kullanan sürecin bu projeye ait olduğu doğrulanır, yalnızca o süreç durdurulur.
+- `3000` ve `3001` portlarında çakışma olmamalıdır; başlatmadan önce portlar denetlenir, başka porta geçilmez.
+- Testlerden önce iki sunucunun güncel kod ve verilerle çalıştığı doğrulanır (API verisi değiştiyse API yeniden başlatılır).
+- Testler bitince proje sahibinin tarayıcıdan kontrol edebilmesi için iki sunucu açık bırakılır.
+- Sunucu yönetimi GitHub push veya deploy yetkisi vermez.
