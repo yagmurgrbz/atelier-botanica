@@ -242,7 +242,7 @@ describe('UI & Review Regressions', () => {
       subtitle: 'Test',
       description: 'Test açıklama',
       categorySlug: 'parfum',
-      brandSlug: 'maison-rebul',
+      brandSlug: 'atelier-botanica',
       collectionSlug: 'istanbul',
       scentFamily: 'Oryantal',
       scentNotes: { top: ['Bergamot'], heart: ['Tarçın'], base: ['Amber'] },

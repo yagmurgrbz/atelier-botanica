@@ -1,11 +1,11 @@
 [
   {
     "id": "brand-1",
-    "slug": "maison-rebul",
-    "name": "Maison Rebul (Örnek)",
+    "slug": "atelier-botanica",
+    "name": "Atelier Botanica (Örnek)",
     "description": "Klasik eczacılık mirası imza formüller.",
     "originCountry": "Türkiye",
-    "logoText": "MAISON REBUL"
+    "logoText": "ATELIER BOTANICA"
   },
   {
     "id": "brand-2",

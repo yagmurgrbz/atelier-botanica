@@ -72,7 +72,7 @@ describe('Express Catalog API Integration Tests', () => {
       '/api/categories',
       '/api/categories/parfum',
       '/api/brands',
-      '/api/brands/maison-rebul',
+      '/api/brands/atelier-botanica',
       '/api/collections',
       '/api/collections/istanbul',
       '/api/campaigns',
