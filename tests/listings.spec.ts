@@ -1,45 +1,77 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest'
-import listings from '../server-api/data/listings.json'
-import products from '../server-api/data/products.json'
-import { queryProducts } from '../server-api/src/services/catalogService'
+import curatedData from '../server-api/data/listings.json'
+import productsData from '../server-api/data/products.json'
+import categoriesData from '../server-api/data/categories.json'
+import collectionsData from '../server-api/data/collections.json'
+import { queryProducts, getAllCategories } from '../server-api/src/services/catalogService'
+import { parseProductQuery } from '../server-api/src/utils/queryParser'
 import { pageItems } from '../utils/pageItems'
+import type { Product } from '../types'
 
-// Referans sitedeki liste sayfalarının ürün adetleri (2026-12-24).
-const EXPECTED = {
-  categories: {"kadin-parfum":45,"erkek-parfum":27,"unisex-parfum":46,"seyahat-boylari":4,"kolonyali-mendil":6,"cubuklu-oda-kokusu":38,"oda-spreyi":8,"mumlar":45,"dev-mumlar":13,"ev-aksesuarlari":3,"sivi-sabun":24,"sivi-sabun-refill":6,"el-vucut-bakimi":18,"el-kremleri":10,"dus-jelleri":19,"sac-vucut-misti":15,"sac-bakim":11,"parfum-hediye-setleri":19,"ev-kokusu-setleri":21,"kolonya-hediye-setleri":6,"banyo-vucut-setleri":8,"indirimli-hediye-setleri":35,"orijinal-boy-parfumler":29,"mini-boy-parfumler":17,"indirimli-parfumler":10,"yilbasi-ozel":18,"araba-kokusu":8,"buyuk-mumlar":9,"samdan":2,"mini-hediyeler":61,"kadinlar-icin-hediye":101,"erkekler-icin-hediye":55,"arkadasa-hediye":47,"dogum-gunu-hediyeleri":92,"avantajli-hediye-setleri":12,"luks-parfum-hediye-setleri":15,"cubuklu-oda-kokusu-515":4,"parfum":71,"kolonya":48,"ev-kokulari":107,"banyo-vucut":88,"hediye-setleri":101},
-  collections: {"1895":11,"istanbul":57,"pera":11,"ciragan":4,"green-tea":11,"mandarin":12,"istanbul-golden-hour":20,"istanbul-bosphorus":36,"jcr-koleksiyonu":20,"parfum-artisanal":30,"collection-atelier":30,"bereket":15,"japon-koleksiyonu":12,"de-stress":3,"fleur-mediterraneenne":3,"menthe-aloe-vera":3,"my-beautiful-garden":9,"cologne-absolue":4,"leopard":4,"amber":7,"yasemin":1,"gul":1,"ice":2,"limon-otu-bal":10,"signature-collection":9,"apple-cinnamon":7,"chestnut-caramel":9,"greyfurt":2,"mine-cicegi-zencefil":5}
+const products: Product[] = productsData
+const curated: Partial<Record<string, string[]>> = curatedData
+
+/** Sitede kullanılan sayfa boyuyla (21) bütün sayfaları gezer. */
+function list(raw: Record<string, string>): { items: Product[]; total: number } {
+  const first = queryProducts(parseProductQuery({ ...raw, limit: '21' }))
+  const items = [...first.items]
+  for (let page = 2; page <= first.meta.totalPages; page += 1) {
+    const next = queryProducts(parseProductQuery({ ...raw, limit: '21', page: String(page) }))
+    expect(next.items.length).toBeLessThanOrEqual(21)
+    items.push(...next.items)
+  }
+  return { items, total: first.meta.total }
 }
 
-const ids = new Set(products.map((p) => p.id))
+const inCategory = new Map(categoriesData.map((c) => [c.slug, new Set(list({ category: c.slug }).items.map((p) => p.id))]))
 
-describe('Liste sayfalarının ürün adetleri', () => {
-  it('her kategori referanstaki kadar ürün gösterir, sayfada en çok 21', () => {
-    for (const [slug, total] of Object.entries(EXPECTED.categories)) {
-      const { items, meta } = queryProducts({ category: slug, limit: 21 })
-      expect([slug, meta.total]).toEqual([slug, total])
-      expect(items.length).toBe(Math.min(21, total))
+describe('Kategori ve koleksiyon üyeliği', () => {
+  it('her ürün kendi kategorisinde, ek kategorilerinde ve koleksiyonunda görünür', () => {
+    const hidden = products.flatMap((p) =>
+      [p.categorySlug, ...(p.extraCategorySlugs ?? [])]
+        .filter((slug) => !inCategory.get(slug)?.has(p.id))
+        .map((slug) => `${p.id} ${slug}`)
+    )
+    expect(hidden).toEqual([])
+    for (const c of collectionsData) {
+      const expected = products.filter((p) => p.collectionSlug === c.slug).length
+      expect([c.slug, list({ collection: c.slug }).total]).toEqual([c.slug, expected])
+    }
+  })
+
+  it('sayfalar toplam sayıyı eksiksiz ve tekrarsız verir, menüdeki sayı aynıdır', () => {
+    for (const category of getAllCategories()) {
+      const { items, total } = list({ category: category.slug })
+      expect([category.slug, items.length, new Set(items.map((p) => p.id)).size]).toEqual([category.slug, total, total])
+      expect([category.slug, category.productCount]).toEqual([category.slug, total])
     }
   }, 30000)
 
-  it('her koleksiyon sayfası referanstaki kadar ürün gösterir', () => {
-    for (const [slug, total] of Object.entries(EXPECTED.collections)) {
-      expect([slug, queryProducts({ inCollection: slug, limit: 21 }).meta.total]).toEqual([slug, total])
+  it('boy, indirim ve mum sayfaları kurala uyan ürünleri içerir', () => {
+    const members = (slug: string): Product[] => products.filter((p) => inCategory.get(slug)?.has(p.id))
+    for (const slug of ['buyuk-mumlar', 'dev-mumlar']) {
+      expect(members(slug).every((p) => inCategory.get('mumlar')?.has(p.id))).toBe(true)
     }
-  }, 30000)
+    const large = members('orijinal-boy-parfumler')
+    expect(large.every((p) => p.variants.some((v) => (v.volumeMl ?? 0) >= 50))).toBe(true)
+    const discounted = members('indirimli-parfumler').filter((p) => p.categorySlug !== 'indirimli-parfumler')
+    expect(discounted.every((p) => p.variants.some((v) => (v.compareAtPrice ?? 0) > v.price))).toBe(true)
+  })
 
-  it('listelerde yalnızca var olan ve tekrarsız ürünler bulunur', () => {
-    const groups: Record<string, string[]>[] = [listings.categories, listings.collections]
-    for (const group of groups) {
-      for (const list of Object.values(group)) {
-        expect(new Set(list).size).toBe(list.length)
-        expect(list.every((id) => ids.has(id))).toBe(true)
-      }
+  it('elle seçilen hediye ekleri var olan, tekrarsız ve cinsiyete uygun ürünlerdir', () => {
+    const only = (p: Product, gender: string, other: string): boolean => {
+      const slugs = [p.categorySlug, ...(p.extraCategorySlugs ?? [])]
+      return slugs.includes(`${other}-parfum`) && !slugs.includes(`${gender}-parfum`) && !slugs.includes('unisex-parfum')
     }
-    for (const [slug, total] of Object.entries(EXPECTED.collections)) {
-      const list = (listings.collections as Record<string, string[]>)[slug]
-      expect([slug, list?.length]).toEqual([slug, total])
+    for (const [slug, ids] of Object.entries(curatedData)) {
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(ids.every((id) => products.some((p) => p.id === id))).toBe(true)
+      expect(curated[slug]?.length).toBeGreaterThan(0)
     }
+    const added = (slug: string): Product[] => products.filter((p) => curated[slug]?.includes(p.id))
+    expect(added('kadinlar-icin-hediye').filter((p) => only(p, 'kadin', 'erkek'))).toEqual([])
+    expect(added('erkekler-icin-hediye').filter((p) => only(p, 'erkek', 'kadin'))).toEqual([])
   })
 
   it('sayfa numaraları referans biçimindedir', () => {

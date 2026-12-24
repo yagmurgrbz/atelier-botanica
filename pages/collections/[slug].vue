@@ -73,7 +73,7 @@ const {
   () => `collection-products-${slug.value}-${queryKey.value}`,
   () =>
     $fetch<PaginatedResponse<Product>>(`${apiBase}/products`, {
-      query: { ...apiQuery.value, inCollection: slug.value }
+      query: { ...apiQuery.value, collection: slug.value }
     }),
   { watch: [slug, queryKey] }
 )

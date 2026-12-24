@@ -16,6 +16,8 @@ interface FacetSpec {
   matches: (product: Product, value: string) => boolean
 }
 
+const SCENT_FAMILIES = ['Oryantal', 'Çiçeksi', 'Turunçgil', 'Odunsu', 'Aromatik', 'Ferah', 'Gurme', 'Meyveli']
+
 const same = (...labels: string[]): FacetOptionSpec[] => labels.map((label) => ({ value: label, label }))
 
 // Kullanım alanı, doğası ve hediye tarzı örnek veridir: koku ailesi ve fiyattan türetilir.
@@ -99,8 +101,9 @@ export const FACETS: FacetSpec[] = [
   {
     key: 'scentFamily',
     title: 'Koku Karakteri',
-    options: same('Oryantal', 'Çiçeksi', 'Turunçgil', 'Odunsu', 'Aromatik', 'Ferah', 'Gurme', 'Meyveli'),
-    matches: (p, v) => matchesTurkishSearch(p.scentFamily, v)
+    options: same(...SCENT_FAMILIES),
+    // Bilinen adlarda doğrudan karşılaştırılır; Türkçe harf dönüşümü yalnızca elle yazılan değerlerde çalışır.
+    matches: (p, v) => (SCENT_FAMILIES.includes(v) ? p.scentFamily === v : matchesTurkishSearch(p.scentFamily, v))
   },
   {
     key: 'giftStyle',

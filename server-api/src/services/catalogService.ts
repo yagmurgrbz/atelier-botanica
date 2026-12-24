@@ -41,24 +41,34 @@ const campaigns: Campaign[] = campaignsData
 const banners: Banner[] = bannersData
 const stores: StoreLocation[] = storesData
 
-// Kategori ve koleksiyon sayfalarında gösterilen ürünler; adetler referans listelerle eşlenmiştir.
-const listings: Record<'categories' | 'collections', Partial<Record<string, string[]>>> = listingsData
+// Hediye rehberi sayfalarına elle seçilen ek ürünler. Yalnızca ekler; verideki üyeliği kaldırmaz.
+const curated: Partial<Record<string, string[]>> = listingsData
 
-function productsOfCategory(slug: string): Product[] {
-  const listed = listings.categories[slug]
-  if (listed) {
-    const ids = new Set(listed)
-    return products.filter((p) => ids.has(p.id))
-  }
-  const scope = getCategoryAndDescendantSlugs(slug)
-  return products.filter((p) => isInCategories(p, scope))
+const PERFUME_CATEGORIES = new Set([
+  'parfum', 'kadin-parfum', 'erkek-parfum', 'unisex-parfum', 'nis-parfum',
+  'seyahat-boylari', 'orijinal-boy-parfumler', 'mini-boy-parfumler', 'indirimli-parfumler'
+])
+
+const isPerfume = (p: Product): boolean => PERFUME_CATEGORIES.has(p.categorySlug) && !/\b(set|seti|kit)\b/i.test(p.title)
+const isGiftSet = (p: Product): boolean => p.categorySlug.endsWith('hediye-setleri') || p.categorySlug.endsWith('-setleri')
+const isDiscounted = (p: Product): boolean => p.variants.some((v) => (v.compareAtPrice ?? 0) > v.price)
+const hasVolume = (p: Product, test: (ml: number) => boolean): boolean =>
+  p.variants.some((v) => v.volumeMl !== undefined && test(v.volumeMl))
+
+// Boy, indirim ve mum sayfaları: etiketli ürünlere ek olarak kurala uyan her ürün listelenir.
+const CATEGORY_RULES: Partial<Record<string, (p: Product) => boolean>> = {
+  mumlar: (p) => p.categorySlug === 'buyuk-mumlar' || p.categorySlug === 'dev-mumlar',
+  'mini-boy-parfumler': (p) => isPerfume(p) && hasVolume(p, (ml) => ml <= 12),
+  'orijinal-boy-parfumler': (p) => isPerfume(p) && hasVolume(p, (ml) => ml >= 100),
+  'indirimli-parfumler': (p) => isPerfume(p) && isDiscounted(p),
+  'indirimli-hediye-setleri': (p) => isGiftSet(p) && isDiscounted(p)
 }
 
-function productsOfCollection(slug: string): Product[] {
-  const listed = listings.collections[slug]
-  if (!listed) return products.filter((p) => p.collectionSlug === slug)
-  const ids = new Set(listed)
-  return products.filter((p) => ids.has(p.id))
+function productsOfCategory(slug: string): Product[] {
+  const scope = getCategoryAndDescendantSlugs(slug)
+  const rule = CATEGORY_RULES[slug]
+  const added = new Set(curated[slug] ?? [])
+  return products.filter((p) => isInCategories(p, scope) || rule?.(p) === true || added.has(p.id))
 }
 
 function getBasePrice(product: Product): number {
@@ -119,15 +129,7 @@ export function queryProducts(params: ProductQueryParams): {
 
   const categoryIds = params.category ? new Set(productsOfCategory(params.category).map((p) => p.id)) : null
 
-  if (params.inCollection && !collections.some((c) => c.slug === params.inCollection)) {
-    throw new HttpError(400, 'INVALID_COLLECTION', `Geçersiz koleksiyon: '${params.inCollection}'.`)
-  }
-  const collectionIds = params.inCollection
-    ? new Set(productsOfCollection(params.inCollection).map((p) => p.id))
-    : null
-
   const scope = products.filter((product) => {
-    if (collectionIds && !collectionIds.has(product.id)) return false
     if (categoryIds && !categoryIds.has(product.id)) return false
     if (params.brand && product.brandSlug !== params.brand) return false
     if (params.collectionKind && !collectionSlugsOfKind(params.collectionKind).has(product.collectionSlug ?? '')) return false
@@ -285,7 +287,7 @@ function collectionSlugsOfKind(kind: 'all' | 'creation'): Set<string> {
 }
 
 function withComputedCollectionCount(collection: Collection): Collection {
-  const productCount = productsOfCollection(collection.slug).length
+  const productCount = products.filter((p) => p.collectionSlug === collection.slug).length
   return { ...collection, productCount }
 }
 
@@ -301,7 +303,7 @@ export function getCollectionBySlug(slug: string): { collection: Collection; pro
   }
   return {
     collection: withComputedCollectionCount(collection),
-    products: productsOfCollection(slug)
+    products: products.filter((p) => p.collectionSlug === slug)
   }
 }
 

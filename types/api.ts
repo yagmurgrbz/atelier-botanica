@@ -63,8 +63,6 @@ export interface ProductQueryParams {
   category?: string
   brand?: string
   collectionKind?: 'all' | 'creation'
-  /** Koleksiyon sayfasının listesi (filtre olan `collection`'dan farklıdır). */
-  inCollection?: string
   minPrice?: number
   maxPrice?: number
   inStock?: boolean
