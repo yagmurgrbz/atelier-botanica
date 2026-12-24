@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
 import type { ApiResponse, Product, Review } from '~/types'
 import { useUiStore } from '~/stores/ui'
 import { useCatalogStore } from '~/stores/catalog'
@@ -24,6 +23,7 @@ definePageMeta({
   layout: false
 })
 
+// Nuxt'ın useRoute'u (otomatik içe aktarılır) adresi sayfaya sabitler; ayrılan sayfa yeni adrese istek atmaz.
 const route = useRoute()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl

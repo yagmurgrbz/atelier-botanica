@@ -1,11 +1,12 @@
 import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import type { LocationQueryRaw } from 'vue-router'
 import type { FacetKey, ProductSortOption } from '~/types'
 import { FACET_KEYS, readPage, readSelection, readSort, selectionQuery, toggleValue } from '~/utils/listingQuery'
 
 /** Filtre, sıralama ve sayfa numarası adres çubuğunda tutulur. */
 export function useListingQuery() {
+  // Nuxt'ın useRoute'u (otomatik içe aktarılır) adresi sayfaya sabitler; ayrılan sayfa yeni adrese istek atmaz.
   const route = useRoute()
   const router = useRouter()
 

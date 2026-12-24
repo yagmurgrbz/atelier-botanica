@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
 import type { PaginatedResponse, Product, ProductSortOption } from '~/types'
 import { useUiStore } from '~/stores/ui'
 import { useCart } from '~/composables/useCart'
@@ -17,6 +16,7 @@ import AppButton from '~/components/atoms/AppButton.vue'
 
 definePageMeta({ layout: false })
 
+// Nuxt'ın useRoute'u (otomatik içe aktarılır) adresi sayfaya sabitler; ayrılan sayfa yeni adrese istek atmaz.
 const route = useRoute()
 const apiBase = useRuntimeConfig().public.apiBaseUrl
 const uiStore = useUiStore()

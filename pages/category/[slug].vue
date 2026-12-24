@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import type {
   ApiResponse,
   Category,
@@ -27,6 +27,7 @@ definePageMeta({
   layout: false
 })
 
+// Nuxt'ın useRoute'u (otomatik içe aktarılır) adresi sayfaya sabitler; ayrılan sayfa yeni adrese istek atmaz.
 const route = useRoute()
 const router = useRouter()
 const config = useRuntimeConfig()
