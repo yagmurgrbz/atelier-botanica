@@ -1,13 +1,13 @@
 # Video Anlatım Rehberi (7 dakika 30 saniye)
 
-Satır numaraları 2026-12-24'te kaynak koddan okundu (son kod commit'i `5dc5edb`). Kod değişirse satırlar kayar. VS Code'da `Ctrl+P` ile dosyayı açın, `Ctrl+G` ile satıra gidin.
+Satır numaraları 2026-12-24'te kaynak koddan okundu (son uygulama kodu commit'i `5dc5edb`; satırlar ve yollar yeniden denetlendi). Kod değişirse satırlar kayar. VS Code'da `Ctrl+P` ile dosyayı açın, `Ctrl+G` ile satıra gidin.
 
 **Okuma biçimi:** her bölümde **Aç** (kod), **Yap** (tarayıcı) ve **Söyle** (kelime kelime metin) vardır. Konuşma metni yaklaşık 4–5 dakika sürer; kalan süre dosya açma ve tarayıcıda gezinme içindir. Bir kez süre tutarak prova yapın. Metni ezberlemek gerekmez; kendi cümlelerinizle söylemeden önce anladığınızdan emin olun.
 
 ## Kayıttan önce (videoda görünmez)
 
 1. İki terminal: `npm.cmd run api` ve `npm.cmd run dev`.
-2. Tarayıcıda teslim için açtığınız **test hesabıyla giriş yapın**; hesapta bir adres, bir favori, bir sipariş ve bir yorum olsun. Şifre ekranda görünmesin.
+2. Tarayıcıda **demo hesabıyla giriş yapın**. Hesapta adres, favoriler, sipariş, indirim kuponlu alışveriş ve ürün değerlendirmesi hazır (2026-12-24, sizin doğrulamanız). Şifre ekranda görünmesin; adres ve telefon gerçek kişisel bilginiz olmasın.
 3. Sepeti boşaltın. Sekmeler sırasıyla: `localhost:3000`, `atelierrebul.com.tr`, `localhost:3001/api/products?category=parfum&limit=2`.
 4. VS Code'da aşağıdaki dosyaları sırayla açın, yazı boyutunu büyütün. **`.env` dosyasını açmayın.**
 5. Terminalde `npm.cmd test` komutunu bir kez çalıştırıp çıktıyı açık bırakın.
@@ -30,7 +30,7 @@ Satır numaraları 2026-12-24'te kaynak koddan okundu (son kod commit'i `5dc5edb
 
 **Yap:** İki pencereyi yan yana koyun: solda Atelier Rebul, sağda projeniz. İkisinde de ana sayfayı bir ekran aşağı kaydırın, menüleri gösterin.
 
-**Söyle:** "Merhaba. Dönem projem Atelier Botanica. Hedef site Atelier Rebul; parfüm, kolonya ve ev kokusu satan bir e-ticaret sitesi. Solda hedef site, sağda benim projem. Menü yapısı, ürün kartları ve alışveriş akışı benzer; marka adı, görseller ve metinler ise özgün. Nuxt 3, TypeScript, Pinia, Express ve Firebase kullandım."
+**Söyle:** "Merhaba. Dönem projem Atelier Botanica. Hedef site Atelier Rebul; parfüm, kolonya ve ev kokusu satan bir e-ticaret sitesi. Solda hedef site, sağda benim projem. Menü yapısı, ürün kartları ve alışveriş akışı benzer; marka adı, görseller ve ürün açıklamaları ise özgün; birçok ürün ve koleksiyon adı hedef siteyle ortak. Nuxt 3, TypeScript, Pinia, Express ve Firebase kullandım."
 
 ## 0:30 – 1:30 · Arayüz turu
 
@@ -64,9 +64,17 @@ Satır numaraları 2026-12-24'te kaynak koddan okundu (son kod commit'i `5dc5edb
 
 **Söyle:** "Boy seçici de hem ürün sayfasında hem hızlı bakış penceresinde. Bir yerde düzelttiğimde ikisi birden düzeliyor."
 
+**Aç:** `pages/category/[slug].vue:131` (Breadcrumb), `pages/category/[slug].vue:139` (ListingToolbar), `pages/category/[slug].vue:180` (PaginationControls) → `components/organisms/GuestCheckoutForm.vue:109` (FormField)
+
+**Yap:** Kategori sayfasında yol izini, filtre/sıralama çubuğunu ve sayfa numaralarını gösterin.
+
+**Söyle:** "Molecule'leri sayfalarda doğrudan da kullandım: yol izi, listeleme çubuğu ve sayfalama. Form alanı molecule'ü ise giriş, adres ve ödeme formlarında ortak."
+
 **Aç:** `components/organisms/ProductGrid.vue:44` → `pages/category/[slug].vue:170` → `components/organisms/DefaultPageShell.vue:35` → `layouts/` klasörü (default, auth, checkout, account)
 
-**Söyle:** "Ürün kartı organism'i ızgaranın içinde, ızgara da kategori sayfasında. Sayfalar, header ve footer'ı bağlayan sayfa kabuğunu kullanıyor; kabuk da default template'ini açıyor. Giriş, ödeme ve hesap için ayrı template'lerim var."
+**Söyle:** "Ürün kartı organism'i ızgaranın içinde, ızgara da kategori sayfasında. Sayfalar, header ve footer'ı bağlayan sayfa kabuğunu kullanıyor; kabuk da default template'ini açıyor. Şifre sıfırlama, ödeme ve hesap için ayrı template'lerim var."
+
+**Aç:** `pages/forgot-password.vue:7` (auth), `pages/checkout.vue:202` (checkout), `components/organisms/AccountPageShell.vue:41` (account)
 
 ## 3:00 – 4:20 · Pinia store'ları
 
@@ -98,7 +106,7 @@ Satır numaraları 2026-12-24'te kaynak koddan okundu (son kod commit'i `5dc5edb
 
 **Aç:** `server-api/src/routes/catalogRoutes.ts:30`, `server-api/src/utils/queryParser.ts:77`, `server-api/src/services/catalogService.ts:113`
 
-**Yap:** API sekmesini gösterin; adrese sırayla `?page=-1` (400 hatası) ve `/api/products/yok-boyle` (404) yazın.
+**Yap:** API sekmesini gösterin; adres çubuğuna sırayla `localhost:3001/api/products?page=-1` (400 hatası) ve `localhost:3001/api/products/yok-boyle` (404) yazın.
 
 **Söyle:** "Katalog için Express sunucusunu kendim kurdum; hazır mock sunucu kullanmadım. Route isteği alıyor, parser parametreleri doğruluyor, servis JSON verisinden filtreleyip sayfalıyor. Hatalı parametrede 400, olmayan üründe 404 dönüyor."
 
@@ -116,7 +124,7 @@ Satır numaraları 2026-12-24'te kaynak koddan okundu (son kod commit'i `5dc5edb
 
 ## 5:55 – 6:45 · Firebase
 
-**Yap:** Test hesabıyla: Hesabım → Adreslerim → sepetten ödeme adımları (adres, kargo, ödeme simülasyonu) → sipariş onayı → Siparişlerim.
+**Yap:** Demo hesabıyla: Hesabım → Adreslerim → Favorilerim → Değerlendirmelerim → sepete ürün ekleyip `BOTANICA10` kuponunu uygulayın → ödeme adımları (adres, kargo, ödeme simülasyonu) → sipariş onayı → Siparişlerim. Süre yetmezse yeni sipariş vermeyin, hazır siparişi açın.
 
 **Söyle:** "Üyelik Firebase Authentication ile. Adres, favori, sepet, sipariş ve yorumlar Firestore'da. Ödeme simülasyon; gerçek kart bilgisi alınmıyor."
 
@@ -138,7 +146,31 @@ git log --oneline -12
 
 **Aç:** `tests/` klasörü ve `tests/catalog-store.spec.ts:14`; sonra `AI-LOG.md`.
 
-**Söyle:** "Yüz on iki birim ve entegrasyon testim geçiyor; güvenlik kuralları Emulator'da yüz iki senaryoyla denendi. Git geçmişinde yüzden fazla commit var. Projede yapay zekâ ajanlarını yoğun kullandım: önce Antigravity, sonra Claude Code. İstemleri ve düzeltmeleri AI-LOG dosyasına kaydettim; çıktıları testlerle ve elle deneyerek kontrol ettim. Eksik kalanlar da raporda yazılı: görünüm birebir değil, ödeme simülasyon ve bazı erişilebilirlik uyarıları duruyor. İzlediğiniz için teşekkürler."
+**Söyle:** "Yüz on iki birim ve entegrasyon testim geçiyor; güvenlik kuralları Emulator'da yüz iki senaryoyla denendi. Git geçmişinde yüz otuzdan fazla commit var. Projede yapay zekâ ajanlarını yoğun kullandım: önce Antigravity, sonra Claude Code. İstemleri ve düzeltmeleri AI-LOG dosyasına kaydettim; çıktıları testlerle ve elle deneyerek kontrol ettim. Eksik kalanlar da raporda yazılı: görünüm birebir değil, ödeme simülasyon ve bazı erişilebilirlik uyarıları duruyor. İzlediğiniz için teşekkürler."
+
+## Molecule kullanım haritası (15 bileşen)
+
+Hoca başka bir molecule sorarsa buradan açın; her satırda ilk kullanım yerleri yazılıdır.
+
+| Molecule | Kullanıldığı yer |
+| :--- | :--- |
+| `Breadcrumb` | `pages/category/[slug].vue:131`, `pages/product/[id].vue:227`, `pages/search.vue:122` ve bilgi sayfaları |
+| `CartItemRow` | `components/organisms/CartList.vue:35`, `components/organisms/MiniCartDrawer.vue:85` |
+| `EmptyState` | `components/organisms/ProductGrid.vue:37`, `pages/account/favorites.vue:61` ve diğer boş durumlar |
+| `FilterChip` | `components/organisms/FilterSidebar.vue:66` |
+| `FormField` | `components/organisms/AddressModal.vue:152`, `components/organisms/GuestCheckoutForm.vue:109`, `pages/corporate.vue:92` |
+| `ListingToolbar` | `pages/category/[slug].vue:139`, `pages/collections/[slug].vue:118`, `pages/search.vue:128` |
+| `MegaMenuPanel` | `components/organisms/AppHeader.vue:247` |
+| `NewsletterForm` | `components/organisms/AppFooter.vue:73` |
+| `PaginationControls` | `pages/category/[slug].vue:180`, `pages/brands/[slug].vue:206`, `pages/search.vue:172` |
+| `ProductPrice` | `components/organisms/ProductDetailInfo.vue:179`, `components/organisms/QuickViewModal.vue:68` |
+| `QuantitySelector` | `components/organisms/CartList.vue:42`, `components/organisms/MiniCartDrawer.vue:92`, `components/organisms/ProductDetailInfo.vue:201` |
+| `RatingSummary` | `components/organisms/ProductReviews.vue:48`, `components/organisms/QuickViewModal.vue:66` |
+| `ScentNotesList` | `components/organisms/ProductDetailInfo.vue:250`, `components/organisms/QuickViewModal.vue:82` |
+| `SearchBar` | `components/organisms/AppHeader.vue:230` |
+| `VariantSelector` | `components/organisms/ProductDetailInfo.vue:154`, `components/organisms/QuickViewModal.vue:76` |
+
+**Template'ler:** `default` (`components/organisms/DefaultPageShell.vue:35`, sayfaların çoğu), `auth` (`pages/forgot-password.vue:7`), `checkout` (`pages/checkout.vue:202`, `pages/order-confirmation/[id].vue:65`), `account` (`components/organisms/AccountPageShell.vue:41` ve hesap sayfaları).
 
 ## Olası sorular ve cevaplar
 
@@ -154,6 +186,7 @@ git log --oneline -12
 | Fiyatı tarayıcıdan değiştiren olursa? | Kurallar verinin biçimini denetler ama fiyatı katalogla karşılaştıran bir sunucu yoktur. Gerçek satışta sunucu tarafı doğrulama gerekir. |
 | 8 marka gerçek mi? | Hayır, örnek markalardır; referans tek markalıdır, gereksinim 8 marka istediği için eklendi. |
 | Yapay zekâ hangi kısmı yaptı? | Kodun büyük bölümünü istemlerime göre üretti. Kararları, gerçek Firebase denemelerini ve görsellerin bir kısmını ben yaptım. |
+| Raporda 131 commit yazıyor, terminalde farklı? | Rapordaki sayı raporun güncellendiği andaki sayıdır; sonraki commit'ler yalnızca belge güncellemesidir. |
 | Neden Nuxt 3? | Gereksinim Nuxt 3 istiyor; SSR, SSG ve dosya tabanlı rota hazır geliyor. |
 
 ## Kayıttan sonra
