@@ -105,7 +105,8 @@ watch(isAuthenticated, (authed) => {
 async function handleSaveAddress(draft: AddressInput): Promise<void> {
   const created = await addAddress(draft)
   if (created) {
-    addresses.value.push(created)
+    // Liste, kayıt beklerken yüklendiyse adres zaten içindedir.
+    addresses.value = [...addresses.value.filter((a) => a.id !== created.id), created]
     selectedAddressId.value = created.id
     isAddressModalOpen.value = false
   }

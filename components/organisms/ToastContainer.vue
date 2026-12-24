@@ -58,6 +58,11 @@ const emit = defineEmits<{
   max-width: 340px;
 }
 
+/* Mini sepet açıkken bildirim, alttaki "Ödemeye Geç" düğmesini kapatmasın. */
+:global(body:has(.mini-cart) .toast-container) {
+  bottom: 200px;
+}
+
 .toast-item {
   display: flex;
   align-items: center;

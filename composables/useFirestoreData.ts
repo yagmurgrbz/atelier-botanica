@@ -36,6 +36,7 @@ export function useFirestoreData() {
 
   const isPlacingOrder = ref(false)
   const loading = ref(false)
+  let isSavingAddress = false
 
   function getDb() {
     return nuxtApp.$firebase?.db ?? null
@@ -59,7 +60,8 @@ export function useFirestoreData() {
   async function addAddress(input: AddressInput): Promise<Address | null> {
     const db = getDb()
     const uid = requireUid()
-    if (!db || !uid) return null
+    // Kayıt sürerken yapılan ikinci tıklama ikinci bir adres oluşturmasın.
+    if (!db || !uid || isSavingAddress) return null
 
     const id = `addr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
     const address: Address = {
@@ -67,7 +69,12 @@ export function useFirestoreData() {
       userId: uid,
       ...input
     }
-    await setDoc(doc(db, 'addresses', id), address)
+    isSavingAddress = true
+    try {
+      await setDoc(doc(db, 'addresses', id), address)
+    } finally {
+      isSavingAddress = false
+    }
     uiStore.addToast('Adres kaydedildi.', 'success')
     return address
   }

@@ -410,7 +410,8 @@ const floatingTabDismissed = ref(false)
   .floating-scent-wrap {
     position: fixed;
     right: 0;
-    top: 68%;
+    /* Kısa ekranlarda indirim sekmesinin üstüne binmesin. */
+    top: max(68%, calc(50% + 150px));
     transform: translateY(-50%);
     z-index: var(--z-dropdown);
     display: flex;

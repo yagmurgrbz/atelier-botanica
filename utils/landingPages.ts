@@ -186,7 +186,7 @@ export const LANDING_PAGES: Record<string, LandingPage> = {
         { image: art('sevgi-kutu'), title: 'Hediye Paketi', text: 'Sepette hediye paketi seçeneğini işaretleyin.' },
         { image: art('jcr-2'), title: 'Hızlı Teslimat', text: 'Seçili bölgelerde aynı gün teslimat.' },
         { image: art('heritage-raf'), title: 'Mağazalarımız', text: 'Koleksiyonu yerinde deneyin.', cta: discover('/stores') },
-        { image: art('leopar-masa'), title: 'Diğer Ev Koleksiyonları', text: 'Mum ve oda kokularını inceleyin.', cta: discover('/category/ev-dekorasyonu') }
+        { image: art('leopar-masa'), title: 'Diğer Ev Koleksiyonları', text: 'Mum ve oda kokularını inceleyin.', cta: discover('/category/ev-kokulari') }
       ] }
     ]
   }

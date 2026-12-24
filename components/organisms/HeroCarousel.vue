@@ -203,6 +203,17 @@ function prev(): void {
   }
 }
 
+/* Sağ kenardaki yüzen sekmeler okun üstüne gelmesin. */
+@media (min-width: 768px) {
+  .hero-carousel__arrow--prev {
+    left: 48px;
+  }
+
+  .hero-carousel__arrow--next {
+    right: 48px;
+  }
+}
+
 .hero-carousel__dots {
   position: absolute;
   bottom: 18px;
