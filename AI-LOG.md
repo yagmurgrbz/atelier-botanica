@@ -453,3 +453,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstem (özet): il/ilçe alanları değiştirilmeyecek, yeni özellik yok; demo hesabı doğrulaması teslim kontrol listesine işlenecek; şifre belge ve Git'e eklenmeyecek.
 - Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi).
 - Yalnızca belgeler değişti; kod ve test çalıştırılmadı.
+
+## 2026-12-24 — Proje raporuna son eklemeler (Claude Code)
+
+- İstem (özet): iki sayfayı aşmadan güncel commit sayısı, elle Firebase testleri, demo hesabı, doğrulanamayan iki yorum senaryosu, Emulator kayıt gecikmesi ve ortak adlar / özgün açıklamalar ayrımı; teknik anlatım ve yapay zekâ bölümü korunacak.
+- Rapor güncellendi; sığması için yazı boyutu 9,8 → 9,6 pt. PDF 2 sayfa, görsel olarak kontrol edildi.
+- Uygulama koduna dokunulmadı, test çalıştırılmadı, push yapılmadı.

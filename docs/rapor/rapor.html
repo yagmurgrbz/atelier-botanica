@@ -6,14 +6,14 @@
 <style>
   @page { size: A4; margin: 14mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 9.8pt/1.42 "Segoe UI", Arial, sans-serif; color: #1c1c1c; }
+  body { margin: 0; font: 9.6pt/1.38 "Segoe UI", Arial, sans-serif; color: #1c1c1c; }
   h1 { font: 700 17pt/1.2 Georgia, serif; margin: 0 0 2px; }
   .kunye { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1.5px solid #1c1c1c; font-size: 9pt; }
   h2 { font: 700 11pt/1.3 Georgia, serif; margin: 9px 0 3px; break-after: avoid; }
   p { margin: 0 0 4px; text-align: justify; }
   ul { margin: 0 0 4px; padding-left: 16px; }
   table { width: 100%; border-collapse: collapse; margin: 3px 0 5px; font-size: 8.8pt; break-inside: avoid; }
-  th, td { border: 0.6px solid #999; padding: 2px 5px; text-align: left; vertical-align: top; }
+  th, td { border: 0.6px solid #999; padding: 1.5px 5px; text-align: left; vertical-align: top; }
   th { background: #eee; }
   code { font: 8.6pt Consolas, monospace; }
 </style>
@@ -23,7 +23,7 @@
 <p class="kunye">Web Programlama Dönem Projesi Raporu · Öğrenci: {{AD}} · Numara: {{NO}} · Referans site: atelierrebul.com.tr</p>
 
 <h2>1. Amaç</h2>
-<p>Projede, parfüm, kolonya, ev kokuları ve bakım ürünleri satan Atelier Rebul sitesinin ön yüzü eğitim amacıyla yeniden geliştirilmiştir. Referans; çok seviyeli menü, varyantlı ürünler, koleksiyonlar, mini sepet ve adımlı ödeme akışı içerdiği için dersin konularını doğal biçimde karşılamaktadır. Marka adı <em>Atelier Botanica</em>'dır; referansın logosu, fotoğrafları ve metinleri kopyalanmamış, sitenin API'lerine istek atılmamıştır. Gerçek ödeme ve kargo işlemi yoktur.</p>
+<p>Projede, parfüm, kolonya, ev kokuları ve bakım ürünleri satan Atelier Rebul sitesinin ön yüzü eğitim amacıyla yeniden geliştirilmiştir. Referans; çok seviyeli menü, varyantlı ürünler, koleksiyonlar, mini sepet ve adımlı ödeme akışı içerdiği için dersin konularını doğal biçimde karşılamaktadır. Marka adı <em>Atelier Botanica</em>'dır. Menü yapısını ve kapsamı karşılamak için birçok kategori, koleksiyon ve ürün <strong>adı</strong> referansla ortak veya benzerdir; ürün <strong>açıklamaları</strong> ise referanstan alınmamış, örnek veri olarak özgün yazılmıştır (fiyatlar da örnektir). Referansın logosu ve fotoğrafları kopyalanmamış, sitenin API'lerine istek atılmamıştır. Gerçek ödeme ve kargo işlemi yoktur.</p>
 
 <h2>2. Kullanılan Teknolojiler</h2>
 <table>
@@ -69,13 +69,16 @@
 
 <h2>7. Test Sonuçları (24 Aralık 2026)</h2>
 <table>
-  <tr><th>Kontrol</th><th>Sonuç</th></tr>
+  <tr><th style="width:30%">Kontrol</th><th>Sonuç</th></tr>
   <tr><td>Vitest birim ve entegrasyon testleri</td><td>20 dosya, 112/112 geçti</td></tr>
   <tr><td>Firestore güvenlik kuralı testleri (Emulator)</td><td>102/102 geçti</td></tr>
   <tr><td>TypeScript denetimi, <code>build</code>, <code>generate</code></td><td>Hatasız; 22 çıktı önceden üretildi</td></tr>
   <tr><td>Temiz kurulum (Windows 11, Node 24)</td><td><code>git clone</code> + <code>npm install</code> sonrası test ve derlemeler geçti</td></tr>
   <tr><td>Sayfa taraması, 375–1440 px</td><td>140 adreste yatay taşma, kırık görsel ve hidrasyon uyarısı yok (<code>0c26810</code> sürümü)</td></tr>
   <tr><td>Lighthouse, yerel üretim sunucusu, 11 sayfa</td><td>Mobil performans 89–100, masaüstü 94–100, Best Practices ve SEO 100, erişilebilirlik 93–100 (<code>fa7a425</code> sürümü)</td></tr>
+  <tr><td>Elle testler (proje sahibi, gerçek Firebase)</td><td>Kayıt, giriş, profil, adres, favoriler, misafir alışverişi, üye siparişleri, kart ve havale simülasyonu, yorumlar ve iki kullanıcı arasında veri ayrımı başarılı</td></tr>
+  <tr><td>Demo hesabı (proje sahibi)</td><td>Adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi tamamlandı; giriş bilgisi teslim paketinde ayrıca verilir</td></tr>
+  <tr><td>Git geçmişi</td><td>131 commit (bu rapor güncellemesi dahil)</td></tr>
 </table>
 <p>Tarayıcı taraması ve Lighthouse ölçümünden sonra küçük kod değişiklikleri yapılmıştır; bu ikisi yinelenmemiş, değişiklikler hedefli testlerle kontrol edilmiştir.</p>
 
@@ -85,6 +88,8 @@
   <li>Referansla görünüm birebir değildir; hesap sayfaları ve ödemenin son adımları yan yana karşılaştırılmamıştır.</li>
   <li>694 ürün 162 görsel dosyasını paylaşır; bazı filtre değerleri örnek veriden türetilir.</li>
   <li>Bazı sayfalarda renk kontrastı ve dokunma hedefi uyarıları, <code>/about</code> sayfasında yerleşim kayması sürmektedir.</li>
+  <li>Son kapsamlı taramada (<code>0c26810</code>), açık sekmede hesap değişimine ait iki yorum senaryosu (değerlendirmelerim listesi ve yorum taslağı) zaman aşımı nedeniyle doğrulanamamıştır.</li>
+  <li>Firestore Emulator'da sepet kaydı sunucuya 40–50 sn geç ulaşabilmiş; kayıt ulaşmadan sayfa yenilenirse son sepet değişikliği kaybolur. Gerçek Firebase'de ölçülmemiştir.</li>
   <li>Şifre sıfırlama e-postasının ulaştığı, macOS/Linux kurulumu ve canlıya yayın denenmemiştir.</li>
 </ul>
 </body>
