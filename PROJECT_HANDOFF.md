@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `72d68d8` (121. commit); bu doküman güncellemesiyle 123. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `4f4b4c9` (124. commit); bu doküman güncellemesiyle 125. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -22,7 +22,7 @@
 | Kategori | 47 (5 ana + 42 alt) |
 | Koleksiyon | 31 (8 signature, 12 collection, 11 kreasyon) |
 | Marka / mağaza / kampanya / banner | 8 / 12 / 5 / 4 |
-| Sayfa | 34 (+ geliştirme önizlemesi `ui-preview.vue` ve `error.vue`) |
+| Sayfa | 34 (+ `error.vue`; `ui-preview.vue` yalnızca geliştirme sunucusunda) |
 | Render modu | 12 SSR · 10 SSG · 12 CSR |
 | Dinamik rota | 8 |
 | Bileşen | 16 atom · 15 molecule · 57 organism · 4 layout |
@@ -38,11 +38,11 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 | Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 19 dosya, 108/108 geçti |
+| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 |
-| `npm run build` | exit 0 |
-| `npm run generate` | exit 0, 22 çıktı prerender |
+| `npm run typecheck` | exit 0 (`4f4b4c9`) |
+| `npm run build` | exit 0 (`4f4b4c9`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
 Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
@@ -131,15 +131,15 @@ Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yük
 - Dış ZIP'ten çıkan klasörün adı `Isim_Soyisim_Numara` olmalıdır.
 - Kaynak ZIP'e girmeyecekler: `node_modules`, `.nuxt`, `.nuxt-build`, `.output`, `dist`, `.data`, `*.log` ve gizli bilgiler (`.env`).
 - `.git` klasörü dahil edilmelidir: bir birim testi `git ls-files` kullanır ve commit geçmişi görünür.
-- **Önerilen, onay bekliyor:** öğretim üyesi kendi Firebase projesini açmasın diye kaynak ZIP'e yalnızca `NUXT_PUBLIC_*`, `API_PORT` ve `CORS_ORIGIN` satırlarını içeren `.env` konur (Git'e eklenmez). Web yapılandırması tarayıcıya zaten gönderilen herkese açık tanımlayıcılardır; erişimi Auth ve `firestore.rules` sınırlar. Servis hesabı anahtarı konmaz. Aynı ZIP'e, yalnızca bu teslim için açılan test hesabının bilgileri (`TEST-HESABI.txt`, Git dışında) eklenir.
+- **Proje sahibi onayladı (2026-12-24):** öğretim üyesi kendi Firebase projesini açmasın diye kaynak ZIP'e yalnızca `NUXT_PUBLIC_*`, `API_PORT` ve `CORS_ORIGIN` satırlarını içeren `.env` konur (Git'e eklenmez). Web yapılandırması tarayıcıya zaten gönderilen herkese açık tanımlayıcılardır; erişimi Auth ve `firestore.rules` sınırlar. Servis hesabı anahtarı konmaz. Aynı ZIP'e, yalnızca bu teslim için açılan test hesabının bilgileri (`TEST-HESABI.txt`, Git dışında) eklenir.
 - Git geçmişi tarandı (2026-12-24, `c377914`): gizli anahtar yok. Depo değişirse teslimden önce yeniden taranır.
 
-### Denetimde açık kalanlar (onay bekliyor)
+### Denetim sonrası düzeltmeler (`4f4b4c9`)
 
-1. `catalog` store kullanılmıyor.
-2. Sayfa geçişi tanımlı değil.
-3. Test hesabı ve örnek sipariş teslimde yok.
-4. Küçükler: üç kullanılmayan bileşen, üç molecule'ün katman sapması, `nuxt.config.ts` içindeki eski "6 SSG" yorumu (gerçek: 10), herkese açık `/ui-preview`.
+- `catalog` store altı sayfanın veri akışına bağlandı; sayfa geçişi (`app.pageTransition`) eklendi; üç molecule düzeltildi; `ui-preview` üretim dışı bırakıldı.
+- Kullanılmayan üç bileşen bilerek korundu: `AccountNavSidebar` (menüyü `layouts/account.vue` çiziyor), `StoryTimeline` (hikâye sayfası `LandingBlocks` kullanıyor), `AppRadio` (formlar yerel radyo düğmesi kullanıyor).
+- Açık: teslim ZIP'i için test hesabı ve örnek sipariş (proje sahibi oluşturacak).
+- Açık (önceden var, `7c24d8a` derlemesinde de görüldü): dinamik bir sayfadan başka dinamik sayfaya geçerken ayrılan sayfa yeni slug ile gereksiz istek atabiliyor (koleksiyondan markaya geçişte konsolda 404 ve 400). Sayfalar `useRoute`'u `vue-router`'dan alıyor.
 
 ## Liste sayfaları (2026-12-24)
 

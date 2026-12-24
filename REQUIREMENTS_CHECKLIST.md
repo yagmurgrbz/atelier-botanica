@@ -1,8 +1,8 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `72d68d8` (121. commit); denetim anındaki son commit `c377914`
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `4f4b4c9` (124. commit)
 
-## 1. Son Denetim (2026-12-24, kaynak kod `c377914`)
+## 1. Son Denetim (2026-12-24, `c377914`; açık maddeler `4f4b4c9` ile güncellendi)
 
 Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulanamadı**. Sayılar kaynak dosyalardan betikle sayıldı; API ve SEO satırları çalışan yerel sunucuda denendi.
 
@@ -10,12 +10,12 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 
 | # | Gereksinim (asgari) | Mevcut ve kanıt | Durum |
 | :-: | :--- | :--- | :---: |
-| 1 | Sayfa (15) | 34 dosya, `pages/` (ayrıca geliştirme önizlemesi `ui-preview.vue`) | Karşılandı |
+| 1 | Sayfa (15) | 34 dosya, `pages/` (`ui-preview.vue` hariç; o yalnızca geliştirme sunucusunda) | Karşılandı |
 | 2 | Layout (4) | `layouts/{default,auth,checkout,account}.vue`. Sayfalar `DefaultPageShell` (26) ve `AccountPageShell` (6) ile, ödeme `<NuxtLayout name="checkout">`, şifre sıfırlama `auth` ile kullanır | Karşılandı |
 | 3 | Atom (15) | 16, `components/atoms/`; 15'i kullanılıyor (`AppRadio` kullanılmıyor) | Karşılandı |
 | 4 | Molecule (12) | 15, `components/molecules/` | Karşılandı |
 | 5 | Organism (8) | 57, `components/organisms/`; `AccountNavSidebar` ve `StoryTimeline` kullanılmıyor | Karşılandı |
-| 6 | Pinia store (5; auth, cart, favorites, catalog, ui) | 5 dosya, `stores/`. **`catalog` hiçbir sayfa veya bileşende çağrılmıyor** | Kısmen |
+| 6 | Pinia store (5; auth, cart, favorites, catalog, ui) | 5 dosya, `stores/`; hepsi kullanılıyor. `catalog` altı sayfada, `tests/catalog-store.spec.ts` | Karşılandı |
 | 7 | Composable (6) | 9, `composables/`; hepsi kullanılıyor | Karşılandı |
 | 8 | Middleware (3) | `auth` (6 sayfa), `guest` (3), `cart-not-empty` (ödeme) | Karşılandı |
 | 9 | Dinamik / iç içe rota (4) | 8: `product/[id]`, `category/[slug]`, `collections/[slug]`, `brands/[slug]`, `blog/[slug]`, `info/[slug]`, `account/orders/[id]`, `order-confirmation/[id]` | Karşılandı |
@@ -25,7 +25,7 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 | 13 | TypeScript tip/arayüz (12) | 32 dışa aktarım, `types/` | Karşılandı |
 | 14 | Responsive kırılım (3) | 768 ve 1024 px ana kırılımlar; 375–1440 px taraması (`0c26810`) | Karşılandı |
 | 15 | Form doğrulaması (4 form) | `AuthPanels` (giriş, kayıt), `AddressModal`, `GuestCheckoutForm`, `PaymentSimulationForm`, `ForgotPasswordForm`, `ProfileForm`, `ContactFormSection`; `useFormValidation` | Karşılandı |
-| 16 | Git commit (50) | 123 (bu kayıtla); 122'nin 121'i `feat:`/`fix:`/`docs:` biçiminde; yazar adı hepsinde "Student Developer" | Karşılandı |
+| 16 | Git commit (50) | 125 (bu kayıtla); yazar adı hepsinde "Student Developer" | Karşılandı |
 | 17 | Ürün / kategori / marka (100 / 10 / 8) | 694 (1081 varyant) / 47 / 8, her markada en az 49 ürün, `server-api/data/` | Karşılandı |
 
 ### Mimari, teknoloji ve davranış kuralları
@@ -35,10 +35,10 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 | 18 | `<script setup lang="ts">`, Options API yok | Tarama 0 aykırı dosya (`layouts/default.vue` ve `auth.vue` yalnızca şablon) | Karşılandı |
 | 19 | `strict: true`, açık `any` yok | `tsconfig.json`, `nuxt.config.ts`; `any` ve `@ts-ignore` 0; typecheck exit 0 | Karşılandı |
 | 20 | Atom: bağımlılık, store, API yok | 16 atomun hiçbirinde yok | Karşılandı |
-| 21 | Molecule: atomlardan oluşur, store yok, organism yok | Store/API/organism yok. `MegaMenuPanel` ve `VariantSelector` atom kullanmıyor; `CartItemRow` başka bir molecule (`QuantitySelector`) içeriyor | Kısmen |
+| 21 | Molecule: atomlardan oluşur, store yok, organism yok | Store/API/organism ve başka molecule içe aktarımı yok; `MegaMenuPanel` ve `VariantSelector` `AppImage` kullanır, `CartItemRow` adet seçiciyi slot olarak alır | Karşılandı |
 | 22 | Template veri çekmez; sayfa veriyi `useAsyncData` ile çeker | Layout'larda store/fetch yok; `AppHeader` ve `LeaveSuggestions` composable ile veri çeker (organism'e izinli) | Karşılandı |
-| 23 | Vue Router: sayfa geçişleri (Bölüm 2) | Sayfa veya layout geçişi tanımlı değil | Karşılanmadı |
-| 24 | Herkese açık sayfalarda başlık, açıklama, Open Graph | 22 herkese açık adreste dört etiket de var. `/ui-preview` yalnızca başlık taşıyor | Karşılandı |
+| 23 | Vue Router: sayfa geçişleri (Bölüm 2) | `nuxt.config.ts` `app.pageTransition`, `assets/css/main.css` `.page-*`; hareket azaltma tercihine uyar | Karşılandı |
+| 24 | Herkese açık sayfalarda başlık, açıklama, Open Graph | 22 herkese açık adreste dört etiket de var; `/ui-preview` üretimde 404 | Karşılandı |
 | 25 | Yükleme, hata, boş durum | Veri çeken sayfalarda üç durum da kodda var (kaynak taraması; her durum tek tek tetiklenmedi) | Karşılandı |
 | 26 | Hidrasyon hatası yok | 140 adres taraması (`0c26810`); sonrasında uygulama kodu değişmedi | Karşılandı |
 | 27 | `build` / `generate` hatasız | 2026-12-24, temiz klon | Karşılandı |
@@ -76,7 +76,7 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 
 | Kalem | Durum | Sonuç |
 | :--- | :---: | :--- |
-| Vitest | ✅ | 108/108 + kural testleri 102/102 |
+| Vitest | ✅ | 112/112 (`4f4b4c9`) + kural testleri 102/102 (`0c26810`) |
 | Lighthouse ≥ 80 | ✅ | 11 sayfada mobil 89–100, masaüstü 94–100 |
 | Erişilebilirlik | 🟡 | Lighthouse 93–100 (11 sayfa); renk kontrastı ve dokunma hedefi açık; elle tam denetim yok |
 | i18n, karanlık tema, deploy | ⬜ | Yapılmadı |
@@ -85,11 +85,11 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 
 | Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 19 dosya, 108/108 geçti |
+| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 |
-| `npm run build` | exit 0 |
-| `npm run generate` | exit 0, 22 çıktı prerender |
+| `npm run typecheck` | exit 0 (`4f4b4c9`) |
+| `npm run build` | exit 0 (`4f4b4c9`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
 Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.

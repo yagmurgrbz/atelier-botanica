@@ -98,7 +98,7 @@ npm run generate
 │   ├── molecules/    # 15 molecule: yalnızca props/emit
 │   └── organisms/    # 57 organism: header, footer, kartlar, çekmeceler, modallar, sayfa bölümleri
 ├── layouts/          # default, auth, checkout, account
-├── pages/            # 34 sayfa + ui-preview.vue (geliştirme önizlemesi)
+├── pages/            # 34 sayfa + ui-preview.vue (yalnızca `npm run dev`; üretim derlemesine girmez)
 ├── stores/           # ui, catalog, cart, favorites, auth
 ├── composables/      # useAuth, useCart, useProducts, useFavorites, ...
 ├── middleware/       # auth, guest, cart-not-empty
@@ -111,6 +111,23 @@ npm run generate
 ├── firestore.rules, firestore.indexes.json
 └── AGENTS.md, AI-LOG.md, PROJECT_HANDOFF.md, kontrol listeleri
 ```
+
+---
+
+## Katalog Verisi ve Pinia
+
+Kategori, marka, mağaza, kampanya ve banner listeleri `stores/catalog.ts` üzerinden okunur. Sayfa `useAsyncData` ile store eylemini çağırır; her liste bir kez istenir, SSR'de dolan durum istemciye taşınır.
+
+| Sayfa | Store'dan okunan |
+| :--- | :--- |
+| `/` | banner |
+| `/category/[slug]` | kategori |
+| `/product/[id]` | kategori, marka, mağaza |
+| `/search` | kategori |
+| `/campaigns` | kampanya |
+| `/stores` | mağaza |
+
+Ürün listeleri filtre ve sayfaya bağlı olduğu için sayfalarda doğrudan çekilir. Liste oturum boyunca önbellektedir; API verisi değişirse sayfa yenilenmelidir.
 
 ---
 
@@ -174,11 +191,11 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 | Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 19 dosya, 108/108 geçti |
+| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 |
-| `npm run build` | exit 0 |
-| `npm run generate` | exit 0, 22 çıktı prerender |
+| `npm run typecheck` | exit 0 (`4f4b4c9`) |
+| `npm run build` | exit 0 (`4f4b4c9`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
 Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.

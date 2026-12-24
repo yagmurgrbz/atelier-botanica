@@ -431,3 +431,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Sonuç: sayısal alt sınırlar karşılanıyor. Açıklar: `catalog` store kullanılmıyor, sayfa geçişi yok, test hesabı/örnek sipariş teslimde yok, rapor–video–GitHub bekliyor. Uygulama kodu değiştirilmedi.
 - İlk betik layout'ların kullanılmadığını düşündürdü; sayfa kabukları okununca dördünün de kullanıldığı görüldü.
 - Geçmiş taraması: `.env` değerleri yalnızca betiğin belleğinde karşılaştırıldı, hiçbir değer yazdırılmadı.
+
+## 2026-12-24 — Teslim hazırlığı: denetimde bulunan eksiklerin giderilmesi (Claude Code)
+
+- İstem (özet): catalog store'u gerçek veri akışına bağla, sade sayfa geçişi ekle, üç molecule'ü düzelt, kullanılmayanları incele, SSG yorumunu güncelle, UI Preview'ı yalnızca geliştirmede aç; push yok, kapsamlı test yok.
+- Yapılan (`4f4b4c9`): store beş referans listesini tutuyor, altı sayfa oradan okuyor. Kullanılmayan bileşenler silinmedi, yeni kullanım uydurulmadı.
+- Doğrulama: `npm test` 112/112 (4 yeni store testi; mevcut testler değişmedi), typecheck, build, generate exit 0. Tarayıcıda production sunucusunda sayfalar arası gezinme, tek seferlik liste istekleri ve geçiş sınıfları; geliştirme sunucusunda adet seçici, mega menü ve varyant görselleri.
+- Bulunan, düzeltilmeyen: koleksiyondan markaya geçişte ayrılan sayfanın 404/400 üreten istekleri. Değişiklik öncesi derlemede de aynıydı.
+- `.env` denetimi (değer yazdırılmadan): 9 anahtar, hepsi web yapılandırması/port/CORS; özel anahtar veya servis hesabı deseni yok; Git izlemiyor.

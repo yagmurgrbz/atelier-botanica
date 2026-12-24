@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `72d68d8` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `4f4b4c9` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -35,7 +35,7 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 | Kategori | 47 (5 ana + 42 alt) |
 | Koleksiyon | 31 (8 signature, 12 collection, 11 kreasyon) |
 | Marka / mağaza / kampanya / banner | 8 / 12 / 5 / 4 |
-| Sayfa | 34 (+ geliştirme önizlemesi `ui-preview.vue` ve `error.vue`) |
+| Sayfa | 34 (+ `error.vue`; `ui-preview.vue` yalnızca geliştirme sunucusunda) |
 | Render modu | 12 SSR · 10 SSG · 12 CSR |
 | Dinamik rota | 8 |
 | Bileşen | 16 atom · 15 molecule · 57 organism · 4 layout |
@@ -49,11 +49,11 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 
 | Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 19 dosya, 108/108 geçti |
+| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 |
-| `npm run build` | exit 0 |
-| `npm run generate` | exit 0, 22 çıktı prerender |
+| `npm run typecheck` | exit 0 (`4f4b4c9`) |
+| `npm run build` | exit 0 (`4f4b4c9`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
 Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
