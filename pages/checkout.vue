@@ -194,105 +194,108 @@ async function handleConfirmOrder(paymentPayload: { paymentLabel: string; note: 
 </script>
 
 <template>
-  <DefaultPageShell v-if="showGate">
-    <p v-if="!authReady" class="container checkout-page__wait" role="status">Yükleniyor...</p>
-    <CheckoutGate v-else :loading="authLoading" @login="handleGateLogin" @guest="guestContact = $event" />
-  </DefaultPageShell>
+  <div class="page-root">
+    <!-- Sayfa geçişi tek bir öğe kök ister; NuxtLayout tek başına Suspense döndürür. -->
+    <DefaultPageShell v-if="showGate">
+      <p v-if="!authReady" class="container checkout-page__wait" role="status">Yükleniyor...</p>
+      <CheckoutGate v-else :loading="authLoading" @login="handleGateLogin" @guest="guestContact = $event" />
+    </DefaultPageShell>
 
-  <NuxtLayout v-else name="checkout" :active-step="step">
-    <CheckoutStepper :current-step="step" />
+    <NuxtLayout v-else name="checkout" :active-step="step">
+      <CheckoutStepper :current-step="step" />
 
-    <div class="checkout-page__grid">
-      <div class="checkout-page__main">
-        <template v-if="step === 1">
-          <template v-if="isAuthenticated">
-            <div v-if="addressError" role="alert">
-              <EmptyState title="Teslimat adresleri yüklenemedi" :description="addressError">
-                <template #action>
-                  <AppButton variant="outline" @click="loadAddresses">Tekrar Dene</AppButton>
-                </template>
-              </EmptyState>
-            </div>
-            <AddressSelector
+      <div class="checkout-page__grid">
+        <div class="checkout-page__main">
+          <template v-if="step === 1">
+            <template v-if="isAuthenticated">
+              <div v-if="addressError" role="alert">
+                <EmptyState title="Teslimat adresleri yüklenemedi" :description="addressError">
+                  <template #action>
+                    <AppButton variant="outline" @click="loadAddresses">Tekrar Dene</AppButton>
+                  </template>
+                </EmptyState>
+              </div>
+              <AddressSelector
+                v-else
+                v-model:selected-id="selectedAddressId"
+                :addresses="addresses"
+                :loading="loadingAddresses"
+                @add-new="isAddressModalOpen = true"
+              />
+              <div class="checkout-page__nav">
+                <NuxtLink to="/cart">
+                  <AppButton variant="outline">Sepete Dön</AppButton>
+                </NuxtLink>
+                <AppButton variant="dark" @click="goToShipping">Kargo Adımına Geç</AppButton>
+              </div>
+            </template>
+
+            <GuestCheckoutForm
               v-else
-              v-model:selected-id="selectedAddressId"
-              :addresses="addresses"
-              :loading="loadingAddresses"
-              @add-new="isAddressModalOpen = true"
+              :initial-email="guestContact?.email"
+              :initial-phone="guestContact?.phone"
+              initial-consent
+              @submit="handleGuestStepSubmit"
+              @back-to-cart="router.push('/cart')"
             />
-            <div class="checkout-page__nav">
-              <NuxtLink to="/cart">
-                <AppButton variant="outline">Sepete Dön</AppButton>
-              </NuxtLink>
-              <AppButton variant="dark" @click="goToShipping">Kargo Adımına Geç</AppButton>
-            </div>
           </template>
 
-          <GuestCheckoutForm
-            v-else
-            :initial-email="guestContact?.email"
-            :initial-phone="guestContact?.phone"
-            initial-consent
-            @submit="handleGuestStepSubmit"
-            @back-to-cart="router.push('/cart')"
-          />
-        </template>
+          <template v-else-if="step === 2">
+            <section class="shipping-step" aria-label="Kargo Yöntemi Seçimi">
+              <h2 class="shipping-step__title">Kargo Yöntemi Seçin</h2>
 
-        <template v-else-if="step === 2">
-          <section class="shipping-step" aria-label="Kargo Yöntemi Seçimi">
-            <h2 class="shipping-step__title">Kargo Yöntemi Seçin</h2>
+              <label class="shipping-option" :class="{ 'is-selected': shippingMethod === 'standard' }">
+                <input v-model="shippingMethod" type="radio" value="standard" />
+                <div class="shipping-option__info">
+                  <strong>Standart Kargo (1–3 İş Günü)</strong>
+                  <span>1.500 TL üzeri siparişlerde ücretsiz</span>
+                </div>
+                <AppPrice :amount="discountedSubtotal >= 1500 ? 0 : 89.9" size="sm" />
+              </label>
 
-            <label class="shipping-option" :class="{ 'is-selected': shippingMethod === 'standard' }">
-              <input v-model="shippingMethod" type="radio" value="standard" />
-              <div class="shipping-option__info">
-                <strong>Standart Kargo (1–3 İş Günü)</strong>
-                <span>1.500 TL üzeri siparişlerde ücretsiz</span>
+              <label class="shipping-option" :class="{ 'is-selected': shippingMethod === 'express' }">
+                <input v-model="shippingMethod" type="radio" value="express" />
+                <div class="shipping-option__info">
+                  <strong>Aynı Gün / Ekspres Kurye</strong>
+                  <span>Seçili bölgelerde aynı gün teslimat</span>
+                </div>
+                <AppPrice :amount="149.9" size="sm" />
+              </label>
+
+              <div class="checkout-page__nav">
+                <AppButton variant="outline" @click="step = 1">Adres Bilgilerine Dön</AppButton>
+                <AppButton variant="dark" @click="step = 3">Ödeme Adımına Geç</AppButton>
               </div>
-              <AppPrice :amount="discountedSubtotal >= 1500 ? 0 : 89.9" size="sm" />
-            </label>
+            </section>
+          </template>
 
-            <label class="shipping-option" :class="{ 'is-selected': shippingMethod === 'express' }">
-              <input v-model="shippingMethod" type="radio" value="express" />
-              <div class="shipping-option__info">
-                <strong>Aynı Gün / Ekspres Kurye</strong>
-                <span>Seçili bölgelerde aynı gün teslimat</span>
-              </div>
-              <AppPrice :amount="149.9" size="sm" />
-            </label>
+          <template v-else>
+            <PaymentSimulationForm
+              :submitting="isPlacingOrder || isPlacingGuestOrder"
+              @back="step = 2"
+              @confirm-order="handleConfirmOrder"
+            />
+          </template>
+        </div>
 
-            <div class="checkout-page__nav">
-              <AppButton variant="outline" @click="step = 1">Adres Bilgilerine Dön</AppButton>
-              <AppButton variant="dark" @click="step = 3">Ödeme Adımına Geç</AppButton>
-            </div>
-          </section>
-        </template>
-
-        <template v-else>
-          <PaymentSimulationForm
-            :submitting="isPlacingOrder || isPlacingGuestOrder"
-            @back="step = 2"
-            @confirm-order="handleConfirmOrder"
-          />
-        </template>
+        <CheckoutSummary
+          :subtotal="subtotal"
+          :coupon-code="couponCode"
+          :discount-amount="discountAmount"
+          :gift-wrap="giftWrap"
+          :gift-wrap-cost="giftWrapCost"
+          :shipping-cost="effectiveShippingCost"
+          :item-count="totalCount"
+        />
       </div>
 
-      <CheckoutSummary
-        :subtotal="subtotal"
-        :coupon-code="couponCode"
-        :discount-amount="discountAmount"
-        :gift-wrap="giftWrap"
-        :gift-wrap-cost="giftWrapCost"
-        :shipping-cost="effectiveShippingCost"
-        :item-count="totalCount"
+      <AddressModal
+        :is-open="isAddressModalOpen"
+        @close="isAddressModalOpen = false"
+        @save="handleSaveAddress"
       />
-    </div>
-
-    <AddressModal
-      :is-open="isAddressModalOpen"
-      @close="isAddressModalOpen = false"
-      @save="handleSaveAddress"
-    />
-  </NuxtLayout>
+    </NuxtLayout>
+  </div>
 </template>
 
 <style scoped>

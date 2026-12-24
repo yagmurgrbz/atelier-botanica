@@ -38,33 +38,36 @@ function handleAuthClick(): void {
 </script>
 
 <template>
-  <NuxtLayout name="account">
-    <template #header>
-      <AppHeader
-        :cart-count="totalCount"
-        :favorite-count="favoriteCount"
-        :is-authenticated="isAuthenticated"
-        :user-name="user?.displayName ?? ''"
-        @open-cart="uiStore.openCart()"
-        @open-mobile-menu="uiStore.openMobileMenu()"
-        @open-auth="handleAuthClick"
-        @search="handleSearch"
-      />
-    </template>
+  <div class="page-root">
+    <!-- Sayfa geçişi tek bir öğe kök ister; NuxtLayout tek başına Suspense döndürür. -->
+    <NuxtLayout name="account">
+      <template #header>
+        <AppHeader
+          :cart-count="totalCount"
+          :favorite-count="favoriteCount"
+          :is-authenticated="isAuthenticated"
+          :user-name="user?.displayName ?? ''"
+          @open-cart="uiStore.openCart()"
+          @open-mobile-menu="uiStore.openMobileMenu()"
+          @open-auth="handleAuthClick"
+          @search="handleSearch"
+        />
+      </template>
 
-    <div class="account-shell__top">
-      <p v-if="user" class="account-shell__welcome">
-        Hoş geldiniz, <strong>{{ user.displayName }}</strong>
-      </p>
-      <AppButton variant="outline" size="sm" @click="handleLogout">Çıkış Yap</AppButton>
-    </div>
+      <div class="account-shell__top">
+        <p v-if="user" class="account-shell__welcome">
+          Hoş geldiniz, <strong>{{ user.displayName }}</strong>
+        </p>
+        <AppButton variant="outline" size="sm" @click="handleLogout">Çıkış Yap</AppButton>
+      </div>
 
-    <slot />
+      <slot />
 
-    <template #footer>
-      <AppFooter @subscribe="handleNewsletterSubscribe" />
-    </template>
-  </NuxtLayout>
+      <template #footer>
+        <AppFooter @subscribe="handleNewsletterSubscribe" />
+      </template>
+    </NuxtLayout>
+  </div>
 </template>
 
 <style scoped>

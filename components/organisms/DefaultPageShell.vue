@@ -32,24 +32,27 @@ function handleAuthClick(): void {
 </script>
 
 <template>
-  <NuxtLayout name="default">
-    <template #header>
-      <AppHeader
-        :cart-count="totalCount"
-        :favorite-count="favoriteCount"
-        :is-authenticated="isAuthenticated"
-        :user-name="user?.displayName ?? ''"
-        @open-cart="uiStore.openCart()"
-        @open-mobile-menu="uiStore.openMobileMenu()"
-        @open-auth="handleAuthClick"
-        @search="handleSearch"
-      />
-    </template>
+  <div class="page-root">
+    <!-- Sayfa geçişi tek bir öğe kök ister; NuxtLayout tek başına Suspense döndürür. -->
+    <NuxtLayout name="default">
+      <template #header>
+        <AppHeader
+          :cart-count="totalCount"
+          :favorite-count="favoriteCount"
+          :is-authenticated="isAuthenticated"
+          :user-name="user?.displayName ?? ''"
+          @open-cart="uiStore.openCart()"
+          @open-mobile-menu="uiStore.openMobileMenu()"
+          @open-auth="handleAuthClick"
+          @search="handleSearch"
+        />
+      </template>
 
-    <slot />
+      <slot />
 
-    <template #footer>
-      <AppFooter @subscribe="handleNewsletterSubscribe" />
-    </template>
-  </NuxtLayout>
+      <template #footer>
+        <AppFooter @subscribe="handleNewsletterSubscribe" />
+      </template>
+    </NuxtLayout>
+  </div>
 </template>

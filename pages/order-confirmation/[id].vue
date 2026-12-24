@@ -62,33 +62,36 @@ onMounted(loadOrder)
 </script>
 
 <template>
-  <NuxtLayout name="checkout" :active-step="3">
-    <div v-if="loading" class="order-confirm-skeleton">
-      <AppSkeleton height="320px" />
-    </div>
+  <div class="page-root">
+    <!-- Sayfa geçişi tek bir öğe kök ister; NuxtLayout tek başına Suspense döndürür. -->
+    <NuxtLayout name="checkout" :active-step="3">
+      <div v-if="loading" class="order-confirm-skeleton">
+        <AppSkeleton height="320px" />
+      </div>
 
-    <div v-else-if="error" role="alert">
-      <EmptyState title="Sipariş bilgisi yüklenemedi" :description="error">
+      <div v-else-if="error" role="alert">
+        <EmptyState title="Sipariş bilgisi yüklenemedi" :description="error">
+          <template #action>
+            <AppButton variant="outline" @click="loadOrder">Tekrar Dene</AppButton>
+          </template>
+        </EmptyState>
+      </div>
+
+      <OrderConfirmationCard v-else-if="order" :order="order" :extras="orderExtras" />
+
+      <EmptyState
+        v-else
+        title="Sipariş bulunamadı"
+        description="Bu sipariş numarasına erişim yetkiniz yok veya kayıt bulunamadı."
+      >
         <template #action>
-          <AppButton variant="outline" @click="loadOrder">Tekrar Dene</AppButton>
+          <NuxtLink to="/">
+            <AppButton variant="dark">Ana Sayfaya Dön</AppButton>
+          </NuxtLink>
         </template>
       </EmptyState>
-    </div>
-
-    <OrderConfirmationCard v-else-if="order" :order="order" :extras="orderExtras" />
-
-    <EmptyState
-      v-else
-      title="Sipariş bulunamadı"
-      description="Bu sipariş numarasına erişim yetkiniz yok veya kayıt bulunamadı."
-    >
-      <template #action>
-        <NuxtLink to="/">
-          <AppButton variant="dark">Ana Sayfaya Dön</AppButton>
-        </NuxtLink>
-      </template>
-    </EmptyState>
-  </NuxtLayout>
+    </NuxtLayout>
+  </div>
 </template>
 
 <style scoped>
