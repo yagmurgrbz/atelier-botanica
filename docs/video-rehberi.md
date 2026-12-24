@@ -1,6 +1,6 @@
 # Video Anlatım Rehberi (7 dakika 30 saniye)
 
-Satır numaraları 2026-12-24'te kaynak koddan okundu (son uygulama kodu commit'i `5dc5edb`; satırlar ve yollar yeniden denetlendi). Kod değişirse satırlar kayar. VS Code'da `Ctrl+P` ile dosyayı açın, `Ctrl+G` ile satıra gidin.
+Satır numaraları 2026-12-24'te kaynak koddan okundu (son uygulama kodu commit'i `dd70281`; o commit'in kaydırdığı satırlar güncellendi). Kod değişirse satırlar kayar. VS Code'da `Ctrl+P` ile dosyayı açın, `Ctrl+G` ile satıra gidin.
 
 **Okuma biçimi:** her bölümde **Aç** (kod), **Yap** (tarayıcı) ve **Söyle** (kelime kelime metin) vardır. Konuşma metni yaklaşık 4–5 dakika sürer; kalan süre dosya açma ve tarayıcıda gezinme içindir. Bir kez süre tutarak prova yapın. Metni ezberlemek gerekmez; kendi cümlelerinizle söylemeden önce anladığınızdan emin olun.
 
@@ -70,11 +70,11 @@ Satır numaraları 2026-12-24'te kaynak koddan okundu (son uygulama kodu commit'
 
 **Söyle:** "Molecule'leri sayfalarda doğrudan da kullandım: yol izi, listeleme çubuğu ve sayfalama. Form alanı molecule'ü ise giriş, adres ve ödeme formlarında ortak."
 
-**Aç:** `components/organisms/ProductGrid.vue:44` → `pages/category/[slug].vue:170` → `components/organisms/DefaultPageShell.vue:35` → `layouts/` klasörü (default, auth, checkout, account)
+**Aç:** `components/organisms/ProductGrid.vue:44` → `pages/category/[slug].vue:170` → `components/organisms/DefaultPageShell.vue:37` → `layouts/` klasörü (default, auth, checkout, account)
 
 **Söyle:** "Ürün kartı organism'i ızgaranın içinde, ızgara da kategori sayfasında. Sayfalar, header ve footer'ı bağlayan sayfa kabuğunu kullanıyor; kabuk da default template'ini açıyor. Şifre sıfırlama, ödeme ve hesap için ayrı template'lerim var."
 
-**Aç:** `pages/forgot-password.vue:7` (auth), `pages/checkout.vue:202` (checkout), `components/organisms/AccountPageShell.vue:41` (account)
+**Aç:** `pages/forgot-password.vue:7` (auth), `pages/checkout.vue:204` (checkout), `components/organisms/AccountPageShell.vue:43` (account)
 
 ## 3:00 – 4:20 · Pinia store'ları
 
@@ -170,7 +170,7 @@ Hoca başka bir molecule sorarsa buradan açın; her satırda ilk kullanım yerl
 | `SearchBar` | `components/organisms/AppHeader.vue:230` |
 | `VariantSelector` | `components/organisms/ProductDetailInfo.vue:154`, `components/organisms/QuickViewModal.vue:76` |
 
-**Template'ler:** `default` (`components/organisms/DefaultPageShell.vue:35`, sayfaların çoğu), `auth` (`pages/forgot-password.vue:7`), `checkout` (`pages/checkout.vue:202`, `pages/order-confirmation/[id].vue:65`), `account` (`components/organisms/AccountPageShell.vue:41` ve hesap sayfaları).
+**Template'ler:** `default` (`components/organisms/DefaultPageShell.vue:37`, sayfaların çoğu), `auth` (`pages/forgot-password.vue:7`), `checkout` (`pages/checkout.vue:204`, `pages/order-confirmation/[id].vue:67`), `account` (`components/organisms/AccountPageShell.vue:43` ve hesap sayfaları).
 
 ## Olası sorular ve cevaplar
 
@@ -186,7 +186,7 @@ Hoca başka bir molecule sorarsa buradan açın; her satırda ilk kullanım yerl
 | Fiyatı tarayıcıdan değiştiren olursa? | Kurallar verinin biçimini denetler ama fiyatı katalogla karşılaştıran bir sunucu yoktur. Gerçek satışta sunucu tarafı doğrulama gerekir. |
 | 8 marka gerçek mi? | Hayır, örnek markalardır; referans tek markalıdır, gereksinim 8 marka istediği için eklendi. |
 | Yapay zekâ hangi kısmı yaptı? | Kodun büyük bölümünü istemlerime göre üretti. Kararları, gerçek Firebase denemelerini ve görsellerin bir kısmını ben yaptım. |
-| Raporda 131 commit yazıyor, terminalde farklı? | Rapordaki sayı raporun güncellendiği andaki sayıdır; sonraki commit'ler yalnızca belge güncellemesidir. |
+| Raporda 131 commit yazıyor, terminalde farklı? | Rapordaki sayı raporun güncellendiği andaki sayıdır; sonraki commit'ler bir sayfa geçişi uyarısı düzeltmesi ve belge güncellemeleridir. |
 | Neden Nuxt 3? | Gereksinim Nuxt 3 istiyor; SSR, SSG ve dosya tabanlı rota hazır geliyor. |
 
 ## Kayıttan sonra

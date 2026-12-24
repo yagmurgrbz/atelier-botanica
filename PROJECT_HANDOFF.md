@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `5dc5edb` (126. commit); sonraki commit'ler yalnızca belge ve rapor. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `dd70281` (133. commit); sonraki commit'ler yalnızca belge ve rapor. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -38,9 +38,9 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 | Kontrol | Sonuç (2026-12-24; commit satırda yazar) |
 | :--- | :--- |
-| `npm test` | 20 dosya, 112/112 geçti (`5dc5edb`) |
+| `npm test` | 20 dosya, 112/112 geçti (`dd70281`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar; `0c26810`) |
-| `npm run typecheck` | exit 0 (`5dc5edb`) |
+| `npm run typecheck` | exit 0 (`dd70281`) |
 | `npm run build` | exit 0 (`5dc5edb`) |
 | `npm run generate` | exit 0, 22 çıktı prerender (`5dc5edb`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
@@ -139,6 +139,7 @@ Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yük
 - `catalog` store altı sayfanın veri akışına bağlandı; sayfa geçişi (`app.pageTransition`) eklendi; üç molecule düzeltildi; `ui-preview` üretim dışı bırakıldı.
 - Kullanılmayan üç bileşen bilerek korundu: `AccountNavSidebar` (menüyü `layouts/account.vue` çiziyor), `StoryTimeline` (hikâye sayfası `LandingBlocks` kullanıyor), `AppRadio` (formlar yerel radyo düğmesi kullanıyor).
 - Tamamlandı: Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi). Şifre belgelerde ve Git'te tutulmaz.
+- Çözüldü (`dd70281`): sayfa geçişinde `<Transition> renders non-element root node` uyarısı. `layout: false` sayfalarda `NuxtLayout` sayfanın kökü olmamalı; `DefaultPageShell`, `AccountPageShell`, `checkout.vue` ve sipariş onayı onu tek bir `div` içinde tutar.
 - Çözüldü (`5dc5edb`): ayrılan sayfanın yeni slug ile attığı istekler (404/400). Yedi dosya `useRoute`'u Nuxt'tan alıyor; `vue-router`'dan içe aktarmaya geri dönülmemeli.
 - Not: gizli (arka plandaki) tarayıcı panelinde sayfa geçişi yavaşlatılır ve ölçümde boş başlık görülebilir; görünür panelde sorun yok.
 

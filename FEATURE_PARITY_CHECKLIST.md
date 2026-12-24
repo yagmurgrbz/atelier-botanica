@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `5dc5edb` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `dd70281` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -49,9 +49,9 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 
 | Kontrol | Sonuç (2026-12-24; commit satırda yazar) |
 | :--- | :--- |
-| `npm test` | 20 dosya, 112/112 geçti (`5dc5edb`) |
+| `npm test` | 20 dosya, 112/112 geçti (`dd70281`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar; `0c26810`) |
-| `npm run typecheck` | exit 0 (`5dc5edb`) |
+| `npm run typecheck` | exit 0 (`dd70281`) |
 | `npm run build` | exit 0 (`5dc5edb`) |
 | `npm run generate` | exit 0, 22 çıktı prerender (`5dc5edb`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |

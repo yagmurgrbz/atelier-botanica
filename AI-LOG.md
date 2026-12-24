@@ -459,3 +459,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İstem (özet): iki sayfayı aşmadan güncel commit sayısı, elle Firebase testleri, demo hesabı, doğrulanamayan iki yorum senaryosu, Emulator kayıt gecikmesi ve ortak adlar / özgün açıklamalar ayrımı; teknik anlatım ve yapay zekâ bölümü korunacak.
 - Rapor güncellendi; sığması için yazı boyutu 9,8 → 9,6 pt. PDF 2 sayfa, görsel olarak kontrol edildi.
 - Uygulama koduna dokunulmadı, test çalıştırılmadı, push yapılmadı.
+
+## 2026-12-24 — Sayfa geçişi kök öğe uyarısı (Claude Code)
+
+- İstem (özet): sepetten ödemeye geçerken alınan "Component inside <Transition> renders non-element root node" uyarısının yalnızca nedeni giderilecek; geçişler, tasarım ve ödeme akışı korunacak; hedefli tarayıcı kontrolü, yerel commit; push/deploy yok.
+- Neden: sayfalar `layout: false` ile `NuxtLayout`'u kök olarak döndürüyordu; `NuxtLayout` `Suspense` ürettiği için Vue geliştirme modunda uyarı veriyordu. Uyarı sepet ve hakkında sayfalarına geçişte de yeniden üretildi.
+- Düzeltme (`dd70281`): `DefaultPageShell`, `AccountPageShell`, `pages/checkout.vue` ve `pages/order-confirmation/[id].vue` içinde `NuxtLayout` tek bir `div` ile sarıldı.
+- Doğrulama (geliştirme sunucusu, tarayıcı paneli): oturumsuz 15 adımlık geçişte uyarı yok; sepet → misafir ödemesi → kargo → ödeme simülasyonu → sipariş onayı tamamlandı, uyarı yok. `npm test` 112/112, `npm run typecheck` başarılı. Build ve generate yeniden çalıştırılmadı.
+- Sınır: hesap sayfaları oturum gerektirdiği için `AccountPageShell` değişikliği tarayıcıda görülmedi.
