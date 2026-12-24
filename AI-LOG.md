@@ -391,3 +391,27 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Sipariş onayı sayfası yenilenince sahibi de "Sipariş bulunamadı" görüyordu; sayfa artık oturumu bekliyor.
 - Firebase kuralları değişmedi. Misafir siparişleri tasarım gereği aynı tarayıcıda görülebilir; değiştirilmedi.
 - Kontroller (`2335634`): `npm test` 105/105 (`tests/user-data-isolation.spec.ts`, 10 test; düzeltmeden önce 9'u başarısızdı), `test:rules` 102/102, typecheck, build, generate exit 0. Yerel Emulator: açık sekmede hesap değişimi 8/8, alışveriş-üyelik akışı 17/17, sepet oturum senaryoları 12/12, kupon/not 9/9 (son iki grup, sipariş onayı düzeltmesinden önceki derlemede). Canlı Firebase ve Lighthouse denenmedi.
+
+## 2026-12-24 — Kapsamlı test turu (`0c26810`)
+
+**Proje sahibinin manuel testleri (gerçek Firebase; sahibin bildirimi, ayrıca doğrulanmadı):** kayıt, giriş, profil, adres, favoriler, misafir alışverişi, üye siparişleri, kart ve havale simülasyonu, yorumlar ve iki kullanıcı arasında veri izolasyonu başarılı; adres kaydında belirgin gecikme yok. **Şifre sıfırlama e-postası testi tamamlanmadı.**
+
+**Otomatik testler (yerel; tarayıcı testleri Firebase Emulator ile):**
+
+| Kontrol | Sonuç |
+| :--- | :--- |
+| Sayfa taraması (375, 390, 768, 1024, 1440 px) | 140 adres; yatay taşma, kırık görsel ve hydration uyarısı yok. Tek 404, hiçbir yerden bağlantı verilmeyen `/brands` |
+| Menü, mega menü, banner, filtre, galeri, sepet etkileşimleri | 91/91 |
+| Ödeme ve hesap sayfaları | 90 görünüm, sorun yok |
+| Alışveriş ve üyelik akışı | 17/17 |
+| Oturum kaybında sepet ve favoriler | 12/12 |
+| Kupon ve hediye paketi | 9/9 |
+| Açık sekmede hesap değişimi | 6/8 geçti; **değerlendirmelerim** ve **yorum taslağı** senaryoları doğrulanamadı (zaman aşımı). İkisi `2335634` üzerinde geçmişti |
+| `npm test` | 19 dosya, 108/108 |
+| `npm run test:rules` | 102/102 |
+| `npm run typecheck` | exit 0 |
+| `npm run generate` | exit 0 |
+
+**Düzeltilen hatalar:** bütün 404 sayfaları tarayıcıda boş hata ekranı veriyordu (HTML sıkıştırma); bozuk `/category/ev-dekorasyonu` bağlantısı; "sepete eklendi" bildirimi mini sepetteki "Ödemeye Geç" düğmesini kapatıyordu; yüzen sekmeler banner okunu ve birbirini kapatıyordu; "Kaydet"e çift tıklama iki adres oluşturuyordu; yavaş yüklenen listede yeni adres iki kez görünüyordu.
+
+**Bilinen sınırlama (değiştirilmedi):** Emulator'da sepet kaydı sunucuya 40–50 sn geç ulaşabiliyor; kayıt ulaşmadan sayfa yenilenirse son sepet değişikliği kaybolur. Gerçek Firebase'de bu senaryo ölçülmedi.

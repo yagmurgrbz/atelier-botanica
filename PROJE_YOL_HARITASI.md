@@ -4,7 +4,7 @@
 **Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
 **Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
-**Son Güncelleme:** 2026-12-24 (son kod commit'i `2335634`, 117. commit)
+**Son Güncelleme:** 2026-12-24 (son kod commit'i `0c26810`, 119. commit)
 
 > **Not:** Bu dosya canlı takip belgesidir. Her yeni adımda tamamlanan maddeler `[x]` olarak işaretlenir ve en alttaki **Yapılan İşlemler Günlüğü** bölümüne kayıt eklenir. Kodlama Faz 1'den itibaren **kullanıcı onayı alındıktan sonra** başlatılacaktır.
 
@@ -264,7 +264,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 3 | Katalog ve filtreler | Tamamlandı |
 | 4 | Görseller | Tamamlandı (görsel tekrarı sürüyor) |
 | 5 | Referans düzeni ve tasarım | Kısmen: hesap, favori ve ödeme adımları karşılaştırılamadı |
-| 6 | Test ve performans | Kısmen: testler geçti, mobil Lighthouse 69–76 (hedef 80) |
+| 6 | Test ve performans | Testler yapıldı; ölçülen 3 sayfada mobil Lighthouse 81–94, performans aşaması sürüyor |
 | 7 | Rapor, demo, GitHub | Bekliyor |
 
 ### Güncel Sayılar
@@ -287,9 +287,9 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 
 ### Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `2335634`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 17 dosya, 105/105 geçti |
+| `npm test` | 19 dosya, 108/108 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -374,4 +374,28 @@ Kullanım koşulları:
 - Üye sepetinin yerel kopyası yalnızca oturum doğrulandıktan sonra sahibine gösterilir; misafire ve başka hesaba geçmez.
 - `tests/cart-session-loss.spec.ts`; 95/95, Emulator senaryoları 11/11 (`038a85d`).
 - `tests/user-data-isolation.spec.ts` (10 test): favoriler, geciken profil yanıtı ve sipariş kaydı; açık hesap sayfaları oturum bitince yeniden kurulur (`2335634`).
-- Açık: favorilerde aynı hata var, düzeltilmedi.
+- Favorilerdeki aynı hata `2335634` ile düzeltildi.
+
+## Kapsamlı test turu (2026-12-24, `0c26810`)
+
+**Proje sahibinin manuel testleri (gerçek Firebase; sahibin bildirimi, ayrıca doğrulanmadı):** kayıt, giriş, profil, adres, favoriler, misafir alışverişi, üye siparişleri, kart ve havale simülasyonu, yorumlar ve iki kullanıcı arasında veri izolasyonu başarılı; adres kaydında belirgin gecikme yok. **Şifre sıfırlama e-postası testi tamamlanmadı.**
+
+**Otomatik testler (yerel; tarayıcı testleri Firebase Emulator ile):**
+
+| Kontrol | Sonuç |
+| :--- | :--- |
+| Sayfa taraması (375, 390, 768, 1024, 1440 px) | 140 adres; yatay taşma, kırık görsel ve hydration uyarısı yok. Tek 404, hiçbir yerden bağlantı verilmeyen `/brands` |
+| Menü, mega menü, banner, filtre, galeri, sepet etkileşimleri | 91/91 |
+| Ödeme ve hesap sayfaları | 90 görünüm, sorun yok |
+| Alışveriş ve üyelik akışı | 17/17 |
+| Oturum kaybında sepet ve favoriler | 12/12 |
+| Kupon ve hediye paketi | 9/9 |
+| Açık sekmede hesap değişimi | 6/8 geçti; **değerlendirmelerim** ve **yorum taslağı** senaryoları doğrulanamadı (zaman aşımı). İkisi `2335634` üzerinde geçmişti |
+| `npm test` | 19 dosya, 108/108 |
+| `npm run test:rules` | 102/102 |
+| `npm run typecheck` | exit 0 |
+| `npm run generate` | exit 0 |
+
+**Düzeltilen hatalar:** bütün 404 sayfaları tarayıcıda boş hata ekranı veriyordu (HTML sıkıştırma); bozuk `/category/ev-dekorasyonu` bağlantısı; "sepete eklendi" bildirimi mini sepetteki "Ödemeye Geç" düğmesini kapatıyordu; yüzen sekmeler banner okunu ve birbirini kapatıyordu; "Kaydet"e çift tıklama iki adres oluşturuyordu; yavaş yüklenen listede yeni adres iki kez görünüyordu.
+
+**Bilinen sınırlama (değiştirilmedi):** Emulator'da sepet kaydı sunucuya 40–50 sn geç ulaşabiliyor; kayıt ulaşmadan sayfa yenilenirse son sepet değişikliği kaybolur. Gerçek Firebase'de bu senaryo ölçülmedi.

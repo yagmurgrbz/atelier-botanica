@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `2335634` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `0c26810` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -47,9 +47,9 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 
 ## Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `2335634`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 17 dosya, 105/105 geçti |
+| `npm test` | 19 dosya, 108/108 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -99,4 +99,28 @@ Kullanım koşulları:
 - Üye sepetinin yerel kopyası yalnızca oturum doğrulandıktan sonra sahibine gösterilir; misafire ve başka hesaba geçmez.
 - `tests/cart-session-loss.spec.ts`; 95/95, Emulator senaryoları 11/11 (`038a85d`).
 - `tests/user-data-isolation.spec.ts` (10 test): favoriler, geciken profil yanıtı ve sipariş kaydı; açık hesap sayfaları oturum bitince yeniden kurulur (`2335634`).
-- Açık: favorilerde aynı hata var, düzeltilmedi.
+- Favorilerdeki aynı hata `2335634` ile düzeltildi.
+
+## Kapsamlı test turu (2026-12-24, `0c26810`)
+
+**Proje sahibinin manuel testleri (gerçek Firebase; sahibin bildirimi, ayrıca doğrulanmadı):** kayıt, giriş, profil, adres, favoriler, misafir alışverişi, üye siparişleri, kart ve havale simülasyonu, yorumlar ve iki kullanıcı arasında veri izolasyonu başarılı; adres kaydında belirgin gecikme yok. **Şifre sıfırlama e-postası testi tamamlanmadı.**
+
+**Otomatik testler (yerel; tarayıcı testleri Firebase Emulator ile):**
+
+| Kontrol | Sonuç |
+| :--- | :--- |
+| Sayfa taraması (375, 390, 768, 1024, 1440 px) | 140 adres; yatay taşma, kırık görsel ve hydration uyarısı yok. Tek 404, hiçbir yerden bağlantı verilmeyen `/brands` |
+| Menü, mega menü, banner, filtre, galeri, sepet etkileşimleri | 91/91 |
+| Ödeme ve hesap sayfaları | 90 görünüm, sorun yok |
+| Alışveriş ve üyelik akışı | 17/17 |
+| Oturum kaybında sepet ve favoriler | 12/12 |
+| Kupon ve hediye paketi | 9/9 |
+| Açık sekmede hesap değişimi | 6/8 geçti; **değerlendirmelerim** ve **yorum taslağı** senaryoları doğrulanamadı (zaman aşımı). İkisi `2335634` üzerinde geçmişti |
+| `npm test` | 19 dosya, 108/108 |
+| `npm run test:rules` | 102/102 |
+| `npm run typecheck` | exit 0 |
+| `npm run generate` | exit 0 |
+
+**Düzeltilen hatalar:** bütün 404 sayfaları tarayıcıda boş hata ekranı veriyordu (HTML sıkıştırma); bozuk `/category/ev-dekorasyonu` bağlantısı; "sepete eklendi" bildirimi mini sepetteki "Ödemeye Geç" düğmesini kapatıyordu; yüzen sekmeler banner okunu ve birbirini kapatıyordu; "Kaydet"e çift tıklama iki adres oluşturuyordu; yavaş yüklenen listede yeni adres iki kez görünüyordu.
+
+**Bilinen sınırlama (değiştirilmedi):** Emulator'da sepet kaydı sunucuya 40–50 sn geç ulaşabiliyor; kayıt ulaşmadan sayfa yenilenirse son sepet değişikliği kaybolur. Gerçek Firebase'de bu senaryo ölçülmedi.

@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `2335634` (117. commit); bu doküman güncellemesiyle 118. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `0c26810` (119. commit); bu doküman güncellemesiyle 120. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,9 +36,9 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `2335634`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
 | :--- | :--- |
-| `npm test` | 17 dosya, 105/105 geçti |
+| `npm test` | 19 dosya, 108/108 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -60,14 +60,14 @@ Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (s
 ### Tamamlanan
 - Menü, mega menü, kategori, alt kategori ve koleksiyon sayfaları.
 - Referans düzeninde ortak filtre paneli ve sıralama menüsü; her kategori ve koleksiyonda seçenek sayıları ve sıralama otomatik testle doğrulanıyor.
-- Üye ve misafir ödeme simülasyonu, kayıt/giriş/şifre sıfırlama, favori/sepet ayrımı (Emulator'da tarayıcıyla denendi).
+- Üye ve misafir ödeme simülasyonu, kayıt/giriş, favori/sepet ayrımı (Emulator'da tarayıcıyla denendi). Şifre sıfırlama formu var; e-postanın ulaştığı doğrulanmadı.
 - Sepet çıkarma onayı, sepet hatırlatması, indirim penceresi, çerez şeridi, teslimat sayacı.
 - Firestore güvenlik kuralı testleri, typecheck, build, generate.
 
 ### Kısmen Tamamlanan
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
-- **Mobil Lighthouse:** 69–76, hedef 80.
-- **Canlı Firebase:** güncel `firestore.rules` yalnızca Emulator'da doğrulandı; canlıda yayınlanıp yayınlanmadığı bilinmiyor. Canlı manuel testler 2026-12-21/22 tarihlidir.
+- **Lighthouse:** ölçülen 3 sayfada mobil 81–94 (`840f413`); sonraki değişikliklerden sonra yinelenmedi, diğer sayfalar ölçülmedi.
+- **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Depodaki güncel `firestore.rules` dosyasının canlıda yayınlanan sürümle aynı olduğu doğrulanmadı.
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 
@@ -106,10 +106,10 @@ npm.cmd run generate
 
 ## 7. Sıradaki İşler
 
-1. Lighthouse'u kalan sayfalarda ve yayın ortamında ölçmek.
-2. Referansla kalan görünüm karşılaştırmaları (hesap, favoriler, ödeme adımları).
-3. Proje sahibi: `firestore.rules` karşılaştırıp yayınlamak, canlı kayıt/sipariş denemek.
-4. Rapor, demo videosu, onayla GitHub push.
+1. Performans: Lighthouse'u güncel kodda ve kalan sayfalarda ölçmek.
+2. Temiz kurulum: boş dizinde `npm install`, build ve çalıştırma denemesi.
+3. Teslim hazırlığı: kısa rapor (en çok 2 sayfa), demo videosu, onayla GitHub push.
+4. Proje sahibi: şifre sıfırlama e-postasını denemek, canlıdaki `firestore.rules` sürümünü karşılaştırmak.
 
 ## Liste sayfaları (2026-12-24)
 
@@ -128,4 +128,28 @@ npm.cmd run generate
 - Üye sepetinin yerel kopyası yalnızca oturum doğrulandıktan sonra sahibine gösterilir; misafire ve başka hesaba geçmez.
 - `tests/cart-session-loss.spec.ts`; 95/95, Emulator senaryoları 11/11 (`038a85d`).
 - `tests/user-data-isolation.spec.ts` (10 test): favoriler, geciken profil yanıtı ve sipariş kaydı; açık hesap sayfaları oturum bitince yeniden kurulur (`2335634`).
-- Açık: favorilerde aynı hata var, düzeltilmedi.
+- Favorilerdeki aynı hata `2335634` ile düzeltildi.
+
+## Kapsamlı test turu (2026-12-24, `0c26810`)
+
+**Proje sahibinin manuel testleri (gerçek Firebase; sahibin bildirimi, ayrıca doğrulanmadı):** kayıt, giriş, profil, adres, favoriler, misafir alışverişi, üye siparişleri, kart ve havale simülasyonu, yorumlar ve iki kullanıcı arasında veri izolasyonu başarılı; adres kaydında belirgin gecikme yok. **Şifre sıfırlama e-postası testi tamamlanmadı.**
+
+**Otomatik testler (yerel; tarayıcı testleri Firebase Emulator ile):**
+
+| Kontrol | Sonuç |
+| :--- | :--- |
+| Sayfa taraması (375, 390, 768, 1024, 1440 px) | 140 adres; yatay taşma, kırık görsel ve hydration uyarısı yok. Tek 404, hiçbir yerden bağlantı verilmeyen `/brands` |
+| Menü, mega menü, banner, filtre, galeri, sepet etkileşimleri | 91/91 |
+| Ödeme ve hesap sayfaları | 90 görünüm, sorun yok |
+| Alışveriş ve üyelik akışı | 17/17 |
+| Oturum kaybında sepet ve favoriler | 12/12 |
+| Kupon ve hediye paketi | 9/9 |
+| Açık sekmede hesap değişimi | 6/8 geçti; **değerlendirmelerim** ve **yorum taslağı** senaryoları doğrulanamadı (zaman aşımı). İkisi `2335634` üzerinde geçmişti |
+| `npm test` | 19 dosya, 108/108 |
+| `npm run test:rules` | 102/102 |
+| `npm run typecheck` | exit 0 |
+| `npm run generate` | exit 0 |
+
+**Düzeltilen hatalar:** bütün 404 sayfaları tarayıcıda boş hata ekranı veriyordu (HTML sıkıştırma); bozuk `/category/ev-dekorasyonu` bağlantısı; "sepete eklendi" bildirimi mini sepetteki "Ödemeye Geç" düğmesini kapatıyordu; yüzen sekmeler banner okunu ve birbirini kapatıyordu; "Kaydet"e çift tıklama iki adres oluşturuyordu; yavaş yüklenen listede yeni adres iki kez görünüyordu.
+
+**Bilinen sınırlama (değiştirilmedi):** Emulator'da sepet kaydı sunucuya 40–50 sn geç ulaşabiliyor; kayıt ulaşmadan sayfa yenilenirse son sepet değişikliği kaybolur. Gerçek Firebase'de bu senaryo ölçülmedi.
