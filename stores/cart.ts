@@ -120,6 +120,11 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
+  /** Bu tarayıcıda bir üye sepetinin yerel kopyası var mı (içeriği oturum doğrulanmadan gösterilmez). */
+  function hasMemberCache(): boolean {
+    return readCloudCacheFromStorage().length > 0
+  }
+
   function clearGuestStorage(): void {
     if (!import.meta.client) return
     try {
@@ -176,8 +181,8 @@ export const useCartStore = defineStore('cart', () => {
   function hydrateFromStorage(): void {
     if (!import.meta.client || hydrated.value || syncedUid.value !== null) return
     hydrated.value = true
-    const guest = readGuestCartFromStorage()
-    items.value = guest.length > 0 ? guest : readCloudCacheFromStorage()
+    // Üye sepetinin yerel kopyası burada okunmaz: oturum henüz doğrulanmadı (bkz. syncWithFirestore).
+    items.value = readGuestCartFromStorage()
     // Üyeye ait kayıt, oturum doğrulanana kadar (syncWithFirestore) uygulanmaz.
     const extras = readCartExtrasFromStorage()
     if (extras.ownerUid === null) setExtras(extras)
@@ -214,6 +219,8 @@ export const useCartStore = defineStore('cart', () => {
 
     const guestItems = readGuestCartFromStorage()
     clearGuestStorage()
+    // Aynı üyenin kopyası bulut yanıtı beklenmeden gösterilir; başkasınınki hiç okunmaz.
+    items.value = readCloudCacheFromStorage(uid)
 
     let cloudItems: CartItem[] = []
     try {
@@ -227,6 +234,9 @@ export const useCartStore = defineStore('cart', () => {
     } catch {
       cloudItems = readCloudCacheFromStorage(uid)
     }
+
+    // Beklerken çıkış yapıldıysa ya da hesap değiştiyse bu sonuç artık geçersizdir.
+    if (syncedUid.value !== uid) return
 
     const merged = mergeCartItems(guestItems, cloudItems)
     items.value = merged
@@ -420,6 +430,7 @@ export const useCartStore = defineStore('cart', () => {
     shippingCost,
     total,
     hydrateFromStorage,
+    hasMemberCache,
     syncWithFirestore,
     resetPrivateState,
     addItem,
