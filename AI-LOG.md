@@ -380,3 +380,14 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - `tests/cart-session-loss.spec.ts` (5 test). Testlerin depolama kodunu çalıştırabilmesi için `vitest.config.ts` içinde `import.meta.client` `true` yapıldı.
 - `npm test` 95/95, typecheck, build, generate exit 0 (`038a85d`). Emulator: sepet oturum senaryoları 11/11, kupon/not 9/9, alışveriş-üyelik akışı 17/17. Canlı Firebase denenmedi.
 - Açık: aynı hata favorilerde de var (oturum kaybından sonra misafirde üyenin favorisi işaretli görünüyor); henüz düzeltilmedi.
+
+## 2026-12-24 — Kullanıcıya bağlı verilerin oturum denetimi
+
+- Sepet, kupon, hediye paketi/notu, favoriler, adresler, profil, siparişler ve değerlendirmeler denetlendi. Sorunlar önce testle doğrulandı.
+- Favoriler: üye listesinin yerel kopyası sahibine bakılmadan misafire yükleniyordu; geciken bulut yanıtı yeni oturumun listesini ezebiliyordu.
+- Geciken profil yanıtı çıkıştan veya hesap değişiminden sonra eski üyeyi geri getiriyordu (giriş dinleyicisi, profil güncelleme, üyelik kaydı).
+- Sipariş kaydı sürerken hesap değişirse yeni hesabın sepeti siliniyordu.
+- Başka sekmede çıkış veya hesap değişimi olunca açık sayfada önceki üyenin adresleri, siparişleri, yorumları ve gönderilmemiş yorum taslağı kalıyordu. Üye oturumu bitince sayfa yeniden kuruluyor, hesap sayfaları girişe yönleniyor.
+- Sipariş onayı sayfası yenilenince sahibi de "Sipariş bulunamadı" görüyordu; sayfa artık oturumu bekliyor.
+- Firebase kuralları değişmedi. Misafir siparişleri tasarım gereği aynı tarayıcıda görülebilir; değiştirilmedi.
+- Kontroller (`2335634`): `npm test` 105/105 (`tests/user-data-isolation.spec.ts`, 10 test; düzeltmeden önce 9'u başarısızdı), `test:rules` 102/102, typecheck, build, generate exit 0. Yerel Emulator: açık sekmede hesap değişimi 8/8, alışveriş-üyelik akışı 17/17, sepet oturum senaryoları 12/12, kupon/not 9/9 (son iki grup, sipariş onayı düzeltmesinden önceki derlemede). Canlı Firebase ve Lighthouse denenmedi.

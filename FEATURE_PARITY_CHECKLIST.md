@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `038a85d` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `2335634` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -47,9 +47,9 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 
 ## Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `038a85d`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `2335634`) |
 | :--- | :--- |
-| `npm test` | 16 dosya, 95/95 geçti |
+| `npm test` | 17 dosya, 105/105 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -98,4 +98,5 @@ Kullanım koşulları:
 
 - Üye sepetinin yerel kopyası yalnızca oturum doğrulandıktan sonra sahibine gösterilir; misafire ve başka hesaba geçmez.
 - `tests/cart-session-loss.spec.ts`; 95/95, Emulator senaryoları 11/11 (`038a85d`).
+- `tests/user-data-isolation.spec.ts` (10 test): favoriler, geciken profil yanıtı ve sipariş kaydı; açık hesap sayfaları oturum bitince yeniden kurulur (`2335634`).
 - Açık: favorilerde aynı hata var, düzeltilmedi.

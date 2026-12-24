@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `038a85d` (115. commit); bu doküman güncellemesiyle 116. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `2335634` (117. commit); bu doküman güncellemesiyle 118. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,9 +36,9 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `038a85d`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `2335634`) |
 | :--- | :--- |
-| `npm test` | 16 dosya, 95/95 geçti |
+| `npm test` | 17 dosya, 105/105 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -127,4 +127,5 @@ npm.cmd run generate
 
 - Üye sepetinin yerel kopyası yalnızca oturum doğrulandıktan sonra sahibine gösterilir; misafire ve başka hesaba geçmez.
 - `tests/cart-session-loss.spec.ts`; 95/95, Emulator senaryoları 11/11 (`038a85d`).
+- `tests/user-data-isolation.spec.ts` (10 test): favoriler, geciken profil yanıtı ve sipariş kaydı; açık hesap sayfaları oturum bitince yeniden kurulur (`2335634`).
 - Açık: favorilerde aynı hata var, düzeltilmedi.
