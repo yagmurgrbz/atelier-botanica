@@ -348,3 +348,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Proje sahibinin gönderdiği referans ekranlarına göre "Çıkmadan Önce Bir Göz At" penceresi eklendi (`LeaveSuggestions.vue`): imleç sayfanın üstünden çıkınca ve sepetten ürün çıkarınca, her biri oturumda bir kez.
 - Ürün sayfasındaki "Benzer Ürünler" ve "Beraber Alınanlar" şeritleri tam genişlikte, büyük başlık, fiyat ve oklarla. Benzer ürünler 4 yerine 10'a kadar; kategoride az ürün varsa aynı ana kategoriden tamamlanıyor. Görseller ve metinler özgün kaldı.
 - Tarayıcıda 1440 ve 375 genişlikte kontrol edildi. `npm test` 80/80, typecheck, build, generate exit 0 (`95f75fd`). Kural testleri ve Lighthouse yinelenmedi.
+
+## 2026-12-24 — Liste adetleri, sayfa başına ürün ve sayfalama
+
+- Proje sahibinin isteğiyle 42 kategori ve 29 koleksiyon sayfasının ürün adedi referans sitede o gün görülen adetle eşlendi (sayfalar tarayıcıda tek tek açılıp yalnızca adet okundu; ürün adı, metin veya görsel alınmadı). Eşleme `server-api/data/listings.json` dosyasında; ürün ve varyant kimlikleri değişmedi, ürün silinmedi.
+- Sayfada 21 ürün (3 sütun, 7 satır), numaralı sayfalama ("Geri 1 2 … İleri") ve listelerin altında özgün tanıtım metni eklendi.
+- Farklar: "Kişiye Özel Hediyeler" referansta 0 ürün, bizde 8 (boş kategori testi korunduğu için; sahibin kararı bekleniyor). 230 ürün artık hiçbir kategori sayfasında görünmüyor; arama ve ürün sayfasından erişiliyor.
+- `npm test` 14 dosya, 84/84; typecheck, build, generate exit 0 (`544372f`). `tests/facets.spec.ts` içindeki bir test bu makinede 5 sn sınırını aşabiliyor (değişiklikten önceki kodda da aynı); `--testTimeout=20000` ile de doğrulandı, test değiştirilmedi. Kural testleri ve Lighthouse yinelenmedi.

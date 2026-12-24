@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `95f75fd` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `544372f` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -47,9 +47,9 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 
 ## Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
 | :--- | :--- |
-| `npm test` | 13 dosya, 80/80 geçti |
+| `npm test` | 14 dosya, 84/84 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -81,3 +81,8 @@ Kullanım koşulları:
 - Yapay zekâ görselleri üreten hizmetin kendi şartlarına tabidir; bu şartlar ayrıca hukuki olarak incelenmedi.
 - Yazı tipleri (EB Garamond, Work Sans) Google Fonts üzerinden SIL Open Font License ile yüklenir.
 - İstemler: `docs/gorsel-uretim-istemleri.md`, `docs/eksik-gorsel-istemleri.md`.
+
+## Liste sayfaları (2026-12-24)
+
+- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.

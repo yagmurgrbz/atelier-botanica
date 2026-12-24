@@ -155,9 +155,9 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ## Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
 | :--- | :--- |
-| `npm test` | 13 dosya, 80/80 geçti |
+| `npm test` | 14 dosya, 84/84 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -203,3 +203,8 @@ Kullanım koşulları:
 - 3–5 dakikalık demo videosu (proje sahibi çekecek).
 - GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
+
+## Liste sayfaları (2026-12-24)
+
+- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.

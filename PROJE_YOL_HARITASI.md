@@ -4,7 +4,7 @@
 **Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
 **Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
-**Son Güncelleme:** 2026-12-24 (son kod commit'i `95f75fd`, 107. commit)
+**Son Güncelleme:** 2026-12-24 (son kod commit'i `544372f`, 109. commit)
 
 > **Not:** Bu dosya canlı takip belgesidir. Her yeni adımda tamamlanan maddeler `[x]` olarak işaretlenir ve en alttaki **Yapılan İşlemler Günlüğü** bölümüne kayıt eklenir. Kodlama Faz 1'den itibaren **kullanıcı onayı alındıktan sonra** başlatılacaktır.
 
@@ -287,9 +287,9 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 
 ### Doğrulama
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
 | :--- | :--- |
-| `npm test` | 13 dosya, 80/80 geçti |
+| `npm test` | 14 dosya, 84/84 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -356,3 +356,8 @@ Kullanım koşulları:
 | 2026-12-23 | Paket 1–5: hata düzeltmeleri, menü/kategori, katalog ve filtreler, görseller, referans düzeni (ayrıntı `AI-LOG.md`). | uygulama kodu, `docs/` |
 | 2026-12-24 | Alt bilgi sayfaları, giriş/sepet/ödeme düzeni, Emulator denemeleri, ortak filtre paneli ve sıralama. | uygulama kodu, `tests/` |
 | 2026-12-24 | Tüm doğrulamalar yeniden çalıştırıldı, Lighthouse ölçüldü, yedi doküman kaynak koduyla eşitlendi. | `*.md` |
+
+## Liste sayfaları (2026-12-24)
+
+- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.

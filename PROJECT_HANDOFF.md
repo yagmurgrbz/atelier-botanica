@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `95f75fd` (107. commit); bu doküman güncellemesiyle 108. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `544372f` (109. commit); bu doküman güncellemesiyle 110. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,9 +36,9 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
 | :--- | :--- |
-| `npm test` | 13 dosya, 80/80 geçti |
+| `npm test` | 14 dosya, 84/84 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -110,3 +110,8 @@ npm.cmd run generate
 2. Referansla kalan görünüm karşılaştırmaları (hesap, favoriler, ödeme adımları).
 3. Proje sahibi: `firestore.rules` karşılaştırıp yayınlamak, canlı kayıt/sipariş denemek.
 4. Rapor, demo videosu, onayla GitHub push.
+
+## Liste sayfaları (2026-12-24)
+
+- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.

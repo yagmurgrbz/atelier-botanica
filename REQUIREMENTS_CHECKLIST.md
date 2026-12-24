@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `95f75fd` (107. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `544372f` (109. commit)
 
 Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
 
@@ -23,7 +23,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
 | 14 | Responsive kırılım | 3 | 3 | ✅ |
 | 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
-| 16 | Git commit | 50 | 108 (bu güncellemeyle) | ✅ |
+| 16 | Git commit | 50 | 110 (bu güncellemeyle) | ✅ |
 | 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
 
 ## 2. Mimari, Teknoloji ve Veri Kuralları
@@ -62,16 +62,16 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 
 | Kalem | Durum | Sonuç |
 | :--- | :---: | :--- |
-| Vitest | ✅ | 80/80 + kural testleri 102/102 |
+| Vitest | ✅ | 84/84 + kural testleri 102/102 |
 | Lighthouse ≥ 80 | ✅ | Ölçülen 3 sayfada mobil 81–94, masaüstü 93–99 |
 | Erişilebilirlik | 🟡 | Lighthouse 94–100 (3 sayfa); elle tam denetim yok |
 | i18n, karanlık tema, deploy | ⬜ | Yapılmadı |
 
 ## 5. Ölçüm Ayrıntıları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
 | :--- | :--- |
-| `npm test` | 13 dosya, 80/80 geçti |
+| `npm test` | 14 dosya, 84/84 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -103,3 +103,8 @@ Kullanım koşulları:
 - Yapay zekâ görselleri üreten hizmetin kendi şartlarına tabidir; bu şartlar ayrıca hukuki olarak incelenmedi.
 - Yazı tipleri (EB Garamond, Work Sans) Google Fonts üzerinden SIL Open Font License ile yüklenir.
 - İstemler: `docs/gorsel-uretim-istemleri.md`, `docs/eksik-gorsel-istemleri.md`.
+
+## Liste sayfaları (2026-12-24)
+
+- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.
