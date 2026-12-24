@@ -10,7 +10,9 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Şifre Sıfırlama | Atelier Botanica',
-  description: 'Atelier Botanica hesap şifrenizi sıfırlayın.'
+  description: 'Atelier Botanica hesap şifrenizi sıfırlayın.',
+  ogTitle: 'Şifre Sıfırlama | Atelier Botanica',
+  ogDescription: 'Atelier Botanica hesap şifrenizi sıfırlayın.'
 })
 
 const { resetPassword, loading } = useAuth()

@@ -11,7 +11,9 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Giriş Yap | Atelier Botanica',
-  description: 'Atelier Botanica hesabınıza giriş yapın veya üye olun.'
+  description: 'Atelier Botanica hesabınıza giriş yapın veya üye olun.',
+  ogTitle: 'Giriş Yap | Atelier Botanica',
+  ogDescription: 'Atelier Botanica hesabınıza giriş yapın veya üye olun.'
 })
 
 const route = useRoute()

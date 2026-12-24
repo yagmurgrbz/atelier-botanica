@@ -48,7 +48,9 @@ const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 12, tot
 
 useSeoMeta({
   title: () => `${title.value} | Atelier Botanica`,
-  description: 'Atelier Botanica koku koleksiyonları ve kreasyonları.'
+  description: 'Atelier Botanica koku koleksiyonları ve kreasyonları.',
+  ogTitle: () => `${title.value} | Atelier Botanica`,
+  ogDescription: 'Atelier Botanica koku koleksiyonları ve kreasyonları.'
 })
 </script>
 

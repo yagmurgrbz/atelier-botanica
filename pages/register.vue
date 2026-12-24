@@ -11,7 +11,9 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Üye Ol | Atelier Botanica',
-  description: 'Yeni bir Atelier Botanica hesabı oluşturun.'
+  description: 'Yeni bir Atelier Botanica hesabı oluşturun.',
+  ogTitle: 'Üye Ol | Atelier Botanica',
+  ogDescription: 'Yeni bir Atelier Botanica hesabı oluşturun.'
 })
 
 const route = useRoute()

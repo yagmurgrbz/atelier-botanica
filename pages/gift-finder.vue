@@ -7,7 +7,9 @@ definePageMeta({ layout: false })
 
 useSeoMeta({
   title: 'Hediye Bulucu | Atelier Botanica',
-  description: 'Kime ve hangi bütçeyle hediye aradığınızı seçin, uygun ürünleri görün.'
+  description: 'Kime ve hangi bütçeyle hediye aradığınızı seçin, uygun ürünleri görün.',
+  ogTitle: 'Hediye Bulucu | Atelier Botanica',
+  ogDescription: 'Kime ve hangi bütçeyle hediye aradığınızı seçin, uygun ürünleri görün.'
 })
 
 const recipients = [

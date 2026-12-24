@@ -39,7 +39,9 @@ const products = computed(() => productsRes.value?.data ?? [])
 
 useSeoMeta({
   title: () => `${page.value?.title ?? 'Sayfa'} | Atelier Botanica`,
-  description: () => page.value?.description ?? ''
+  description: () => page.value?.description ?? '',
+  ogTitle: () => `${page.value?.title ?? 'Sayfa'} | Atelier Botanica`,
+  ogDescription: () => page.value?.description ?? ''
 })
 </script>
 

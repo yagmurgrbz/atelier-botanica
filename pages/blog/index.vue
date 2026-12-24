@@ -8,7 +8,9 @@ definePageMeta({ layout: false })
 
 useSeoMeta({
   title: 'Blog Atelier | Atelier Botanica',
-  description: 'Koku ve bakım üzerine kısa rehber yazıları.'
+  description: 'Koku ve bakım üzerine kısa rehber yazıları.',
+  ogTitle: 'Blog Atelier | Atelier Botanica',
+  ogDescription: 'Koku ve bakım üzerine kısa rehber yazıları.'
 })
 const search = ref('')
 const topics = ['Tümü', 'Parfüm', 'Hediye']
