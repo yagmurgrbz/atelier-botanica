@@ -1,6 +1,6 @@
 # FEATURE_PARITY_CHECKLIST.md — Referansla Kapsam Denetimi
 
-**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `0c26810` · **Referans:** https://www.atelierrebul.com.tr/
+**Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `72d68d8` · **Referans:** https://www.atelierrebul.com.tr/
 
 Yöntem: yalnızca halka açık sayfalar tarayıcıda elle incelendi; API'ye istek atılmadı, giriş yapılmadı, gerçek sipariş verilmedi. Metin ve görseller özgündür. İlk denetim (2026-12-22) Git geçmişindedir.
 
@@ -54,17 +54,25 @@ Durum: **Tamamlandı** (düzen/işlev karşılanıyor ve denendi) · **Kısmen**
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
 | `npm run generate` | exit 0, 22 çıktı prerender |
-| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
+| Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (sonraki arayüz değişikliklerinden sonra yinelenmedi). Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
-| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ana sayfa | 84 | 4,3 sn | 99 | 93 | 100 / 100 |
-| `/category/parfum` | 94 | 2,9 sn | 99 | 100 | 100 / 100 |
-| `/product/prod-453` | 81 | 3,3 sn | 93 | 94 | 100 / 100 |
+| `/` | 91 (85–93) | 3,1 sn | 100 | 93 / 94 | 100 / 100 |
+| `/category/parfum` | 94 (94–99) | 3,1 sn | 100 | 100 / 96 | 100 / 100 |
+| `/product/prod-453` | 92 (89–92) | 2,0 sn | 94 | 94 / 94 | 100 / 100 |
+| `/search?q=parfum` | 95 | 2,9 sn | 100 | 100 / 96 | 100 / 100 |
+| `/collections/istanbul` | 99 | 1,7 sn | 100 | 100 / 96 | 100 / 100 |
+| `/brands/atelier-botanica` | 100 | 1,5 sn | 100 | 97 / 97 | 100 / 100 |
+| `/campaigns` | 89 | 3,7 sn | 100 | 96 / 96 | 100 / 100 |
+| `/stores` | 94 | 3,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/about` | 92 | 2,7 sn | 100 | 96 / 97 | 100 / 100 |
+| `/cart` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/login` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
 
-**Mobil performans hedefi (≥ 80) bu üç sayfada sağlanıyor.** Diğer sayfalar ölçülmedi; yayındaki sunucuda sonuç değişebilir.
+**Mobil performans hedefi (≥ 80) ölçülen 11 sayfanın tamamında sağlanıyor (89–100); performans için kod değiştirilmedi.** Kalan sayfalar ölçülmedi; yayındaki sunucuda ve başka bilgisayarda sonuç değişebilir. 100'ün altındaki erişilebilirlik puanlarının nedeni renk kontrastı ve (ana sayfa, ürün) küçük dokunma hedefleridir. `/about` mobilde yerleşim kayması (CLS) 0,126'dır (boyutu belirtilmemiş alıntı görseli). Bu ikisi tasarımı etkileyeceği için değiştirilmedi.
 
 ## Görseller
 

@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `0c26810` (119. commit); bu doküman güncellemesiyle 120. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `72d68d8` (121. commit); bu doküman güncellemesiyle 122. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -43,17 +43,25 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
 | `npm run generate` | exit 0, 22 çıktı prerender |
-| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
+| Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (sonraki arayüz değişikliklerinden sonra yinelenmedi). Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
-| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ana sayfa | 84 | 4,3 sn | 99 | 93 | 100 / 100 |
-| `/category/parfum` | 94 | 2,9 sn | 99 | 100 | 100 / 100 |
-| `/product/prod-453` | 81 | 3,3 sn | 93 | 94 | 100 / 100 |
+| `/` | 91 (85–93) | 3,1 sn | 100 | 93 / 94 | 100 / 100 |
+| `/category/parfum` | 94 (94–99) | 3,1 sn | 100 | 100 / 96 | 100 / 100 |
+| `/product/prod-453` | 92 (89–92) | 2,0 sn | 94 | 94 / 94 | 100 / 100 |
+| `/search?q=parfum` | 95 | 2,9 sn | 100 | 100 / 96 | 100 / 100 |
+| `/collections/istanbul` | 99 | 1,7 sn | 100 | 100 / 96 | 100 / 100 |
+| `/brands/atelier-botanica` | 100 | 1,5 sn | 100 | 97 / 97 | 100 / 100 |
+| `/campaigns` | 89 | 3,7 sn | 100 | 96 / 96 | 100 / 100 |
+| `/stores` | 94 | 3,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/about` | 92 | 2,7 sn | 100 | 96 / 97 | 100 / 100 |
+| `/cart` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/login` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
 
-**Mobil performans hedefi (≥ 80) bu üç sayfada sağlanıyor.** Diğer sayfalar ölçülmedi; yayındaki sunucuda sonuç değişebilir.
+**Mobil performans hedefi (≥ 80) ölçülen 11 sayfanın tamamında sağlanıyor (89–100); performans için kod değiştirilmedi.** Kalan sayfalar ölçülmedi; yayındaki sunucuda ve başka bilgisayarda sonuç değişebilir. 100'ün altındaki erişilebilirlik puanlarının nedeni renk kontrastı ve (ana sayfa, ürün) küçük dokunma hedefleridir. `/about` mobilde yerleşim kayması (CLS) 0,126'dır (boyutu belirtilmemiş alıntı görseli). Bu ikisi tasarımı etkileyeceği için değiştirilmedi.
 
 ## 3. Durum
 
@@ -66,14 +74,14 @@ Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (s
 
 ### Kısmen Tamamlanan
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
-- **Lighthouse:** ölçülen 3 sayfada mobil 81–94 (`840f413`); sonraki değişikliklerden sonra yinelenmedi, diğer sayfalar ölçülmedi.
+- **Lighthouse:** 11 sayfada mobil 89–100 (`fa7a425`); diğer sayfalar ölçülmedi. Renk kontrastı, küçük dokunma hedefleri ve `/about` CLS 0,126 açık.
 - **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Depodaki güncel `firestore.rules` dosyasının canlıda yayınlanan sürümle aynı olduğu doğrulanmadı.
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 
 ### Eksik
 - Kısa rapor (en çok 2 sayfa).
-- 3–5 dakikalık demo videosu (proje sahibi çekecek).
+- 7 dakika 30 saniyelik anlatım videosu (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine). Proje sahibi çekecek.
 - GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
 
@@ -106,10 +114,24 @@ npm.cmd run generate
 
 ## 7. Sıradaki İşler
 
-1. Performans: Lighthouse'u güncel kodda ve kalan sayfalarda ölçmek.
-2. Temiz kurulum: boş dizinde `npm install`, build ve çalıştırma denemesi.
+1. Proje sahibinin onayıyla: gereksinim denetimi, dokümantasyon, kısa rapor, video anlatım metni.
+2. Teslim paketi (video çekilip GitHub’a yüklendikten sonra; aşağıdaki teslim yapısı).
 3. Teslim hazırlığı: kısa rapor (en çok 2 sayfa), demo videosu, onayla GitHub push.
 4. Proje sahibi: şifre sıfırlama e-postasını denemek, canlıdaki `firestore.rules` sürümünü karşılaştırmak.
+
+## Teslim Yapısı (öğretim üyesinin 22 Aralık açıklaması; henüz oluşturulmadı)
+
+```text
+Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yüklenir
+├── Atelier-Botanica.zip      <- node_modules hariç proje
+├── Proje_Tanitim.mp4         <- 7 dk 30 sn
+└── GitHub.txt                <- depo adresi
+```
+
+- Dış ZIP'ten çıkan klasörün adı `Isim_Soyisim_Numara` olmalıdır.
+- Kaynak ZIP'e girmeyecekler: `node_modules`, `.nuxt`, `.nuxt-build`, `.output`, `dist`, `.data`, `*.log` ve gizli bilgiler (`.env`).
+- `.git` klasörü dahil edilmelidir: bir birim testi `git ls-files` kullanır ve commit geçmişi görünür.
+- Karar bekliyor: öğretim üyesinin giriş/sipariş akışını deneyebilmesi için Firebase web yapılandırmasının nasıl verileceği.
 
 ## Liste sayfaları (2026-12-24)
 

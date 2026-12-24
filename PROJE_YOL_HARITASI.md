@@ -4,7 +4,7 @@
 **Mimari Referans:** [Atomic Design — Chapter 2 (Brad Frost)](https://atomicdesign.bradfrost.com/chapter-2/)  
 **Gereksinim Belgesi:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
 **Gereksinim Kontrol Listesi:** [REQUIREMENTS_CHECKLIST.md](./REQUIREMENTS_CHECKLIST.md)  
-**Son Güncelleme:** 2026-12-24 (son kod commit'i `0c26810`, 119. commit)
+**Son Güncelleme:** 2026-12-24 (son kod commit'i `72d68d8`, 121. commit)
 
 > **Not:** Bu dosya canlı takip belgesidir. Her yeni adımda tamamlanan maddeler `[x]` olarak işaretlenir ve en alttaki **Yapılan İşlemler Günlüğü** bölümüne kayıt eklenir. Kodlama Faz 1'den itibaren **kullanıcı onayı alındıktan sonra** başlatılacaktır.
 
@@ -264,7 +264,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 3 | Katalog ve filtreler | Tamamlandı |
 | 4 | Görseller | Tamamlandı (görsel tekrarı sürüyor) |
 | 5 | Referans düzeni ve tasarım | Kısmen: hesap, favori ve ödeme adımları karşılaştırılamadı |
-| 6 | Test ve performans | Testler yapıldı; ölçülen 3 sayfada mobil Lighthouse 81–94, performans aşaması sürüyor |
+| 6 | Test ve performans | Testler yapıldı; 11 sayfada mobil Lighthouse 89–100; Windows temiz kurulumu doğrulandı |
 | 7 | Rapor, demo, GitHub | Bekliyor |
 
 ### Güncel Sayılar
@@ -294,17 +294,25 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
 | `npm run generate` | exit 0, 22 çıktı prerender |
-| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
+| Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (sonraki arayüz değişikliklerinden sonra yinelenmedi). Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
-| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ana sayfa | 84 | 4,3 sn | 99 | 93 | 100 / 100 |
-| `/category/parfum` | 94 | 2,9 sn | 99 | 100 | 100 / 100 |
-| `/product/prod-453` | 81 | 3,3 sn | 93 | 94 | 100 / 100 |
+| `/` | 91 (85–93) | 3,1 sn | 100 | 93 / 94 | 100 / 100 |
+| `/category/parfum` | 94 (94–99) | 3,1 sn | 100 | 100 / 96 | 100 / 100 |
+| `/product/prod-453` | 92 (89–92) | 2,0 sn | 94 | 94 / 94 | 100 / 100 |
+| `/search?q=parfum` | 95 | 2,9 sn | 100 | 100 / 96 | 100 / 100 |
+| `/collections/istanbul` | 99 | 1,7 sn | 100 | 100 / 96 | 100 / 100 |
+| `/brands/atelier-botanica` | 100 | 1,5 sn | 100 | 97 / 97 | 100 / 100 |
+| `/campaigns` | 89 | 3,7 sn | 100 | 96 / 96 | 100 / 100 |
+| `/stores` | 94 | 3,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/about` | 92 | 2,7 sn | 100 | 96 / 97 | 100 / 100 |
+| `/cart` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/login` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
 
-**Mobil performans hedefi (≥ 80) bu üç sayfada sağlanıyor.** Diğer sayfalar ölçülmedi; yayındaki sunucuda sonuç değişebilir.
+**Mobil performans hedefi (≥ 80) ölçülen 11 sayfanın tamamında sağlanıyor (89–100); performans için kod değiştirilmedi.** Kalan sayfalar ölçülmedi; yayındaki sunucuda ve başka bilgisayarda sonuç değişebilir. 100'ün altındaki erişilebilirlik puanlarının nedeni renk kontrastı ve (ana sayfa, ürün) küçük dokunma hedefleridir. `/about` mobilde yerleşim kayması (CLS) 0,126'dır (boyutu belirtilmemiş alıntı görseli). Bu ikisi tasarımı etkileyeceği için değiştirilmedi.
 
 ### Görsel Kaynakları
 

@@ -415,3 +415,12 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 **Düzeltilen hatalar:** bütün 404 sayfaları tarayıcıda boş hata ekranı veriyordu (HTML sıkıştırma); bozuk `/category/ev-dekorasyonu` bağlantısı; "sepete eklendi" bildirimi mini sepetteki "Ödemeye Geç" düğmesini kapatıyordu; yüzen sekmeler banner okunu ve birbirini kapatıyordu; "Kaydet"e çift tıklama iki adres oluşturuyordu; yavaş yüklenen listede yeni adres iki kez görünüyordu.
 
 **Bilinen sınırlama (değiştirilmedi):** Emulator'da sepet kaydı sunucuya 40–50 sn geç ulaşabiliyor; kayıt ulaşmadan sayfa yenilenirse son sepet değişikliği kaybolur. Gerçek Firebase'de bu senaryo ölçülmedi.
+
+## 2026-12-24 — Teslim hazırlığı: performans ve temiz kurulum (Claude Code)
+
+- İstem (özet): yeni özellik eklemeden teslim hazırlığı; önce production Lighthouse ölçümü ve ayrı klasörde temiz kurulum, sonraki paketler onaya bağlı.
+- Lighthouse 13.9.1, `fa7a425`: 11 sayfada mobil 89–100, masaüstü 94–100, Best Practices ve SEO 100, erişilebilirlik 93–100. Hedef sağlandığı için kod değiştirilmedi.
+- İlk kopyada (`git archive`) 2/108 test düştü. Biri gerçek hata: Git for Windows'un `core.autocrlf=true` ayarı dosyaları CRLF'e çeviriyor ve kaynak metnini okuyan test LF bekliyor. `.gitattributes` (`eol=lf`) eklendi (`72d68d8`); test değiştirilmedi. Diğeri kopyada `.git` bulunmamasından kaynaklandı.
+- Gerçek `git clone` üzerinde: `npm install` 851 paket, `package-lock.json` değişmedi, `npm test` 108/108, typecheck, build, generate, preview, API ve dev sunucusu `.env` olmadan çalıştı. Veri ve kaynakta başvurulan görseller tam; harf duyarlılığı kaynaklı yol hatası yok. Emulator kurulum için gerekmiyor.
+- README kurulum bölümü yenilendi: Node `>= 24.12` (Firebase paketlerinin bildirdiği alt sınır), üç işletim sistemi için komutlar, Firebase proje kurulum adımları.
+- Denenmedi: macOS/Linux, Node 20/22, npm 12, yeni bir Firebase projesiyle README adımları. Firestore Emulator testleri ve kapsamlı tarama istek gereği yinelenmedi.

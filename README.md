@@ -10,53 +10,70 @@ Bu proje, Web Programlama dersi dönem projesi kapsamında **Atelier Rebul Türk
 
 ## Kurulum ve Çalıştırma (Yerel Bilgisayar)
 
+Komutlar Windows, macOS ve Linux'ta aynıdır ve proje klasöründe çalıştırılır. Temiz kurulum 2026-12-24'te **Windows 11** üzerinde denendi; macOS ve Linux'ta çalıştırılmadı.
+
 ### Ön Koşullar
-- **Node.js** `>= 20` (v24 ile test edilmiştir)
-- **npm** `>= 10`
+- **Node.js `24.12` veya üzeri** (24.21.0 ile denendi). Nuxt `20.19+` / `22.12+` ile de çalışacağını bildirir, ancak Firebase paketleri `>= 24.12` ister; eski sürümler denenmedi.
+- **npm 10 veya üzeri** (11.19.0 ile denendi)
+- Emulator, Java veya genel (global) paket kurulumu **gerekmez**.
 
 ### 1. Bağımlılıkları Yükleme
 ```bash
 npm install
 ```
-*(Windows PowerShell'de `npm.ps1` ExecutionPolicy uyarısı alırsanız `npm.cmd install` kullanın veya `cmd` / Git Bash üzerinden çalıştırın.)*
+`deprecated` ve `install-scripts` uyarıları kurulumu engellemez.
 
-### 2. Ortam Değişkenleri
+### 2. İki Terminalde Çalıştırma
 ```bash
-cp .env.example .env
-```
-*(Faz 1 aşamasında `.env` olmadan da varsayılan `localhost:3001/api` ayarı ile açılır.)*
-
-### 3. Express Katalog API ve Geliştirme Sunucusunu Başlatma
-İki ayrı terminalde API ve Nuxt ön yüzünü çalıştırabilirsiniz. Port çakışmasını önlemek için **Nuxt frontend yalnızca `3000`**, **Express API yalnızca `3001`** portuna sabitlenmiştir (`scripts/ensure-port.mjs` port doluysa otomatik port değiştirmeyi engeller):
-
-```bash
-# Terminal 1 — Yerel Express Katalog API (Sabit Port: 3001)
+# Terminal 1 — Express katalog API (port 3001)
 npm run api
-
-# Terminal 2 — Nuxt 3 Ön Yüz (Sabit Port: 3000)
+```
+```bash
+# Terminal 2 — Nuxt ön yüzü (port 3000)
 npm run dev
 ```
-*(PowerShell'de script engeli alırsanız `npm.cmd run api` ve `npm.cmd run dev` kullanın. Eğer `[PORT HATASI] 3000 portu ... kullanılıyor` uyarısı alırsanız `netstat -ano | findstr ":3000"` ile portu kullanan süreci kontrol edin.)*
+Tarayıcı: `http://localhost:3000` · API sağlık kontrolü: `http://localhost:3001/api/health`
 
-Tarayıcıda görüntüleme ve test adresleri:
-- **Nuxt Uygulaması:** `http://localhost:3000`
-- **API Sağlık Kontrolü:** `http://localhost:3001/api/health`
-- **Ürünler (Filtre/Sıralama/Sayfalama):** `http://localhost:3001/api/products?category=parfum&sort=price_asc&page=1&limit=10`
-- **Türkçe Arama:** `http://localhost:3001/api/search?q=istanbul`
-- **Kategoriler / Markalar / Koleksiyonlar / Mağazalar:** `/api/categories`, `/api/brands`, `/api/collections`, `/api/campaigns`, `/api/banners`, `/api/stores`
+Portlar sabittir; doluysa komut durur (`scripts/ensure-port.mjs`). Portu kullanan süreç: Windows `netstat -ano | findstr ":3000"`, macOS/Linux `lsof -i :3000`. Windows PowerShell "script çalıştırma devre dışı" hatası verirse `npm.cmd install`, `npm.cmd run api`, `npm.cmd run dev` kullanın.
 
-### 4. Firebase & Firestore İndeks Gereksinimleri
-Proje `firestore.rules` ve [firestore.indexes.json](./firestore.indexes.json) dosyalarını içerir. Firebase Console → **Firestore Database → Indexes** altında aşağıdaki 3 birleşik indeks `Enabled` olmalıdır:
-1. **`orders`:** `userId` (`Ascending`) + `createdAt` (`Descending`)
-2. **`reviews`:** `productId` (`Ascending`) + `createdAt` (`Descending`)
-3. **`reviews`:** `userId` (`Ascending`) + `createdAt` (`Descending`)
+Örnek API adresleri:
+- `http://localhost:3001/api/products?category=parfum&sort=price_asc&page=1&limit=10`
+- `http://localhost:3001/api/search?q=istanbul`
+- `/api/categories`, `/api/brands`, `/api/collections`, `/api/campaigns`, `/api/banners`, `/api/stores`
+
+### 3. Firebase Yapılandırması (üyelik, favori bulut kaydı, sipariş, yorum)
+`.env` dosyası depoda yoktur. Dosya olmadan katalog, arama, ürün ve sepet sayfaları açılır; giriş ve kayıt "Firebase yapılandırması bulunamadı" uyarısı verir.
+
+```bash
+# macOS / Linux
+cp .env.example .env
+```
+```powershell
+# Windows
+copy .env.example .env
+```
+
+1. [Firebase Console](https://console.firebase.google.com/) → proje oluşturun → **Project settings** → Web uygulaması ekleyin; verilen değerleri `.env` içindeki `NUXT_PUBLIC_FIREBASE_*` satırlarına yazın.
+2. **Authentication → Sign-in method → Email/Password** yöntemini açın.
+3. **Firestore Database** oluşturun; **Rules** sekmesine depodaki `firestore.rules` içeriğini yapıştırıp yayınlayın.
+4. **Indexes** sekmesinde aşağıdaki üç birleşik indeksi oluşturun ([firestore.indexes.json](./firestore.indexes.json)); durumları `Enabled` olmalıdır:
+   - `orders`: `userId` (Ascending) + `createdAt` (Descending)
+   - `reviews`: `productId` (Ascending) + `createdAt` (Descending)
+   - `reviews`: `userId` (Ascending) + `createdAt` (Descending)
+5. `npm run dev` komutunu yeniden başlatın.
+
+### 4. Üretim Derlemesini Deneme
+```bash
+npm run build
+npm run preview -- --port 3000   # API ayrı terminalde açık olmalı; önce dev sunucusunu kapatın
+```
 
 ### 5. Doğrulama ve Build Komutları
 ```bash
 # TypeScript tip kontrolü
 npm run typecheck
 
-# Vitest birim testleri
+# Vitest birim testleri (bir test `git ls-files` kullanır; klasör bir Git deposu olmalıdır)
 npm test
 
 # Firestore güvenlik kuralı testleri (yerel Emulator; Java 21+ gerekir,
@@ -162,17 +179,25 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
 | `npm run generate` | exit 0, 22 çıktı prerender |
-| Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
+| Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (sonraki arayüz değişikliklerinden sonra yinelenmedi). Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
-| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
+| Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Ana sayfa | 84 | 4,3 sn | 99 | 93 | 100 / 100 |
-| `/category/parfum` | 94 | 2,9 sn | 99 | 100 | 100 / 100 |
-| `/product/prod-453` | 81 | 3,3 sn | 93 | 94 | 100 / 100 |
+| `/` | 91 (85–93) | 3,1 sn | 100 | 93 / 94 | 100 / 100 |
+| `/category/parfum` | 94 (94–99) | 3,1 sn | 100 | 100 / 96 | 100 / 100 |
+| `/product/prod-453` | 92 (89–92) | 2,0 sn | 94 | 94 / 94 | 100 / 100 |
+| `/search?q=parfum` | 95 | 2,9 sn | 100 | 100 / 96 | 100 / 100 |
+| `/collections/istanbul` | 99 | 1,7 sn | 100 | 100 / 96 | 100 / 100 |
+| `/brands/atelier-botanica` | 100 | 1,5 sn | 100 | 97 / 97 | 100 / 100 |
+| `/campaigns` | 89 | 3,7 sn | 100 | 96 / 96 | 100 / 100 |
+| `/stores` | 94 | 3,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/about` | 92 | 2,7 sn | 100 | 96 / 97 | 100 / 100 |
+| `/cart` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
+| `/login` | 97 | 2,1 sn | 100 | 100 / 100 | 100 / 100 |
 
-**Mobil performans hedefi (≥ 80) bu üç sayfada sağlanıyor.** Diğer sayfalar ölçülmedi; yayındaki sunucuda sonuç değişebilir.
+**Mobil performans hedefi (≥ 80) ölçülen 11 sayfanın tamamında sağlanıyor (89–100); performans için kod değiştirilmedi.** Kalan sayfalar ölçülmedi; yayındaki sunucuda ve başka bilgisayarda sonuç değişebilir. 100'ün altındaki erişilebilirlik puanlarının nedeni renk kontrastı ve (ana sayfa, ürün) küçük dokunma hedefleridir. `/about` mobilde yerleşim kayması (CLS) 0,126'dır (boyutu belirtilmemiş alıntı görseli). Bu ikisi tasarımı etkileyeceği için değiştirilmedi.
 
 ## Görsel Kaynakları ve Kullanım Koşulları
 
@@ -195,12 +220,12 @@ Kullanım koşulları:
 ## Bilinen Eksikler
 
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
-- **Lighthouse:** ölçülen 3 sayfada mobil 81–94 (`840f413`); sonraki değişikliklerden sonra yinelenmedi, diğer sayfalar ölçülmedi.
+- **Lighthouse:** 11 sayfada mobil 89–100 (`fa7a425`); diğer sayfalar ölçülmedi. Renk kontrastı, küçük dokunma hedefleri ve `/about` CLS 0,126 açık.
 - **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Depodaki güncel `firestore.rules` dosyasının canlıda yayınlanan sürümle aynı olduğu doğrulanmadı.
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 - Kısa rapor (en çok 2 sayfa).
-- 3–5 dakikalık demo videosu (proje sahibi çekecek).
+- 7 dakika 30 saniyelik anlatım videosu (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine). Proje sahibi çekecek.
 - GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
 
