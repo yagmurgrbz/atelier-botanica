@@ -1,0 +1,2 @@
+# Depodaki metin dosyaları her işletim sisteminde LF ile açılır (Windows core.autocrlf=true dahil).
+* text=auto eol=lf
