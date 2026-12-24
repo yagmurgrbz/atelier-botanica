@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Atelier Botanica — Proje Raporu</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 9.8pt/1.42 "Segoe UI", Arial, sans-serif; color: #1c1c1c; }
+  h1 { font: 700 17pt/1.2 Georgia, serif; margin: 0 0 2px; }
+  .kunye { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1.5px solid #1c1c1c; font-size: 9pt; }
+  h2 { font: 700 11pt/1.3 Georgia, serif; margin: 9px 0 3px; break-after: avoid; }
+  p { margin: 0 0 4px; text-align: justify; }
+  ul { margin: 0 0 4px; padding-left: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 3px 0 5px; font-size: 8.8pt; break-inside: avoid; }
+  th, td { border: 0.6px solid #999; padding: 2px 5px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code { font: 8.6pt Consolas, monospace; }
+</style>
+</head>
+<body>
+<h1>Atelier Botanica: Nuxt 3 ile E-Ticaret Ön Yüzü</h1>
+<p class="kunye">Web Programlama Dönem Projesi Raporu · Öğrenci: {{AD}} · Numara: {{NO}} · Referans site: atelierrebul.com.tr</p>
+
+<h2>1. Amaç</h2>
+<p>Projede, parfüm, kolonya, ev kokuları ve bakım ürünleri satan Atelier Rebul sitesinin ön yüzü eğitim amacıyla yeniden geliştirilmiştir. Referans; çok seviyeli menü, varyantlı ürünler, koleksiyonlar, mini sepet ve adımlı ödeme akışı içerdiği için dersin konularını doğal biçimde karşılamaktadır. Marka adı <em>Atelier Botanica</em>'dır; referansın logosu, fotoğrafları ve metinleri kopyalanmamış, sitenin API'lerine istek atılmamıştır. Gerçek ödeme ve kargo işlemi yoktur.</p>
+
+<h2>2. Kullanılan Teknolojiler</h2>
+<table>
+  <tr><th>Alan</th><th>Seçim ve gerekçe</th></tr>
+  <tr><td>Ön yüz</td><td>Nuxt 3, Vue 3 <code>&lt;script setup lang="ts"&gt;</code>; dosya tabanlı rota ve sayfa bazında render modu</td></tr>
+  <tr><td>Tip güvenliği</td><td>TypeScript <code>strict</code> ve <code>noUncheckedIndexedAccess</code>; ortak tipler <code>types/</code> klasöründe hem Nuxt hem Express tarafından kullanılır</td></tr>
+  <tr><td>Durum yönetimi</td><td>Pinia: <code>auth</code>, <code>cart</code>, <code>favorites</code>, <code>catalog</code>, <code>ui</code></td></tr>
+  <tr><td>Katalog servisi</td><td>Express 5 (port 3001), yerel JSON dosyaları, 16 katalog ucu ve <code>/api/health</code></td></tr>
+  <tr><td>Kullanıcı verisi</td><td>Firebase Authentication (e-posta/şifre) ve Cloud Firestore; yalnızca istemcide</td></tr>
+  <tr><td>Test</td><td>Vitest, Supertest, Firestore Emulator güvenlik kuralı testleri, Lighthouse</td></tr>
+</table>
+
+<h2>3. Mimari</h2>
+<p><strong>Bileşen yapısı (Atomic Design).</strong> 16 atom, 15 molecule, 57 organism, 4 layout ve 34 sayfa bulunur. Atomlar store ve API bilmez; molecule'ler yalnızca <code>props</code>/<code>emit</code> (ve slot) ile çalışır; organism'ler store ve composable kullanabilir; sayfalar veriyi ve SEO etiketlerini yönetir. Örneğin sepet satırı (<code>CartItemRow</code>) adet seçiciyi içe aktarmaz, organism onu slot olarak yerleştirir.</p>
+<p><strong>Veri akışı.</strong> Sayfalar <code>useAsyncData</code> ile Express API'den veri çeker; sunucuda çekilen veri istemciye taşınır ve yeniden istenmez. Kategori, marka, mağaza, kampanya ve banner listeleri <code>catalog</code> store'unda bir kez tutulur. Filtre, sıralama ve sayfa numarası adres çubuğunda saklanır; böylece bağlantı paylaşılabilir ve geri tuşu çalışır.</p>
+<p><strong>Render modları.</strong> Arama motoru için önemli ve sık değişen katalog sayfaları <strong>SSR</strong> (12 sayfa: ana sayfa, kategori, ürün, arama, koleksiyon, marka, blog, kampanya, mağaza, bilgi), nadiren değişen sayfalar <strong>SSG</strong> (10 sayfa: hakkımızda, SSS, iletişim, politikalar vb.), kullanıcıya özel sayfalar <strong>CSR</strong> (12 sayfa: sepet, ödeme, giriş, hesap) olarak üretilir. Oturuma bağlı alanlar hidrasyon uyuşmazlığı olmaması için istemci hazır olduktan sonra gösterilir.</p>
+<p><strong>Güvenlik.</strong> Firestore kuralları varsayılan olarak her şeyi kapatır. Kullanıcı yalnızca kendi profil, sepet, favori, adres ve sipariş belgelerine erişir; siparişler değiştirilemez ve silinemez; yorumlar herkesçe okunur, yalnızca sahibince değiştirilir. Gizli anahtarlar depoda tutulmaz.</p>
+
+<h2>4. Özellikler</h2>
+<ul>
+  <li>694 ürün, 1081 varyant, 47 kategori, 31 koleksiyon, 8 örnek marka, 12 mağaza.</li>
+  <li>Mega menü ve mobil menü, kategori/koleksiyon/marka listeleri, ortak filtre paneli, sıralama, sayfalama, Türkçe karakter duyarlı arama ve öneriler.</li>
+  <li>Ürün detayında galeri, boy varyantı, koku notaları, yorumlar, mağazada bul ve benzer ürünler; hızlı bakış.</li>
+  <li>Mini sepet, sepet, kupon, hediye paketi; misafir veya üye olarak adres–kargo–ödeme (simülasyon) akışı.</li>
+  <li>Kayıt, giriş, şifre sıfırlama formu, favoriler, adres defteri, sipariş geçmişi, değerlendirmeler.</li>
+  <li>Misafir sepetinin girişte bulut sepetiyle birleşmesi; hesaplar arasında veri karışmaması; sayfa geçişleri ve duyarlı tasarım.</li>
+</ul>
+
+<h2>5. Karşılaşılan Problemler ve Çözümleri</h2>
+<table>
+  <tr><th style="width:46%">Problem</th><th>Çözüm</th></tr>
+  <tr><td>Sunucuda çizilen görseller bazen görünmez kalıyordu (görsel, Vue bağlanmadan yüklenmişti).</td><td>Görsel atomunda <code>onMounted</code> içinde <code>img.complete</code> denetimi eklendi.</td></tr>
+  <tr><td>Firebase eklentisinin yanlış olayı beklemesi <code>/account</code> sayfasını kilitliyordu.</td><td>Bekleme kaldırıldı; rota korumaları oturumun hazır olmasını <code>auth</code> store'undan bekler.</td></tr>
+  <tr><td>Çıkış veya oturum kaybında önceki üyenin sepeti, kuponu ve favorisi görünebiliyordu.</td><td>Yerel kopyalar kullanıcı kimliğine bağlandı; oturum doğrulanmadan gösterilmez. Testlerle sabitlendi.</td></tr>
+  <tr><td>404 sayfaları tarayıcıda boş ekran veriyordu.</td><td>Soruna yol açan HTML sıkıştırması düzeltildi.</td></tr>
+  <tr><td>Git for Windows satır sonlarını değiştirince temiz kurulumda bir test düşüyordu.</td><td><code>.gitattributes</code> ile satır sonu sabitlendi; test değiştirilmedi.</td></tr>
+  <tr><td>Sayfadan ayrılırken eski sayfa yeni adresle istek atıp konsolda 404/400 üretiyordu.</td><td>Rota bilgisi Nuxt'ın <code>useRoute</code>'u ile sayfaya sabitlendi.</td></tr>
+  <tr><td>Aynı referans listeleri farklı sayfalarda tekrar isteniyordu.</td><td>Listeler <code>catalog</code> store'una alındı; SSR ile uyumlu tek istek.</td></tr>
+</table>
+
+<h2>6. Yapay Zekâ Katkısı</h2>
+<p>Geliştirmede yapay zekâ kodlama ajanları yoğun biçimde kullanılmıştır: ilk aşamalarda <em>Antigravity (Gemini)</em>, sonraki denetim, düzeltme ve teslim hazırlığında <em>Claude Code</em>. Ajanlar kodun, testlerin ve belgelerin büyük bölümünü verilen istemlere göre üretmiş; ürün ve banner görselleri yapay zekâ ile, bilgi sayfası çizimleri betikle oluşturulmuştur. Proje sahibi gereksinim ve marka kararlarını vermiş, görsellerin bir kısmını üretmiş, gerçek Firebase projesinde üyelik, adres, favori, sipariş, yorum ve iki kullanıcı arası veri ayrımı denemelerini yapmıştır. Üretilen çıktı olduğu gibi kabul edilmemiş; tip denetimi, otomatik testler ve tarayıcı kontrolüyle doğrulanmıştır. İstemler ve düzeltmeler <code>AI-LOG.md</code> dosyasında kayıtlıdır.</p>
+
+<h2>7. Test Sonuçları (24 Aralık 2026)</h2>
+<table>
+  <tr><th>Kontrol</th><th>Sonuç</th></tr>
+  <tr><td>Vitest birim ve entegrasyon testleri</td><td>20 dosya, 112/112 geçti</td></tr>
+  <tr><td>Firestore güvenlik kuralı testleri (Emulator)</td><td>102/102 geçti</td></tr>
+  <tr><td>TypeScript denetimi, <code>build</code>, <code>generate</code></td><td>Hatasız; 22 çıktı önceden üretildi</td></tr>
+  <tr><td>Temiz kurulum (Windows 11, Node 24)</td><td><code>git clone</code> + <code>npm install</code> sonrası test ve derlemeler geçti</td></tr>
+  <tr><td>Sayfa taraması, 375–1440 px</td><td>140 adreste yatay taşma, kırık görsel ve hidrasyon uyarısı yok (<code>0c26810</code> sürümü)</td></tr>
+  <tr><td>Lighthouse, yerel üretim sunucusu, 11 sayfa</td><td>Mobil performans 89–100, masaüstü 94–100, Best Practices ve SEO 100, erişilebilirlik 93–100 (<code>fa7a425</code> sürümü)</td></tr>
+</table>
+<p>Tarayıcı taraması ve Lighthouse ölçümünden sonra küçük kod değişiklikleri yapılmıştır; bu ikisi yinelenmemiş, değişiklikler hedefli testlerle kontrol edilmiştir.</p>
+
+<h2>8. Sınırlamalar ve Gelecek Çalışmalar</h2>
+<ul>
+  <li>Ödeme ve kargo simülasyondur; yönetim paneli ve sunucu tarafında fiyat doğrulaması yoktur.</li>
+  <li>Referansla görünüm birebir değildir; hesap sayfaları ve ödemenin son adımları yan yana karşılaştırılmamıştır.</li>
+  <li>694 ürün 162 görsel dosyasını paylaşır; bazı filtre değerleri örnek veriden türetilir.</li>
+  <li>Bazı sayfalarda renk kontrastı ve dokunma hedefi uyarıları, <code>/about</code> sayfasında yerleşim kayması sürmektedir.</li>
+  <li>Şifre sıfırlama e-postasının ulaştığı, macOS/Linux kurulumu ve canlıya yayın denenmemiştir.</li>
+</ul>
+</body>
+</html>
