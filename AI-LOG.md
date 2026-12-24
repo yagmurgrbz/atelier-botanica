@@ -439,3 +439,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Doğrulama: `npm test` 112/112 (4 yeni store testi; mevcut testler değişmedi), typecheck, build, generate exit 0. Tarayıcıda production sunucusunda sayfalar arası gezinme, tek seferlik liste istekleri ve geçiş sınıfları; geliştirme sunucusunda adet seçici, mega menü ve varyant görselleri.
 - Bulunan, düzeltilmeyen: koleksiyondan markaya geçişte ayrılan sayfanın 404/400 üreten istekleri. Değişiklik öncesi derlemede de aynıydı.
 - `.env` denetimi (değer yazdırılmadan): 9 anahtar, hepsi web yapılandırması/port/CORS; özel anahtar veya servis hesabı deseni yok; Git izlemiyor.
+
+## 2026-12-24 — Teslim hazırlığı: istek hatası, son belgeler, rapor ve video rehberi (Claude Code)
+
+- İstem (özet): ayrılan sayfanın 404/400 isteklerini gider; sonra D (belgeler), E (en çok 2 sayfalık PDF rapor), F (7 dk 30 sn video rehberi). Yeni geliştirme, kapsamlı tarama, Emulator, push ve deploy yok.
+- Düzeltme (`5dc5edb`): liste ve ürün sayfaları `useRoute`'u Nuxt'tan alıyor. `npm test` 112/112, typecheck, build, generate exit 0; production sunucusunda 12 adreslik gezinmede 400/404 ve konsol kaydı yok.
+- İlk otomatik gezinmede başlıklar boş okundu; panel görünür yapılıp yinelenince tüm sayfalar doğru çizildi (gizli panelde animasyon yavaşlatılıyor).
+- Rapor `docs/rapor/` altında; PDF 2 sayfa. Ad ve numara Git'e girmesin diye boş.
+- Video rehberindeki satır numaraları betikle kaynak dosyalardan okundu. Rehber ve rapor proje sahibinin okuyup onaylaması gereken taslaklardır; video provası yapılmadı.

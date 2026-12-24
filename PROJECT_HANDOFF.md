@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `4f4b4c9` (124. commit); bu doküman güncellemesiyle 125. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `5dc5edb` (126. commit); sonraki commit'ler yalnızca belge ve rapor. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,16 +36,16 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
+| Kontrol | Sonuç (2026-12-24; commit satırda yazar) |
 | :--- | :--- |
-| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
-| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 (`4f4b4c9`) |
-| `npm run build` | exit 0 (`4f4b4c9`) |
-| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
+| `npm test` | 20 dosya, 112/112 geçti (`5dc5edb`) |
+| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar; `0c26810`) |
+| `npm run typecheck` | exit 0 (`5dc5edb`) |
+| `npm run build` | exit 0 (`5dc5edb`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`5dc5edb`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonrasında `4f4b4c9` ve `5dc5edb` uygulama kodunu değiştirdi; yeniden ölçülmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -80,7 +80,6 @@ Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `lo
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 
 ### Eksik
-- Kısa rapor (en çok 2 sayfa).
 - 7 dakika 30 saniyelik anlatım videosu (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine). Proje sahibi çekecek.
 - GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
@@ -112,12 +111,13 @@ npm.cmd run build
 npm.cmd run generate
 ```
 
-## 7. Sıradaki İşler
+## 7. Sıradaki İşler (proje sahibi)
 
-1. Proje sahibinin onayıyla: gereksinim denetimi, dokümantasyon, kısa rapor, video anlatım metni.
-2. Teslim paketi (video çekilip GitHub’a yüklendikten sonra; aşağıdaki teslim yapısı).
-3. Teslim hazırlığı: kısa rapor (en çok 2 sayfa), demo videosu, onayla GitHub push.
-4. Proje sahibi: şifre sıfırlama e-postasını denemek.
+1. Teslim için test hesabı, adres, favori, sipariş ve yorum oluşturmak.
+2. [docs/video-rehberi.md](./docs/video-rehberi.md) ile videoyu çekmek.
+3. Raporun ad/numaralı kopyasını üretmek: `node docs/rapor/pdf-olustur.mjs "Ad Soyad" "Numara"`.
+4. GitHub'a yüklemek (onayla), ardından aşağıdaki teslim paketini hazırlamak.
+5. Şifre sıfırlama e-postasını denemek.
 
 ## Teslim Yapısı (öğretim üyesinin 22 Aralık açıklaması; henüz oluşturulmadı)
 
@@ -139,7 +139,8 @@ Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yük
 - `catalog` store altı sayfanın veri akışına bağlandı; sayfa geçişi (`app.pageTransition`) eklendi; üç molecule düzeltildi; `ui-preview` üretim dışı bırakıldı.
 - Kullanılmayan üç bileşen bilerek korundu: `AccountNavSidebar` (menüyü `layouts/account.vue` çiziyor), `StoryTimeline` (hikâye sayfası `LandingBlocks` kullanıyor), `AppRadio` (formlar yerel radyo düğmesi kullanıyor).
 - Açık: teslim ZIP'i için test hesabı ve örnek sipariş (proje sahibi oluşturacak).
-- Açık (önceden var, `7c24d8a` derlemesinde de görüldü): dinamik bir sayfadan başka dinamik sayfaya geçerken ayrılan sayfa yeni slug ile gereksiz istek atabiliyor (koleksiyondan markaya geçişte konsolda 404 ve 400). Sayfalar `useRoute`'u `vue-router`'dan alıyor.
+- Çözüldü (`5dc5edb`): ayrılan sayfanın yeni slug ile attığı istekler (404/400). Yedi dosya `useRoute`'u Nuxt'tan alıyor; `vue-router`'dan içe aktarmaya geri dönülmemeli.
+- Not: gizli (arka plandaki) tarayıcı panelinde sayfa geçişi yavaşlatılır ve ölçümde boş başlık görülebilir; görünür panelde sorun yok.
 
 ## Liste sayfaları (2026-12-24)
 

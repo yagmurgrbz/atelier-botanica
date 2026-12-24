@@ -172,7 +172,43 @@ Modlar `nuxt.config.ts` içindeki `routeRules` ile tanımlanır. SEO gerektiren 
 | Favorilerim | `/account/favorites` | CSR |
 | Yorumlarım | `/account/reviews` | CSR |
 
+**Seçim gerekçesi**
+
+| Mod | Neden | Kazanç / bedel |
+| :--- | :--- | :--- |
+| SSR | Arama motorunda görünmesi gereken, fiyat ve stok gibi verisi değişen katalog sayfaları | İçerik ilk HTML'de gelir; her istekte sunucu çalışır |
+| SSG | Metni nadiren değişen bilgi sayfaları | Hazır dosya sunulur; değişiklik için yeniden derleme gerekir |
+| CSR | Kişiye özel, oturum ve `localStorage` isteyen sayfalar | Sunucu kullanıcı verisi görmez; SEO beklenmez |
+
 Toplam: **12 SSR + 10 SSG + 12 CSR = 34 sayfa**. Ayrıca `error.vue` (404 ve genel hata).
+
+---
+
+## API Uç Noktaları
+
+Temel adres `http://localhost:3001/api`; yalnızca `GET`. Yanıt `{ success, data }`, listelerde ayrıca `meta` (`page`, `limit`, `total`, `totalPages`, `facets`). Hatalı parametre 400, bulunamayan kayıt 404 döner. CORS izinli kaynak `CORS_ORIGIN` ile ayarlanır.
+
+| Uç | İçerik |
+| :--- | :--- |
+| `/health` | Servis durumu (katalog ucu sayılmaz) |
+| `/products` | Filtre, sıralama, sayfalama |
+| `/products/featured` | Öne çıkanlar |
+| `/products/:id` | Ürün (kimlik veya slug) |
+| `/products/:id/related` | Benzer ürünler |
+| `/categories`, `/categories/tree`, `/categories/:slug` | Kategoriler |
+| `/brands`, `/brands/:slug` | Markalar |
+| `/collections`, `/collections/:slug` | Koleksiyonlar |
+| `/campaigns`, `/banners`, `/stores` | Kampanya, banner, mağaza |
+| `/search`, `/search/suggestions` | Arama ve öneriler |
+
+## Firestore Veri Yapısı
+
+| Koleksiyon | Erişim (`firestore.rules`) |
+| :--- | :--- |
+| `users`, `carts`, `favorites` | Yalnızca sahibi |
+| `addresses` | Yalnızca sahibi |
+| `orders` | Sahibi oluşturur ve okur; güncelleme ve silme yok |
+| `reviews` | Herkes okur; yalnızca sahibi yazar, değiştirir, siler |
 
 ---
 
@@ -189,16 +225,16 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ## Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
+| Kontrol | Sonuç (2026-12-24; commit satırda yazar) |
 | :--- | :--- |
-| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
-| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 (`4f4b4c9`) |
-| `npm run build` | exit 0 (`4f4b4c9`) |
-| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
+| `npm test` | 20 dosya, 112/112 geçti (`5dc5edb`) |
+| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar; `0c26810`) |
+| `npm run typecheck` | exit 0 (`5dc5edb`) |
+| `npm run build` | exit 0 (`5dc5edb`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`5dc5edb`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonrasında `4f4b4c9` ve `5dc5edb` uygulama kodunu değiştirdi; yeniden ölçülmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -234,6 +270,21 @@ Kullanım koşulları:
 
 ---
 
+## Teslim Belgeleri
+
+- Proje raporu (2 sayfa): [docs/rapor/Atelier_Botanica_Proje_Raporu.pdf](./docs/rapor/Atelier_Botanica_Proje_Raporu.pdf). Ad ve numaralı kopya: `node docs/rapor/pdf-olustur.mjs "Ad Soyad" "Numara"` (çıktı `*_teslim.pdf`, Git'e girmez).
+- Video anlatım rehberi (7 dk 30 sn): [docs/video-rehberi.md](./docs/video-rehberi.md).
+
+---
+
+## Yapay Zekâ Katkısı ve Doğrulama
+
+- **Araçlar:** ilk aşamalarda Antigravity (Gemini, görsel üretimi ve tarayıcı alt ajanı); denetim, düzeltme ve teslim hazırlığında Claude Code. Kodun, testlerin ve belgelerin büyük bölümü istemlerle üretildi. Kayıtlar: [AI-LOG.md](./AI-LOG.md).
+- **Ajanın doğrulaması:** typecheck, Vitest, Emulator kural testleri, build/generate, tarayıcı kontrolleri, Lighthouse.
+- **Proje sahibinin elle kontrolü (kendi bildirimi):** gerçek Firebase projesinde kayıt, giriş, profil, adres, favori, misafir ve üye siparişi, ödeme simülasyonu, yorum ve iki kullanıcı arası veri ayrımı. Şifre sıfırlama e-postası denenmedi.
+
+---
+
 ## Bilinen Eksikler
 
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
@@ -241,8 +292,8 @@ Kullanım koşulları:
 - **Canlı Firebase:** proje sahibinin 2026-12-24 manuel testleri başarılı (aşağıdaki test turu bölümü); şifre sıfırlama e-postası denenmedi. Proje sahibinin bildirimine göre canlıdaki kurallar güncel ve üç indeks `Enabled` (2026-12-24; ayrıca denetlenmedi).
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
-- Kısa rapor (en çok 2 sayfa).
-- 7 dakika 30 saniyelik anlatım videosu (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine). Proje sahibi çekecek.
+- Tam sayfa taraması (`0c26810`) ve Lighthouse (`fa7a425`) sonraki kod değişikliklerinden sonra yinelenmedi.
+- 7 dakika 30 saniyelik anlatım videosu henüz çekilmedi (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine).
 - GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
 

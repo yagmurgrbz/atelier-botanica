@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `4f4b4c9` (124. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `5dc5edb` (126. commit)
 
 ## 1. Son Denetim (2026-12-24, `c377914`; açık maddeler `4f4b4c9` ile güncellendi)
 
@@ -25,7 +25,7 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 | 13 | TypeScript tip/arayüz (12) | 32 dışa aktarım, `types/` | Karşılandı |
 | 14 | Responsive kırılım (3) | 768 ve 1024 px ana kırılımlar; 375–1440 px taraması (`0c26810`) | Karşılandı |
 | 15 | Form doğrulaması (4 form) | `AuthPanels` (giriş, kayıt), `AddressModal`, `GuestCheckoutForm`, `PaymentSimulationForm`, `ForgotPasswordForm`, `ProfileForm`, `ContactFormSection`; `useFormValidation` | Karşılandı |
-| 16 | Git commit (50) | 125 (bu kayıtla); yazar adı hepsinde "Student Developer" | Karşılandı |
+| 16 | Git commit (50) | 120'den fazla (güncel sayı: `git rev-list --count HEAD`); yazar adı hepsinde "Student Developer" | Karşılandı |
 | 17 | Ürün / kategori / marka (100 / 10 / 8) | 694 (1081 varyant) / 47 / 8, her markada en az 49 ürün, `server-api/data/` | Karşılandı |
 
 ### Mimari, teknoloji ve davranış kuralları
@@ -40,7 +40,7 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 | 23 | Vue Router: sayfa geçişleri (Bölüm 2) | `nuxt.config.ts` `app.pageTransition`, `assets/css/main.css` `.page-*`; hareket azaltma tercihine uyar | Karşılandı |
 | 24 | Herkese açık sayfalarda başlık, açıklama, Open Graph | 22 herkese açık adreste dört etiket de var; `/ui-preview` üretimde 404 | Karşılandı |
 | 25 | Yükleme, hata, boş durum | Veri çeken sayfalarda üç durum da kodda var (kaynak taraması; her durum tek tek tetiklenmedi) | Karşılandı |
-| 26 | Hidrasyon hatası yok | 140 adres taraması (`0c26810`); sonrasında uygulama kodu değişmedi | Karşılandı |
+| 26 | Hidrasyon hatası yok | 140 adres taraması (`0c26810`); sonraki `4f4b4c9` ve `5dc5edb` değişiklikleri hedefli tarayıcı kontrolünde uyarısız | Karşılandı |
 | 27 | `build` / `generate` hatasız | 2026-12-24, temiz klon | Karşılandı |
 | 28 | Firebase Auth + Firestore, `*.client.ts`, güvenlik kuralları | `plugins/firebase.client.ts`, `firestore.rules`; Emulator 102/102 (`0c26810`); canlı akışlar ve kuralların güncelliği proje sahibinin bildirimi | Karşılandı |
 | 29 | Gizli anahtar repoda ve geçmişte yok | Tüm Git nesneleri tarandı: API anahtarı, özel anahtar, servis hesabı, jeton yok; yalnızca herkese açık proje kimliği bir belgede geçiyor | Karşılandı |
@@ -83,16 +83,16 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 
 ## 4. Ölçüm Ayrıntıları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `0c26810`) |
+| Kontrol | Sonuç (2026-12-24; commit satırda yazar) |
 | :--- | :--- |
-| `npm test` | 20 dosya, 112/112 geçti (`4f4b4c9`) |
-| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
-| `npm run typecheck` | exit 0 (`4f4b4c9`) |
-| `npm run build` | exit 0 (`4f4b4c9`) |
-| `npm run generate` | exit 0, 22 çıktı prerender (`4f4b4c9`) |
+| `npm test` | 20 dosya, 112/112 geçti (`5dc5edb`) |
+| `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar; `0c26810`) |
+| `npm run typecheck` | exit 0 (`5dc5edb`) |
+| `npm run build` | exit 0 (`5dc5edb`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`5dc5edb`) |
 | Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
 
-Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonraki commit'ler uygulama kodunu değiştirmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
+Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonrasında `4f4b4c9` ve `5dc5edb` uygulama kodunu değiştirdi; yeniden ölçülmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil / masaüstü) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
