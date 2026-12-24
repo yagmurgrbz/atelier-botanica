@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `544372f` (109. commit); bu doküman güncellemesiyle 110. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `49d8e32` (111. commit); bu doküman güncellemesiyle 112. Push yapılmadı.
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -36,9 +36,9 @@ Stack: Nuxt 3, Vue 3 (`<script setup lang="ts">`), TypeScript strict, Pinia, Exp
 
 ## 2. Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `49d8e32`) |
 | :--- | :--- |
-| `npm test` | 14 dosya, 84/84 geçti |
+| `npm test` | 14 dosya, 85/85 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -113,5 +113,7 @@ npm.cmd run generate
 
 ## Liste sayfaları (2026-12-24)
 
-- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
-- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.
+- Sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Kategori üyeliği ürün verisinden gelir; hiçbir ürün gizlenmez. Mumlar, boy ve indirim sayfaları kuralla, dört hediye sayfası `server-api/data/listings.json` ile yalnızca ek ürün alır (`tests/listings.spec.ts`).
+- Referansla adet: 7 sayfa aynı, 35 sayfa farklı; "Lüks Parfüm Hediye Setleri" 7/15. "Kişiye Özel Hediyeler" 8 ürün.
+- Kontroller (`49d8e32`): 85/85, kural testleri 102/102, Emulator akışı 17/17, 375/768/1440 px.

@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `544372f` (109. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `49d8e32` (111. commit)
 
 Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
 
@@ -23,7 +23,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
 | 14 | Responsive kırılım | 3 | 3 | ✅ |
 | 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
-| 16 | Git commit | 50 | 110 (bu güncellemeyle) | ✅ |
+| 16 | Git commit | 50 | 112 (bu güncellemeyle) | ✅ |
 | 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
 
 ## 2. Mimari, Teknoloji ve Veri Kuralları
@@ -62,16 +62,16 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 
 | Kalem | Durum | Sonuç |
 | :--- | :---: | :--- |
-| Vitest | ✅ | 84/84 + kural testleri 102/102 |
+| Vitest | ✅ | 85/85 + kural testleri 102/102 |
 | Lighthouse ≥ 80 | ✅ | Ölçülen 3 sayfada mobil 81–94, masaüstü 93–99 |
 | Erişilebilirlik | 🟡 | Lighthouse 94–100 (3 sayfa); elle tam denetim yok |
 | i18n, karanlık tema, deploy | ⬜ | Yapılmadı |
 
 ## 5. Ölçüm Ayrıntıları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `544372f`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `49d8e32`) |
 | :--- | :--- |
-| `npm test` | 14 dosya, 84/84 geçti |
+| `npm test` | 14 dosya, 85/85 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -106,5 +106,7 @@ Kullanım koşulları:
 
 ## Liste sayfaları (2026-12-24)
 
-- Kategori ve koleksiyon sayfalarındaki ürün adetleri referansla eşlendi (`server-api/data/listings.json`, `tests/listings.spec.ts`); sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
-- Fark: "Kişiye Özel Hediyeler" referansta boş, bizde 8 ürün.
+- Sayfada 21 ürün, numaralı sayfalama, altta tanıtım metni.
+- Kategori üyeliği ürün verisinden gelir; hiçbir ürün gizlenmez. Mumlar, boy ve indirim sayfaları kuralla, dört hediye sayfası `server-api/data/listings.json` ile yalnızca ek ürün alır (`tests/listings.spec.ts`).
+- Referansla adet: 7 sayfa aynı, 35 sayfa farklı; "Lüks Parfüm Hediye Setleri" 7/15. "Kişiye Özel Hediyeler" 8 ürün.
+- Kontroller (`49d8e32`): 85/85, kural testleri 102/102, Emulator akışı 17/17, 375/768/1440 px.

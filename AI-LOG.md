@@ -355,3 +355,12 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Sayfada 21 ürün (3 sütun, 7 satır), numaralı sayfalama ("Geri 1 2 … İleri") ve listelerin altında özgün tanıtım metni eklendi.
 - Farklar: "Kişiye Özel Hediyeler" referansta 0 ürün, bizde 8 (boş kategori testi korunduğu için; sahibin kararı bekleniyor). 230 ürün artık hiçbir kategori sayfasında görünmüyor; arama ve ürün sayfasından erişiliyor.
 - `npm test` 14 dosya, 84/84; typecheck, build, generate exit 0 (`544372f`). `tests/facets.spec.ts` içindeki bir test bu makinede 5 sn sınırını aşabiliyor (değişiklikten önceki kodda da aynı); `--testTimeout=20000` ile de doğrulandı, test değiştirilmedi. Kural testleri ve Lighthouse yinelenmedi.
+
+## 2026-12-24 — Kategori eşleştirmesinin düzeltilmesi ve filtre hızı
+
+- Önceki kayıttaki adet eşleme 230 ürünü bütün kategori sayfalarından çıkarmıştı. Proje sahibinin isteğiyle geri alındı: üyelik yine ürün verisinden geliyor, hiçbir ürün gizlenmiyor. Referans sayfalarında yalnızca ürün türleri sayıldı; ad, metin ve görsel alınmadı.
+- Yalnızca ekleyen kurallar: "Mumlar" büyük ve dev mumları da gösterir; mini boy (≤12 ml), orijinal boy (≥100 ml) ve indirimli sayfaları kurala uyan bütün ürünleri listeler. Dört hediye sayfasına türü ve cinsiyeti uygun ek ürünler seçildi (`listings.json`). Koleksiyonlar yeniden yalnızca kendi ürünlerini gösteriyor.
+- Sonuç: 7 sayfanın adedi referansla aynı, 35 sayfa farklı (çoğunda bizde daha fazla ürün var; "Lüks Parfüm Hediye Setleri" 7/15). Referansta karşılığı olmayanlar: Niş Parfüm, Klasik Kolonya, İmza Kolonya, Katı Sabun; "Kişiye Özel Hediyeler" 8 ürünle korundu.
+- Yavaş test: süre koku ailesi filtresinin her üründe Türkçe harf dönüşümü yapmasındandı (sorgu başına 86 ms'nin 75'i). Bilinen adlar doğrudan karşılaştırılıyor; sorgu 11 ms, ilgili test 28 ms. Zaman aşımı sınırı değiştirilmedi.
+- Bir önceki turda eklenen `tests/listings.spec.ts` yeni isteğe göre yeniden yazıldı (gizlenen ürün olmaması, sayfalama/adet tutarlılığı, kurallar). Diğer testler değişmedi.
+- Kontroller (`49d8e32`): `npm test` 85/85, `test:rules` 102/102, typecheck, build, generate exit 0; 51 liste adresi 375/768/1440 px'te sorunsuz; yerel Emulator akışı 17/17 (ayrı deneme portlarında; adres kaydının geri gelmesi 39 sn sürdü). Canlı Firebase ve Lighthouse denenmedi.
