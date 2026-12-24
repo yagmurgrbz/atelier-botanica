@@ -83,7 +83,7 @@ const {
 )
 
 const products = computed(() => searchRes.value?.data ?? [])
-const meta = computed(() => searchRes.value?.meta ?? { page: 1, limit: 12, total: 0, totalPages: 1 })
+const meta = computed(() => searchRes.value?.meta ?? { page: 1, limit: 21, total: 0, totalPages: 1 })
 
 const categoryOptions = computed(() =>
   (categoriesRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))

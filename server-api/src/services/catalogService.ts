@@ -5,6 +5,7 @@ import collectionsData from '../../data/collections.json'
 import campaignsData from '../../data/campaigns.json'
 import bannersData from '../../data/banners.json'
 import storesData from '../../data/stores.json'
+import listingsData from '../../data/listings.json'
 import type {
   Banner,
   Brand,
@@ -40,6 +41,26 @@ const campaigns: Campaign[] = campaignsData
 const banners: Banner[] = bannersData
 const stores: StoreLocation[] = storesData
 
+// Kategori ve koleksiyon sayfalarında gösterilen ürünler; adetler referans listelerle eşlenmiştir.
+const listings: Record<'categories' | 'collections', Partial<Record<string, string[]>>> = listingsData
+
+function productsOfCategory(slug: string): Product[] {
+  const listed = listings.categories[slug]
+  if (listed) {
+    const ids = new Set(listed)
+    return products.filter((p) => ids.has(p.id))
+  }
+  const scope = getCategoryAndDescendantSlugs(slug)
+  return products.filter((p) => isInCategories(p, scope))
+}
+
+function productsOfCollection(slug: string): Product[] {
+  const listed = listings.collections[slug]
+  if (!listed) return products.filter((p) => p.collectionSlug === slug)
+  const ids = new Set(listed)
+  return products.filter((p) => ids.has(p.id))
+}
+
 function getBasePrice(product: Product): number {
   return getDefaultVariant(product)?.price ?? 0
 }
@@ -64,8 +85,7 @@ function getCategoryAndDescendantSlugs(rootSlug: string): Set<string> {
 }
 
 function withComputedCategoryCount(category: Category): Category {
-  const scope = getCategoryAndDescendantSlugs(category.slug)
-  const productCount = products.filter((p) => isInCategories(p, scope)).length
+  const productCount = productsOfCategory(category.slug).length
   return { ...category, productCount }
 }
 
@@ -97,10 +117,18 @@ export function queryProducts(params: ProductQueryParams): {
     }
   }
 
-  const categoryScope = params.category ? getCategoryAndDescendantSlugs(params.category) : null
+  const categoryIds = params.category ? new Set(productsOfCategory(params.category).map((p) => p.id)) : null
+
+  if (params.inCollection && !collections.some((c) => c.slug === params.inCollection)) {
+    throw new HttpError(400, 'INVALID_COLLECTION', `Geçersiz koleksiyon: '${params.inCollection}'.`)
+  }
+  const collectionIds = params.inCollection
+    ? new Set(productsOfCollection(params.inCollection).map((p) => p.id))
+    : null
 
   const scope = products.filter((product) => {
-    if (categoryScope && !isInCategories(product, categoryScope)) return false
+    if (collectionIds && !collectionIds.has(product.id)) return false
+    if (categoryIds && !categoryIds.has(product.id)) return false
     if (params.brand && product.brandSlug !== params.brand) return false
     if (params.collectionKind && !collectionSlugsOfKind(params.collectionKind).has(product.collectionSlug ?? '')) return false
 
@@ -221,7 +249,6 @@ export function getCategoryBySlug(slug: string): {
     throw new HttpError(404, 'CATEGORY_NOT_FOUND', `Kategori bulunamadı: '${slug}'.`)
   }
 
-  const scope = getCategoryAndDescendantSlugs(slug)
   const category = withComputedCategoryCount(rawCategory)
   const subcategories = sortByDisplayOrder(categories.filter((c) => c.parentSlug === slug)).map(
     withComputedCategoryCount
@@ -234,7 +261,7 @@ export function getCategoryBySlug(slug: string): {
     category,
     subcategories,
     parentCategory: rawParent ? withComputedCategoryCount(rawParent) : null,
-    products: products.filter((p) => isInCategories(p, scope))
+    products: productsOfCategory(slug)
   }
 }
 
@@ -258,7 +285,7 @@ function collectionSlugsOfKind(kind: 'all' | 'creation'): Set<string> {
 }
 
 function withComputedCollectionCount(collection: Collection): Collection {
-  const productCount = products.filter((p) => p.collectionSlug === collection.slug).length
+  const productCount = productsOfCollection(collection.slug).length
   return { ...collection, productCount }
 }
 
@@ -274,7 +301,7 @@ export function getCollectionBySlug(slug: string): { collection: Collection; pro
   }
   return {
     collection: withComputedCollectionCount(collection),
-    products: products.filter((p) => p.collectionSlug === slug)
+    products: productsOfCollection(slug)
   }
 }
 

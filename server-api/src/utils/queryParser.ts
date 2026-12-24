@@ -112,6 +112,7 @@ export function parseProductQuery(query: Record<string, unknown>): ProductQueryP
     limit,
     category: getSingleString(query.category),
     brand: getSingleString(query.brand),
+    inCollection: getSingleString(query.inCollection),
     collectionKind: parseEnum(getSingleString(query.collectionKind), 'collectionKind', ['all', 'creation'] as const),
     minPrice,
     maxPrice,

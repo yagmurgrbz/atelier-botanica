@@ -18,6 +18,8 @@ import ProductGrid from '~/components/organisms/ProductGrid.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
 import PaginationControls from '~/components/molecules/PaginationControls.vue'
 import EmptyState from '~/components/molecules/EmptyState.vue'
+import SeoTextBlock from '~/components/organisms/SeoTextBlock.vue'
+import { listingSeoText } from '~/utils/listingSeoText'
 import AppButton from '~/components/atoms/AppButton.vue'
 
 definePageMeta({
@@ -86,7 +88,7 @@ const {
 )
 
 const products = computed(() => productsRes.value?.data ?? [])
-const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 12, total: 0, totalPages: 1 })
+const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 21, total: 0, totalPages: 1 })
 
 // Kategori listesi bağlama göre daralır: alt kategoriler, yoksa kardeşler.
 const categoryOptions = computed(() => {
@@ -102,6 +104,10 @@ function handleCategorySwitch(nextSlug: string): void {
   isMobileFilterOpen.value = false
   router.push(`/category/${nextSlug}`)
 }
+
+const seoText = computed(() =>
+  listingSeoText(category.value?.name ?? 'Ürün', category.value?.description)
+)
 
 const seoTitle = computed(() =>
   category.value ? `${category.value.name} | Atelier Botanica` : 'Kategori | Atelier Botanica'
@@ -182,6 +188,8 @@ useSeoMeta({
         />
       </template>
     </div>
+
+    <SeoTextBlock :title="seoText.title" :body="seoText.body" />
 
     <FacetDrawer
       :is-open="isMobileFilterOpen"

@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+interface Props {
+  title?: string
+  body?: string
+}
+
+withDefaults(defineProps<Props>(), {
+  title: 'Atelier Botanica’da Online Alışveriş',
+  body: '1895 yılından gelen eczacılık kökeni ve botanik koku uzmanlığı ile hazırlanan imza parfümler, kolonyalar, çubuklu oda kokuları, doğal balmumu mumlar ve kişisel bakım ritüelleri tek bir adreste buluşuyor. İstanbul, Pera, 1895 ve Çırağan koleksiyonlarıyla hem günlük bakımınıza hem yaşam alanlarınıza zarif bir imza katabilirsiniz.'
+})
+
 const expanded = ref(false)
 </script>
 
 <template>
   <section class="seo-text-block">
     <div class="container seo-text-block__inner">
-      <h2 class="seo-text-block__title">Atelier Botanica’da Online Alışveriş</h2>
-      <p class="seo-text-block__body" :class="{ 'is-clamped': !expanded }">
-        1895 yılından gelen eczacılık kökeni ve botanik koku uzmanlığı ile hazırlanan imza parfümler, kolonyalar,
-        çubuklu oda kokuları, doğal balmumu mumlar ve kişisel bakım ritüelleri tek bir adreste buluşuyor.
-        İstanbul, Pera, 1895 ve Çırağan koleksiyonlarıyla hem günlük bakımınıza hem yaşam alanlarınıza zarif bir imza katabilirsiniz.
-      </p>
+      <h2 class="seo-text-block__title">{{ title }}</h2>
+      <p class="seo-text-block__body" :class="{ 'is-clamped': !expanded }">{{ body }}</p>
       <button type="button" class="seo-text-block__toggle" @click="expanded = !expanded">
         {{ expanded ? 'Daha Az Göster' : 'Devamını Göster' }}
       </button>

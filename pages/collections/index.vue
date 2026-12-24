@@ -44,7 +44,7 @@ const {
 )
 
 const products = computed(() => productsRes.value?.data ?? [])
-const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 12, total: 0, totalPages: 1 })
+const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 21, total: 0, totalPages: 1 })
 
 useSeoMeta({
   title: () => `${title.value} | Atelier Botanica`,

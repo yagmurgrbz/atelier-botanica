@@ -20,7 +20,7 @@ export function useListingQuery() {
     inStock: inStock.value ? 'true' : undefined,
     sort: sort.value,
     page: page.value,
-    limit: 12
+    limit: 21
   }))
 
   const queryKey = computed(() => JSON.stringify(apiQuery.value))
