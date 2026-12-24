@@ -95,9 +95,10 @@ export const useFavoritesStore = defineStore('favorites', () => {
           return
         }
       }
-      productIds.value = readCloudCache()
+      // Üye listesinin yerel kopyası burada okunmaz: oturum henüz doğrulanmadı (bkz. syncWithFirestore).
+      productIds.value = []
     } catch {
-      productIds.value = readCloudCache()
+      productIds.value = []
     }
   }
 
@@ -120,6 +121,8 @@ export const useFavoritesStore = defineStore('favorites', () => {
         return [] as string[]
       }
     })()
+    // Aynı üyenin kopyası bulut yanıtı beklenmeden gösterilir; başkasınınki hiç okunmaz.
+    productIds.value = readCloudCache(uid)
 
     let cloudIds: string[] = []
     try {
@@ -133,6 +136,9 @@ export const useFavoritesStore = defineStore('favorites', () => {
     } catch {
       cloudIds = readCloudCache(uid)
     }
+
+    // Beklerken çıkış yapıldıysa ya da hesap değiştiyse bu sonuç artık geçersizdir.
+    if (syncedUid.value !== uid) return
 
     const merged = Array.from(new Set([...cloudIds, ...localGuestIds]))
     productIds.value = merged

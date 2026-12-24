@@ -136,6 +136,8 @@ export function useFirestoreData() {
         order,
         payload.extras ?? {}
       )
+      // Yazma sürerken oturum değiştiyse sipariş eski üyenindir; ekrandaki sepete dokunulmaz.
+      if (requireUid() !== uid) return null
       cartStore.clearCart()
       uiStore.addToast('Siparişiniz başarıyla oluşturuldu.', 'success')
       return saved

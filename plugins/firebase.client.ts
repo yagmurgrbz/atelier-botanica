@@ -103,6 +103,9 @@ export default defineNuxtPlugin(() => {
       favoritesStore.syncWithFirestore(firebaseUser.uid, db)
     ])
 
+    // Yanıt gecikirken oturum kapandıysa ya da hesap değiştiyse eski profil uygulanmaz.
+    if (activeUid !== firebaseUser.uid) return
+
     if (userSnapResult.status === 'fulfilled' && userSnapResult.value.exists()) {
       const data = userSnapResult.value.data() as Partial<UserProfile>
       profile = {

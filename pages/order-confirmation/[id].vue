@@ -20,7 +20,7 @@ useSeoMeta({
 })
 
 const route = useRoute()
-const { isAuthenticated } = useAuth()
+const { isAuthenticated, waitForAuthReady } = useAuth()
 const { fetchOrderById } = useFirestoreData()
 
 const orderId = computed(() => String(route.params.id ?? ''))
@@ -39,6 +39,8 @@ async function loadOrder(): Promise<void> {
       return
     }
 
+    // Sayfa yenilendiğinde oturum henüz yüklenmemiş olabilir.
+    await waitForAuthReady()
     if (isAuthenticated.value) {
       const cloudOrder = await fetchOrderById(orderId.value)
       if (cloudOrder) {

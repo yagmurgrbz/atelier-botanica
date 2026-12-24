@@ -106,6 +106,8 @@ export function useAuth() {
       }
 
       await setDoc(doc(fb.db, 'users', cred.user.uid), profile)
+      // Kayıt sürerken oturum kapatıldıysa yeniden açılmaz.
+      if (fb.auth.currentUser?.uid !== cred.user.uid) return true
       authStore.setUser(profile)
 
       await Promise.all([
@@ -150,19 +152,22 @@ export function useAuth() {
   async function updateUserProfile(payload: { displayName: string; phone?: string }): Promise<boolean> {
     const fb = getFirebase()
     if (!fb?.auth?.currentUser || !fb?.db || !user.value) return false
+    // İstek sürerken hesap değişebilir; bütün işlem başlatan üyeye bağlı kalır.
+    const owner = { ...user.value }
 
     authStore.loading = true
     try {
       await firebaseUpdateProfile(fb.auth.currentUser, {
         displayName: payload.displayName.trim()
       })
+      if (user.value?.uid !== owner.uid) return false
       const updated: UserProfile = {
-        ...user.value,
+        ...owner,
         displayName: payload.displayName.trim(),
         phone: payload.phone?.trim() || undefined
       }
       await setDoc(
-        doc(fb.db, 'users', user.value.uid),
+        doc(fb.db, 'users', owner.uid),
         {
           uid: updated.uid,
           email: updated.email,
@@ -172,6 +177,7 @@ export function useAuth() {
         },
         { merge: true }
       )
+      if (user.value?.uid !== owner.uid) return false
       authStore.setUser(updated)
       uiStore.addToast('Profil bilgileriniz güncellendi.', 'success')
       return true
