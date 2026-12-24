@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { ApiResponse, Banner, PaginatedResponse, Product, ProductQueryParams } from '~/types'
+import type { PaginatedResponse, Product, ProductQueryParams } from '~/types'
 import { useUiStore } from '~/stores/ui'
+import { useCatalogStore } from '~/stores/catalog'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
@@ -51,11 +52,12 @@ const uiStore = useUiStore()
 const { addToCart } = useCart()
 const { favoriteIds, toggleFavorite } = useFavorites()
 
+const catalog = useCatalogStore()
+
 const {
-  data: bannersRes,
   error: bannersError,
   refresh: refreshBanners
-} = await useAsyncData('home-banners', () => $fetch<ApiResponse<Banner[]>>(`${apiBase}/banners`))
+} = await useAsyncData('catalog-banners', () => catalog.loadBanners())
 
 type RecoTab = 'bestsellers' | 'newest' | 'gifts'
 const activeTab = ref<RecoTab>('bestsellers')
@@ -82,7 +84,7 @@ const {
   }
 )
 
-const banners = computed(() => bannersRes.value?.data ?? [])
+const banners = computed(() => catalog.banners)
 const tabProducts = computed(() => tabProductsRes.value?.data ?? [])
 
 const editorialSlides = [

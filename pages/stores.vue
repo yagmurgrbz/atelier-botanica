@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ApiResponse, StoreLocation } from '~/types'
+import { useCatalogStore } from '~/stores/catalog'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
 import StoreLocatorList from '~/components/organisms/StoreLocatorList.vue'
 import Breadcrumb from '~/components/molecules/Breadcrumb.vue'
@@ -21,17 +21,15 @@ useSeoMeta({
   ogImage: '/images/banners/hero-1.jpg'
 })
 
-const config = useRuntimeConfig()
-const apiBase = config.public.apiBaseUrl
+const catalog = useCatalogStore()
 
 const {
-  data: storesRes,
   pending: storesLoading,
   error: storesError,
   refresh: refreshStores
-} = await useAsyncData('stores-list', () => $fetch<ApiResponse<StoreLocation[]>>(`${apiBase}/stores`))
+} = await useAsyncData('catalog-stores', () => catalog.loadStores())
 
-const stores = computed(() => storesRes.value?.data ?? [])
+const stores = computed(() => catalog.stores)
 </script>
 
 <template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ProductVariant } from '~/types'
+import AppImage from '../atoms/AppImage.vue'
 
 interface Props {
   variants: ProductVariant[]
@@ -27,7 +28,7 @@ const emit = defineEmits<{
       :class="{ 'is-selected': modelValue === variant.id }"
       @click="emit('update:modelValue', variant.id)"
     >
-      <img v-if="image" :src="image" alt="" class="variant-selector__thumb" />
+      <AppImage v-if="image" :src="image" alt="" loading="eager" class="variant-selector__thumb" />
       <span>{{ variant.label }}</span>
     </button>
   </div>
@@ -83,7 +84,5 @@ const emit = defineEmits<{
 
 .variant-selector__thumb {
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
 }
 </style>

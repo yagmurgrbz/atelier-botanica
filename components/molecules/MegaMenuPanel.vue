@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { titleLang, type NavMenuItem } from '~/utils/navigationData'
+import AppImage from '../atoms/AppImage.vue'
 
 interface Props {
   item: NavMenuItem | null
@@ -44,7 +45,7 @@ const emit = defineEmits<{
         class="mega-panel__promo"
         @click="emit('navigate')"
       >
-        <img :src="item.promoImage" :alt="item.promoTitle" class="mega-panel__promo-img" />
+        <AppImage :src="item.promoImage" :alt="item.promoTitle" loading="eager" class="mega-panel__promo-img" />
         <p class="mega-panel__promo-title">{{ item.promoTitle }}</p>
       </NuxtLink>
     </div>
@@ -120,8 +121,6 @@ const emit = defineEmits<{
 
 .mega-panel__promo-img {
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
 }
 
 .mega-panel__promo-title {

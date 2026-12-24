@@ -3,12 +3,11 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { LocationQueryRaw } from 'vue-router'
 import type {
-  ApiResponse,
-  Category,
   PaginatedResponse,
   Product
 } from '~/types'
 import { useUiStore } from '~/stores/ui'
+import { useCatalogStore } from '~/stores/catalog'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
@@ -58,9 +57,8 @@ function syncQuery(): void {
 
 const activeQueryTerm = computed(() => readString(route.query.q))
 
-const { data: categoriesRes } = await useAsyncData('search-categories-nav', () =>
-  $fetch<ApiResponse<Category[]>>(`${apiBase}/categories`)
-)
+const catalog = useCatalogStore()
+await useAsyncData('catalog-categories', () => catalog.loadCategories())
 
 const {
   data: searchRes,
@@ -86,7 +84,7 @@ const products = computed(() => searchRes.value?.data ?? [])
 const meta = computed(() => searchRes.value?.meta ?? { page: 1, limit: 21, total: 0, totalPages: 1 })
 
 const categoryOptions = computed(() =>
-  (categoriesRes.value?.data ?? []).map((c) => ({ label: c.name, value: c.slug }))
+  catalog.categories.map((c) => ({ label: c.name, value: c.slug }))
 )
 function handleCategoryChange(nextCategory: string): void {
   selectedCategory.value = nextCategory === selectedCategory.value ? '' : nextCategory

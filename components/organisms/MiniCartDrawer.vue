@@ -7,6 +7,7 @@ import AppButton from '../atoms/AppButton.vue'
 import AppIcon from '../atoms/AppIcon.vue'
 import AppPrice from '../atoms/AppPrice.vue'
 import CartItemRow from '../molecules/CartItemRow.vue'
+import QuantitySelector from '../molecules/QuantitySelector.vue'
 import EmptyState from '../molecules/EmptyState.vue'
 
 interface Props {
@@ -85,9 +86,15 @@ useFocusTrap(
             v-for="item in items"
             :key="`${item.productId}-${item.variantId}`"
             :item="item"
-            @update-quantity="emit('updateQuantity', { productId: item.productId, variantId: item.variantId, quantity: $event })"
             @remove="emit('remove', { productId: item.productId, variantId: item.variantId })"
-          />
+          >
+            <template #quantity>
+              <QuantitySelector
+                :model-value="item.quantity"
+                @update:model-value="emit('updateQuantity', { productId: item.productId, variantId: item.variantId, quantity: $event })"
+              />
+            </template>
+          </CartItemRow>
         </div>
 
         <footer v-if="items.length > 0" class="mini-cart__footer">

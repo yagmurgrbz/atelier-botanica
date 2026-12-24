@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CartItem } from '~/types'
 import CartItemRow from '../molecules/CartItemRow.vue'
+import QuantitySelector from '../molecules/QuantitySelector.vue'
 import EmptyState from '../molecules/EmptyState.vue'
 import AppButton from '../atoms/AppButton.vue'
 
@@ -35,15 +36,21 @@ const emit = defineEmits<{
         v-for="item in items"
         :key="`${item.productId}-${item.variantId}`"
         :item="item"
-        @update-quantity="
-          emit('updateQuantity', {
-            productId: item.productId,
-            variantId: item.variantId,
-            quantity: $event
-          })
-        "
         @remove="emit('remove', { productId: item.productId, variantId: item.variantId })"
-      />
+      >
+        <template #quantity>
+          <QuantitySelector
+            :model-value="item.quantity"
+            @update:model-value="
+              emit('updateQuantity', {
+                productId: item.productId,
+                variantId: item.variantId,
+                quantity: $event
+              })
+            "
+          />
+        </template>
+      </CartItemRow>
     </div>
   </section>
 </template>

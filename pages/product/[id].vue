@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import type { ApiResponse, Product, Review, StoreLocation, Brand, Category } from '~/types'
+import type { ApiResponse, Product, Review } from '~/types'
 import { useUiStore } from '~/stores/ui'
+import { useCatalogStore } from '~/stores/catalog'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import { useAuth } from '~/composables/useAuth'
@@ -101,38 +102,28 @@ const boughtTogether = computed(() =>
   (togetherRes.value?.data ?? []).filter((item) => item.id !== product.value?.id).slice(0, 10)
 )
 
-const { data: storesRes } = await useAsyncData('pdp-stores-list', () =>
-  $fetch<ApiResponse<StoreLocation[]>>(`${apiBase}/stores`)
-)
-const stores = computed(() => storesRes.value?.data ?? [])
+const catalog = useCatalogStore()
+await useAsyncData('catalog-stores', () => catalog.loadStores())
+const stores = computed(() => catalog.stores)
 
 function handleOpenFindInStore(variantLabel: string): void {
   storeModalVariantLabel.value = variantLabel
   isStoreModalOpen.value = true
 }
 
-const { data: categoriesRes } = await useAsyncData('pdp-categories', () =>
-  $fetch<ApiResponse<Category[]>>(`${apiBase}/categories`)
-)
+await useAsyncData('catalog-categories', () => catalog.loadCategories())
+const currentCategory = computed(() => catalog.categoryBySlug(product.value?.categorySlug))
 const categoryName = computed(
-  () =>
-    categoriesRes.value?.data.find((c) => c.slug === product.value?.categorySlug)?.name ??
-    product.value?.categorySlug ??
-    ''
+  () => currentCategory.value?.name ?? product.value?.categorySlug ?? ''
 )
 
 const parentCategory = computed(() => {
-  const all = categoriesRes.value?.data ?? []
-  const parentSlug = all.find((c) => c.slug === product.value?.categorySlug)?.parentSlug
-  return all.find((c) => c.slug === parentSlug) ?? null
+  const parentSlug = currentCategory.value?.parentSlug
+  return parentSlug ? catalog.categoryBySlug(parentSlug) : null
 })
 
-const { data: brandsRes } = await useAsyncData('pdp-brands', () =>
-  $fetch<ApiResponse<Brand[]>>(`${apiBase}/brands`)
-)
-const brand = computed(
-  () => brandsRes.value?.data.find((b) => b.slug === product.value?.brandSlug) ?? null
-)
+await useAsyncData('catalog-brands', () => catalog.loadBrands())
+const brand = computed(() => catalog.brandBySlug(product.value?.brandSlug))
 
 const demoReviews = computed<Review[]>(() => {
   if (!product.value) return []

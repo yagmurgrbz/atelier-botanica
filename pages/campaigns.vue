@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ApiResponse, Campaign, Product } from '~/types'
+import type { ApiResponse, Product } from '~/types'
 import { useUiStore } from '~/stores/ui'
+import { useCatalogStore } from '~/stores/catalog'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
@@ -33,14 +34,13 @@ const uiStore = useUiStore()
 const { addToCart } = useCart()
 const { favoriteIds, toggleFavorite } = useFavorites()
 
+const catalog = useCatalogStore()
+
 const {
-  data: campaignsRes,
   pending: campaignsLoading,
   error: campaignsError,
   refresh: refreshCampaigns
-} = await useAsyncData('campaigns-list', () =>
-  $fetch<ApiResponse<Campaign[]>>(`${apiBase}/campaigns`)
-)
+} = await useAsyncData('catalog-campaigns', () => catalog.loadCampaigns())
 
 const {
   data: featuredRes,
@@ -51,7 +51,7 @@ const {
   $fetch<ApiResponse<Product[]>>(`${apiBase}/products/featured`)
 )
 
-const campaigns = computed(() => campaignsRes.value?.data ?? [])
+const campaigns = computed(() => catalog.campaigns)
 const featuredProducts = computed(() => (featuredRes.value?.data ?? []).slice(0, 4))
 </script>
 

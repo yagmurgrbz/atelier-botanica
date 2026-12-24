@@ -3,7 +3,6 @@ import type { CartItem } from '~/types'
 import AppImage from '../atoms/AppImage.vue'
 import AppPrice from '../atoms/AppPrice.vue'
 import AppIcon from '../atoms/AppIcon.vue'
-import QuantitySelector from './QuantitySelector.vue'
 
 interface Props {
   item: CartItem
@@ -12,7 +11,6 @@ interface Props {
 defineProps<Props>()
 
 const emit = defineEmits<{
-  updateQuantity: [quantity: number]
   remove: []
 }>()
 </script>
@@ -38,10 +36,8 @@ const emit = defineEmits<{
         </button>
       </div>
       <div class="cart-item__bottom">
-        <QuantitySelector
-          :model-value="item.quantity"
-          @update:model-value="emit('updateQuantity', $event)"
-        />
+        <!-- Adet seçiciyi organism yerleştirir; molecule başka molecule içe aktarmaz. -->
+        <slot name="quantity" />
         <AppPrice :amount="item.price * item.quantity" size="sm" />
       </div>
     </div>

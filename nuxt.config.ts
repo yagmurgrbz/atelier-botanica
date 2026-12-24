@@ -19,7 +19,13 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/tokens.css', '~/assets/css/main.css'],
 
+  // Bileşen önizlemesi yalnızca geliştirme sunucusunda rota olur; üretim derlemesine girmez.
+  $production: {
+    ignore: ['pages/ui-preview.vue']
+  },
+
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'tr' },
       link: [
@@ -88,7 +94,7 @@ export default defineNuxtConfig({
   nitro: {
     compressPublicAssets: true,
     prerender: {
-      // Yalnızca routeRules içinde prerender: true olan 6 SSG sayfası önceden derlenir;
+      // routeRules içinde prerender: true olan 10 SSG sayfası önceden derlenir;
       // dinamik SSR rotaları (/category/*, /collections/*, /product/*) çalışma zamanında Express API ile sunulur.
       crawlLinks: false
     }

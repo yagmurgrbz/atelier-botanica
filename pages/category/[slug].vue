@@ -8,6 +8,7 @@ import type {
   Product
 } from '~/types'
 import { useUiStore } from '~/stores/ui'
+import { useCatalogStore } from '~/stores/catalog'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import DefaultPageShell from '~/components/organisms/DefaultPageShell.vue'
@@ -50,9 +51,8 @@ watch(
   }
 )
 
-const { data: categoriesRes } = await useAsyncData('all-categories-nav', () =>
-  $fetch<ApiResponse<Category[]>>(`${apiBase}/categories`)
-)
+const catalog = useCatalogStore()
+await useAsyncData('catalog-categories', () => catalog.loadCategories())
 
 const { data: categoryRes, error: categoryError } = await useAsyncData(
   () => `category-detail-${slug.value}`,
@@ -91,13 +91,9 @@ const products = computed(() => productsRes.value?.data ?? [])
 const meta = computed(() => productsRes.value?.meta ?? { page: 1, limit: 21, total: 0, totalPages: 1 })
 
 // Kategori listesi bağlama göre daralır: alt kategoriler, yoksa kardeşler.
-const categoryOptions = computed(() => {
-  const all = categoriesRes.value?.data ?? []
-  const current = all.find((c) => c.slug === slug.value)
-  const children = all.filter((c) => c.parentSlug === slug.value)
-  const list = children.length > 0 ? children : all.filter((c) => c.parentSlug === current?.parentSlug)
-  return list.map((c) => ({ label: `${c.name} (${c.productCount})`, value: c.slug }))
-})
+const categoryOptions = computed(() =>
+  catalog.relatedCategories(slug.value).map((c) => ({ label: `${c.name} (${c.productCount})`, value: c.slug }))
+)
 
 function handleCategorySwitch(nextSlug: string): void {
   if (!nextSlug || nextSlug === slug.value) return
