@@ -57,7 +57,7 @@ catalogRouter.get('/products/:id', (req, res, next) => {
 catalogRouter.get('/products/:id/related', (req, res, next) => {
   try {
     const id = req.params.id ?? ''
-    sendSuccess(res, getRelatedProducts(id, 4))
+    sendSuccess(res, getRelatedProducts(id))
   } catch (err) {
     next(err)
   }

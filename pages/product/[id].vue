@@ -285,34 +285,36 @@ useSeoMeta({
           :stores="stores"
           @close="isStoreModalOpen = false"
         />
-
-        <div v-if="relatedError" role="alert">
-          <EmptyState title="Benzer ürünler yüklenemedi" description="Sunucudan öneriler alınırken bir sorun oluştu.">
-            <template #action>
-              <AppButton variant="outline" @click="refreshRelated()">Tekrar Dene</AppButton>
-            </template>
-          </EmptyState>
-        </div>
-        <ProductCarousel
-          v-else-if="!relatedLoading && relatedProducts.length"
-          title="Benzer Ürünler"
-          :products="relatedProducts"
-          :favorite-ids="favoriteIds"
-          @add-to-cart="addToCart($event)"
-          @quick-view="uiStore.openQuickView($event)"
-          @toggle-favorite="toggleFavorite($event.id, $event.title)"
-        />
-
-        <ProductCarousel
-          v-if="product.collectionSlug && boughtTogether.length"
-          title="Beraber Alınanlar"
-          :products="boughtTogether"
-          :favorite-ids="favoriteIds"
-          @add-to-cart="addToCart($event)"
-          @quick-view="uiStore.openQuickView($event)"
-          @toggle-favorite="toggleFavorite($event.id, $event.title)"
-        />
       </template>
+    </div>
+
+    <div v-if="product" class="product-page__strips">
+      <div v-if="relatedError" role="alert">
+        <EmptyState title="Benzer ürünler yüklenemedi" description="Sunucudan öneriler alınırken bir sorun oluştu.">
+          <template #action>
+            <AppButton variant="outline" @click="refreshRelated()">Tekrar Dene</AppButton>
+          </template>
+        </EmptyState>
+      </div>
+      <ProductCarousel
+        v-else-if="!relatedLoading && relatedProducts.length"
+        title="Benzer Ürünler"
+        :products="relatedProducts"
+        :favorite-ids="favoriteIds"
+        @add-to-cart="addToCart($event)"
+        @quick-view="uiStore.openQuickView($event)"
+        @toggle-favorite="toggleFavorite($event.id, $event.title)"
+      />
+
+      <ProductCarousel
+        v-if="product.collectionSlug && boughtTogether.length"
+        title="Beraber Alınanlar"
+        :products="boughtTogether"
+        :favorite-ids="favoriteIds"
+        @add-to-cart="addToCart($event)"
+        @quick-view="uiStore.openQuickView($event)"
+        @toggle-favorite="toggleFavorite($event.id, $event.title)"
+      />
     </div>
   </DefaultPageShell>
 </template>
@@ -320,6 +322,9 @@ useSeoMeta({
 <style scoped>
 .product-page {
   padding-top: var(--space-6);
+}
+
+.product-page__strips {
   padding-bottom: var(--space-12);
 }
 

@@ -180,15 +180,17 @@ export function getProductByIdOrSlug(idOrSlug: string): Product {
   return found
 }
 
-export function getRelatedProducts(idOrSlug: string, limit = 4): Product[] {
+export function getRelatedProducts(idOrSlug: string, limit = 10): Product[] {
   const target = getProductByIdOrSlug(idOrSlug)
-  return products
-    .filter(
-      (p) =>
-        p.id !== target.id &&
-        (p.categorySlug === target.categorySlug || p.collectionSlug === target.collectionSlug)
-    )
-    .slice(0, limit)
+  const others = products.filter((p) => p.id !== target.id)
+  const close = others.filter(
+    (p) => p.categorySlug === target.categorySlug || p.collectionSlug === target.collectionSlug
+  )
+  // Kategoride az ürün varsa şerit, aynı ana kategorinin ürünleriyle tamamlanır.
+  const parent = categories.find((c) => c.slug === target.categorySlug)?.parentSlug
+  const siblings = new Set(parent ? categories.filter((c) => c.parentSlug === parent).map((c) => c.slug) : [])
+  const nearby = others.filter((p) => !close.includes(p) && siblings.has(p.categorySlug))
+  return [...close, ...nearby].slice(0, limit)
 }
 
 export function getAllCategories(): Category[] {

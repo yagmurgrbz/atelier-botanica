@@ -247,13 +247,24 @@ const activeImage = computed(() => {
 
 .product-card--compact .product-card__title {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-text-secondary);
+}
+
+.product-card--compact .product-card__price-box {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.product-card--compact .product-card__price-box :deep(*) {
+  font-size: 16px;
 }
 
 .product-card--compact .product-card__add-btn {
   width: 100%;
-  background-color: var(--color-accent-hover);
+  height: 40px;
+  min-width: 0;
+  background-color: var(--color-btn-wine);
   text-transform: uppercase;
   font-weight: 600;
 }

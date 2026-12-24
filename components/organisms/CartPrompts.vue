@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCart } from '~/composables/useCart'
 import { useFavorites } from '~/composables/useFavorites'
 import { useUiStore } from '~/stores/ui'
 import { useFocusTrap } from '~/utils/focusTrap'
 import AppIcon from '../atoms/AppIcon.vue'
+import LeaveSuggestions from './LeaveSuggestions.vue'
 
 /** Sepetten çıkarma onayı ve "sepetinizde ürün var" hatırlatması. */
 const REMINDER_KEY = 'ab_cart_reminder_seen'
@@ -15,6 +16,30 @@ const route = useRoute()
 const uiStore = useUiStore()
 const { items, removeFromCart } = useCart()
 const { favoriteIds, toggleFavorite } = useFavorites()
+
+// --- "Çıkmadan önce" önerileri: her tetikleyici oturumda bir kez.
+const showLeave = ref(false)
+
+function openLeave(trigger: 'exit' | 'removal'): void {
+  const key = `ab_leave_seen_${trigger}`
+  try {
+    if (sessionStorage.getItem(key) === '1') return
+    sessionStorage.setItem(key, '1')
+  } catch {
+    return
+  }
+  showLeave.value = true
+}
+
+// İmleç sayfanın üstünden (sekme ve adres çubuğuna doğru) çıkınca açılır.
+function handleMouseOut(event: MouseEvent): void {
+  if (event.relatedTarget || event.clientY > 0) return
+  if (isQuietPage.value || uiStore.quickViewProduct || uiStore.pendingRemoval) return
+  openLeave('exit')
+}
+
+onMounted(() => document.addEventListener('mouseout', handleMouseOut))
+onUnmounted(() => document.removeEventListener('mouseout', handleMouseOut))
 
 // --- Çıkarma onayı
 const dialogRef = ref<HTMLElement | null>(null)
@@ -33,6 +58,7 @@ function confirmRemoval(keepAsFavorite: boolean): void {
   }
   removeFromCart(target.productId, target.variantId)
   cancel()
+  openLeave('removal')
 }
 
 useFocusTrap(dialogRef, isConfirmOpen, cancel)
@@ -87,6 +113,8 @@ onUnmounted(stopTimer)
 </script>
 
 <template>
+  <LeaveSuggestions :is-open="showLeave" @close="showLeave = false" />
+
   <div v-if="isConfirmOpen" class="remove-confirm" @click.self="cancel">
     <div ref="dialogRef" class="remove-confirm__box" role="dialog" aria-modal="true" aria-labelledby="remove-confirm-title">
       <button type="button" class="remove-confirm__close" aria-label="Vazgeç" @click="cancel">

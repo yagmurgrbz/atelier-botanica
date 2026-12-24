@@ -14,9 +14,11 @@ interface Props {
   wide?: boolean
   /** Ürün kartlarını çerçeveli düğmeyle gösterir. */
   boxed?: boolean
+  /** Öneri penceresi: masaüstünde üç ürün. */
+  three?: boolean
 }
 
-withDefaults(defineProps<Props>(), { favoriteIds: () => [], hideTitle: false, wide: false, boxed: false })
+withDefaults(defineProps<Props>(), { favoriteIds: () => [], hideTitle: false, wide: false, boxed: false, three: false })
 
 const emit = defineEmits<{
   addToCart: [product: Product]
@@ -32,11 +34,11 @@ function scroll(direction: 1 | -1): void {
 </script>
 
 <template>
-  <section class="product-carousel" :class="{ 'is-wide': wide }" :aria-label="title">
+  <section class="product-carousel" :class="{ 'is-wide': wide, 'is-three': three }" :aria-label="title">
     <h2 v-if="!hideTitle" class="product-carousel__title">{{ title }}</h2>
     <div class="product-carousel__wrap">
       <button type="button" class="product-carousel__nav" aria-label="Önceki ürünler" @click="scroll(-1)">
-        <AppIcon name="chevron-left" :size="22" />
+        <AppIcon name="chevron-left" :size="32" />
       </button>
       <div ref="track" class="product-carousel__track">
         <div v-for="product in products" :key="product.id" class="product-carousel__item">
@@ -52,7 +54,7 @@ function scroll(direction: 1 | -1): void {
         </div>
       </div>
       <button type="button" class="product-carousel__nav" aria-label="Sonraki ürünler" @click="scroll(1)">
-        <AppIcon name="chevron-right" :size="22" />
+        <AppIcon name="chevron-right" :size="32" />
       </button>
     </div>
   </section>
@@ -66,8 +68,8 @@ function scroll(direction: 1 | -1): void {
 .product-carousel__title {
   margin-bottom: var(--space-6);
   font-family: var(--font-body);
-  font-size: var(--text-lg);
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 700;
   text-align: center;
 }
 
@@ -95,6 +97,11 @@ function scroll(direction: 1 | -1): void {
 
   .is-wide .product-carousel__track {
     grid-auto-columns: calc((100% - 36px) / 4);
+  }
+
+  .is-three .product-carousel__track {
+    grid-auto-columns: calc((100% - 44px) / 3);
+    gap: 22px;
   }
 }
 
