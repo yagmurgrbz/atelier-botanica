@@ -155,9 +155,9 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ## Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `4e3a269`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `038a85d`) |
 | :--- | :--- |
-| `npm test` | 15 dosya, 90/90 geçti |
+| `npm test` | 16 dosya, 95/95 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
 | `npm run typecheck` | exit 0 |
 | `npm run build` | exit 0 |
@@ -215,3 +215,9 @@ Kullanım koşulları:
 
 - Kupon, hediye paketi ve hediye notu sahibinin oturumuna bağlıdır; çıkışta silinir, başka hesaba veya misafire geçmez. Misafirin girdikleri girişte sepetle taşınır.
 - `tests/cart-session-isolation.spec.ts`; 90/90, Emulator tarayıcı senaryoları 9/9 (`4e3a269`).
+
+## Oturum kaybında sepet (2026-12-24)
+
+- Üye sepetinin yerel kopyası yalnızca oturum doğrulandıktan sonra sahibine gösterilir; misafire ve başka hesaba geçmez.
+- `tests/cart-session-loss.spec.ts`; 95/95, Emulator senaryoları 11/11 (`038a85d`).
+- Açık: favorilerde aynı hata var, düzeltilmedi.

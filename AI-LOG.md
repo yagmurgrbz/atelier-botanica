@@ -371,3 +371,12 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Kök neden: `resetPrivateState` yalnızca ürünleri temizliyordu; kupon, hediye paketi ve not hem bellekte hem tek bir `ar_cart_extras` kaydında sahipsiz duruyordu.
 - Düzeltme: çıkışta bellek ve kayıt silinir; kayda sahibinin uid'i (misafirde `null`) yazılır. Başka hesaba veya misafire uygulanmaz; misafirin girdiği bilgiler girişte sepetle birlikte taşınır. Sahibi yazılmamış eski kayıtlar bir kez yok sayılır. Firebase kuralları değişmedi.
 - `tests/cart-session-isolation.spec.ts` (5 test; düzeltmeden önce 4'ü başarısızdı). `npm test` 90/90, typecheck, build, generate exit 0 (`4e3a269`). Yerel Emulator'da tarayıcı senaryoları 9/9: yenileme, misafirden üyeliğe geçiş, çıkış, hesap değiştirme, oturum kaybı. Canlı Firebase denenmedi; kural testleri yinelenmedi.
+
+## 2026-12-24 — Oturum kaybında sepet izolasyonu
+
+- Yerel Emulator'da doğrulandı: oturum çıkış yapılmadan sona erince A üyesinin ürünü misafir sepetinde göründü; misafir ürün ekleyince ikisi birlikte B üyesinin bulut sepetine yazıldı.
+- Kök neden: `hydrateFromStorage`, misafir sepeti boşsa üye sepetinin yerel kopyasını (`ar_cloud_cart_cache`) sahibine bakmadan yüklüyordu. Kodda ayrıca, geciken bir eşitleme çıkıştan veya hesap değişiminden sonra sepeti ezebiliyordu.
+- Düzeltme: yerel kopya yalnızca oturum doğrulandıktan sonra ve uid eşleşirse gösterilir; geciken sonuç yok sayılır; `cart-not-empty` yönlendirmesi üyenin sepeti için oturumun doğrulanmasını bekler. Firebase kuralları değişmedi.
+- `tests/cart-session-loss.spec.ts` (5 test). Testlerin depolama kodunu çalıştırabilmesi için `vitest.config.ts` içinde `import.meta.client` `true` yapıldı.
+- `npm test` 95/95, typecheck, build, generate exit 0 (`038a85d`). Emulator: sepet oturum senaryoları 11/11, kupon/not 9/9, alışveriş-üyelik akışı 17/17. Canlı Firebase denenmedi.
+- Açık: aynı hata favorilerde de var (oturum kaybından sonra misafirde üyenin favorisi işaretli görünüyor); henüz düzeltilmedi.
