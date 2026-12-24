@@ -1,6 +1,6 @@
 # Gereksinim Kontrol Listesi
 
-**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `1809ce6` (104. commit)
+**Kaynak:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf) · **Son Güncelleme:** 2026-12-24 · **Son kod commit'i:** `95f75fd` (107. commit)
 
 Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠️ Netleştirilecek`
 
@@ -12,7 +12,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | 2 | Layout | 4 | 4 | ✅ |
 | 3 | Atom | 15 | 16 | ✅ |
 | 4 | Molecule | 12 | 15 | ✅ |
-| 5 | Organism | 8 | 56 | ✅ |
+| 5 | Organism | 8 | 57 | ✅ |
 | 6 | Pinia store | 5 | 5 | ✅ |
 | 7 | Composable | 6 | 9 | ✅ |
 | 8 | Route middleware | 3 | 3 | ✅ |
@@ -23,7 +23,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | 13 | TypeScript tip/arayüz | 12 | 32 | ✅ |
 | 14 | Responsive kırılım | 3 | 3 | ✅ |
 | 15 | Form doğrulaması | 4 form | 6+ form | ✅ |
-| 16 | Git commit | 50 | 105 (bu güncellemeyle) | ✅ |
+| 16 | Git commit | 50 | 108 (bu güncellemeyle) | ✅ |
 | 17 | Ürün / kategori / marka | 100 / 10 / 8 | 694 / 47 / 8 | ✅ |
 
 ## 2. Mimari, Teknoloji ve Veri Kuralları
@@ -69,7 +69,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 
 ## 5. Ölçüm Ayrıntıları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `1809ce6`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
 | :--- | :--- |
 | `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
@@ -78,7 +78,7 @@ Durum kodları: `✅ Doğrulandı` · `🟡 Kısmen` · `⬜ Bekliyor` · `⚠�
 | `npm run generate` | exit 0, 22 çıktı prerender |
 | Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413`. Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
+Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (sonraki arayüz değişikliklerinden sonra yinelenmedi). Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |

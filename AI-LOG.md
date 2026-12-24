@@ -342,3 +342,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 
 - Proje sahibinin onayıyla "Maison Rebul (Örnek)" markası "Atelier Botanica (Örnek)" oldu (slug `atelier-botanica`, 301 ürün). Ürün ve varyant kimlikleri değişmedi.
 - `npm test` 80/80, typecheck, build, generate exit 0 (`1809ce6`). Kural testleri yinelenmedi (kurallar değişmedi).
+
+## 2026-12-24 — Çıkış öneri penceresi ve ürün şeritleri
+
+- Proje sahibinin gönderdiği referans ekranlarına göre "Çıkmadan Önce Bir Göz At" penceresi eklendi (`LeaveSuggestions.vue`): imleç sayfanın üstünden çıkınca ve sepetten ürün çıkarınca, her biri oturumda bir kez.
+- Ürün sayfasındaki "Benzer Ürünler" ve "Beraber Alınanlar" şeritleri tam genişlikte, büyük başlık, fiyat ve oklarla. Benzer ürünler 4 yerine 10'a kadar; kategoride az ürün varsa aynı ana kategoriden tamamlanıyor. Görseller ve metinler özgün kaldı.
+- Tarayıcıda 1440 ve 375 genişlikte kontrol edildi. `npm test` 80/80, typecheck, build, generate exit 0 (`95f75fd`). Kural testleri ve Lighthouse yinelenmedi.

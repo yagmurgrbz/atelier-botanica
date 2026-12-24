@@ -79,7 +79,7 @@ npm run generate
 ├── components/
 │   ├── atoms/        # 16 atom: store/API erişimi olmayan en küçük parçalar
 │   ├── molecules/    # 15 molecule: yalnızca props/emit
-│   └── organisms/    # 56 organism: header, footer, kartlar, çekmeceler, modallar, sayfa bölümleri
+│   └── organisms/    # 57 organism: header, footer, kartlar, çekmeceler, modallar, sayfa bölümleri
 ├── layouts/          # default, auth, checkout, account
 ├── pages/            # 34 sayfa + ui-preview.vue (geliştirme önizlemesi)
 ├── stores/           # ui, catalog, cart, favorites, auth
@@ -155,7 +155,7 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ## Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24, kod commit'i `1809ce6`) |
+| Kontrol | Sonuç (2026-12-24, kod commit'i `95f75fd`) |
 | :--- | :--- |
 | `npm test` | 13 dosya, 80/80 geçti |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar) |
@@ -164,7 +164,7 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 | `npm run generate` | exit 0, 22 çıktı prerender |
 | Temiz dizinde `npm install` | Bu turda tekrarlanmadı (son doğrulama 2026-12-22) |
 
-Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413`. Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
+Lighthouse 13.9.1, yerel production build, `localhost`, 2026-12-24, `840f413` (sonraki arayüz değişikliklerinden sonra yinelenmedi). Mobil sütunları üç ölçümün ortancası, masaüstü tek ölçüm:
 
 | Sayfa | Mobil Perf | Mobil LCP | Masaüstü Perf | Erişilebilirlik (mobil) | Best Practices / SEO |
 | :--- | :---: | :---: | :---: | :---: | :---: |
