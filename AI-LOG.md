@@ -447,3 +447,9 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - İlk otomatik gezinmede başlıklar boş okundu; panel görünür yapılıp yinelenince tüm sayfalar doğru çizildi (gizli panelde animasyon yavaşlatılıyor).
 - Rapor `docs/rapor/` altında; PDF 2 sayfa. Ad ve numara Git'e girmesin diye boş.
 - Video rehberindeki satır numaraları betikle kaynak dosyalardan okundu. Rehber ve rapor proje sahibinin okuyup onaylaması gereken taslaklardır; video provası yapılmadı.
+
+## 2026-12-24 — Demo hesabı doğrulamasının kaydı (Claude Code)
+
+- İstem (özet): il/ilçe alanları değiştirilmeyecek, yeni özellik yok; demo hesabı doğrulaması teslim kontrol listesine işlenecek; şifre belge ve Git'e eklenmeyecek.
+- Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi).
+- Yalnızca belgeler değişti; kod ve test çalıştırılmadı.

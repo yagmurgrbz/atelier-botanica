@@ -214,6 +214,8 @@ Temel adres `http://localhost:3001/api`; yalnızca `GET`. Yanıt `{ success, dat
 
 ## Test Kullanıcısı ve Örnek Sipariş
 
+Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi). Giriş bilgisi depoda yoktur; teslim paketinde ayrıca verilir. Kendi Firebase projenizle denemek için aşağıdaki adımları izleyin.
+
 Depoda hazır şifre tutulmaz. Kendi Firebase projenizde:
 1. `/register` sayfasından bir test hesabı açın.
 2. Sepete ürün ekleyip `BOTANICA10` kuponunu uygulayın.

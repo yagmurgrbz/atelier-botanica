@@ -64,7 +64,7 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 | 32 | `AI-LOG.md` (≥ 10 kayıt: araç, istem, değerlendirme, düzeltme) | 40'tan fazla tarihli kayıt | Karşılandı |
 | 33 | `README.md` | Hedef ve gerekçe, kurulum, klasör yapısı, render tablosu, sayfa listesi, eksikler | Karşılandı |
 | 34 | Temiz `npm install` | Windows 11 klonu (`72d68d8`); macOS/Linux denenmedi | Karşılandı |
-| 35 | En az 1 test kullanıcısı ve örnek sipariş | Depoda veya teslimde hazır bir test hesabı bilgisi yok. Canlı projedeki hesap ve siparişler denetlenmedi | Kısmen |
+| 35 | En az 1 test kullanıcısı ve örnek sipariş | Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi). Hesap bilgisi depoda tutulmaz; teslim ZIP'ine Git dışında eklenecek | Karşılandı (kullanıcı doğrulaması) |
 | 36 | Kısa rapor (≤ 2 sayfa) | Henüz yazılmadı | Karşılanmadı |
 | 37 | Demo videosu (güncel süre 7 dk 30 sn) | Henüz çekilmedi | Karşılanmadı |
 | 38 | Git deposu bağlantısı, hocaya açık | Uzak depo tanımlı; push yapılmadı, erişim denetlenmedi | Karşılanmadı |

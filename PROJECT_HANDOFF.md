@@ -113,7 +113,7 @@ npm.cmd run generate
 
 ## 7. Sıradaki İşler (proje sahibi)
 
-1. Teslim için test hesabı, adres, favori, sipariş ve yorum oluşturmak.
+1. Demo hesabının bilgilerini Git dışında `TEST-HESABI.txt` olarak teslim ZIP'ine eklemek (hesap ve örnek veriler hazır).
 2. [docs/video-rehberi.md](./docs/video-rehberi.md) ile videoyu çekmek.
 3. Raporun ad/numaralı kopyasını üretmek: `node docs/rapor/pdf-olustur.mjs "Ad Soyad" "Numara"`.
 4. GitHub'a yüklemek (onayla), ardından aşağıdaki teslim paketini hazırlamak.
@@ -138,7 +138,7 @@ Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yük
 
 - `catalog` store altı sayfanın veri akışına bağlandı; sayfa geçişi (`app.pageTransition`) eklendi; üç molecule düzeltildi; `ui-preview` üretim dışı bırakıldı.
 - Kullanılmayan üç bileşen bilerek korundu: `AccountNavSidebar` (menüyü `layouts/account.vue` çiziyor), `StoryTimeline` (hikâye sayfası `LandingBlocks` kullanıyor), `AppRadio` (formlar yerel radyo düğmesi kullanıyor).
-- Açık: teslim ZIP'i için test hesabı ve örnek sipariş (proje sahibi oluşturacak).
+- Tamamlandı: Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi). Şifre belgelerde ve Git'te tutulmaz.
 - Çözüldü (`5dc5edb`): ayrılan sayfanın yeni slug ile attığı istekler (404/400). Yedi dosya `useRoute`'u Nuxt'tan alıyor; `vue-router`'dan içe aktarmaya geri dönülmemeli.
 - Not: gizli (arka plandaki) tarayıcı panelinde sayfa geçişi yavaşlatılır ve ölçümde boş başlık görülebilir; görünür panelde sorun yok.
 
