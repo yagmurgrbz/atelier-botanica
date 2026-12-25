@@ -467,3 +467,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Düzeltme (`dd70281`): `DefaultPageShell`, `AccountPageShell`, `pages/checkout.vue` ve `pages/order-confirmation/[id].vue` içinde `NuxtLayout` tek bir `div` ile sarıldı.
 - Doğrulama (geliştirme sunucusu, tarayıcı paneli): oturumsuz 15 adımlık geçişte uyarı yok; sepet → misafir ödemesi → kargo → ödeme simülasyonu → sipariş onayı tamamlandı, uyarı yok. `npm test` 112/112, `npm run typecheck` başarılı. Build ve generate yeniden çalıştırılmadı.
 - Sınır: hesap sayfaları oturum gerektirdiği için `AccountPageShell` değişikliği tarayıcıda görülmedi.
+
+## 2026-12-25 — Kupon kodunu tıklayarak kopyalama (Claude Code)
+
+- İstem (özet): üst duyuru çubuğundaki BOTANICA10'a tıklanınca kod panoya kopyalansın, "Kupon kodu kopyalandı" bildirimi gösterilsin; tasarım ve kupon mekanizması değişmesin; hedefli doğrulama, yerel commit; video rehberi değişmeyecek, push/deploy yok.
+- Değişiklik: yalnızca `components/organisms/AppHeader.vue`. Kod bir düğme oldu (görünüm aynı kalacak biçimde stil sıfırlandı), bildirim mevcut `ui` store'unun `addToast` işlevinden geliyor. Kopyalama başarısız olursa hata bildirimi çıkıyor.
+- Doğrulama: bileşen test ortamında (geçici Vitest dosyası, sonra silindi) iki kez tıklandı; panoya `BOTANICA10` yazıldı, başarı ve hata bildirimleri beklendiği gibi oluştu. Testin üçüncü, bileşenin olay yaymadığını varsayan satırı başarısız oldu (kök öğe yerel tıklama olaylarını da kaydediyor). `vue-tsc --noEmit` exit 0.
+- Tarayıcıda DOĞRULANMADI: Windows Akıllı Uygulama Denetimi `oxc-transform` yerel dosyasını engellediği için Nuxt geliştirme sunucusu açılmadı (CodeIntegrity olayı 3077, hata 4551). Güvenlik ayarı değiştirilmedi. Gerçek pano, bildirim görünümü ve duyuru çubuğu görünümü gözle kontrol edilmeli.

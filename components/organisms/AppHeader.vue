@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { DESKTOP_NAV_ITEMS, titleLang, type NavMenuItem } from '~/utils/navigationData'
 import { useDebounce } from '~/composables/useDebounce'
 import { useProducts } from '~/composables/useProducts'
+import { useUiStore } from '~/stores/ui'
 import { secondsUntilCutoff, splitCountdown } from '~/utils/deliveryCountdown'
 import AppIcon from '../atoms/AppIcon.vue'
 import MegaMenuPanel from '../molecules/MegaMenuPanel.vue'
@@ -93,6 +94,18 @@ function handleSearchSubmit(query: string): void {
   isSearchOpen.value = false
 }
 
+const COUPON_CODE = 'BOTANICA10'
+const uiStore = useUiStore()
+
+async function copyCouponCode(): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(COUPON_CODE)
+    uiStore.addToast('Kupon kodu kopyalandı')
+  } catch {
+    uiStore.addToast('Kupon kodu kopyalanamadı', 'error')
+  }
+}
+
 function onKeyDown(event: KeyboardEvent): void {
   if (event.key === 'Escape') {
     closeMenus()
@@ -133,7 +146,10 @@ onUnmounted(() => {
           <span class="site-header__countdown-label">içinde sipariş verin.</span>
         </div>
         <span class="site-header__announcement-code">
-          İlk siparişe %10 · Kod: <strong>BOTANICA10</strong>
+          İlk siparişe %10 · Kod:
+          <button type="button" class="site-header__coupon" title="Kodu kopyala" @click="copyCouponCode">
+            <strong>{{ COUPON_CODE }}</strong>
+          </button>
           <span aria-hidden="true"> · </span>
           <NuxtLink to="/faq" class="site-header__announcement-help">Yardım</NuxtLink>
         </span>
@@ -323,6 +339,15 @@ onUnmounted(() => {
 .site-header__announcement-code strong {
   border-bottom: 1px dashed rgba(255, 255, 255, 0.7);
   font-weight: 600;
+}
+
+.site-header__coupon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .site-header__announcement-help {
