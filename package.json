@@ -29,6 +29,8 @@
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
+    "@oxc-minify/binding-wasm32-wasi": "0.143.0",
+    "@oxc-transform/binding-wasm32-wasi": "0.143.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
