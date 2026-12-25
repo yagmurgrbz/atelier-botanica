@@ -474,3 +474,11 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Değişiklik: yalnızca `components/organisms/AppHeader.vue`. Kod bir düğme oldu (görünüm aynı kalacak biçimde stil sıfırlandı), bildirim mevcut `ui` store'unun `addToast` işlevinden geliyor. Kopyalama başarısız olursa hata bildirimi çıkıyor.
 - Doğrulama: bileşen test ortamında (geçici Vitest dosyası, sonra silindi) iki kez tıklandı; panoya `BOTANICA10` yazıldı, başarı ve hata bildirimleri beklendiği gibi oluştu. Testin üçüncü, bileşenin olay yaymadığını varsayan satırı başarısız oldu (kök öğe yerel tıklama olaylarını da kaydediyor). `vue-tsc --noEmit` exit 0.
 - Tarayıcıda DOĞRULANMADI: Windows Akıllı Uygulama Denetimi `oxc-transform` yerel dosyasını engellediği için Nuxt geliştirme sunucusu açılmadı (CodeIntegrity olayı 3077, hata 4551). Güvenlik ayarı değiştirilmedi. Gerçek pano, bildirim görünümü ve duyuru çubuğu görünümü gözle kontrol edilmeli.
+
+## 2026-12-25 — Windows engeli için WASM yedekleri ve kupon testi düzeltmesi (Claude Code)
+
+- İstemler (özet): `npm run dev` ve `build` Windows güvenliği kapatılmadan yeniden çalışsın; önce yalnızca engellenen `oxc-transform` ve `oxc-minify` WASM sürümleri denensin; kupon özelliğinin bozduğu test, mevcut testler değiştirilmeden düzeltilsin; push/deploy yok.
+- Neden: Akıllı Uygulama Denetimi imzasız iki yerel dosyayı engelledi (CodeIntegrity 3077, hata 4551). Kupon kaydındaki "sunucu açılmadı" durumu budur.
+- Değişiklik: iki WASM paketi (0.143.0) geliştirme bağımlılığı oldu (`1180651`); uygulama kodu, Nuxt sürümü ve Windows ayarları bu iş için değişmedi. Komutlar `ExperimentalWarning: WASI is an experimental feature` yazıyor.
+- Hata: kupon commit'inde (`6177211`) tüm testler çalıştırılmamıştı; `AppHeader` store'u yüklenirken çağırdığı için menü testi Pinia olmadan başarısız oluyordu (111/112). Çağrı tıklama işlevine taşındı (`bf6b324`); testler değiştirilmedi.
+- Doğrulama: çalışma klasöründe `npm run dev`, build, generate, typecheck ve 112/112; temiz klonda `npm ci`, 112/112, typecheck, build, generate başarılı. Tarayıcı panelinde kupon düğmesi tıklandı; panel pano iznini reddettiği için hata bildirimi çıktı. Gerçek tarayıcıda kopyalama doğrulanmadı.

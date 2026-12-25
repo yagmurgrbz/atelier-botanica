@@ -23,6 +23,8 @@ npm install
 ```
 `deprecated` ve `install-scripts` uyarıları kurulumu engellemez.
 
+**Windows uygulama denetimi ve WASI uyarısı:** Akıllı Uygulama Denetimi imzasız yerel dosyaları (`oxc-transform`, `oxc-minify`) engelleyebilir. Bu durumda Nuxt, projeye eklenen WebAssembly sürümlerine (`@oxc-transform/binding-wasm32-wasi`, `@oxc-minify/binding-wasm32-wasi`, 0.143.0) kendiliğinden geçer; güvenlik ayarı değiştirmek gerekmez. Komutlar `ExperimentalWarning: WASI is an experimental feature` yazar (bazen `ERROR` etiketiyle); bu uyarıdır, komut çalışmaya devam eder. Nuxt güncellenip `oxc` sürümü değişirse bu iki paket de aynı sürüme çekilmelidir.
+
 ### 2. İki Terminalde Çalıştırma
 ```bash
 # Terminal 1 — Express katalog API (port 3001)
@@ -227,14 +229,14 @@ Kupon, hediye paketi ve sipariş notunun Firestore'a yazılabilmesi için depoda
 
 ## Doğrulama Sonuçları
 
-| Kontrol | Sonuç (2026-12-24; commit satırda yazar) |
+| Kontrol | Sonuç (2026-12-24/25; commit satırda yazar) |
 | :--- | :--- |
-| `npm test` | 20 dosya, 112/112 geçti (`dd70281`) |
+| `npm test` | 20 dosya, 112/112 geçti (`1180651`) |
 | `npm run test:rules` (Firestore Emulator) | 102/102 geçti (51 senaryo × güncel ve Paket 1 öncesi kurallar; `0c26810`) |
-| `npm run typecheck` | exit 0 (`dd70281`) |
-| `npm run build` | exit 0 (`5dc5edb`) |
-| `npm run generate` | exit 0, 22 çıktı prerender (`5dc5edb`) |
-| Temiz `git clone` + `npm install` (Windows 11, Node 24.21.0, `72d68d8`) | 851 paket, exit 0; `npm test` 108/108, typecheck, build, generate exit 0; API ve Nuxt `.env` olmadan açıldı. macOS/Linux denenmedi |
+| `npm run typecheck` | exit 0 (`1180651`) |
+| `npm run build` | exit 0 (`1180651`) |
+| `npm run generate` | exit 0, 22 çıktı prerender (`1180651`) |
+| Temiz `git clone` + `npm ci` (Windows 11, Node 24.21.0, `1180651`, 2026-12-25) | 864 paket, exit 0; `npm test` 112/112, typecheck, build, generate exit 0 (`.env` olmadan; bu klonda sunucular açılmadı). macOS/Linux denenmedi |
 
 Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `localhost`, 2026-12-24, `fa7a425` (sonrasında `4f4b4c9` ve `5dc5edb` uygulama kodunu değiştirdi; yeniden ölçülmedi). Ana sayfa, kategori ve ürün mobil puanları üç ölçümün ortancasıdır (parantez içi aralık); diğer ölçümler tektir. Sepet boş, giriş sayfası oturumsuz ölçüldü.
 
