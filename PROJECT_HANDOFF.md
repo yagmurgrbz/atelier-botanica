@@ -4,7 +4,7 @@
 **Proje:** Web Programlama Dönem Projesi — **Atelier Botanica** (`atelier-rebul-clone`)  
 **Referans Site:** https://www.atelierrebul.com.tr/  
 **Gereksinim Kaynağı:** [proje_gereksinimleri.pdf](./proje_gereksinimleri.pdf)  
-**Git:** `main` dalı, son kod commit'i `1180651` (137. commit); sonraki commit'ler yalnızca belge ve rapor. Push yapılmadı.
+**Git:** `main` dalı, son kod commit'i `1180651` (137. commit); sonraki commit'ler yalnızca belge ve rapor. GitHub deposu **Public** olarak yayımlandı: https://github.com/yagmurgrbz/atelier-botanica (bu belge commit'iyle `main` dalında 139 commit, 2026-12-25).
 
 > [!IMPORTANT]
 > - **Atelier Botanica** adı korunur; referansın logo, fotoğraf ve metinleri kopyalanmaz.
@@ -80,8 +80,6 @@ Lighthouse 13.9.1, yerel production build (`node .output/server/index.mjs`), `lo
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 
 ### Eksik
-- 7 dakika 30 saniyelik anlatım videosu (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine). Proje sahibi çekecek.
-- GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
 
 ## 4. Son Çözülen Hatalar
@@ -113,18 +111,18 @@ npm.cmd run generate
 
 ## 7. Sıradaki İşler (proje sahibi)
 
-1. Demo hesabının bilgilerini Git dışında `TEST-HESABI.txt` olarak teslim ZIP'ine eklemek (hesap ve örnek veriler hazır).
-2. [docs/video-rehberi.md](./docs/video-rehberi.md) ile videoyu çekmek.
-3. Raporun ad/numaralı kopyasını üretmek: `node docs/rapor/pdf-olustur.mjs "Ad Soyad" "Numara"`.
-4. GitHub'a yüklemek (onayla), ardından aşağıdaki teslim paketini hazırlamak.
+1. Demo hesabı bilgisi teslim paketine `TEST-HESABI.txt` olarak eklenir (Git dışında).
+2. Video çekildi (`Proje_Tanitim.mp4`, 8:53); öğretim üyesinin istediği 7:30’dan 1 dk 23 sn uzundur.
+3. Rapor hazırlandı (2 sayfa). Öğrenci bilgili nihai kopya yalnızca teslim paketindedir; depodaki adsız `docs/rapor/Atelier_Botanica_Proje_Raporu.pdf` şablondur.
+4. GitHub yüklemesi tamamlandı (Public); teslim paketi aşağıdaki yapıdadır.
 5. Şifre sıfırlama e-postasını denemek.
 
-## Teslim Yapısı (öğretim üyesinin 22 Aralık açıklaması; henüz oluşturulmadı)
+## Teslim Yapısı (öğretim üyesinin 22 Aralık açıklaması)
 
 ```text
 Isim_Soyisim_Numara/          <- bu klasörün kendisi ZIP yapılıp UBS'ye yüklenir
 ├── Atelier-Botanica.zip      <- node_modules hariç proje
-├── Proje_Tanitim.mp4         <- 7 dk 30 sn
+├── Proje_Tanitim.mp4         <- 8 dk 53 sn (istenen: 7 dk 30 sn)
 └── GitHub.txt                <- depo adresi
 ```
 

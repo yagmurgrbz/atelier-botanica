@@ -64,10 +64,10 @@ Durumlar: **Karşılandı** · **Kısmen** · **Karşılanmadı** · **Doğrulan
 | 32 | `AI-LOG.md` (≥ 10 kayıt: araç, istem, değerlendirme, düzeltme) | 40'tan fazla tarihli kayıt | Karşılandı |
 | 33 | `README.md` | Hedef ve gerekçe, kurulum, klasör yapısı, render tablosu, sayfa listesi, eksikler | Karşılandı |
 | 34 | Temiz `npm install` | Windows 11 klonu (`72d68d8`); macOS/Linux denenmedi | Karşılandı |
-| 35 | En az 1 test kullanıcısı ve örnek sipariş | Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi). Hesap bilgisi depoda tutulmaz; teslim ZIP'ine Git dışında eklenecek | Karşılandı (kullanıcı doğrulaması) |
-| 36 | Kısa rapor (≤ 2 sayfa) | Henüz yazılmadı | Karşılanmadı |
-| 37 | Demo videosu (güncel süre 7 dk 30 sn) | Henüz çekilmedi | Karşılanmadı |
-| 38 | Git deposu bağlantısı, hocaya açık | Uzak depo tanımlı; push yapılmadı, erişim denetlenmedi | Karşılanmadı |
+| 35 | En az 1 test kullanıcısı ve örnek sipariş | Proje sahibi teslim için demo hesabı açtı; adres, favoriler, siparişler, indirim kuponu ve ürün değerlendirmesi başarıyla tamamlandı (kullanıcı tarafından doğrulandı, 2026-12-24; ayrıca denetlenmedi). Hesap bilgisi depoda tutulmaz; teslim paketine Git dışında eklenir | Karşılandı (kullanıcı doğrulaması) |
+| 36 | Kısa rapor (≤ 2 sayfa) | Rapor hazırlandı (2 sayfa). Öğrenci bilgili nihai kopya yalnızca teslim paketindedir; depodaki adsız `docs/rapor/Atelier_Botanica_Proje_Raporu.pdf` şablondur. | Karşılandı |
+| 37 | Demo videosu (güncel süre 7 dk 30 sn) | Video çekildi (`Proje_Tanitim.mp4`, 8:53); öğretim üyesinin istediği 7:30’dan 1 dk 23 sn uzundur. | Kısmen |
+| 38 | Git deposu bağlantısı, hocaya açık | GitHub deposu **Public** olarak yayımlandı: https://github.com/yagmurgrbz/atelier-botanica (bu belge commit'iyle `main` dalında 139 commit, 2026-12-25). | Karşılandı |
 | 39 | Hedef site için öğretim üyesi onayı | Kayıt yok; proje sahibi doğrulamalı | Doğrulanamadı |
 | 40 | 8 marka / koleksiyon yorumu | `Brand` ve `Collection` ayrı modeller; teyit yok | Doğrulanamadı |
 | 41 | Projeyi sözlü savunabilme | Proje sahibine ait | Doğrulanamadı |

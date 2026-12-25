@@ -186,7 +186,7 @@ Hoca başka bir molecule sorarsa buradan açın; her satırda ilk kullanım yerl
 | Fiyatı tarayıcıdan değiştiren olursa? | Kurallar verinin biçimini denetler ama fiyatı katalogla karşılaştıran bir sunucu yoktur. Gerçek satışta sunucu tarafı doğrulama gerekir. |
 | 8 marka gerçek mi? | Hayır, örnek markalardır; referans tek markalıdır, gereksinim 8 marka istediği için eklendi. |
 | Yapay zekâ hangi kısmı yaptı? | Kodun büyük bölümünü istemlerime göre üretti. Kararları, gerçek Firebase denemelerini ve görsellerin bir kısmını ben yaptım. |
-| Raporda 131 commit yazıyor, terminalde farklı? | Rapordaki sayı raporun güncellendiği andaki sayıdır; sonraki commit'ler bir sayfa geçişi uyarısı düzeltmesi ve belge güncellemeleridir. |
+| Raporda kaç commit yazıyor? | Nihai teslim raporunda 139; depodaki commit sayısıyla aynıdır. |
 | Neden Nuxt 3? | Gereksinim Nuxt 3 istiyor; SSR, SSG ve dosya tabanlı rota hazır geliyor. |
 
 ## Kayıttan sonra

@@ -276,7 +276,7 @@ Kullanım koşulları:
 
 ## Teslim Belgeleri
 
-- Proje raporu (2 sayfa): [docs/rapor/Atelier_Botanica_Proje_Raporu.pdf](./docs/rapor/Atelier_Botanica_Proje_Raporu.pdf). Ad ve numaralı kopya: `node docs/rapor/pdf-olustur.mjs "Ad Soyad" "Numara"` (çıktı `*_teslim.pdf`, Git'e girmez).
+- Rapor hazırlandı (2 sayfa). Öğrenci bilgili nihai kopya yalnızca teslim paketindedir; depodaki adsız `docs/rapor/Atelier_Botanica_Proje_Raporu.pdf` şablondur. Ad ve numaralı kopya: `node docs/rapor/pdf-olustur.mjs "Ad Soyad" "Numara"` (çıktı `*_teslim.pdf`, Git'e girmez).
 - Video anlatım rehberi (7 dk 30 sn): [docs/video-rehberi.md](./docs/video-rehberi.md).
 
 ---
@@ -289,6 +289,12 @@ Kullanım koşulları:
 
 ---
 
+## Teslim Durumu
+
+- Rapor hazırlandı (2 sayfa). Öğrenci bilgili nihai kopya yalnızca teslim paketindedir; depodaki adsız `docs/rapor/Atelier_Botanica_Proje_Raporu.pdf` şablondur.
+- Video çekildi (`Proje_Tanitim.mp4`, 8:53); öğretim üyesinin istediği 7:30’dan 1 dk 23 sn uzundur.
+- GitHub deposu **Public** olarak yayımlandı: https://github.com/yagmurgrbz/atelier-botanica (bu belge commit'iyle `main` dalında 139 commit, 2026-12-25).
+
 ## Bilinen Eksikler
 
 - **Referansla görünüm eşliği:** hesap ve favori sayfaları (referansta giriş gerektirir) ile ödemenin adres sonrası adımları karşılaştırılmadı; ana sayfa, ürün ve arama sayfaları 2026-12-24'te yan yana karşılaştırıldı; bilgi sayfaları ve sepet bu turda yinelenmedi.
@@ -297,8 +303,6 @@ Kullanım koşulları:
 - **Görsel çeşitliliği:** 694 ürün 162 dosyayı paylaşıyor.
 - **Örnek veri:** "Kullanım Alanı", "Doğası" ve "Hediye Tarzı" filtre değerleri koku ailesi ve fiyattan türetilir.
 - Tam sayfa taraması (`0c26810`) ve Lighthouse (`fa7a425`) sonraki kod değişikliklerinden sonra yinelenmedi.
-- 7 dakika 30 saniyelik anlatım videosu henüz çekilmedi (öğretim üyesinin güncel süresi; belgedeki 3–5 dk yerine).
-- GitHub'a yükleme (yalnızca proje sahibinin onayıyla).
 - Öğretim üyesiyle hedef site ve 8 marka yorumunun teyidi (teyit alındığına dair kayıt yok).
 
 ## Liste sayfaları (2026-12-24)

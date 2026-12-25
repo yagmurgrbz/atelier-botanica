@@ -244,10 +244,10 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 - [x] **5.5.3** Masaüstü mega menüler, mobil akordeon menü, gelişmiş filtre/arama, ürün detay akordeonları + `Mağazada Bul`, adres formu (telefon/posta kodu/düzenle), sepet kupon/hediye paketi ve **üye + misafir ödeme akışı** tamamlandı.
 - [x] **5.5.4** `FEATURE_PARITY_CHECKLIST.md` oluşturuldu ve tüm maddeler güncellendi.
 
-### Faz 6: Görsel Kalite, Final Testleri ve Teslim *(Kısmen Tamamlandı — Görsel Kalite & Katalog Galerileri Tamamlandı; Demo Videosu / Rapor / Push Bekleniyor)*
+### Faz 6: Görsel Kalite, Final Testleri ve Teslim *(Kısmen Tamamlandı — Görsel Kalite & Katalog Galerileri Tamamlandı; Rapor Hazırlandı; Video Çekildi (8:53); GitHub Yayımlandı)*
 - [x] **6.1** 12 yeni özgün stüdyo ürün/banner görseli üretilerek toplam 18 fotorealistik görsel sağlandı; 355 ürünün tamamına 3 farklı görselli çok açılı galeri, 30 kategori, 26 koleksiyon, 4 banner ve 4 kampanya görselleri atandı ve `tests/catalog-data.spec.ts` ile doğrulandı.
 - [x] **6.2** Masaüstü (1440px), tablet (768px) ve mobil (375px) görsel kalite ve responsive denetimi tamamlandı (`CollectionHero` z-index ve sıralama kutusu hizalaması düzeltildi; 0 taşma, 0 konsol/hidrasyon hatası). *(Lighthouse performans ≥ 80 ve temiz `npm install` testi teslim öncesi yapılacaktır.)*
-- [ ] **6.3** Final teslim paketi: En az 50 anlamlı Git commit (**56+ sağlandı**), en az 10 anlamlı `AI-LOG.md` kaydı (**15 sağlandı**), güncel `README.md` ve `AGENTS.md`, en çok 2 sayfalık kısa rapor, 3–5 dk demo videosu, gizli anahtar sızıntısı kontrolü ve GitHub private repository'ye yükleme.
+- [ ] **6.3** Final teslim paketi: En az 50 anlamlı Git commit (**56+ sağlandı**), en az 10 anlamlı `AI-LOG.md` kaydı (**15 sağlandı**), güncel `README.md` ve `AGENTS.md`, en çok 2 sayfalık kısa rapor, 3–5 dk demo videosu, gizli anahtar sızıntısı kontrolü ve GitHub private repository'ye yükleme. *(Güncel durum: Rapor hazırlandı (2 sayfa). Öğrenci bilgili nihai kopya yalnızca teslim paketindedir; depodaki adsız `docs/rapor/Atelier_Botanica_Proje_Raporu.pdf` şablondur. Video çekildi (`Proje_Tanitim.mp4`, 8:53); öğretim üyesinin istediği 7:30’dan 1 dk 23 sn uzundur. GitHub deposu **Public** olarak yayımlandı: https://github.com/yagmurgrbz/atelier-botanica (bu belge commit'iyle `main` dalında 139 commit, 2026-12-25).)*
 
 ### Faz 7: Opsiyonel Bonus Özellikler & Ek İyileştirmeler *(Zaman Kalırsa)*
 - [ ] **7.1** Çoklu dil desteği (`@nuxtjs/i18n` — TR/EN).
@@ -265,7 +265,7 @@ Atelier Rebul'ün "sessiz lüks (quiet luxury)" ve 1895 eczacılık mirası este
 | 4 | Görseller | Tamamlandı (görsel tekrarı sürüyor) |
 | 5 | Referans düzeni ve tasarım | Kısmen: hesap, favori ve ödeme adımları karşılaştırılamadı |
 | 6 | Test ve performans | Testler yapıldı; 11 sayfada mobil Lighthouse 89–100; Windows temiz kurulumu doğrulandı |
-| 7 | Rapor, demo, GitHub | Bekliyor |
+| 7 | Rapor, demo, GitHub | Rapor hazırlandı, video çekildi (8:53; istenen 7:30), GitHub Public |
 
 ### Güncel Sayılar
 

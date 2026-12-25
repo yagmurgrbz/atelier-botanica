@@ -482,3 +482,10 @@ Bu dosya, dönem projesi boyunca yapay zeka kodlama ajanlarının nasıl kullan�
 - Değişiklik: iki WASM paketi (0.143.0) geliştirme bağımlılığı oldu (`1180651`); uygulama kodu, Nuxt sürümü ve Windows ayarları bu iş için değişmedi. Komutlar `ExperimentalWarning: WASI is an experimental feature` yazıyor.
 - Hata: kupon commit'inde (`6177211`) tüm testler çalıştırılmamıştı; `AppHeader` store'u yüklenirken çağırdığı için menü testi Pinia olmadan başarısız oluyordu (111/112). Çağrı tıklama işlevine taşındı (`bf6b324`); testler değiştirilmedi.
 - Doğrulama: çalışma klasöründe `npm run dev`, build, generate, typecheck ve 112/112; temiz klonda `npm ci`, 112/112, typecheck, build, generate başarılı. Tarayıcı panelinde kupon düğmesi tıklandı; panel pano iznini reddettiği için hata bildirimi çıktı. Gerçek tarayıcıda kopyalama doğrulanmadı.
+
+## 2026-12-25 — Teslim durumu belge düzeltmeleri (Claude Code)
+
+- İstem (özet): README, PROJECT_HANDOFF ve kontrol listelerinde rapor, video ve GitHub durumu güncellensin; geçmiş kayıtlar ve uygulama kodu değişmesin; tek yerel commit ve push; kişisel rapor, video, `.env`, demo bilgisi ve ZIP'ler Git'e girmesin.
+- `main` dalı önce 138 commit ile GitHub'a yüklendi ve depo Public yapıldı; bu belge commit'iyle 139 oldu.
+- Video çekildi (`Proje_Tanitim.mp4`, 8:53); öğretim üyesinin istediği 7:30’dan 1 dk 23 sn uzundur.
+- Güncellenen: durum satırları, video rehberindeki commit yanıtı, rapor şablonundaki commit sayısı ve adsız şablon PDF. Test ve build çalıştırılmadı.
