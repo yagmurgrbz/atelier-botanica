@@ -95,9 +95,10 @@ function handleSearchSubmit(query: string): void {
 }
 
 const COUPON_CODE = 'BOTANICA10'
-const uiStore = useUiStore()
 
 async function copyCouponCode(): Promise<void> {
+  // Store yalnızca tıklanınca çağrılır; başlık Pinia olmadan da yüklenebilir.
+  const uiStore = useUiStore()
   try {
     await navigator.clipboard.writeText(COUPON_CODE)
     uiStore.addToast('Kupon kodu kopyalandı')
